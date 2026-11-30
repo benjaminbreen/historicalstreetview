@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Street and the Lens</title>
+  <meta name="description" content="Quantitative visual history from unscripted archival street cinema: headwear, camera gaze, urban transit, public crowds, and editing pace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#findings">
+        <span class="brand-name">The Street and the Lens</span>
+        <span class="brand-span" id="brand-span">1896–1975</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary views">
+        <button type="button" class="nav-tab active" data-view="findings">Findings</button>
+        <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count"></span></button>
+        <button type="button" class="nav-tab" data-view="compare">Compare</button>
+        <button type="button" class="nav-tab" data-view="method">Method &amp; Data</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: FINDINGS ==================== -->
+    <section class="view active" id="view-findings" data-view-panel="findings">
+      <div class="shell">
+        <header class="masthead">
+          <h1 id="hero-title">The Street and the Lens</h1>
+          <p class="masthead-lead" id="hero-lead">
+            How have city sidewalks changed since the invention of cinema? An open visual history of 213 unscripted street films from 70 cities (1896–2024), with every chart linked directly to the underlying frames and clickable figure boxes.
+          </p>
+          <div class="ledger-strip" id="stat-strip" aria-label="Corpus summary"></div>
+        </header>
+
+        <section class="strip-band" aria-label="Selected archival reels">
+          <div class="band-head">
+            <span class="micro-label">Eight eras from the archive (1896–2010) — hover to play, click to inspect</span>
+            <div class="band-actions">
+              <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle reels</button>
+              <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
+            </div>
+          </div>
+          <div class="filmstrip" id="hero-filmstrip"></div>
+        </section>
+
+        <!-- Lead Finding: 130-Year Extension of MIT PNAS (2025) Street Social Life -->
+        <article class="finding-block" id="finding-social">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Mid-century streets were unusually social</h2>
+              <p class="finding-copy">
+                In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
+              </p>
+              <p class="finding-copy">
+                Stretching those same measures back to 1896 reveals that 1980 was not a timeless baseline, but the tail end of a forty-year mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger more than twice as much as in either the early 1900s or the 21st century.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="social-mode-controls" role="tablist" aria-label="Street social life series">
+                <button type="button" class="tab-link active" data-mode="solo">Walking alone</button>
+                <button type="button" class="tab-link" data-mode="lingering">Stopping to linger</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets (both)</button>
+                <button type="button" class="tab-link" data-mode="children">Children</button>
+              </div>
+              <span class="micro-label">Click any film dot to inspect</span>
+            </div>
+            <div class="chart-stage" id="social-chart"></div>
+            <p class="figure-note" id="social-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">How the figures are counted — click any still to inspect, or blink +1.0s to see movement</span>
+              <div class="band-actions">
+                <button type="button" class="text-action" id="social-spec-mode-btn">Color by: Social</button>
+                <button type="button" class="text-action" id="social-spec-box-btn">Hide boxes</button>
+              </div>
+            </div>
+            <div class="specimen-triptych" id="social-specimens"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body" id="social-method-body">
+              <p>
+                Every foreground pedestrian in 388 usable street frames (132 films; 1,712 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted exactly 1.0 second later. Dense crowds, marches, and queues where companionship cannot be established (921 boxes, 54%) are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
+              </p>
+              <dl class="drawer-stats" id="social-method-stats"></dl>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Headwear -->
+        <article class="finding-block" id="hats">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Men took off their hats before 1961</h2>
+              <p class="finding-copy">
+                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 roughly three in four men on city streets were already bareheaded.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="hat-mode-controls" role="tablist" aria-label="Headwear series">
+                <button type="button" class="tab-link active" data-mode="all">All streets</button>
+                <button type="button" class="tab-link" data-mode="boxed">Box-verified</button>
+                <button type="button" class="tab-link" data-mode="region">U.S. vs. International</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
+              </div>
+              <span class="micro-label">Click any film dot to inspect</span>
+            </div>
+            <div class="chart-stage" id="hat-chart"></div>
+            <p class="figure-note" id="hat-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">Example stills with verified hat (pink) and bareheaded (dashed) boxes</span>
+              <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
+            </div>
+            <div class="specimen-row" id="hat-compare"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body">
+              <p>
+                Across <span id="hat-men-total">2,600</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.821</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">27.2%</strong> in 1955–1960 and 7%–11% after 1978. Re-counting strictly inside 942 individually boxed adult men yields the same curve (21.9% in 1955–1960, &rho; = -0.798, controlled post-1954 OR = 0.04, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Gaze -->
+        <article class="finding-block" id="gaze">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>When pedestrians stopped staring into the lens</h2>
+              <p class="finding-copy">
+                In cinema's first decade (what film historian <span class="cite-anchor" data-cite="gunning-1986">Tom Gunning</span> called the "cinema of attractions"), a hand-cranked camera on a sidewalk drew crowds of <a class="cite-link" data-cite="toulmin-2006" href="https://archive.org/details/electricedwardia0000toul_h7u1" target="_blank" rel="noopener">curious onlookers</a>: roughly two in five foreground passersby looked straight into the lens, and one in seven waved or tipped their hats. By the 1920s, urban pedestrians had learned to ignore the camera, settling near one in ten ever since.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="gaze-mode-controls" role="tablist" aria-label="Camera gaze series">
+                <button type="button" class="tab-link active" data-mode="all">All films</button>
+                <button type="button" class="tab-link" data-mode="stationary">Stationary camera</button>
+                <button type="button" class="tab-link" data-mode="tier">Big cities vs. towns</button>
+                <button type="button" class="tab-link" data-mode="ack">Waving &amp; gestures</button>
+              </div>
+              <span class="micro-label">Shaded band: 95% confidence interval</span>
+            </div>
+            <div class="chart-stage" id="gaze-chart"></div>
+            <p class="figure-note" id="gaze-footnote"></p>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body">
+              <p>
+                Across <span id="gaze-faces-total">1,642</span> resolved foreground faces (1896–2024), direct lens gaze fell from <strong id="gaze-e1">39.5%</strong> in 1896–1903 to <strong id="gaze-e4">13.5%</strong> in 1920–1932 and stayed between 8% and 14% through 2024 (Spearman &rho; = <span id="gaze-rho">-0.275</span>, p = 0.020). Overt waves and hat-tips dropped from 14.0% to near zero after 1932.
+              </p>
+              <dl class="drawer-stats" id="distance-strip"></dl>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Transit -->
+        <article class="finding-block" id="vehicles">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Horses, streetcars, and automobiles</h2>
+              <p class="finding-copy">
+                In the earliest street films, nearly seven in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1918</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had effectively vanished from urban traffic, followed closely by the decline of the streetcar.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="motor-mode-controls" role="tablist" aria-label="Transit series">
+                <button type="button" class="tab-link active" data-mode="three">Three modes</button>
+                <button type="button" class="tab-link" data-mode="all">Autos vs. U.S. registrations</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
+              </div>
+              <span class="micro-label">Horse · Streetcar · Automobile</span>
+            </div>
+            <div class="chart-stage" id="motor-chart"></div>
+            <p class="figure-note" id="motor-footnote"></p>
+          </div>
+
+          <div class="diptych">
+            <div class="diptych-meta">
+              <span class="micro-label">Single-reel crossover · San Francisco, 1917</span>
+              <button type="button" class="text-action" data-open-film="1917_sf_bakery_trucks">Inspect reel &rarr;</button>
+            </div>
+            <div class="diptych-grid">
+              <figure class="diptych-fig" data-open-film="1917_sf_bakery_trucks" data-open-frame="0">
+                <img src="media/frames/1917_sf_bakery_trucks_f1.webp" alt="Motorized Langendorf Royal Bread delivery trucks in 1917 San Francisco" loading="lazy" />
+                <figcaption>Frame 1 (23s) — Motorized Langendorf Royal Bread fleet.</figcaption>
+              </figure>
+              <figure class="diptych-fig" data-open-film="1917_sf_bakery_trucks" data-open-frame="4">
+                <img src="media/frames/1917_sf_bakery_trucks_f5.webp" alt="Horse-drawn Langendorf Royal Bread wagons in 1917 San Francisco" loading="lazy" />
+                <figcaption>Frame 5 (158s) — Horse-drawn bread wagons in matching livery minutes later.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body">
+              <p>
+                Across 1,131 coded road and rail vehicles (1896–2024), horse-drawn traffic fell from 69.2% (1896–1903) to 0.5% (1946–1954) and 0% after 1954. Automobile share crossed 50% of road vehicles in 1918 (Spearman &rho; = <span id="motor-rho">0.78</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Crowds & Pace -->
+        <article class="finding-block" id="crowds">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Women on the sidewalk and the quickening cut</h2>
+              <p class="finding-copy">
+                Early street cinema recorded an overwhelmingly male public sphere: women made up fewer than one in five identifiable pedestrians before 1932, rising to nearly half on 21st-century sidewalks. Over the same span, <a class="cite-link" data-cite="cutting-2011" href="https://doi.org/10.1068/i0441aap" target="_blank" rel="noopener">street filmmaking itself sped up</a>, shifting from unbroken 30-to-50-second camera rolls to 9-to-14-second shots after World War II.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="two-col">
+            <div class="figure-block">
+              <div class="figure-bar">
+                <span class="figure-title">Women's share of adults on street</span>
+                <span class="micro-label">Box-verified &amp; full corpus</span>
+              </div>
+              <div class="chart-stage" id="female-chart"></div>
+            </div>
+            <div class="figure-block">
+              <div class="figure-bar">
+                <span class="figure-title">Typical shot length (seconds)</span>
+                <span class="micro-label">Median per era</span>
+              </div>
+              <div class="chart-stage" id="asl-chart"></div>
+            </div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body">
+              <p>
+                In the full frame corpus, women's share of identifiable adults rose from 8%–18% before 1932 to 19%–33% mid-century (Spearman &rho; = <span id="fem-rho">0.254</span>, p = 0.0199); among 1,357 individually boxed adults, women rose from 14%–17% (1896–1932) to 48%–49% (2000–2024). Automated <code>ffmpeg</code> scene-cut detection (threshold 0.34, minimum 1.2s gap) shows median shot length tightening from 25–50s to 9–14s after 1945 (&rho; = <span id="asl-rho">-0.209</span>, p = 0.0087).
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <section class="mobile-footnotes" id="findings-footnotes" aria-label="Notes and references">
+          <h3 class="footnotes-heading">Notes &amp; References</h3>
+          <ol class="footnotes-list" id="findings-footnotes-list"></ol>
+        </section>
+
+        <div class="end-cta">
+          <span>Every chart above is built from inspectable frames and bounding boxes.</span>
+          <div class="end-cta-actions">
+            <button type="button" class="text-action" data-goto="archive">Browse all 213 reels &rarr;</button>
+            <button type="button" class="text-action" data-goto="compare">Side-by-side compare &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARCHIVE WORKBENCH ==================== -->
+    <section class="view" id="view-archive" data-view-panel="archive" hidden>
+      <div class="shell shell-wide">
+        <div class="workbench-head">
+          <div>
+            <h1 class="view-title">Archive</h1>
+            <p class="view-sub" id="explorer-meta">Loading corpus...</p>
+          </div>
+          <div class="mode-switch" id="archive-mode-switch" role="tablist" aria-label="Archive presentation">
+            <button type="button" class="mode-btn active" data-amode="grid">Contact Sheet</button>
+            <button type="button" class="mode-btn" data-amode="table">Ledger</button>
+            <button type="button" class="mode-btn" data-amode="map">Map</button>
+            <button type="button" class="mode-btn" data-amode="signs">Signage <span class="subtle-num" id="signs-tab-count"></span></button>
+          </div>
+        </div>
+
+        <div class="filter-toolbar" id="archive-filters">
+          <div class="search-field">
+            <input type="search" id="filter-query" placeholder="Search city, country, title, or sign..." aria-label="Search films" />
+            <kbd class="kbd-hint" title="Press / to search">/</kbd>
+          </div>
+          <select id="filter-era" aria-label="Filter by era">
+            <option value="all">All eras</option>
+          </select>
+          <select id="filter-region" aria-label="Filter by region">
+            <option value="all">All regions</option>
+            <option value="USA">United States</option>
+            <option value="International">International</option>
+          </select>
+          <select id="filter-camera" aria-label="Filter by camera setup">
+            <option value="all">All cameras</option>
+            <option value="stationary_eye">Stationary eye-level</option>
+            <option value="handheld_walking">Handheld walking</option>
+            <option value="moving_vehicle">Moving vehicle</option>
+            <option value="elevated">Elevated vantage</option>
+          </select>
+          <select id="filter-preset" aria-label="Filter by subset">
+            <option value="all">All films</option>
+            <option value="has-boxes">With verified figure boxes (132)</option>
+            <option value="usable">Usable street footage</option>
+            <option value="has-clip">With video preview</option>
+            <option value="bareheaded">Mostly bareheaded (&lt;50%)</option>
+            <option value="high-gaze">High gaze (&ge;35%)</option>
+            <option value="has-signs">With legible signs</option>
+          </select>
+          <button type="button" class="text-action" id="reset-filters-btn" hidden>Clear</button>
+        </div>
+
+        <!-- Sub-view A: Contact Sheet Grid -->
+        <div id="archive-panel-grid">
+          <div class="film-grid" id="film-grid"></div>
+        </div>
+
+        <!-- Sub-view B: Sortable Scholarly Table -->
+        <div id="archive-panel-table" hidden>
+          <div class="table-wrap">
+            <table class="ledger-table" id="corpus-table">
+              <thead>
+                <tr>
+                  <th data-sort="year">Year</th>
+                  <th data-sort="title">Film</th>
+                  <th data-sort="city">City</th>
+                  <th data-sort="country">Country</th>
+                  <th data-sort="usable_frames" class="num">Frames</th>
+                  <th data-sort="solo_share" class="num">Solo</th>
+                  <th data-sort="lingering_share" class="num">Linger</th>
+                  <th data-sort="hat_rate" class="num">Hatted</th>
+                  <th data-sort="gaze_rate" class="num">Gaze</th>
+                  <th data-sort="auto_share" class="num">Auto</th>
+                  <th data-sort="asl_s" class="num">ASL</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-view C: Interactive World Map -->
+        <div id="archive-panel-map" hidden>
+          <div class="map-head">
+            <span class="micro-label" id="map-summary-label">Click any city dot to filter the archive</span>
+          </div>
+          <div class="chart-stage map-stage" id="world-map"></div>
+          <p class="figure-note" id="map-footnote">
+            Dot radius scales with usable street films per city. Teal marks U.S. locations; vermilion marks international cities.
+          </p>
+        </div>
+
+        <!-- Sub-view D: Ephemeral Signage Plates & Index -->
+        <div id="archive-panel-signs" hidden>
+          <div class="sign-gallery" id="sign-gallery"></div>
+          <div class="sign-index-block">
+            <div class="band-head">
+              <span class="micro-label">Complete index — <span id="sign-table-count">190</span> transcribed signs</span>
+              <input type="search" class="inline-search" id="sign-search" placeholder="Filter transcriptions..." aria-label="Filter sign transcriptions" />
+            </div>
+            <div class="table-wrap">
+              <table class="ledger-table compact" id="signs-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>City</th>
+                    <th>Transcription</th>
+                    <th>Position</th>
+                    <th class="num">Frame</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: COMPARE LIGHT TABLE ==================== -->
+    <section class="view" id="view-compare" data-view-panel="compare" hidden>
+      <div class="shell shell-wide">
+        <div class="workbench-head">
+          <div>
+            <h1 class="view-title">Compare</h1>
+            <p class="view-sub">Pair any two reels with video loops to compare posture, headwear, and street traffic side by side.</p>
+          </div>
+          <div class="compare-transport">
+            <button type="button" class="btn-outline" id="comp-play-both">Pause both</button>
+            <button type="button" class="text-action" id="comp-sync-reset">Sync to 0:00</button>
+          </div>
+        </div>
+
+        <div class="preset-strip" id="compare-presets">
+          <button type="button" class="preset-link active" data-left="1896_london_westminster" data-right="2023_london_streets">London 1896 / 2023</button>
+          <button type="button" class="preset-link" data-left="1902_nyc_lower_broadway" data-right="2023_nyc_brooklyn_streets">New York 1902 / 2023</button>
+          <button type="button" class="preset-link" data-left="1900_paris_opera" data-right="2022_paris_streets">Paris 1900 / 2022</button>
+          <button type="button" class="preset-link" data-left="1964_tokyo_streets" data-right="2022_tokyo_shibuya_rush">Tokyo 1964 / 2022</button>
+          <button type="button" class="preset-link" data-left="1913_amsterdam_suffrage" data-right="2023_amsterdam_streets">Amsterdam 1913 / 2023</button>
+          <button type="button" class="preset-link" data-left="1906_sf_market_street" data-right="1998_sf_streets">San Francisco 1906 / 1998</button>
+        </div>
+
+        <div class="comparator-grid">
+          <div class="comp-col">
+            <div class="comp-select-wrap">
+              <span class="micro-label">Reel A</span>
+              <select id="select-comp-left" aria-label="Select earlier film"></select>
+            </div>
+            <div class="comp-stage" id="stage-comp-left"></div>
+            <div class="comp-caption" id="cap-comp-left"></div>
+          </div>
+          <div class="comp-col">
+            <div class="comp-select-wrap">
+              <span class="micro-label">Reel B</span>
+              <select id="select-comp-right" aria-label="Select later film"></select>
+            </div>
+            <div class="comp-stage" id="stage-comp-right"></div>
+            <div class="comp-caption" id="cap-comp-right"></div>
+          </div>
+        </div>
+
+        <div class="comp-ledger-wrap">
+          <table class="ledger-table compact" id="comp-ledger">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th id="comp-th-left">Reel A</th>
+                <th id="comp-th-right">Reel B</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: METHOD & DATA ==================== -->
+    <section class="view" id="view-method" data-view-panel="method" hidden>
+      <div class="shell">
+        <div class="workbench-head">
+          <div>
+            <h1 class="view-title">Method &amp; Data</h1>
+            <p class="view-sub">Sampling protocol, blind reliability audit, archival limits, and open dataset exports.</p>
+          </div>
+          <div class="download-row">
+            <a class="btn-solid" href="data/boxes.csv" download="street_and_lens_boxes.csv">Download Boxes CSV</a>
+            <a class="btn-outline" href="data/dataset.csv" download="street_and_lens_frames.csv">Frames CSV</a>
+            <a class="btn-outline" href="data/dataset.json" download="street_and_lens.json">Full JSON</a>
+          </div>
+        </div>
+
+        <div class="method-layout">
+          <div class="method-prose">
+            <h3>Corpus &amp; frame sampling</h3>
+            <p id="method-corpus-copy">
+              Dated public-domain actuality, newsreel, travelogue, and amateur reels were drawn from the Library of Congress, Internet Archive (Prelinger Archives, Open Beelden/Polygoon, UK National Archives, and amateur collections), and Wikimedia Commons. Fiction films, animations, and modern colorizations were excluded.
+            </p>
+            <p>
+              An automated sampler scored candidate timestamps for luminance and edge detail to skip black leader and intertitles, retaining five evenly spaced 800-pixel WebP frames per film. Interleaved mixed-era coding passes prevented chronological coder drift.
+            </p>
+
+            <h3>Pixel-grounded +1.0s verification</h3>
+            <p>
+              To make every count auditable on the image itself, all 560 usable street frames were processed locally with <code>YOLO11m-pose</code> (foreground persons and head keypoints) and head-constrained <code>Grounding DINO-tiny</code> (hat proposals). For the 388 frames containing resolved foreground figures (1,751 proposals; 172 distant or empty frames skipped), each proposal was paired with a second still extracted exactly 1.0 second later from the source video.
+            </p>
+            <p>
+              Set-of-Mark verification on each 2-panel sheet rejected 39 non-person false positives (horses, mannequins, shadows, reflections, duplicate splits), yielding 1,712 verified pedestrian boxes across 132 films. Dense queues, parades, and streams where companionship cannot be verified are separated as <code>queue_or_ambiguous</code> (54% of boxes) rather than forced into solo or group counts. Measuring motion across +1.0s pairs also corrected a single-frame bias that had overestimated lingering in 1896–1932 street films.
+            </p>
+
+            <h3>Model benchmark &amp; statistical controls</h3>
+            <p>
+              Before scaling across all 388 figure-bearing frames, four verification architectures were benchmarked on 15 stratified frames (82 gold boxes): local <code>SigLIP-base</code> + tracker failed post-1940 bareheaded recognition (24% accuracy); local <code>Qwen2.5-VL-7B-4bit</code> and <code>Flash Lite</code> dropped to 66%–69% post-1940 headwear and 30%–35% social 3-way; <code>Flash</code> Set-of-Mark matched gold labels at 100% valid person, 95.8% headwear (100% post-1940), 98.5% sex/age, 89.2% 1s motion, and 79.0% social 3-way, and was selected for full-corpus scaling.
+            </p>
+            <p>
+              Era confidence intervals use 2,000 film-clustered bootstrap resamples. Film-clustered logistic regressions controlling for parades, handheld walking cameras, metropolis vs. regional tier, U.S. vs. international origin, and winter clothing confirm the 1933–1975 solo trough (OR = 0.23, p = 0.0017), the 1933–1975 lingering peak (OR = 2.56, p = 0.0046), and the post-1954 headwear collapse (OR = 0.04, p &lt; 0.0001).
+            </p>
+
+            <h3>Archival limits &amp; null tests</h3>
+            <p>
+              Open film archives remain weighted toward North America and Western Europe, and 2012–2024 street reels skew toward handheld walking tours in large metropolises. Controlling for metropolis filming attenuates the raw drop in visible children (metropolis OR = 0.16, p &lt; 0.0001), though children still fell fivefold inside metropolises alone (5.7% in 1896–1975 to 1.1% in 1978–2024).
+            </p>
+            <p>
+              Two exploratory measurements failed reliability or resolution thresholds and are excluded from headline claims: downward head-tilt gaze achieved low blind-audit reliability on low-resolution reels (r = 0.17), and a 68-strip stride-cadence pilot at 0.30s intervals yielded 13 measurable unobstructed clips quantized to ~100 steps/min.
+            </p>
+
+            <h3>Citation</h3>
+            <div class="citation-box">
+              <p id="citation-text">The Street and the Lens: Quantitative Visual History from Unscripted Archival Street Cinema (1896–2024). Open dataset (213 films, 1,065 frames, 1,712 verified pedestrian boxes) and frame archive.</p>
+              <button type="button" class="text-action" id="copy-cite-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="method-audit">
+            <h3>Blind reliability audits</h3>
+            <p class="audit-intro" id="audit-intro">
+              Box-level blind re-verification across 29 frames (155 boxes, 1896–2023) plus film-level blind re-coding across 40 films (200 frames) for aggregate street variables.
+            </p>
+            <div class="audit-strip" id="audit-kpis"></div>
+            <div class="table-wrap" id="bench-table-wrap" style="margin-bottom:20px;"></div>
+            <div class="table-wrap audit-scroll">
+              <table class="ledger-table compact" id="audit-table">
+                <thead>
+                  <tr>
+                    <th>Film</th>
+                    <th class="num">Gaze</th>
+                    <th class="num">Auto</th>
+                    <th class="num">Hat</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span id="footer-summary">The Street and the Lens · Library of Congress, Internet Archive, Open Beelden, UK National Archives, Wikimedia Commons</span>
+      <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>1</kbd>–<kbd>4</kbd> views &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> frames &middot; <kbd>B</kbd> boxes &middot; <kbd>T</kbd> +1s &middot; <kbd>Z</kbd> zoom</span>
+    </div>
+  </footer>
+
+  <!-- ==================== FILM & FRAME INSPECTOR LIGHTBOX ==================== -->
+  <div class="inspector-overlay" id="inspector-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="insp-title">
+    <div class="inspector-shell">
+      <div class="inspector-stage">
+        <div class="stage-topbar">
+          <div class="stage-nav">
+            <button type="button" class="stage-btn" id="insp-prev-film" title="Previous film ([)">&larr; Prev film</button>
+            <button type="button" class="stage-btn" id="insp-next-film" title="Next film (])">Next film &rarr;</button>
+          </div>
+          <div class="overlay-bar" id="insp-overlay-bar" hidden aria-label="Detection box overlays">
+            <button type="button" class="ov-btn ov-purple" data-ov="figures" title="Toggle figure boxes (B)"><span class="ov-dot"></span>Figures</button>
+            <button type="button" class="ov-btn ov-pink" data-ov="hats" title="Toggle hat &amp; head boxes"><span class="ov-dot"></span>Hats</button>
+            <button type="button" class="ov-btn ov-social" data-ov="social" title="Toggle solo / group / ambiguous"><span class="ov-dot"></span>Social</button>
+            <button type="button" class="ov-btn ov-motion" data-ov="motion" title="Toggle lingering vs. moving (1s pair)"><span class="ov-dot"></span>Motion</button>
+            <span class="ov-sep" aria-hidden="true"></span>
+            <button type="button" class="ov-btn ov-t1" id="insp-t1-toggle" title="Blink frame +1.0s later to verify motion (T)" hidden>+1.0s</button>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="stage-btn" id="insp-clip-toggle" hidden>Play clip</button>
+            <button type="button" class="stage-btn" id="insp-zoom-toggle" title="Toggle 2x zoom (Z)">Zoom</button>
+            <button type="button" class="stage-btn stage-close" id="insp-close" aria-label="Close inspector (Esc)">Esc &times;</button>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="insp-viewport">
+          <div class="stage-media-wrap" id="insp-media-wrap">
+            <img id="insp-img" src="" alt="" />
+            <svg class="box-overlay-svg" id="insp-box-svg" style="display:none"></svg>
+          </div>
+          <span class="t1-badge" id="insp-t1-badge" hidden>t + 1.0s &middot; ghost boxes mark t position</span>
+          <video id="insp-video" muted loop playsinline controls hidden></video>
+          <div class="overlay-legend" id="insp-overlay-legend" hidden></div>
+          <span class="zoom-hint" id="insp-zoom-hint">Click image to inspect at 2&times;</span>
+        </div>
+
+        <div class="stage-strip" id="insp-strip" aria-label="Sampled frames"></div>
+      </div>
+
+      <aside class="inspector-rail">
+        <div class="rail-head">
+          <p class="micro-label" id="insp-meta"></p>
+          <h2 id="insp-title"></h2>
+          <p class="rail-note" id="insp-film-note"></p>
+          <a class="text-action rail-source" id="insp-source" href="#" target="_blank" rel="noopener">Source archive &nearr;</a>
+        </div>
+
+        <div class="rail-frame-body" id="insp-frame-details"></div>
+
+        <div class="rail-footer">
+          <span class="micro-label" id="insp-counter">Frame 1 of 5</span>
+          <div class="rail-step">
+            <button type="button" class="text-action" id="insp-prev-frame">&larr; Frame</button>
+            <button type="button" class="text-action" id="insp-next-frame">Frame &rarr;</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Quiet Chart Tooltip -->
+  <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+
+  <script type="module" src="app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,2694 @@
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+// Reusable citation registry — drop data-cite="<key>" on any inline element to auto-generate numbered marginalia + mobile footnotes
+const CITATIONS = {
+  "mit-pnas-2025": {
+    authors: "Salazar-Miranda et al.",
+    title: "“Exploring the social life of urban spaces through AI,”",
+    work: "PNAS",
+    pub: "122, no. 30 (July 2025): e2424662122.",
+    url: "https://doi.org/10.1073/pnas.2424662122",
+    linkLabel: "doi",
+  },
+  "whyte-1980": {
+    authors: "William H. Whyte,",
+    title: "",
+    work: "The Social Life of Small Urban Spaces",
+    pub: "(Washington, D.C.: Conservation Foundation, 1980).",
+    url: "https://archive.org/details/sociallifeofsmal0000whyt",
+    linkLabel: "Archive",
+  },
+  "steinberg-2004": {
+    authors: "Neil Steinberg,",
+    title: "",
+    work: "Hatless Jack: The President, the Fedora, and the Death of the Hat",
+    pub: "(New York: Plume, 2004) debunks the JFK myth.",
+    url: null,
+    linkLabel: null,
+  },
+  "crane-2000": {
+    authors: "Diana Crane,",
+    title: "",
+    work: "Fashion and Its Social Agendas: Class, Gender, and Identity in Clothing",
+    pub: "(Chicago: Univ. of Chicago Press, 2000), ch. 3.",
+    url: "https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html",
+    linkLabel: "UChicago",
+  },
+  "gunning-1986": {
+    authors: "Tom Gunning,",
+    title: "“The Cinema of Attraction: Early Film, Its Spectator and the Avant-Garde,”",
+    work: "Wide Angle",
+    pub: "8, nos. 3–4 (1986): 63–70.",
+    url: null,
+    linkLabel: null,
+  },
+  "toulmin-2006": {
+    authors: "Vanessa Toulmin,",
+    title: "",
+    work: "Electric Edwardians: The Films of Mitchell and Kenyon",
+    pub: "(London: British Film Institute, 2006).",
+    url: "https://archive.org/details/electricedwardia0000toul_h7u1",
+    linkLabel: "Archive",
+  },
+  "mcshane-tarr-2007": {
+    authors: "Clay McShane and Joel A. Tarr,",
+    title: "",
+    work: "The Horse in the City: Living Machines in the Nineteenth Century",
+    pub: "(Baltimore: Johns Hopkins Univ. Press, 2007).",
+    url: "https://press.jhu.edu/books/title/10427/horse-city",
+    linkLabel: "JHU Press",
+  },
+  "fhwa-mv200": {
+    authors: "Federal Highway Administration,",
+    title: "Table MV-200: State Motor-Vehicle Registrations, 1900–1995,",
+    work: "Highway Statistics Summary to 1995",
+    pub: "(U.S. DOT).",
+    url: "https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf",
+    linkLabel: "FHWA PDF",
+  },
+  "cutting-2011": {
+    authors: "James E. Cutting et al.,",
+    title: "“Quicker, faster, darker: Changes in Hollywood film over 75 years,”",
+    work: "i-Perception",
+    pub: "2, no. 6 (2011): 569–576.",
+    url: "https://doi.org/10.1068/i0441aap",
+    linkLabel: "doi",
+  },
+};
+
+const HERO_ERA_BUCKETS = [
+  { label: "1896–1904", lo: 1896, hi: 1904 },
+  { label: "1905–1919", lo: 1905, hi: 1919 },
+  { label: "1920–1929", lo: 1920, hi: 1929 },
+  { label: "1930–1944", lo: 1930, hi: 1944 },
+  { label: "1945–1954", lo: 1945, hi: 1954 },
+  { label: "1955–1964", lo: 1955, hi: 1964 },
+  { label: "1965–1979", lo: 1965, hi: 1979 },
+  { label: "1980–2010", lo: 1980, hi: 2010 },
+];
+
+const SOCIAL_SPECIMENS = [
+  {
+    film_id: "1896_london_westminster",
+    frame_idx: 1,
+    stat: "5 solo · 6/6 moving",
+    cls: "accent-teal",
+    cap: "Westminster Bridge commuters striding briskly past the camera at the birth of cinema.",
+  },
+  {
+    film_id: "1968_nyc_lincoln_center",
+    frame_idx: 0,
+    stat: "8/8 in groups · lingering",
+    cls: "accent-amber",
+    cap: "Mid-century street sociability: neighbors and children gathered together on a Manhattan stoop.",
+  },
+  {
+    film_id: "2010_nyc_cunningham",
+    frame_idx: 2,
+    stat: "6/6 solo · 4/6 moving",
+    cls: "accent-teal",
+    cap: "Return to the brisk solo sidewalk: passersby crossing Midtown on their own.",
+  },
+];
+
+const HAT_SPECIMENS = [
+  {
+    film_id: "1906_nyc_ellis_island",
+    frame_idx: 0,
+    stat: "4/4 boxed men hatted",
+    cls: "",
+    cap: "Every resolved man on Billy Bitzer's 1906 Ellis Island dock wears a cap or hat.",
+  },
+  {
+    film_id: "1940_nyc_around_world",
+    frame_idx: 1,
+    stat: "3/3 boxed men hatted",
+    cls: "",
+    cap: "Fedoras remain standard outdoor dress on 1940 Manhattan sidewalks.",
+  },
+  {
+    film_id: "1960_brussels_demo",
+    frame_idx: 0,
+    stat: "0/9 men hatted · Pre-JFK",
+    cls: "accent-red",
+    cap: "July 1960: six months before Kennedy's inauguration, every foreground man is bareheaded.",
+  },
+  {
+    film_id: "2005_tokyo_ginza_walk",
+    frame_idx: 1,
+    stat: "0/4 boxed men hatted",
+    cls: "accent-teal",
+    cap: "Modern bareheaded baseline across Ginza, matching North America and Europe.",
+  },
+];
+
+const WORLD_POLYS = [
+  [[-168,66],[-156,71],[-135,69],[-110,69],[-82,68],[-60,55],[-55,47],[-67,44],[-76,35],[-81,25],[-97,26],[-87,21],[-83,9],[-78,8],[-88,14],[-105,20],[-117,32],[-124,42],[-130,54],[-150,60],[-164,59]],
+  [[-52,60],[-42,60],[-20,72],[-28,82],[-56,81],[-70,76],[-54,68]],
+  [[-78,9],[-68,11],[-60,8],[-50,0],[-35,-6],[-39,-15],[-41,-22],[-52,-33],[-65,-42],[-68,-54],[-74,-52],[-72,-35],[-71,-18],[-81,-5],[-78,2]],
+  [[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[8,54],[10,58],[5,61],[14,68],[28,71],[42,67],[42,50],[38,45],[28,41],[22,37],[16,38],[12,44],[5,43],[-5,36]],
+  [[-6,50],[2,51],[1,53],[-2,58],[-6,58],[-5,54]],
+  [[-17,15],[-6,36],[10,37],[25,32],[33,31],[43,12],[51,11],[41,-2],[40,-15],[35,-25],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[-8,5],[-16,11]],
+  [[44,-25],[47,-25],[50,-15],[48,-12],[44,-19]],
+  [[42,67],[70,72],[105,76],[140,72],[175,66],[162,55],[142,54],[135,43],[129,35],[121,39],[122,30],[114,22],[108,16],[103,2],[98,16],[90,22],[80,8],[72,20],[66,25],[56,26],[48,30],[36,36],[35,31],[44,13],[59,22],[52,25],[48,30],[38,45],[42,50]],
+  [[130,31],[136,34],[141,36],[141,41],[145,44],[141,45],[138,38],[132,34]],
+  [[96,5],[105,-6],[115,-8],[126,-8],[122,-1],[106,-2]],
+  [[120,18],[126,11],[122,7],[119,14]],
+  [[114,-22],[122,-17],[132,-12],[136,-15],[143,-11],[146,-18],[153,-26],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
+  [[167,-46],[172,-43],[178,-37],[174,-36],[170,-42]],
+];
+
+const VIEWS = ["findings", "archive", "compare", "method"];
+
+let DATA = null;
+let FILM_MAP = {};
+let BOX_MAP = {};
+let X_MIN = 1894;
+let X_MAX = 1977;
+let YEAR_TICKS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975];
+
+const STATE = {
+  view: "findings",
+  archiveMode: "grid",
+  sortKey: "year",
+  sortDir: 1,
+  filteredFilms: [],
+  inspectorFilmId: null,
+  inspectorFrameIdx: 0,
+  inspectorClipMode: false,
+  inspectorShowT1: false,
+  inspectorZoomed: false,
+  overlays: { figures: false, hats: false, social: false, motion: false },
+  heroClipIds: [],
+  heroAllPlaying: false,
+  socialSpecMode: "social",
+  socialSpecBoxes: true,
+  hatSpecBoxes: true,
+  comparePlaying: true,
+};
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k === "html") node.innerHTML = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+  }
+  for (const ch of children) {
+    if (typeof ch === "string") node.appendChild(document.createTextNode(ch));
+    else if (ch) node.appendChild(ch);
+  }
+  return node;
+}
+
+function svgEl(tag, attrs = {}, text = null) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+  }
+  if (text !== null) node.textContent = text;
+  return node;
+}
+
+function pct(v, digits = 0) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "—";
+  return `${(v * 100).toFixed(digits)}%`;
+}
+
+function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function showTooltip(evt, title, lines) {
+  const tt = document.getElementById("chart-tooltip");
+  tt.innerHTML = `<div class="tt-title">${esc(title)}</div>${lines.map((l) => `<div class="tt-mono">${esc(l)}</div>`).join("")}`;
+  tt.hidden = false;
+  const pad = 14;
+  let x = evt.clientX + pad;
+  let y = evt.clientY + pad;
+  const r = tt.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
+  if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
+  tt.style.left = `${Math.max(8, x)}px`;
+  tt.style.top = `${Math.max(8, y)}px`;
+}
+
+function hideTooltip() {
+  document.getElementById("chart-tooltip").hidden = true;
+}
+
+function computeAxisDomain() {
+  const years = DATA.films.map((f) => f.year);
+  const minY = Math.min(...years);
+  const maxY = Math.max(...years);
+  X_MIN = minY - 2;
+  X_MAX = maxY + 2;
+  if (maxY - minY > 100) {
+    YEAR_TICKS = [1896, 1910, 1925, 1940, 1955, 1970, 1985, 2000, 2015, 2024];
+  } else {
+    YEAR_TICKS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975];
+  }
+}
+
+function getFilmSubsetMetric(film, pred, numFn, denFn, minDen = 5) {
+  const frs = film.frames.filter((fr) => fr.usable_outdoor_street && pred(fr, film));
+  const num = frs.reduce((s, fr) => s + numFn(fr), 0);
+  const den = frs.reduce((s, fr) => s + denFn(fr), 0);
+  return { num, den, rate: den >= minDen ? num / den : null };
+}
+
+function sourceLabel(src) {
+  if (src === "ia") return "Internet Archive";
+  if (src === "loc") return "Library of Congress";
+  if (src === "commons") return "Wikimedia Commons";
+  return src || "Source archive";
+}
+
+function fmtP(p) {
+  if (p === null || p === undefined) return "—";
+  return p < 0.0001 ? "p < 0.0001" : `p = ${p.toFixed(4)}`;
+}
+
+// Fritsch-Carlson monotone cubic spline (smooth curves that never overshoot [0, 1])
+function monotoneSplinePath(pts) {
+  if (!pts.length) return "";
+  if (pts.length === 1) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  if (pts.length === 2) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)}`;
+  const n = pts.length;
+  const d = [];
+  for (let i = 0; i < n - 1; i++) {
+    const dx = pts[i + 1].x - pts[i].x || 1;
+    d.push((pts[i + 1].y - pts[i].y) / dx);
+  }
+  const m = [d[0]];
+  for (let i = 1; i < n - 1; i++) {
+    m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  }
+  m.push(d[n - 2]);
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(d[i]) < 1e-6) {
+      m[i] = 0;
+      m[i + 1] = 0;
+    } else {
+      const a = m[i] / d[i];
+      const b = m[i + 1] / d[i];
+      const h = Math.hypot(a, b);
+      if (h > 3) {
+        const t = 3 / h;
+        m[i] = t * a * d[i];
+        m[i + 1] = t * b * d[i];
+      }
+    }
+  }
+  let path = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const dx = (pts[i + 1].x - pts[i].x) / 3;
+    const cp1x = pts[i].x + dx;
+    const cp1y = pts[i].y + m[i] * dx;
+    const cp2x = pts[i + 1].x - dx;
+    const cp2y = pts[i + 1].y - m[i + 1] * dx;
+    path += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+  }
+  return path;
+}
+
+function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
+  const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11 } = opts;
+  const pts = [];
+  eras.forEach((e) => {
+    if (e.rate === null || e.rate === undefined) return;
+    const mid = e.mid_year !== undefined ? e.mid_year : (e.start + e.end) / 2;
+    const x = xScale(mid) + offsetX;
+    const y = yScale(e.rate);
+    const lo = e.ci_lo ?? e.ci_low;
+    const hi = e.ci_hi ?? e.ci_high;
+    pts.push({ x, y, e, yHi: hi !== undefined && hi !== null ? yScale(hi) : null, yLo: lo !== undefined && lo !== null ? yScale(lo) : null });
+  });
+  if (!pts.length) return;
+
+  // Soft translucent 95% confidence ribbon instead of spiky error bars
+  if (showCI && pts.length >= 2) {
+    const upper = pts.map((p) => ({ x: p.x, y: p.yHi ?? p.y }));
+    const lower = [...pts].reverse().map((p) => ({ x: p.x, y: p.yLo ?? p.y }));
+    const upperPath = monotoneSplinePath(upper);
+    const lowerPath = monotoneSplinePath(lower).replace(/^M/, "L");
+    svg.appendChild(
+      svgEl("path", {
+        d: `${upperPath} ${lowerPath} Z`,
+        fill: color,
+        "fill-opacity": "0.10",
+        stroke: "none",
+        "pointer-events": "none",
+      })
+    );
+  }
+
+  // Smooth editorial curve
+  svg.appendChild(
+    svgEl("path", {
+      d: monotoneSplinePath(pts),
+      fill: "none",
+      stroke: color,
+      "stroke-width": 2.4,
+      "stroke-linecap": "round",
+      "stroke-dasharray": dash || "",
+      "pointer-events": "none",
+    })
+  );
+
+  // Clean circular era nodes + crisp non-colliding percentage labels
+  pts.forEach(({ x, y, e }) => {
+    svg.appendChild(
+      svgEl("circle", {
+        cx: x,
+        cy: y,
+        r: 3.7,
+        fill: color,
+        stroke: "#faf9f6",
+        "stroke-width": 1.8,
+        "pointer-events": "none",
+      })
+    );
+    if (showLabels) {
+      const ly = y + labelDy < 20 ? y + 17 : y + labelDy;
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x,
+            y: ly,
+            "text-anchor": "middle",
+            fill: color,
+            stroke: "#faf9f6",
+            "stroke-width": 3.8,
+            "paint-order": "stroke",
+            "font-family": "IBM Plex Mono, monospace",
+            "font-size": 10.2,
+            "font-weight": 500,
+            "pointer-events": "none",
+          },
+          `${Math.round(e.rate * 100)}%`
+        )
+      );
+    }
+  });
+}
+
+function buildSpecimenBoxSvg(entry, mode = "hats") {
+  const boxes = entry ? entry.boxes.filter((b) => b.valid_person !== false) : [];
+  const W = entry?.width || 800;
+  const H = entry?.height || 600;
+  const svg = svgEl("svg", { class: "specimen-svg", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" });
+  if (!boxes.length) return svg;
+
+  const boxById = {};
+  boxes.forEach((b) => { boxById[b.id] = b; });
+
+  if (mode === "social") {
+    const drawn = new Set();
+    boxes.forEach((b) => {
+      if (b.social !== "group" || !b.paired_with) return;
+      b.paired_with.forEach((pid) => {
+        const other = boxById[pid];
+        if (!other) return;
+        const key = [Math.min(b.id, pid), Math.max(b.id, pid)].join("-");
+        if (drawn.has(key)) return;
+        drawn.add(key);
+        const x1 = ((b.box[0] + b.box[2]) / 2) * W;
+        const y1 = b.box[1] * H;
+        const x2 = ((other.box[0] + other.box[2]) / 2) * W;
+        const y2 = other.box[1] * H;
+        svg.appendChild(svgEl("path", {
+          d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)},${(Math.min(y1, y2) - 22).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+          fill: "none",
+          stroke: "#f59e0b",
+          "stroke-width": 2.4,
+          "stroke-dasharray": "5 4",
+          opacity: "0.9",
+        }));
+      });
+    });
+  }
+
+  boxes.forEach((b) => {
+    const [bx1, by1, bx2, by2] = [b.box[0] * W, b.box[1] * H, b.box[2] * W, b.box[3] * H];
+    if (mode === "hats") {
+      // Subtle figure outline + crisp pink hat / dashed bareheaded head box
+      svg.appendChild(svgEl("rect", {
+        x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
+        fill: "none", stroke: "#c084fc", "stroke-width": 1.6, opacity: "0.55",
+      }));
+      const hb = b.hat_box || b.head_box;
+      if (hb) {
+        const [hx1, hy1, hx2, hy2] = [hb[0] * W, hb[1] * H, hb[2] * W, hb[3] * H];
+        const isHat = b.headwear === "hatted";
+        const isBare = b.headwear === "bareheaded";
+        const col = isHat ? "#f472b6" : isBare ? "#cbd5e1" : "#94a3b8";
+        svg.appendChild(svgEl("rect", {
+          x: hx1, y: hy1, width: Math.max(4, hx2 - hx1), height: Math.max(4, hy2 - hy1),
+          fill: isHat ? "#f472b6" : "none", "fill-opacity": isHat ? "0.22" : "0",
+          stroke: col, "stroke-width": isHat ? 3 : 2.2, "stroke-dasharray": isHat ? "" : "5 4",
+        }));
+      }
+      return;
+    }
+
+    let stroke = "#c084fc";
+    let dash = "";
+    if (mode === "social") {
+      if (b.social === "solo") stroke = "#2dd4bf";
+      else if (b.social === "group") stroke = "#f59e0b";
+      else { stroke = "#a8a29e"; dash = "6 4"; }
+    } else if (mode === "motion") {
+      if (b.motion === "lingering") stroke = "#fb923c";
+      else if (b.motion === "moving") stroke = "#2dd4bf";
+      else { stroke = "#a8a29e"; dash = "6 4"; }
+    }
+    svg.appendChild(svgEl("rect", {
+      x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
+      fill: stroke, "fill-opacity": "0.10",
+      stroke, "stroke-width": 2.8, "stroke-dasharray": dash,
+    }));
+  });
+  return svg;
+}
+
+function attachCrosshair(svg, M, W, H, ih) {
+  const line = svgEl("line", {
+    x1: M.left,
+    x2: M.left,
+    y1: M.top,
+    y2: M.top + ih,
+    stroke: "#b8b1a3",
+    "stroke-width": 1,
+    "stroke-dasharray": "2 3",
+    opacity: "0",
+    "pointer-events": "none",
+  });
+  svg.appendChild(line);
+  return {
+    moveTo(cx) {
+      line.setAttribute("x1", cx);
+      line.setAttribute("x2", cx);
+      line.setAttribute("opacity", "0.85");
+    },
+    hide() {
+      line.setAttribute("opacity", "0");
+    },
+  };
+}
+
+/* ==================== NAVIGATION & HASH ROUTING ==================== */
+function setView(viewName, pushHash = true) {
+  if (!VIEWS.includes(viewName)) viewName = "findings";
+  STATE.view = viewName;
+
+  document.querySelectorAll(".nav-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === viewName);
+  });
+  document.querySelectorAll("[data-view-panel]").forEach((sec) => {
+    const active = sec.dataset.viewPanel === viewName;
+    sec.hidden = !active;
+    sec.classList.toggle("active", active);
+  });
+
+  if (pushHash && !STATE.inspectorFilmId) {
+    const targetHash = `#${viewName}`;
+    if (window.location.hash !== targetHash) {
+      history.replaceState(null, "", targetHash);
+    }
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function setArchiveMode(mode) {
+  STATE.archiveMode = mode;
+  document.querySelectorAll("#archive-mode-switch .mode-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.amode === mode);
+  });
+  ["grid", "table", "map", "signs"].forEach((m) => {
+    document.getElementById(`archive-panel-${m}`).hidden = m !== mode;
+  });
+  document.getElementById("archive-filters").hidden = mode === "signs";
+}
+
+function syncFromHash() {
+  const raw = window.location.hash.replace(/^#/, "");
+  if (raw.startsWith("film/")) {
+    const fid = decodeURIComponent(raw.slice(5));
+    if (FILM_MAP[fid]) {
+      openInspector(fid, 0, false);
+      return;
+    }
+  }
+  if (VIEWS.includes(raw)) {
+    if (STATE.inspectorFilmId) closeInspector(false);
+    setView(raw, false);
+  }
+}
+
+/* ==================== FINDINGS VIEW ==================== */
+function pickHeroClipIds(prevIds = []) {
+  return HERO_ERA_BUCKETS.map((bkt, idx) => {
+    const pool = DATA.films.filter((f) => f.clip_rel && f.usable_frames > 0 && f.year >= bkt.lo && f.year <= bkt.hi);
+    if (!pool.length) return null;
+    const alt = pool.length > 1 && prevIds[idx] ? pool.filter((f) => f.film_id !== prevIds[idx]) : pool;
+    const pick = alt[Math.floor(Math.random() * alt.length)];
+    return pick.film_id;
+  }).filter(Boolean);
+}
+
+function renderHeroFilmstrip() {
+  const fs = document.getElementById("hero-filmstrip");
+  fs.innerHTML = "";
+  STATE.heroClipIds.forEach((id, idx) => {
+    const film = FILM_MAP[id];
+    if (!film) return;
+    const bkt = HERO_ERA_BUCKETS[idx];
+    const poster = (film.frames.find((fr) => fr.usable_outdoor_street) || film.frames[0]).rel_path;
+    const vid = film.clip_rel
+      ? el("video", { src: film.clip_rel, muted: "", loop: "", playsinline: "", preload: "metadata" })
+      : null;
+    if (vid) vid.muted = true;
+
+    const tile = el(
+      "button",
+      {
+        type: "button",
+        class: `clip-tile${STATE.heroAllPlaying ? " is-playing" : ""}`,
+        onClick: () => openInspector(film.film_id),
+        onMouseenter: () => {
+          if (vid && !STATE.heroAllPlaying) vid.play().catch(() => {});
+        },
+        onMouseleave: () => {
+          if (vid && !STATE.heroAllPlaying) {
+            vid.pause();
+            vid.currentTime = 0;
+          }
+        },
+      },
+      [
+        bkt ? el("span", { class: "clip-era", text: bkt.label }) : null,
+        el("div", { class: "clip-media" }, [
+          el("img", { src: poster, alt: `${film.city} (${film.year})` }),
+          vid,
+        ]),
+        el("div", { class: "clip-meta" }, [
+          el("span", { class: "clip-city", text: film.city }),
+          el("span", { class: "clip-year", text: String(film.year) }),
+        ]),
+      ]
+    );
+    fs.appendChild(tile);
+    if (vid && STATE.heroAllPlaying) vid.play().catch(() => {});
+  });
+}
+
+function renderMasthead() {
+  const t = DATA.totals;
+  const span = Array.isArray(DATA.span) ? `${DATA.span[0]}–${DATA.span[1]}` : (DATA.span || "1896–2024");
+  document.getElementById("brand-span").textContent = span;
+  document.getElementById("nav-archive-count").textContent = String(t.films_examined);
+  document.title = `The Street and the Lens (${span})`;
+
+  const strip = document.getElementById("stat-strip");
+  strip.innerHTML = "";
+  const items = [
+    { val: String(t.films_with_usable_street), label: `Archival street reels (${t.frames_usable} frames)` },
+    { val: String(t.cities), label: `Cities across ${t.countries} countries` },
+    { val: (t.box_valid_figures || 1712).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
+    { val: "129 yrs", label: "Unscripted street cinema" },
+  ];
+  items.forEach((it) => {
+    strip.appendChild(
+      el("div", { class: "ledger-item" }, [
+        el("div", { class: "ledger-val", text: it.val }),
+        el("div", { class: "ledger-label", text: it.label }),
+      ])
+    );
+  });
+
+  if (!STATE.heroClipIds.length) {
+    STATE.heroClipIds = pickHeroClipIds();
+  }
+  renderHeroFilmstrip();
+
+  const shuffleBtn = document.getElementById("shuffle-clips-btn");
+  if (shuffleBtn) {
+    shuffleBtn.onclick = () => {
+      STATE.heroClipIds = pickHeroClipIds(STATE.heroClipIds);
+      renderHeroFilmstrip();
+    };
+  }
+
+  const btn = document.getElementById("toggle-clips-btn");
+  btn.onclick = () => {
+    STATE.heroAllPlaying = !STATE.heroAllPlaying;
+    btn.setAttribute("aria-pressed", String(STATE.heroAllPlaying));
+    btn.textContent = STATE.heroAllPlaying ? "Pause all" : "Play all";
+    document.querySelectorAll("#hero-filmstrip .clip-tile").forEach((tile) => {
+      const v = tile.querySelector("video");
+      tile.classList.toggle("is-playing", STATE.heroAllPlaying);
+      if (!v) return;
+      if (STATE.heroAllPlaying) v.play().catch(() => {});
+      else {
+        v.pause();
+        v.currentTime = 0;
+      }
+    });
+  };
+}
+
+/* ==================== LEAD FINDING: 130-YEAR SOCIAL LIFE (BOX-GROUNDED +1.0s) ==================== */
+function renderSocialChart(mode = "solo") {
+  const container = document.getElementById("social-chart");
+  const footnote = document.getElementById("social-footnote");
+  const bg = DATA.summary.box_grounded;
+  if (!container || !bg) return;
+  container.innerHTML = "";
+
+  const W = 924;
+  const H = 330;
+  const M = { top: 26, right: 26, bottom: 48, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "130-year box-grounded street social life: solo walking, 1-second lingering, and children" });
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+
+  // Mid-century social window shading (1933-1975) where solo dips AND lingering peaks
+  if (mode === "solo" || mode === "lingering" || mode === "everyday") {
+    const x1 = xScale(1933);
+    const x2 = xScale(1975);
+    svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#175a55", opacity: "0.055" }));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#175a55", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": 9.2 }, "Mid-century social window (1933–1975)"));
+  }
+
+  // Horizontal gridlines
+  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+  });
+
+  // Year ticks
+  YEAR_TICKS.forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+  });
+
+  // Whyte / MIT PNAS 1980 baseline vertical dashed line
+  const wX = xScale(1980);
+  svg.appendChild(svgEl("line", { x1: wX, x2: wX, y1: M.top, y2: M.top + ih, stroke: "#a23628", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
+  svg.appendChild(svgEl("text", { x: wX + 5, y: M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": 9.2 }, "Whyte (1980)"));
+
+  if (mode === "everyday") {
+    drawEraCurve(svg, bg.solo_everyday.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10 });
+    drawEraCurve(svg, bg.lingering_everyday.eras, xScale, yScale, "#a23628", { offsetX: 3, dash: "5 3", labelDy: 14 });
+    const legY = H - 8;
+    [
+      { c: "#175a55", t: "Solo pedestrians (92% → 53–57% in 1933–75 → 77–89%)" },
+      { c: "#a23628", t: "Lingering at +1.0s (23–43% → 59–65% in 1933–75 → 28–46%)" },
+    ].reduce((lx, it) => {
+      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
+      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+      return lx + it.t.length * 5.6 + 24;
+    }, M.left);
+    container.appendChild(svg);
+    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Solo walking and lingering move as exact mirror images across 1933–1975.";
+    return;
+  }
+
+  if (mode === "children") {
+    drawEraCurve(svg, DATA.summary.children_unacc.eras, xScale, yScale, "#a23628", { offsetX: -3, dash: "5 3", labelDy: -9 });
+    drawEraCurve(svg, bg.children_share.eras, xScale, yScale, "#175a55", { offsetX: 3, labelDy: 14 });
+    const legY = H - 8;
+    [
+      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 81% → 0%)" },
+      { c: "#175a55", t: "Children's share of boxed pedestrians (14.9% → 0–1.7%)" },
+    ].reduce((lx, it) => {
+      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
+      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+      return lx + it.t.length * 5.6 + 24;
+    }, M.left);
+    container.appendChild(svg);
+    footnote.textContent = "Across 1,520 age-verified boxes in 129 films, children fell from 14.9% (1896–1911) and 8.7%–9.3% (1912–1975) to 0.0%–1.7% after 1978. Inside large metropolises only, children still fell fivefold (5.7% to 1.1%).";
+    return;
+  }
+
+  const isSolo = mode === "solo";
+  const numFn = isSolo ? (fr) => (fr.box_solo || 0) : (fr) => (fr.box_lingering || 0);
+  const denFn = isSolo ? (fr) => (fr.box_solo || 0) + (fr.box_group || 0) : (fr) => (fr.box_lingering || 0) + (fr.box_moving || 0);
+  const mainColor = isSolo ? "#175a55" : "#a23628";
+  const yearSeen = {};
+
+  DATA.films.forEach((film) => {
+    const m = getFilmSubsetMetric(film, (fr) => (fr.box_count || 0) > 0, numFn, denFn, 3);
+    if (m.rate === null) return;
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.28;
+    const cx = xScale(film.year + jitter);
+    const cy = yScale(m.rate);
+    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.45));
+    const fill = film.dominant_scene === "parade_or_event" ? "#a6a095" : mainColor;
+
+    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.4");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [
+        `${film.city}, ${film.country}`,
+        `${isSolo ? "Walking alone" : "Lingering (+1.0s)"}: ${m.num}/${m.den} (${pct(m.rate, 0)})`,
+      ]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.26");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+
+  const series = isSolo ? bg.solo_all : bg.lingering_all;
+  drawEraCurve(svg, series.eras, xScale, yScale, mainColor);
+
+  const legY = H - 8;
+  [
+    { c: mainColor, t: "Smoothed era average + 95% confidence band" },
+    { c: "#a6a095", t: "Individual street films (click any dot to inspect)" },
+  ].reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * 5.6 + 26;
+  }, M.left);
+
+  container.appendChild(svg);
+  if (isSolo) {
+    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film.";
+  } else {
+    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film.";
+  }
+}
+
+function renderSocialSpecimens() {
+  const row = document.getElementById("social-specimens");
+  if (!row) return;
+  row.innerHTML = "";
+
+  const modeBtn = document.getElementById("social-spec-mode-btn");
+  const boxBtn = document.getElementById("social-spec-box-btn");
+  if (modeBtn) {
+    modeBtn.textContent = STATE.socialSpecMode === "social" ? "Color by: Social" : "Color by: Motion";
+    modeBtn.onclick = () => {
+      STATE.socialSpecMode = STATE.socialSpecMode === "social" ? "motion" : "social";
+      renderSocialSpecimens();
+    };
+  }
+  if (boxBtn) {
+    boxBtn.textContent = STATE.socialSpecBoxes ? "Hide boxes" : "Show boxes";
+    boxBtn.onclick = () => {
+      STATE.socialSpecBoxes = !STATE.socialSpecBoxes;
+      renderSocialSpecimens();
+    };
+  }
+
+  SOCIAL_SPECIMENS.forEach((sp) => {
+    const film = FILM_MAP[sp.film_id];
+    if (!film) return;
+    const fr = film.frames[sp.frame_idx] || film.frames[0];
+    const entry = BOX_MAP[fr.frame_id];
+
+    let showingT1 = false;
+    const imgEl = el("img", { src: fr.rel_path, alt: `${film.city} (${film.year})`, loading: "lazy" });
+    const boxSvg = STATE.socialSpecBoxes && entry ? buildSpecimenBoxSvg(entry, STATE.socialSpecMode) : null;
+    const mediaWrap = el("div", { class: "specimen-media", style: `aspect-ratio:${fr.width || 800}/${fr.height || 600}` }, [
+      imgEl,
+      boxSvg,
+    ]);
+
+    let t1Btn = null;
+    if (entry?.t1_path) {
+      const pre = new Image();
+      pre.src = entry.t1_path;
+      t1Btn = el("button", {
+        type: "button",
+        class: "specimen-t1-btn",
+        title: "Blink +1.0s later frame",
+        text: "+1.0s",
+        onClick: (e) => {
+          e.stopPropagation();
+          showingT1 = !showingT1;
+          imgEl.src = showingT1 ? entry.t1_path : fr.rel_path;
+          t1Btn.textContent = showingT1 ? "t" : "+1.0s";
+          t1Btn.classList.toggle("active", showingT1);
+          if (boxSvg) boxSvg.classList.toggle("is-ghost", showingT1);
+        },
+      });
+    }
+
+    row.appendChild(
+      el("div", {
+        class: "specimen",
+        onClick: () => {
+          STATE.overlays = { figures: false, hats: false, social: STATE.socialSpecMode === "social", motion: STATE.socialSpecMode === "motion" };
+          openInspector(film.film_id, sp.frame_idx);
+        },
+      }, [
+        el("div", { class: "specimen-frame" }, [mediaWrap, t1Btn]),
+        el("div", { class: "specimen-head" }, [
+          el("span", { class: "specimen-place", text: `${film.city}, ${film.year}` }),
+          el("span", { class: `specimen-stat ${sp.cls}`, text: sp.stat }),
+        ]),
+        el("p", { class: "specimen-cap", text: sp.cap }),
+      ])
+    );
+  });
+}
+
+function renderSocialControls() {
+  const strip = document.getElementById("social-method-stats");
+  const regs = DATA.summary.box_grounded?.regressions;
+  if (!strip || !regs) return;
+  strip.innerHTML = "";
+  const soloPeak = regs.solo_1933_1975_trough?.coefficients?.find((c) => c.term === "midcentury_peak");
+  const lingPeak = regs.lingering_1933_1975_peak?.coefficients?.find((c) => c.term === "midcentury_peak");
+  const lingParade = regs.lingering_1933_1975_peak?.coefficients?.find((c) => c.term === "parade");
+
+  [
+    {
+      name: "1933–1975 solo-walking dip",
+      val: soloPeak ? `OR = ${soloPeak.odds_ratio.toFixed(2)} (p = ${soloPeak.p_value.toFixed(4)})` : "OR = 0.23 (p = 0.0017)",
+      sub: "699 non-ambiguous boxes across 111 films, controlling for parades, camera type, city size, region, and winter coats.",
+    },
+    {
+      name: "1933–1975 lingering peak (+1.0s)",
+      val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 2.56 (p = 0.0046)",
+      sub: `1,468 temporal-pair boxes across 126 films; unaffected by parades (p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.97"}) or handheld cameras (p = 0.57).`,
+    },
+    {
+      name: "Children on city streets",
+      val: "14.9% → 1.7%",
+      sub: "1,520 age-verified boxes; inside big metropolises alone, children fell fivefold (5.7% in 1896–1975 to 1.1% after 1978).",
+    },
+  ].forEach((c) => {
+    strip.appendChild(
+      el("div", { class: "drawer-stat-item" }, [
+        el("dt", { text: c.name }),
+        el("dd", {}, [c.val, el("span", { class: "drawer-stat-sub", text: c.sub })]),
+      ])
+    );
+  });
+}
+
+function renderHatChart(mode = "all") {
+  const container = document.getElementById("hat-chart");
+  const footnote = document.getElementById("hat-footnote");
+  container.innerHTML = "";
+
+  const W = 924;
+  const H = 326;
+  const M = { top: 24, right: 26, bottom: 48, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Men wearing hats outdoors over time" });
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+
+  // Subtle pre-JFK highlight band (1955–1961)
+  const preX1 = xScale(1955);
+  const preX2 = xScale(1961);
+  svg.appendChild(svgEl("rect", { x: preX1, y: M.top, width: preX2 - preX1, height: ih, fill: "#a23628", opacity: "0.055" }));
+
+  // Minimal horizontal gridlines
+  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+  });
+
+  // Year ticks
+  YEAR_TICKS.forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+  });
+
+  // JFK reference line
+  const jfkX = xScale(1961);
+  svg.appendChild(svgEl("line", { x1: jfkX, x2: jfkX, y1: M.top, y2: M.top + ih, stroke: "#a23628", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
+  svg.appendChild(svgEl("text", { x: jfkX + 5, y: M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, "JFK (Jan 1961)"));
+
+  const isBoxed = mode === "boxed";
+  const pred = mode === "everyday"
+    ? (fr) => fr.scene_type !== "parade_or_event"
+    : isBoxed
+      ? (fr) => (fr.box_count || 0) > 0
+      : () => true;
+  const numFn = isBoxed ? (fr) => (fr.box_men_hatted || 0) : (fr) => fr.men_hatted;
+  const denFn = isBoxed ? (fr) => (fr.box_men_hatted || 0) + (fr.box_men_bareheaded || 0) : (fr) => fr.men_hatted + fr.men_bareheaded;
+  const minDen = isBoxed ? 3 : 4;
+  const yearSeen = {};
+
+  DATA.films.forEach((film) => {
+    const m = getFilmSubsetMetric(film, pred, numFn, denFn, minDen);
+    if (m.rate === null) return;
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+    const cx = xScale(film.year + jitter);
+    const cy = yScale(m.rate);
+    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.4));
+    const fill = mode === "region"
+      ? (film.region_group === "USA" ? "#175a55" : "#a23628")
+      : (m.rate < 0.5 ? "#b53d2d" : "#787268");
+
+    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.28", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.4");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}, ${film.country}`, `${isBoxed ? "Box-verified hatted" : "Hatted"}: ${m.num}/${m.den} (${pct(m.rate, 0)})`]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.28");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+
+  if (mode === "region") {
+    drawEraCurve(svg, DATA.summary.hat_usa.eras, xScale, yScale, "#175a55", { offsetX: -2, labelDy: -11 });
+    drawEraCurve(svg, DATA.summary.hat_intl.eras, xScale, yScale, "#b53d2d", { offsetX: 2, dash: "5 4", labelDy: 16 });
+  } else if (isBoxed && DATA.summary.box_grounded) {
+    drawEraCurve(svg, DATA.summary.box_grounded.hat_all.eras, xScale, yScale, "#175a55");
+  } else {
+    const series = mode === "everyday" ? DATA.summary.hat_everyday : DATA.summary.hat_all;
+    drawEraCurve(svg, series.eras, xScale, yScale, "#175a55");
+  }
+
+  // Quiet inline legend
+  const legY = H - 8;
+  const legItems = mode === "region"
+    ? [{ c: "#175a55", t: "United States" }, { c: "#b53d2d", t: "International (17 countries)" }]
+    : [{ c: "#175a55", t: "Smoothed era average + 95% confidence band" }, { c: "#787268", t: "Individual films (click any dot to inspect)" }];
+  legItems.reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * 5.6 + 26;
+  }, M.left);
+
+  container.appendChild(svg);
+
+  if (mode === "region") {
+    footnote.textContent = "U.S. streets dropped hats earlier in the 1930s–40s, while European streets held onto formal hats slightly longer before plunging below 30% in 1955–1960.";
+  } else if (isBoxed && DATA.summary.box_grounded) {
+    footnote.textContent = "Counted strictly inside individually verified pixel boxes (942 adult men across 123 films). In 1955–1960, only 21.9% wore hats.";
+  } else if (mode === "everyday") {
+    footnote.textContent = "Everyday non-parade streets only, excluding military parades and civic ceremonies.";
+  } else {
+    footnote.textContent = "Share of adult men wearing outdoor hats or caps across 1896–2024. The shaded band marks 1955–1961, just before JFK's inauguration.";
+  }
+}
+
+function renderHatSpecimens() {
+  const row = document.getElementById("hat-compare");
+  row.innerHTML = "";
+
+  const boxBtn = document.getElementById("hat-spec-box-btn");
+  if (boxBtn) {
+    boxBtn.textContent = STATE.hatSpecBoxes ? "Hide boxes" : "Show boxes";
+    boxBtn.onclick = () => {
+      STATE.hatSpecBoxes = !STATE.hatSpecBoxes;
+      renderHatSpecimens();
+    };
+  }
+
+  HAT_SPECIMENS.forEach((sp) => {
+    const film = FILM_MAP[sp.film_id];
+    if (!film) return;
+    const fr = film.frames[sp.frame_idx] || film.frames[0];
+    const entry = BOX_MAP[fr.frame_id];
+    const boxSvg = STATE.hatSpecBoxes && entry ? buildSpecimenBoxSvg(entry, "hats") : null;
+    const mediaWrap = el("div", { class: "specimen-media", style: `aspect-ratio:${fr.width || 800}/${fr.height || 600}` }, [
+      el("img", { src: fr.rel_path, alt: `${film.city} (${film.year})`, loading: "lazy" }),
+      boxSvg,
+    ]);
+
+    row.appendChild(
+      el("div", {
+        class: "specimen",
+        onClick: () => {
+          STATE.overlays = { figures: true, hats: true, social: false, motion: false };
+          openInspector(film.film_id, sp.frame_idx);
+        },
+      }, [
+        el("div", { class: "specimen-frame" }, [mediaWrap]),
+        el("div", { class: "specimen-head" }, [
+          el("span", { class: "specimen-place", text: `${film.city}, ${film.year}` }),
+          el("span", { class: `specimen-stat ${sp.cls}`, text: sp.stat }),
+        ]),
+        el("p", { class: "specimen-cap", text: sp.cap }),
+      ])
+    );
+  });
+}
+
+function renderGazeChart(mode = "all") {
+  const container = document.getElementById("gaze-chart");
+  const footnote = document.getElementById("gaze-footnote");
+  container.innerHTML = "";
+
+  const W = 924;
+  const H = 316;
+  const M = { top: 22, right: 26, bottom: 48, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Direct camera gaze over time" });
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+
+  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+  });
+
+  YEAR_TICKS.forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+  });
+
+  const pred = mode === "stationary" ? (fr) => fr.camera_setup === "stationary_eye" : () => true;
+  const numFn = mode === "ack" ? (fr) => fr.acknowledgment_gestures : (fr) => fr.direct_camera_gaze;
+  const yearSeen = {};
+
+  DATA.films.forEach((film) => {
+    const m = getFilmSubsetMetric(film, pred, numFn, (fr) => fr.visible_faces, 5);
+    if (m.rate === null) return;
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+    const cx = xScale(film.year + jitter);
+    const cy = yScale(m.rate);
+    const r = Math.min(6, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.38));
+    const fill = film.city_tier === "regional" ? "#b53d2d" : "#175a55";
+
+    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.4");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}, ${film.country} · ${film.city_tier}`, `${mode === "ack" ? "Gestures" : "Direct gaze"}: ${m.num}/${m.den} (${pct(m.rate, 0)})`]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.26");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+
+  if (mode === "tier") {
+    drawEraCurve(svg, DATA.summary.gaze_regional.eras, xScale, yScale, "#b53d2d", { offsetX: -2, labelDy: -11 });
+    drawEraCurve(svg, DATA.summary.gaze_metropolis.eras, xScale, yScale, "#175a55", { offsetX: 2, dash: "5 4", labelDy: 16 });
+  } else {
+    const s = mode === "stationary" ? DATA.summary.gaze_stationary : mode === "ack" ? DATA.summary.ack_all : DATA.summary.gaze_all;
+    drawEraCurve(svg, s.eras, xScale, yScale, mode === "ack" ? "#9a6a1c" : "#b53d2d");
+  }
+
+  const legY = H - 8;
+  const legItems = mode === "tier"
+    ? [{ c: "#b53d2d", t: "Regional towns" }, { c: "#175a55", t: "Big cities" }]
+    : [{ c: mode === "ack" ? "#9a6a1c" : "#b53d2d", t: "Smoothed era average + 95% confidence band" }, { c: "#175a55", t: "Big-city film" }, { c: "#b53d2d", t: "Regional town film" }];
+  legItems.reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * 5.7 + 26;
+  }, M.left);
+
+  container.appendChild(svg);
+
+  if (mode === "stationary") {
+    footnote.textContent = "Stationary tripod-level cameras only, excluding moving vehicles and elevated views.";
+  } else if (mode === "tier") {
+    footnote.textContent = "Small-town viewers stared into the early lens far more often (63% in 1896–1903) than big-city pedestrians (21%).";
+  } else if (mode === "ack") {
+    footnote.textContent = "Overt waves, hat-tips, and smiles directed straight at the camera operator.";
+  } else {
+    footnote.textContent = "Share of foreground passersby looking directly into the camera lens. Each dot is one film.";
+  }
+}
+
+function renderDistanceControl() {
+  const strip = document.getElementById("distance-strip");
+  if (!strip) return;
+  strip.innerHTML = "";
+  const d = DATA.summary.gaze_by_distance || {};
+  [
+    { key: "close", name: "Close lens (<5m), 1933–2024", sub: "Handheld proximity still draws glances" },
+    { key: "medium", name: "Medium distance (5–15m)", sub: "Full-figure street shots mostly ignored" },
+    { key: "distant", name: "Distant vantage (>15m)", sub: "Zero direct glances across wide avenues" },
+  ].forEach((c) => {
+    const info = d[c.key] || { total_num: 0, total_den: 0, rate: 0, n_films: 0 };
+    const r = info.rate || 0;
+    strip.appendChild(
+      el("div", { class: "drawer-stat-item" }, [
+        el("dt", { text: c.name }),
+        el("dd", {}, [
+          `${pct(r, 1)} (${info.total_num}/${info.total_den})`,
+          el("span", { class: "drawer-stat-sub", text: `${info.n_films} films · ${c.sub}` }),
+        ]),
+      ])
+    );
+  });
+}
+
+function renderMotorChart(mode = "three") {
+  const container = document.getElementById("motor-chart");
+  const footnote = document.getElementById("motor-footnote");
+  container.innerHTML = "";
+
+  const W = 924;
+  const H = 316;
+  const M = { top: 22, right: mode === "three" ? 26 : 54, bottom: 48, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+  const yReg = (k) => M.top + (1 - Math.min(1, k / 300000)) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Urban transit modes over time" });
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+
+  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+  });
+
+  YEAR_TICKS.forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+  });
+
+  if (mode === "three") {
+    drawEraCurve(svg, DATA.summary.transit_horse.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -8 });
+    drawEraCurve(svg, DATA.summary.transit_streetcar.eras, xScale, yScale, "#8f6218", { dash: "5 3", showCI: false, labelDy: 14 });
+    drawEraCurve(svg, DATA.summary.transit_auto.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -8 });
+
+    const legY = H - 8;
+    [
+      { c: "#a23628", t: "Horse-drawn" },
+      { c: "#8f6218", t: "Streetcar / tram" },
+      { c: "#175a55", t: "Automobile" },
+    ].reduce((lx, it) => {
+      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
+      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+      return lx + it.t.length * 6.3 + 28;
+    }, M.left);
+
+    container.appendChild(svg);
+    footnote.textContent = "Share of all 1,131 counted road and rail vehicles (1896–2024). The final working horse-drawn vehicle in the corpus is a 1951 flatbed dray in Bristol, UK.";
+    return;
+  }
+
+  [0, 75, 150, 225, 300].forEach((mVal) => {
+    const y = yReg(mVal * 1000);
+    svg.appendChild(svgEl("text", { x: W - M.right + 8, y: y + 3.5, "text-anchor": "start", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${mVal}M`));
+  });
+
+  const regPts = DATA.fhwa_us_registrations.map((d) => ({ x: xScale(d.year), y: yReg(d.vehicles_k) }));
+  svg.appendChild(svgEl("path", { d: monotoneSplinePath(regPts), fill: "none", stroke: "#8c867c", "stroke-width": 1.6, "stroke-dasharray": "4 4" }));
+
+  const cxCross = xScale(DATA.summary.motor_crossover_year);
+  svg.appendChild(svgEl("line", { x1: cxCross, x2: cxCross, y1: M.top, y2: M.top + ih, stroke: "#175a55", "stroke-width": 1.1, "stroke-dasharray": "3 3", opacity: "0.7" }));
+  svg.appendChild(svgEl("text", { x: cxCross + 5, y: M.top + 12, fill: "#175a55", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `50% (~${DATA.summary.motor_crossover_year})`));
+
+  const pred = mode === "everyday" ? (fr) => fr.scene_type !== "parade_or_event" : () => true;
+  const yearSeen = {};
+  DATA.films.forEach((film) => {
+    const frs = film.frames.filter((fr) => fr.usable_outdoor_street && pred(fr));
+    const av = frs.reduce((s, fr) => s + fr.automobiles, 0);
+    const hv = frs.reduce((s, fr) => s + fr.horse_vehicles, 0);
+    if (av + hv < 1) return;
+    const rate = av / (av + hv);
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+    const cx = xScale(film.year + jitter);
+    const cy = yScale(rate);
+    const r = Math.min(6, Math.max(2.6, 2.2 + Math.sqrt(av + hv) * 0.48));
+    const dot = svgEl("circle", { cx, cy, r, fill: rate >= 0.5 ? "#175a55" : "#b53d2d", "fill-opacity": "0.28", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.4");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}, ${film.country}`, `Autos: ${av} · Horse: ${hv} (${pct(rate, 0)} auto)`]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.28");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+
+  const series = mode === "everyday" ? DATA.summary.motor_everyday : DATA.summary.motor_all;
+  drawEraCurve(svg, series.eras, xScale, yScale, "#175a55", { showCI: false });
+
+  const legY = H - 8;
+  [
+    { c: "#175a55", t: "Auto share per film & era" },
+    { c: "#a23628", t: "Horse-majority film" },
+    { c: "#8c867c", t: "FHWA U.S. registrations (right axis)" },
+  ].reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * 6.0 + 26;
+  }, M.left);
+
+  container.appendChild(svg);
+  const trE = DATA.summary.motor_everyday.trend;
+  const trA = DATA.summary.motor_all.trend;
+  footnote.textContent = mode === "everyday"
+    ? `Everyday streets only (${trE.n_films} films, Spearman ρ = ${trE.spearman_rho}, ${fmtP(trE.spearman_p)}).`
+    : `All ${trA.n_films} films with road vehicles (${DATA.totals.automobiles} autos, ${DATA.totals.horse_vehicles} horse vehicles).`;
+}
+
+function renderFemaleAndAslCharts() {
+  // Women's share
+  const femC = document.getElementById("female-chart");
+  femC.innerHTML = "";
+  const W = 446;
+  const H = 250;
+  const M = { top: 18, right: 16, bottom: 34, left: 40 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r / 0.8))) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Women share of pedestrians" });
+  [0, 0.25, 0.5, 0.75].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
+    svg.appendChild(svgEl("text", { x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${Math.round(v * 100)}%`));
+  });
+  YEAR_TICKS.filter((_, i) => i % 2 === 0 || i === YEAR_TICKS.length - 1).forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, String(yr)));
+  });
+
+  DATA.films.forEach((film) => {
+    if (film.metrics.female_share === null) return;
+    const cx = xScale(film.year);
+    const cy = yScale(film.metrics.female_share);
+    const dot = svgEl("circle", { cx, cy, r: 2.8, fill: "#9a6a1c", "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.3");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}`, `Women: ${film.counts.women_visible}/${film.counts.men_visible + film.counts.women_visible} (${pct(film.metrics.female_share, 0)})`]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.26");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+  drawEraCurve(svg, DATA.summary.box_grounded ? DATA.summary.box_grounded.female_share.eras : DATA.summary.female_all.eras, xScale, yScale, "#9a6a1c", { showCI: true, showLabels: true, labelDy: -10 });
+  femC.appendChild(svg);
+
+  // Editing pace (ASL)
+  const aslC = document.getElementById("asl-chart");
+  aslC.innerHTML = "";
+  const svgA = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Median average shot length by era" });
+  const eras = DATA.summary.asl.eras;
+  const maxAsl = Math.max(58, ...eras.map((e) => e.median_asl || 0));
+  const yAsl = (s) => M.top + (1 - Math.min(1, s / maxAsl)) * ih;
+
+  [0, 15, 30, 45].forEach((s) => {
+    const y = yAsl(s);
+    svgA.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
+    svgA.appendChild(svgEl("text", { x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${s}s`));
+  });
+
+  const barStep = iw / eras.length;
+  const barW = Math.max(12, barStep * 0.48);
+  eras.forEach((e, i) => {
+    if (e.median_asl === null) return;
+    const cx = M.left + (i + 0.5) * barStep;
+    const topY = yAsl(e.median_asl);
+    const bh = M.top + ih - topY;
+    const fill = i < 2 ? "#b53d2d" : "#5a554c";
+    const rect = svgEl("rect", { x: cx - barW / 2, y: topY, width: barW, height: bh, rx: 2, fill, opacity: "0.78", style: "cursor:pointer" });
+    rect.addEventListener("mouseenter", (evt) => {
+      rect.setAttribute("opacity", "1");
+      showTooltip(evt, `Era ${e.era}`, [`Median shot: ${e.median_asl}s`, `Mean: ${e.mean_asl}s across ${e.n_films} films`]);
+    });
+    rect.addEventListener("mouseleave", () => {
+      rect.setAttribute("opacity", "0.78");
+      hideTooltip();
+    });
+    svgA.appendChild(rect);
+    svgA.appendChild(svgEl("text", { x: cx, y: topY - 5, "text-anchor": "middle", fill: "#44403a", "font-family": "IBM Plex Mono, monospace", "font-size": 8.8 }, `${Math.round(e.median_asl)}s`));
+    const shortEra = e.era.split("–")[0].replace(/19|18|20/, "'");
+    svgA.appendChild(svgEl("text", { x: cx, y: M.top + ih + 16, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, shortEra));
+  });
+  aslC.appendChild(svgA);
+}
+
+/* ==================== ARCHIVE WORKBENCH ==================== */
+function populateEraFilter() {
+  const sel = document.getElementById("filter-era");
+  const eras = [...new Set(DATA.films.map((f) => f.era))];
+  sel.innerHTML = `<option value="all">All eras</option>`;
+  eras.forEach((era) => {
+    sel.appendChild(el("option", { value: era, text: era }));
+  });
+}
+
+function getFilteredFilms() {
+  const era = document.getElementById("filter-era").value;
+  const region = document.getElementById("filter-region").value;
+  const cam = document.getElementById("filter-camera").value;
+  const preset = document.getElementById("filter-preset").value;
+  const q = document.getElementById("filter-query").value.trim().toLowerCase();
+
+  const hasFilters = era !== "all" || region !== "all" || cam !== "all" || preset !== "all" || q !== "";
+  document.getElementById("reset-filters-btn").hidden = !hasFilters;
+
+  return DATA.films.filter((f) => {
+    if (era !== "all" && f.era !== era) return false;
+    if (region === "USA" && f.region_group !== "USA") return false;
+    if (region === "International" && f.region_group === "USA") return false;
+    if (cam !== "all" && f.dominant_camera !== cam) return false;
+    if (preset === "has-boxes" && !f.frames.some((fr) => BOX_MAP[fr.frame_id])) return false;
+    if (preset === "usable" && f.usable_frames === 0) return false;
+    if (preset === "has-clip" && !f.clip_rel) return false;
+    if (preset === "bareheaded" && (f.metrics.hat_rate === null || f.metrics.hat_rate >= 0.5)) return false;
+    if (preset === "high-gaze" && (f.metrics.gaze_rate === null || f.metrics.gaze_rate < 0.35)) return false;
+    if (preset === "has-signs" && !f.frames.some((fr) => fr.readable_signs.length > 0)) return false;
+    if (q) {
+      const hay = [
+        f.title,
+        f.city,
+        f.country,
+        String(f.year),
+        f.film_note,
+        ...f.frames.flatMap((fr) => fr.readable_signs.map((s) => s.text)),
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function sortFilms(films) {
+  const k = STATE.sortKey;
+  const dir = STATE.sortDir;
+  const getter = (f) => {
+    if (["hat_rate", "gaze_rate", "auto_share", "female_share", "solo_share", "lingering_share"].includes(k)) {
+      return f.metrics[k] ?? -1;
+    }
+    return f[k] ?? "";
+  };
+  return [...films].sort((a, b) => {
+    const va = getter(a);
+    const vb = getter(b);
+    if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+    return String(va).localeCompare(String(vb)) * dir;
+  });
+}
+
+function renderArchive() {
+  const films = sortFilms(getFilteredFilms());
+  STATE.filteredFilms = films;
+  const usableCount = films.reduce((s, f) => s + f.usable_frames, 0);
+  document.getElementById("explorer-meta").textContent =
+    `${films.length} of ${DATA.films.length} films · ${usableCount} usable street frames`;
+
+  renderArchiveGrid(films);
+  renderArchiveTable(films);
+}
+
+function renderArchiveGrid(films) {
+  const grid = document.getElementById("film-grid");
+  grid.innerHTML = "";
+  films.forEach((f) => {
+    const repFrame = f.frames.find((fr) => fr.usable_outdoor_street) || f.frames[0];
+    const thumb = el("div", { class: "film-thumb" }, [
+      el("img", { src: repFrame.rel_path, alt: `${f.title} (${f.year})`, loading: "lazy" }),
+    ]);
+
+    let hoverVid = null;
+    const parts = [];
+    if (f.metrics.hat_rate !== null) parts.push(`Hat ${pct(f.metrics.hat_rate)}`);
+    if (f.metrics.gaze_rate !== null) parts.push(`Gaze ${pct(f.metrics.gaze_rate)}`);
+    if (f.metrics.auto_share !== null) parts.push(`Auto ${pct(f.metrics.auto_share)}`);
+    if (!parts.length) parts.push(f.usable_frames === 0 ? "No outdoor street frames" : `${f.usable_frames}/5 street frames`);
+
+    const card = el(
+      "article",
+      {
+        class: `film-card${f.usable_frames === 0 ? " is-excluded" : ""}`,
+        onClick: () => openInspector(f.film_id),
+        onMouseenter: () => {
+          if (!f.clip_rel) return;
+          if (!hoverVid) {
+            hoverVid = el("video", { src: f.clip_rel, muted: "", loop: "", playsinline: "" });
+            hoverVid.muted = true;
+            thumb.appendChild(hoverVid);
+          }
+          hoverVid.play().catch(() => {});
+        },
+        onMouseleave: () => {
+          if (hoverVid) {
+            hoverVid.pause();
+            hoverVid.currentTime = 0;
+          }
+        },
+      },
+      [
+        thumb,
+        el("div", { class: "film-meta-top" }, [
+          el("span", {}, [
+            f.clip_rel ? el("span", { class: "clip-dot", title: "Has video loop" }) : null,
+            `${f.year} · ${f.city}`,
+          ]),
+          el("span", { text: `${f.usable_frames}/5` }),
+        ]),
+        el("h3", { class: "film-title", text: f.title }),
+        el("div", { class: "film-datum", text: parts.join(" · ") }),
+      ]
+    );
+    grid.appendChild(card);
+  });
+}
+
+function renderArchiveTable(films) {
+  const tbody = document.querySelector("#corpus-table tbody");
+  tbody.innerHTML = "";
+  document.querySelectorAll("#corpus-table th[data-sort]").forEach((th) => {
+    th.classList.remove("sort-asc", "sort-desc");
+    if (th.dataset.sort === STATE.sortKey) {
+      th.classList.add(STATE.sortDir === 1 ? "sort-asc" : "sort-desc");
+    }
+  });
+
+  films.forEach((f) => {
+    tbody.appendChild(
+      el("tr", { class: "clickable-row", onClick: () => openInspector(f.film_id) }, [
+        el("td", { class: "mono-cell", text: String(f.year) }),
+        el("td", { class: "cell-title", text: f.title }),
+        el("td", { text: f.city }),
+        el("td", { text: f.country }),
+        el("td", { class: "num", text: `${f.usable_frames}/5` }),
+        el("td", { class: "num", text: pct(f.metrics.solo_share) }),
+        el("td", { class: "num", text: pct(f.metrics.lingering_share) }),
+        el("td", { class: "num", text: pct(f.metrics.hat_rate) }),
+        el("td", { class: "num", text: pct(f.metrics.gaze_rate) }),
+        el("td", { class: "num", text: pct(f.metrics.auto_share) }),
+        el("td", { class: "num", text: f.asl_s ? `${f.asl_s}s` : "—" }),
+      ])
+    );
+  });
+}
+
+function renderWorldMap() {
+  const container = document.getElementById("world-map");
+  container.innerHTML = "";
+  const W = 1040;
+  const H = 460;
+  const projX = (lon) => ((lon + 180) / 360) * W;
+  const projY = (lat) => ((85 - lat) / 145) * H;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "World map of filmed cities" });
+  svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#f4f2ec" }));
+
+  [-30, 0, 30, 60].forEach((lat) => {
+    const y = projY(lat);
+    svg.appendChild(svgEl("line", { x1: 0, x2: W, y1: y, y2: y, stroke: "#e5e1d8", "stroke-width": 0.8, "stroke-dasharray": lat === 0 ? "" : "2 4" }));
+  });
+  [-120, -60, 0, 60, 120].forEach((lon) => {
+    const x = projX(lon);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: 0, y2: H, stroke: "#e5e1d8", "stroke-width": 0.8, "stroke-dasharray": "2 4" }));
+  });
+
+  WORLD_POLYS.forEach((poly) => {
+    const pts = poly.map(([lon, lat]) => `${projX(lon).toFixed(1)},${projY(lat).toFixed(1)}`).join(" ");
+    svg.appendChild(svgEl("polygon", { points: pts, fill: "#e3dfd5", stroke: "#d0cabd", "stroke-width": 0.9 }));
+  });
+
+  (DATA.city_map || []).forEach((c) => {
+    const cx = projX(c.lon);
+    const cy = projY(c.lat);
+    const r = Math.min(13, Math.max(4.4, 3.2 + Math.sqrt(c.n_films) * 2.3));
+    const minY = Math.min(...c.years);
+    const maxY = Math.max(...c.years);
+    const fill = c.country === "USA" ? "#175a55" : "#a23628";
+
+    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.8", stroke: "#faf9f6", "stroke-width": 1.2, style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "2");
+      const hatTxt = c.men_hatted + c.men_bare > 0 ? `${pct(c.men_hatted / (c.men_hatted + c.men_bare), 0)} hatted (${c.men_hatted + c.men_bare} men)` : "No hat-coded men";
+      showTooltip(evt, `${c.city}, ${c.country}`, [
+        `${c.n_films} usable film${c.n_films > 1 ? "s" : ""} (${minY === maxY ? minY : `${minY}–${maxY}`})`,
+        hatTxt,
+        "Click to filter archive",
+      ]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      dot.setAttribute("stroke", "#faf9f6");
+      dot.setAttribute("stroke-width", "1.2");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => {
+      document.getElementById("filter-era").value = "all";
+      document.getElementById("filter-region").value = "all";
+      document.getElementById("filter-camera").value = "all";
+      document.getElementById("filter-preset").value = "usable";
+      document.getElementById("filter-query").value = c.city.split(",")[0];
+      renderArchive();
+      setArchiveMode("grid");
+    });
+    svg.appendChild(dot);
+  });
+
+  [
+    ["New York", 40.71, -74.01, 15, 4],
+    ["San Francisco", 37.77, -122.42, -13, 4, "end"],
+    ["London", 51.51, -0.13, -15, -10, "end"],
+    ["Moscow", 55.76, 37.62, 10, -4],
+    ["Tokyo", 35.68, 139.69, 10, 4],
+    ["Baghdad", 33.31, 44.37, 8, 12],
+    ["Johannesburg", -26.20, 28.05, 10, 4],
+    ["Santiago", -33.45, -70.67, -9, 4, "end"],
+    ["Melbourne", -37.81, 144.96, -9, 12, "end"],
+  ].forEach(([lbl, lat, lon, dx, dy, anchor = "start"]) => {
+    svg.appendChild(
+      svgEl("text", { x: projX(lon) + dx, y: projY(lat) + dy, "text-anchor": anchor, fill: "#141311", stroke: "#f4f2ec", "stroke-width": 3, "paint-order": "stroke", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, lbl)
+    );
+  });
+
+  document.getElementById("map-summary-label").textContent =
+    `${DATA.totals.films_with_usable_street} usable street films across ${DATA.totals.cities} cities and ${DATA.totals.countries} countries — click any city to filter`;
+  container.appendChild(svg);
+}
+
+function renderSigns() {
+  const gal = document.getElementById("sign-gallery");
+  gal.innerHTML = "";
+  document.getElementById("signs-tab-count").textContent = String(DATA.signs.length);
+  document.getElementById("sign-table-count").textContent = String(DATA.signs.length);
+
+  DATA.sign_gallery.forEach((sg) => {
+    const film = FILM_MAP[sg.film_id];
+    const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === sg.frame_id)) : 0;
+    gal.appendChild(
+      el("article", { class: "sign-card", onClick: () => openInspector(sg.film_id, fIdx) }, [
+        el("div", { class: "sign-crop" }, [
+          el("img", { src: sg.crop_rel, alt: `${sg.text} (${sg.year}, ${sg.city})`, loading: "lazy" }),
+        ]),
+        el("div", { class: "sign-meta", text: `${sg.year} · ${sg.city}` }),
+        el("h3", { class: "sign-text", text: sg.text }),
+        el("p", { class: "sign-note", text: sg.note }),
+      ])
+    );
+  });
+
+  const renderSignTable = (q = "") => {
+    const tbody = document.querySelector("#signs-table tbody");
+    tbody.innerHTML = "";
+    const needle = q.trim().toLowerCase();
+    DATA.signs
+      .filter((s) => !needle || `${s.year} ${s.city} ${s.text} ${s.location || ""}`.toLowerCase().includes(needle))
+      .forEach((s) => {
+        const film = FILM_MAP[s.film_id];
+        const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === s.frame_id)) : 0;
+        tbody.appendChild(
+          el("tr", { class: "clickable-row", onClick: () => openInspector(s.film_id, fIdx) }, [
+            el("td", { text: String(s.year) }),
+            el("td", { text: s.city }),
+            el("td", { class: "cell-title", text: s.text }),
+            el("td", { text: s.location || "—" }),
+            el("td", { class: "num", text: `f${fIdx + 1}` }),
+          ])
+        );
+      });
+  };
+  renderSignTable();
+  document.getElementById("sign-search").addEventListener("input", (e) => renderSignTable(e.target.value));
+}
+
+/* ==================== COMPARE LIGHT TABLE ==================== */
+function renderComparePane(side, filmId) {
+  const film = FILM_MAP[filmId];
+  if (!film) return;
+  const stage = document.getElementById(`stage-comp-${side}`);
+  const cap = document.getElementById(`cap-comp-${side}`);
+  stage.innerHTML = "";
+  cap.innerHTML = "";
+
+  const poster = (film.frames.find((fr) => fr.usable_outdoor_street) || film.frames[0]).rel_path;
+  if (film.clip_rel) {
+    const vid = el("video", { src: film.clip_rel, poster, muted: "", loop: "", playsinline: "", controls: "" });
+    vid.muted = true;
+    if (STATE.comparePlaying) vid.autoplay = true;
+    stage.appendChild(vid);
+  } else {
+    stage.appendChild(el("img", { src: poster, alt: film.title }));
+  }
+
+  cap.appendChild(el("span", { text: `${film.city}, ${film.country} (${film.year})` }));
+  cap.appendChild(
+    el("button", { type: "button", class: "text-action", text: "Inspect frames →", onClick: () => openInspector(film.film_id) })
+  );
+  updateCompareLedger();
+}
+
+function updateCompareLedger() {
+  const fL = FILM_MAP[document.getElementById("select-comp-left").value];
+  const fR = FILM_MAP[document.getElementById("select-comp-right").value];
+  if (!fL || !fR) return;
+
+  document.getElementById("comp-th-left").textContent = `${fL.year} · ${fL.city}`;
+  document.getElementById("comp-th-right").textContent = `${fR.year} · ${fR.city}`;
+
+  const fmtHat = (f) => {
+    const d = f.counts.men_hatted + f.counts.men_bareheaded;
+    return d ? `${pct(f.counts.men_hatted / d)} (${f.counts.men_hatted}/${d} men)` : "—";
+  };
+  const fmtGaze = (f) => (f.counts.visible_faces ? `${pct(f.counts.direct_camera_gaze / f.counts.visible_faces)} (${f.counts.direct_camera_gaze}/${f.counts.visible_faces})` : "—");
+  const fmtAuto = (f) => {
+    const d = f.counts.automobiles + f.counts.horse_vehicles;
+    return d ? `${pct(f.counts.automobiles / d)} (${f.counts.automobiles} auto, ${f.counts.horse_vehicles} horse)` : "—";
+  };
+
+  const fmtSolo = (f) => {
+    const d = (f.counts.ped_solo || 0) + (f.counts.ped_group || 0);
+    return d ? `${pct(f.counts.ped_solo / d)} (${f.counts.ped_solo}/${d})` : "—";
+  };
+  const fmtLing = (f) => {
+    const d = (f.counts.ped_lingering || 0) + (f.counts.ped_moving || 0);
+    return d ? `${pct(f.counts.ped_lingering / d)} (${f.counts.ped_lingering}/${d})` : "—";
+  };
+
+  const rows = [
+    ["Usable street frames", `${fL.usable_frames} of ${fL.total_frames}`, `${fR.usable_frames} of ${fR.total_frames}`],
+    ["Solo pedestrians", fmtSolo(fL), fmtSolo(fR)],
+    ["Lingering pedestrians", fmtLing(fL), fmtLing(fR)],
+    ["Men wearing hats", fmtHat(fL), fmtHat(fR)],
+    ["Direct camera gaze", fmtGaze(fL), fmtGaze(fR)],
+    ["Automobile share", fmtAuto(fL), fmtAuto(fR)],
+    ["Average shot length", fL.asl_s ? `${fL.asl_s}s` : "—", fR.asl_s ? `${fR.asl_s}s` : "—"],
+  ];
+
+  const tbody = document.querySelector("#comp-ledger tbody");
+  tbody.innerHTML = "";
+  rows.forEach(([lbl, a, b]) => {
+    tbody.appendChild(
+      el("tr", {}, [
+        el("td", { text: lbl }),
+        el("td", { text: a }),
+        el("td", { text: b }),
+      ])
+    );
+  });
+}
+
+function initComparator() {
+  const clips = DATA.films.filter((f) => f.clip_rel && f.usable_frames > 0);
+  const selL = document.getElementById("select-comp-left");
+  const selR = document.getElementById("select-comp-right");
+  selL.innerHTML = "";
+  selR.innerHTML = "";
+  clips.forEach((f) => {
+    const txt = `${f.year} · ${f.city} — ${f.title}`;
+    selL.appendChild(el("option", { value: f.film_id, text: txt }));
+    selR.appendChild(el("option", { value: f.film_id, text: txt }));
+  });
+
+  selL.value = FILM_MAP["1896_london_westminster"] ? "1896_london_westminster" : clips[0].film_id;
+  selR.value = FILM_MAP["2023_london_streets"] ? "2023_london_streets" : clips[clips.length - 1].film_id;
+
+  renderComparePane("left", selL.value);
+  renderComparePane("right", selR.value);
+
+  selL.addEventListener("change", () => renderComparePane("left", selL.value));
+  selR.addEventListener("change", () => renderComparePane("right", selR.value));
+
+  document.querySelectorAll("#compare-presets .preset-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#compare-presets .preset-link").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selL.value = btn.dataset.left;
+      selR.value = btn.dataset.right;
+      renderComparePane("left", selL.value);
+      renderComparePane("right", selR.value);
+    });
+  });
+
+  const playBtn = document.getElementById("comp-play-both");
+  playBtn.addEventListener("click", () => {
+    STATE.comparePlaying = !STATE.comparePlaying;
+    playBtn.textContent = STATE.comparePlaying ? "Pause both" : "Play both";
+    document.querySelectorAll("#view-compare video").forEach((v) => {
+      if (STATE.comparePlaying) v.play().catch(() => {});
+      else v.pause();
+    });
+  });
+
+  document.getElementById("comp-sync-reset").addEventListener("click", () => {
+    document.querySelectorAll("#view-compare video").forEach((v) => {
+      v.currentTime = 0;
+      if (STATE.comparePlaying) v.play().catch(() => {});
+    });
+  });
+}
+
+/* ==================== METHOD & AUDIT ==================== */
+function renderAudit() {
+  const a = DATA.audit;
+  const bAud = a.box_level?.combined_29;
+  const kpis = document.getElementById("audit-kpis");
+  kpis.innerHTML = "";
+  const cards = bAud
+    ? [
+        { val: pct(bAud.valid_person_match, 1), lbl: `Valid person (${bAud.n_boxes} boxes)` },
+        { val: pct(bAud.headwear_match, 1), lbl: `Box headwear (n = ${bAud.headwear_n})` },
+        { val: pct(bAud.motion_1s_match, 1), lbl: `1s motion (n = ${bAud.motion_n})` },
+        { val: pct(bAud.social_3way_match, 1), lbl: `Social 3-way (n = ${bAud.social_n})` },
+      ]
+    : [
+        { val: pct(a.usable_frame_agreement, 1), lbl: `Frame match (${a.usable_frames_matched}/${a.n_frames_audited})` },
+        { val: `r = ${a.hat_rate.pearson_r.toFixed(3)}`, lbl: "Hat rate" },
+      ];
+  cards.forEach((k) => {
+    kpis.appendChild(
+      el("div", { class: "audit-kpi" }, [
+        el("div", { class: "audit-kpi-val", text: k.val }),
+        el("div", { class: "audit-kpi-lbl", text: k.lbl }),
+      ])
+    );
+  });
+
+  // Compact 4-model verification benchmark table (15 stratified frames, 82 gold boxes)
+  const benchWrap = document.getElementById("bench-table-wrap");
+  if (benchWrap && a.model_benchmark?.models) {
+    benchWrap.innerHTML = "";
+    const tbl = el("table", { class: "ledger-table compact" }, [
+      el("thead", {}, [
+        el("tr", {}, [
+          el("th", { text: "Verifier (82 gold boxes)" }),
+          el("th", { class: "num", text: "Hats >1940" }),
+          el("th", { class: "num", text: "1s Motion" }),
+          el("th", { class: "num", text: "Social 3-way" }),
+        ]),
+      ]),
+      el("tbody", {}, a.model_benchmark.models.map((m) =>
+        el("tr", {}, [
+          el("td", { class: "cell-title", text: m.name }),
+          el("td", { class: "num", text: pct(m.headwear_post1940, 0) }),
+          el("td", { class: "num", text: pct(m.motion_1s, 0) }),
+          el("td", { class: "num", text: m.social_3way === null ? "—" : pct(m.social_3way, 0) }),
+        ])
+      )),
+    ]);
+    benchWrap.appendChild(tbl);
+  }
+
+  const tbody = document.querySelector("#audit-table tbody");
+  tbody.innerHTML = "";
+  a.per_film.forEach((pf) => {
+    const fObj = FILM_MAP[pf.film_id];
+    const place = fObj ? fObj.city : pf.title;
+    tbody.appendChild(
+      el("tr", { class: "clickable-row", onClick: () => openInspector(pf.film_id) }, [
+        el("td", { class: "cell-title", text: `${pf.year} · ${place}` }),
+        el("td", { class: "num", text: `${pct(pf.gaze_primary)} / ${pct(pf.gaze_audit)}` }),
+        el("td", { class: "num", text: `${pct(pf.auto_primary)} / ${pct(pf.auto_audit)}` }),
+        el("td", { class: "num", text: `${pct(pf.hat_primary)} / ${pct(pf.hat_audit)}` }),
+      ])
+    );
+  });
+
+  const copyBtn = document.getElementById("copy-cite-btn");
+  copyBtn.addEventListener("click", () => {
+    const txt = document.getElementById("citation-text").textContent;
+    navigator.clipboard?.writeText(txt).catch(() => {});
+    copyBtn.textContent = "Copied";
+    setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+  });
+}
+
+/* ==================== FILM & FRAME INSPECTOR LIGHTBOX ==================== */
+function openInspector(filmId, frameIdx = null, updateHash = true) {
+  const film = FILM_MAP[filmId];
+  if (!film) return;
+  STATE.inspectorFilmId = filmId;
+  STATE.inspectorClipMode = false;
+  STATE.inspectorShowT1 = false;
+  STATE.inspectorZoomed = false;
+
+  if (frameIdx === null || frameIdx === undefined) {
+    const firstUsable = film.frames.findIndex((fr) => fr.usable_outdoor_street);
+    STATE.inspectorFrameIdx = firstUsable >= 0 ? firstUsable : 0;
+  } else {
+    STATE.inspectorFrameIdx = Math.max(0, Math.min(film.frames.length - 1, frameIdx));
+  }
+
+  document.getElementById("inspector-overlay").hidden = false;
+  document.body.style.overflow = "hidden";
+  if (updateHash) history.replaceState(null, "", `#film/${encodeURIComponent(filmId)}`);
+  renderInspector();
+}
+
+function closeInspector(restoreHash = true) {
+  STATE.inspectorFilmId = null;
+  STATE.inspectorClipMode = false;
+  STATE.inspectorShowT1 = false;
+  STATE.inspectorZoomed = false;
+  const vid = document.getElementById("insp-video");
+  vid.pause();
+  vid.removeAttribute("src");
+  document.getElementById("inspector-overlay").hidden = true;
+  document.body.style.overflow = "";
+  if (restoreHash) history.replaceState(null, "", `#${STATE.view}`);
+}
+
+function stepInspectorFilm(delta) {
+  const list = STATE.filteredFilms.length ? STATE.filteredFilms : DATA.films;
+  const idx = list.findIndex((f) => f.film_id === STATE.inspectorFilmId);
+  const nextIdx = (idx + delta + list.length) % list.length;
+  openInspector(list[nextIdx].film_id, null, true);
+}
+
+function stepInspectorFrame(delta) {
+  const film = FILM_MAP[STATE.inspectorFilmId];
+  if (!film) return;
+  STATE.inspectorClipMode = false;
+  STATE.inspectorShowT1 = false;
+  STATE.inspectorZoomed = false;
+  STATE.inspectorFrameIdx = (STATE.inspectorFrameIdx + delta + film.frames.length) % film.frames.length;
+  renderInspector();
+}
+
+function setInspectorZoom(zoomed) {
+  STATE.inspectorZoomed = zoomed;
+  const vp = document.getElementById("insp-viewport");
+  const wrap = document.getElementById("insp-media-wrap");
+  vp.classList.toggle("is-zoomed", zoomed);
+  document.getElementById("insp-zoom-toggle").classList.toggle("active", zoomed);
+  if (!zoomed) wrap.style.transformOrigin = "50% 50%";
+}
+
+function renderInspectorOverlays(fr) {
+  const bar = document.getElementById("insp-overlay-bar");
+  const svg = document.getElementById("insp-box-svg");
+  const legend = document.getElementById("insp-overlay-legend");
+  const zoomHint = document.getElementById("insp-zoom-hint");
+  const t1Btn = document.getElementById("insp-t1-toggle");
+  const t1Badge = document.getElementById("insp-t1-badge");
+  const entry = BOX_MAP[fr.frame_id];
+  const boxes = entry ? entry.boxes.filter((b) => b.valid_person !== false) : [];
+  const hasT1 = !!(entry && entry.t1_path);
+
+  if (!boxes.length || STATE.inspectorClipMode) {
+    bar.hidden = true;
+    svg.style.display = "none";
+    legend.hidden = true;
+    if (t1Btn) t1Btn.hidden = true;
+    if (t1Badge) t1Badge.hidden = true;
+    return;
+  }
+
+  bar.hidden = false;
+  document.querySelectorAll("#insp-overlay-bar .ov-btn[data-ov]").forEach((btn) => {
+    btn.classList.toggle("active", !!STATE.overlays[btn.dataset.ov]);
+  });
+  if (t1Btn) {
+    t1Btn.hidden = !hasT1;
+    t1Btn.classList.toggle("active", STATE.inspectorShowT1 && hasT1);
+    const deltaTxt = entry.delta_s ? `${entry.delta_s > 0 ? "+" : ""}${entry.delta_s.toFixed(1)}s` : "+1.0s";
+    t1Btn.textContent = STATE.inspectorShowT1 ? "Back to t" : deltaTxt;
+  }
+  if (t1Badge) {
+    t1Badge.hidden = !(STATE.inspectorShowT1 && hasT1);
+  }
+  svg.classList.toggle("is-t1-ghost", STATE.inspectorShowT1 && hasT1);
+
+  const anyOn = Object.values(STATE.overlays).some(Boolean);
+  svg.style.display = anyOn ? "block" : "none";
+  legend.hidden = !anyOn;
+  if (zoomHint) zoomHint.hidden = anyOn || STATE.inspectorClipMode;
+  if (!anyOn) {
+    svg.innerHTML = "";
+    return;
+  }
+
+  const W = entry.width || fr.width || 800;
+  const H = entry.height || fr.height || 600;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  svg.classList.remove("has-focus");
+
+  const showFig = STATE.overlays.figures;
+  const showHat = STATE.overlays.hats;
+  const showSoc = STATE.overlays.social;
+  const showMot = STATE.overlays.motion;
+
+  const boxById = {};
+  boxes.forEach((b) => { boxById[b.id] = b; });
+
+  // Draw connecting arcs between paired companions if Social mode is on
+  if (showSoc) {
+    const drawnPairs = new Set();
+    boxes.forEach((b) => {
+      if (b.social !== "group" || !b.paired_with) return;
+      b.paired_with.forEach((pid) => {
+        const other = boxById[pid];
+        if (!other) return;
+        const key = [Math.min(b.id, pid), Math.max(b.id, pid)].join("-");
+        if (drawnPairs.has(key)) return;
+        drawnPairs.add(key);
+        const x1 = ((b.box[0] + b.box[2]) / 2) * W;
+        const y1 = b.box[1] * H;
+        const x2 = ((other.box[0] + other.box[2]) / 2) * W;
+        const y2 = other.box[1] * H;
+        const mx = (x1 + x2) / 2;
+        const my = Math.min(y1, y2) - 18;
+        svg.appendChild(svgEl("path", {
+          d: `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+          fill: "none",
+          stroke: "#f59e0b",
+          "stroke-width": 1.8,
+          "stroke-dasharray": "4 3",
+          opacity: "0.9",
+        }));
+      });
+    });
+  }
+
+  boxes.forEach((b) => {
+    const g = svgEl("g", { class: "det-group", "data-box-id": String(b.id) });
+    const [bx1, by1, bx2, by2] = [b.box[0] * W, b.box[1] * H, b.box[2] * W, b.box[3] * H];
+
+    // Determine primary person-box stroke when Figures, Social, or Motion is active
+    if (showFig || showSoc || showMot) {
+      let stroke = "#c084fc"; // purple for Figures
+      let dash = "";
+      if (showSoc) {
+        if (b.social === "solo") stroke = "#2dd4bf";
+        else if (b.social === "group") stroke = "#f59e0b";
+        else { stroke = "#a8a29e"; dash = "5 3"; }
+      } else if (showMot) {
+        if (b.motion === "lingering") stroke = "#fb923c";
+        else if (b.motion === "moving") stroke = "#2dd4bf";
+        else { stroke = "#a8a29e"; dash = "5 3"; }
+      }
+
+      const rect = svgEl("rect", {
+        class: "det-hit",
+        x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
+        fill: stroke, "fill-opacity": "0.08",
+        stroke, "stroke-width": 2, "stroke-dasharray": dash,
+      });
+      g.appendChild(rect);
+
+      // Compact numbered tag
+      const lbl = String(b.id);
+      const tw = lbl.length > 1 ? 22 : 16;
+      const ty = Math.max(0, by1 - 15);
+      g.appendChild(svgEl("rect", { x: bx1, y: ty, width: tw, height: 15, fill: stroke, rx: 1.5 }));
+      g.appendChild(svgEl("text", { x: bx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 10, "font-weight": 600 }, lbl));
+    }
+
+    // Pink Hat / Bareheaded head boxes
+    if (showHat) {
+      const hb = b.hat_box || b.head_box;
+      if (hb) {
+        const [hx1, hy1, hx2, hy2] = [hb[0] * W, hb[1] * H, hb[2] * W, hb[3] * H];
+        const isHatted = b.headwear === "hatted";
+        const isBare = b.headwear === "bareheaded";
+        const hStroke = isHatted ? "#f472b6" : isBare ? "#94a3b8" : "#78716c";
+        const hDash = isHatted ? "" : "3 3";
+        g.appendChild(svgEl("rect", {
+          class: "det-hit",
+          x: hx1, y: hy1, width: Math.max(4, hx2 - hx1), height: Math.max(4, hy2 - hy1),
+          fill: isHatted ? "#f472b6" : "none", "fill-opacity": isHatted ? "0.18" : "0",
+          stroke: hStroke, "stroke-width": isHatted ? 2.2 : 1.5, "stroke-dasharray": hDash,
+        }));
+        if (!showFig && !showSoc && !showMot) {
+          const lbl = String(b.id);
+          const tw = lbl.length > 1 ? 20 : 15;
+          const ty = Math.max(0, hy1 - 14);
+          g.appendChild(svgEl("rect", { x: hx1, y: ty, width: tw, height: 14, fill: hStroke, rx: 1.5 }));
+          g.appendChild(svgEl("text", { x: hx1 + tw / 2, y: ty + 10.5, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
+        }
+      }
+    }
+
+    // Hover tooltip on any box
+    g.addEventListener("mouseenter", (evt) => {
+      svg.classList.add("has-focus");
+      g.classList.add("is-focused");
+      const lines = [
+        `${b.sex_age} · ${b.headwear} · ${b.motion}`,
+        `Social: ${b.social.replaceAll("_", " ")}${b.paired_with?.length ? ` (with #${b.paired_with.join(", #")})` : ""}`,
+      ];
+      if (b.note) lines.push(b.note);
+      showTooltip(evt, `Figure #${b.id}`, lines);
+    });
+    g.addEventListener("mouseleave", () => {
+      svg.classList.remove("has-focus");
+      g.classList.remove("is-focused");
+      hideTooltip();
+    });
+
+    svg.appendChild(g);
+  });
+
+  // Compact darkroom legend (dashed swatches match dashed boxes!)
+  legend.innerHTML = "";
+  const legEntries = [];
+  if (showFig && !showSoc && !showMot) legEntries.push(["#c084fc", "Detected figure", false]);
+  if (showHat) {
+    legEntries.push(["#f472b6", "Verified hat/cap", false]);
+    legEntries.push(["#94a3b8", "Bareheaded (dashed)", true]);
+  }
+  if (showSoc) {
+    legEntries.push(["#2dd4bf", "Solo", false]);
+    legEntries.push(["#f59e0b", "Paired / group", false]);
+    legEntries.push(["#a8a29e", "Queue / ambiguous (dashed)", true]);
+  }
+  if (showMot) {
+    legEntries.push(["#fb923c", "Lingering (1s)", false]);
+    legEntries.push(["#2dd4bf", "Moving (1s)", false]);
+    legEntries.push(["#a8a29e", "Unclear / scene cut (dashed)", true]);
+  }
+  legEntries.forEach(([col, txt, isDashed]) => {
+    legend.appendChild(el("span", { class: "ov-leg-item" }, [
+      el("span", { class: `ov-leg-swatch${isDashed ? " is-dashed" : ""}`, style: `color:${col}` }),
+      txt,
+    ]));
+  });
+}
+
+function renderInspector() {
+  const film = FILM_MAP[STATE.inspectorFilmId];
+  if (!film) return;
+  const fr = film.frames[STATE.inspectorFrameIdx] || film.frames[0];
+  const boxEntry = BOX_MAP[fr.frame_id];
+
+  document.getElementById("insp-meta").textContent =
+    `${film.year} · ${film.city}, ${film.country} · ${film.usable_frames}/5 street frames${film.asl_s ? ` · ASL ${film.asl_s}s` : ""}`;
+  document.getElementById("insp-title").textContent = film.title;
+  document.getElementById("insp-film-note").textContent = film.film_note;
+  const srcLink = document.getElementById("insp-source");
+  srcLink.href = film.source_url;
+  srcLink.textContent = `${sourceLabel(film.source)} ↗`;
+
+  // Preload t+1.0s frame so blink-comparing with T / +1.0s is instant
+  if (boxEntry?.t1_path) {
+    const pre = new Image();
+    pre.src = boxEntry.t1_path;
+  }
+
+  // Stage image vs clip
+  const img = document.getElementById("insp-img");
+  const vid = document.getElementById("insp-video");
+  const clipBtn = document.getElementById("insp-clip-toggle");
+  const zoomBtn = document.getElementById("insp-zoom-toggle");
+  const zoomHint = document.getElementById("insp-zoom-hint");
+
+  clipBtn.hidden = !film.clip_rel;
+  clipBtn.classList.toggle("active", STATE.inspectorClipMode);
+  clipBtn.textContent = STATE.inspectorClipMode ? "Show frame" : "Play clip";
+
+  if (STATE.inspectorClipMode && film.clip_rel) {
+    document.getElementById("insp-media-wrap").hidden = true;
+    zoomBtn.hidden = true;
+    zoomHint.hidden = true;
+    setInspectorZoom(false);
+    vid.hidden = false;
+    if (vid.getAttribute("src") !== film.clip_rel) vid.src = film.clip_rel;
+    vid.play().catch(() => {});
+  } else {
+    vid.pause();
+    vid.hidden = true;
+    const wrap = document.getElementById("insp-media-wrap");
+    wrap.hidden = false;
+    wrap.style.aspectRatio = `${fr.width || 800} / ${fr.height || 600}`;
+    zoomBtn.hidden = false;
+    zoomHint.hidden = false;
+    img.src = (STATE.inspectorShowT1 && boxEntry?.t1_path) ? boxEntry.t1_path : fr.rel_path;
+    img.alt = `${film.title} — Frame ${fr.frame_num}${STATE.inspectorShowT1 ? " (+1.0s)" : ""}`;
+    setInspectorZoom(STATE.inspectorZoomed);
+  }
+  renderInspectorOverlays(fr);
+
+  // 5-frame thumbnail strip
+  const strip = document.getElementById("insp-strip");
+  strip.innerHTML = "";
+  film.frames.forEach((fItem, i) => {
+    strip.appendChild(
+      el(
+        "button",
+        {
+          type: "button",
+          class: `strip-thumb${i === STATE.inspectorFrameIdx && !STATE.inspectorClipMode ? " active" : ""}`,
+          onClick: () => {
+            STATE.inspectorClipMode = false;
+            STATE.inspectorShowT1 = false;
+            STATE.inspectorZoomed = false;
+            STATE.inspectorFrameIdx = i;
+            renderInspector();
+          },
+        },
+        [
+          el("img", { src: fItem.rel_path, alt: `Frame ${fItem.frame_num}` }),
+          el("div", { class: "strip-thumb-lbl" }, [
+            el("span", { text: `F${fItem.frame_num} · ${fItem.timestamp_s}s` }),
+            el("span", { text: fItem.usable_outdoor_street ? "Street" : "Excl." }),
+          ]),
+        ]
+      )
+    );
+  });
+
+  // Right-hand structured coding rail
+  const body = document.getElementById("insp-frame-details");
+  body.innerHTML = "";
+  const vboxes = boxEntry && boxEntry.boxes ? boxEntry.boxes.filter((b) => b.valid_person !== false) : [];
+  const hasBoxes = vboxes.length > 0;
+
+  const kv = el("dl", { class: "kv-list" });
+  const addKv = (list, k, v) => {
+    list.appendChild(el("div", { class: "kv-row" }, [el("dt", { text: k }), el("dd", { text: v })]));
+  };
+
+  addKv(kv, "Timestamp", `Frame ${fr.frame_num} (${fr.timestamp_s}s)`);
+  addKv(kv, "Status", fr.usable_outdoor_street ? "Usable street frame" : `Excluded (${fr.exclude_reason || "non-street"})`);
+  if (fr.usable_outdoor_street) {
+    const camTxt = fr.camera_setup.replaceAll("_", " ") + (fr.camera_distance ? ` · ${fr.camera_distance}` : "");
+    addKv(kv, "Camera", camTxt);
+    addKv(kv, "Scene", fr.scene_type.replaceAll("_", " "));
+    if (!hasBoxes) {
+      const hatDen = fr.men_hatted + fr.men_bareheaded;
+      addKv(kv, "Men hatted", hatDen ? `${fr.men_hatted} / ${hatDen} (${pct(fr.men_hatted / hatDen)})` : "—");
+      const socDen = (fr.ped_solo || 0) + (fr.ped_group || 0);
+      if (socDen) addKv(kv, "Solo / Group", `${fr.ped_solo} solo · ${fr.ped_group} group (${pct(fr.ped_solo / socDen)})`);
+      const lingDen = (fr.ped_lingering || 0) + (fr.ped_moving || 0);
+      if (lingDen) addKv(kv, "Lingering", `${fr.ped_lingering} / ${lingDen} (${pct(fr.ped_lingering / lingDen)})`);
+      addKv(kv, "Direct gaze", fr.visible_faces ? `${fr.direct_camera_gaze} / ${fr.visible_faces} (${pct(fr.direct_camera_gaze / fr.visible_faces)})` : "—");
+      addKv(kv, "Pedestrians", `${fr.men_visible}M · ${fr.women_visible}W · ${fr.children_visible}C`);
+      if (fr.season_dress) addKv(kv, "Season dress", fr.season_dress.replaceAll("_", " "));
+      addKv(kv, "Vehicles", `${fr.automobiles} auto · ${fr.horse_vehicles} horse · ${fr.streetcars} tram`);
+    }
+  }
+  body.appendChild(kv);
+
+  // Box-grounded per-person audit ledger right at top when available!
+  if (hasBoxes) {
+    const menHat = vboxes.filter((b) => b.sex_age === "man" && b.headwear === "hatted").length;
+    const menDen = vboxes.filter((b) => b.sex_age === "man" && (b.headwear === "hatted" || b.headwear === "bareheaded")).length;
+    const soloN = vboxes.filter((b) => b.social === "solo").length;
+    const grpN = vboxes.filter((b) => b.social === "group").length;
+    const ambN = vboxes.filter((b) => b.social === "queue_or_ambiguous").length;
+    const lingN = vboxes.filter((b) => b.motion === "lingering").length;
+    const movN = vboxes.filter((b) => b.motion === "moving").length;
+    const uncMot = vboxes.filter((b) => b.motion !== "lingering" && b.motion !== "moving").length;
+
+    body.appendChild(el("p", { class: "rail-section-label", text: `Box-verified (${vboxes.length} figures · press T for +1.0s)` }));
+    const bkv = el("dl", { class: "kv-list" });
+    addKv(bkv, "Boxed men hatted", menDen ? `${menHat} / ${menDen} (${pct(menHat / menDen)})` : "—");
+    addKv(bkv, "Social (1s pair)", `${soloN} solo · ${grpN} group · ${ambN} ambig.`);
+    const motParts = [`${lingN} lingering`, `${movN} moving`];
+    if (uncMot) motParts.push(`${uncMot} unclear`);
+    addKv(bkv, "Motion (1s pair)", motParts.join(" · "));
+    body.appendChild(bkv);
+
+    const ul = el("ul", { class: "rail-box-list" });
+    vboxes.forEach((b) => {
+      const hatCls = b.headwear === "hatted" ? "rail-tag-hat" : "";
+      const socTxt = b.social === "queue_or_ambiguous" ? "ambig." : b.social;
+      const motTxt = b.motion === "lingering" ? "linger" : b.motion === "moving" ? "move" : "unclear";
+      const li = el(
+        "li",
+        {
+          class: "rail-box-item",
+          onMouseenter: () => {
+            if (!Object.values(STATE.overlays).some(Boolean)) {
+              STATE.overlays.figures = true;
+              STATE.overlays.hats = true;
+              renderInspectorOverlays(fr);
+            }
+            const svg = document.getElementById("insp-box-svg");
+            svg.classList.add("has-focus");
+            svg.querySelectorAll(".det-group").forEach((g) => g.classList.toggle("is-focused", g.dataset.boxId === String(b.id)));
+          },
+          onMouseleave: () => {
+            const svg = document.getElementById("insp-box-svg");
+            svg.classList.remove("has-focus");
+            svg.querySelectorAll(".det-group").forEach((g) => g.classList.remove("is-focused"));
+          },
+        },
+        [
+          el("span", {}, [
+            el("span", { class: "rail-box-num", text: `#${b.id}` }),
+            b.note || b.sex_age,
+          ]),
+          el("span", { class: "rail-box-tags" }, [
+            el("span", { class: hatCls, text: b.headwear === "hatted" ? "hat" : b.headwear === "bareheaded" ? "bare" : "?" }),
+            " · ",
+            el("span", { class: b.social === "queue_or_ambiguous" ? "rail-tag-amb" : "", text: socTxt }),
+            " · ",
+            el("span", { class: b.motion === "unclear" ? "rail-tag-amb" : "", text: motTxt }),
+          ]),
+        ]
+      );
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+
+  if (fr.notable_detail) {
+    body.appendChild(el("p", { class: "rail-section-label", text: "Observation" }));
+    body.appendChild(el("p", { class: "rail-detail", text: fr.notable_detail }));
+  }
+
+  // Whole-frame counts (including distant background & vehicles) kept cleanly separate below
+  if (hasBoxes && fr.usable_outdoor_street) {
+    body.appendChild(el("p", { class: "rail-section-label", text: "Whole-frame context (incl. background)" }));
+    const wkv = el("dl", { class: "kv-list" });
+    const hatDen = fr.men_hatted + fr.men_bareheaded;
+    addKv(wkv, "All men hatted", hatDen ? `${fr.men_hatted} / ${hatDen} (${pct(fr.men_hatted / hatDen)})` : "—");
+    addKv(wkv, "Direct gaze", fr.visible_faces ? `${fr.direct_camera_gaze} / ${fr.visible_faces} (${pct(fr.direct_camera_gaze / fr.visible_faces)})` : "—");
+    addKv(wkv, "Pedestrians", `${fr.men_visible}M · ${fr.women_visible}W · ${fr.children_visible}C`);
+    if (fr.season_dress) addKv(wkv, "Season dress", fr.season_dress.replaceAll("_", " "));
+    addKv(wkv, "Vehicles", `${fr.automobiles} auto · ${fr.horse_vehicles} horse · ${fr.streetcars} tram`);
+    body.appendChild(wkv);
+  }
+
+  if (fr.readable_signs && fr.readable_signs.length) {
+    body.appendChild(el("p", { class: "rail-section-label", text: `Background signage (${fr.readable_signs.length})` }));
+    const ul = el("ul", { class: "rail-signs" });
+    fr.readable_signs.forEach((sg) => {
+      const sub = [sg.location, sg.confidence].filter(Boolean).join(" · ");
+      ul.appendChild(el("li", {}, [sg.text, el("span", { text: sub })]));
+    });
+    body.appendChild(ul);
+  }
+
+  document.getElementById("insp-counter").textContent = `Frame ${fr.frame_num} of ${film.frames.length}`;
+}
+
+function initInspectorEvents() {
+  document.getElementById("insp-close").addEventListener("click", () => closeInspector());
+  document.getElementById("inspector-overlay").addEventListener("click", (e) => {
+    if (e.target.id === "inspector-overlay") closeInspector();
+  });
+  document.getElementById("insp-prev-film").addEventListener("click", () => stepInspectorFilm(-1));
+  document.getElementById("insp-next-film").addEventListener("click", () => stepInspectorFilm(1));
+  document.getElementById("insp-prev-frame").addEventListener("click", () => stepInspectorFrame(-1));
+  document.getElementById("insp-next-frame").addEventListener("click", () => stepInspectorFrame(1));
+
+  document.getElementById("insp-clip-toggle").addEventListener("click", () => {
+    STATE.inspectorClipMode = !STATE.inspectorClipMode;
+    renderInspector();
+  });
+  document.getElementById("insp-zoom-toggle").addEventListener("click", () => {
+    setInspectorZoom(!STATE.inspectorZoomed);
+  });
+
+  const vp = document.getElementById("insp-viewport");
+  const wrap = document.getElementById("insp-media-wrap");
+  const img = document.getElementById("insp-img");
+  img.addEventListener("click", (e) => {
+    if (!STATE.inspectorZoomed) {
+      const r = wrap.getBoundingClientRect();
+      const ox = ((e.clientX - r.left) / r.width) * 100;
+      const oy = ((e.clientY - r.top) / r.height) * 100;
+      wrap.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+      setInspectorZoom(true);
+    } else {
+      setInspectorZoom(false);
+    }
+  });
+  vp.addEventListener("mousemove", (e) => {
+    if (!STATE.inspectorZoomed) return;
+    const r = vp.getBoundingClientRect();
+    const ox = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    const oy = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    wrap.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+  });
+
+  // Overlay toggle buttons (Figures & Hats combine freely; Social & Motion switch color encoding cleanly)
+  document.querySelectorAll("#insp-overlay-bar .ov-btn[data-ov]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.ov;
+      const next = !STATE.overlays[k];
+      if (k === "social" && next) STATE.overlays.motion = false;
+      if (k === "motion" && next) STATE.overlays.social = false;
+      STATE.overlays[k] = next;
+      const film = FILM_MAP[STATE.inspectorFilmId];
+      if (film) renderInspectorOverlays(film.frames[STATE.inspectorFrameIdx]);
+    });
+  });
+
+  // +1.0s blink-comparator toggle
+  const t1Btn = document.getElementById("insp-t1-toggle");
+  if (t1Btn) {
+    t1Btn.addEventListener("click", () => {
+      const film = FILM_MAP[STATE.inspectorFilmId];
+      if (!film) return;
+      const fr = film.frames[STATE.inspectorFrameIdx];
+      if (!BOX_MAP[fr.frame_id]?.t1_path) return;
+      STATE.inspectorShowT1 = !STATE.inspectorShowT1;
+      const imgEl = document.getElementById("insp-img");
+      imgEl.src = STATE.inspectorShowT1 ? BOX_MAP[fr.frame_id].t1_path : fr.rel_path;
+      renderInspectorOverlays(fr);
+    });
+  }
+}
+
+/* ==================== GLOBAL EVENTS & KEYBOARD ==================== */
+function bindGlobalControls() {
+  // Top view tabs
+  document.querySelectorAll(".nav-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
+  document.querySelector(".brand").addEventListener("click", (e) => {
+    e.preventDefault();
+    setView("findings");
+  });
+  document.querySelectorAll("[data-goto]").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.goto));
+  });
+
+  // Chart mode switchers
+  [
+    ["#social-mode-controls", renderSocialChart],
+    ["#hat-mode-controls", renderHatChart],
+    ["#gaze-mode-controls", renderGazeChart],
+    ["#motor-mode-controls", renderMotorChart],
+  ].forEach(([sel, fn]) => {
+    document.querySelectorAll(`${sel} .tab-link`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(`${sel} .tab-link`).forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        fn(btn.dataset.mode);
+      });
+    });
+  });
+
+  // Diptych clicks
+  document.querySelectorAll("[data-open-film]").forEach((node) => {
+    node.addEventListener("click", () => {
+      const fIdx = node.dataset.openFrame !== undefined ? Number(node.dataset.openFrame) : null;
+      openInspector(node.dataset.openFilm, fIdx);
+    });
+  });
+
+  // Archive sub-modes
+  document.querySelectorAll("#archive-mode-switch .mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setArchiveMode(btn.dataset.amode));
+  });
+
+  // Archive filters
+  ["filter-era", "filter-region", "filter-camera", "filter-preset"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", renderArchive);
+  });
+  document.getElementById("filter-query").addEventListener("input", renderArchive);
+  document.getElementById("reset-filters-btn").addEventListener("click", () => {
+    document.getElementById("filter-era").value = "all";
+    document.getElementById("filter-region").value = "all";
+    document.getElementById("filter-camera").value = "all";
+    document.getElementById("filter-preset").value = "all";
+    document.getElementById("filter-query").value = "";
+    renderArchive();
+  });
+
+  // Sortable corpus table headers
+  document.querySelectorAll("#corpus-table th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (STATE.sortKey === key) STATE.sortDir *= -1;
+      else {
+        STATE.sortKey = key;
+        STATE.sortDir = key === "year" || key === "title" || key === "city" || key === "country" ? 1 : -1;
+      }
+      renderArchive();
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    const tag = document.activeElement?.tagName;
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+    if (STATE.inspectorFilmId) {
+      if (e.key === "Escape") { closeInspector(); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepInspectorFrame(-1); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); stepInspectorFrame(1); return; }
+      if (e.key === "[") { stepInspectorFilm(-1); return; }
+      if (e.key === "]") { stepInspectorFilm(1); return; }
+      if (e.key === "z" || e.key === "Z") { setInspectorZoom(!STATE.inspectorZoomed); return; }
+      if (e.key === "t" || e.key === "T") {
+        const t1Btn = document.getElementById("insp-t1-toggle");
+        if (t1Btn && !t1Btn.hidden) t1Btn.click();
+        return;
+      }
+      if (e.key === "b" || e.key === "B") {
+        const anyOn = STATE.overlays.figures || STATE.overlays.hats;
+        STATE.overlays.figures = !anyOn;
+        STATE.overlays.hats = !anyOn;
+        const film = FILM_MAP[STATE.inspectorFilmId];
+        if (film) renderInspectorOverlays(film.frames[STATE.inspectorFrameIdx]);
+        return;
+      }
+      if (e.key >= "1" && e.key <= "5") {
+        STATE.inspectorClipMode = false;
+        STATE.inspectorZoomed = false;
+        STATE.inspectorFrameIdx = Number(e.key) - 1;
+        renderInspector();
+        return;
+      }
+      if (e.key === " " && FILM_MAP[STATE.inspectorFilmId]?.clip_rel) {
+        e.preventDefault();
+        STATE.inspectorClipMode = !STATE.inspectorClipMode;
+        renderInspector();
+      }
+      return;
+    }
+
+    if (typing) return;
+
+    if (e.key === "/") {
+      e.preventDefault();
+      setView("archive");
+      if (STATE.archiveMode === "signs") setArchiveMode("grid");
+      document.getElementById("filter-query").focus();
+      return;
+    }
+    if (e.key === "1") setView("findings");
+    else if (e.key === "2") setView("archive");
+    else if (e.key === "3") setView("compare");
+    else if (e.key === "4") setView("method");
+    else if (e.key === " " && STATE.view === "compare") {
+      e.preventDefault();
+      document.getElementById("comp-play-both").click();
+    }
+  });
+
+  window.addEventListener("hashchange", syncFromHash);
+}
+
+/* ==================== REUSABLE MARGINALIA & FOOTNOTE SYSTEM ==================== */
+function buildCitationNodes(c, num, isFootnote = false) {
+  const parts = [];
+  if (!isFootnote) parts.push(el("span", { class: "margin-num", text: String(num) }));
+  if (c.authors) parts.push(`${c.authors} `);
+  if (c.title) parts.push(`${c.title} `);
+  if (c.work) parts.push(el("cite", { text: c.work }), " ");
+  if (c.pub) parts.push(c.pub);
+  if (c.url) {
+    parts.push(
+      el("a", {
+        class: "margin-ext",
+        href: c.url,
+        target: "_blank",
+        rel: "noopener",
+        text: `${c.linkLabel || "Link"} ↗`,
+      })
+    );
+  }
+  if (isFootnote) {
+    parts.push(
+      el("a", {
+        class: "fn-back",
+        href: `#fnref-${num}`,
+        title: "Back to text",
+        text: "↩",
+        onClick: (e) => {
+          e.preventDefault();
+          const tgt = document.getElementById(`fnref-${num}`);
+          if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "center" });
+        },
+      })
+    );
+  }
+  return parts;
+}
+
+function initCitations() {
+  const anchors = [...document.querySelectorAll("[data-cite]")];
+  const fnList = document.getElementById("findings-footnotes-list");
+  if (fnList) fnList.innerHTML = "";
+  document.querySelectorAll(".margin-notes").forEach((m) => { m.innerHTML = ""; });
+
+  let num = 0;
+  anchors.forEach((anchor) => {
+    const key = anchor.dataset.cite;
+    const c = CITATIONS[key];
+    if (!c) return;
+    num += 1;
+    const n = num;
+
+    // Insert superscript reference immediately after the cited phrase
+    const supLink = el("a", {
+      href: `#fn-${n}`,
+      "aria-label": `Footnote ${n}: ${c.authors} ${c.work || c.title}`,
+      text: String(n),
+      onClick: (e) => {
+        e.preventDefault();
+        if (window.innerWidth <= 1024) {
+          const fnEl = document.getElementById(`fn-${n}`);
+          if (fnEl) fnEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (marginEl) {
+          marginEl.classList.add("is-highlighted");
+          setTimeout(() => marginEl.classList.remove("is-highlighted"), 1400);
+        }
+      },
+    });
+    const sup = el("sup", { class: "cite-ref", id: `fnref-${n}` }, [supLink]);
+    anchor.insertAdjacentElement("afterend", sup);
+
+    // Populate right-margin sidenote for desktop
+    const header = anchor.closest(".finding-header");
+    const marginWrap = header ? header.querySelector(".margin-notes") : null;
+    let marginEl = null;
+    if (marginWrap) {
+      marginEl = el("div", { class: "margin-note", "data-margin-num": String(n) }, buildCitationNodes(c, n, false));
+      marginWrap.appendChild(marginEl);
+    }
+
+    // Cross-highlight between inline anchor/superscript and marginal note
+    const setHi = (on) => {
+      anchor.classList.toggle("is-highlighted", on);
+      sup.classList.toggle("is-highlighted", on);
+      if (marginEl) marginEl.classList.toggle("is-highlighted", on);
+    };
+    [anchor, sup, marginEl].filter(Boolean).forEach((node) => {
+      node.addEventListener("mouseenter", () => setHi(true));
+      node.addEventListener("mouseleave", () => setHi(false));
+    });
+
+    // Populate bottom Notes & References list for mobile / narrow viewports
+    if (fnList) {
+      fnList.appendChild(el("li", { id: `fn-${n}` }, buildCitationNodes(c, n, true)));
+    }
+  });
+}
+
+/* ==================== BOOT ==================== */
+async function init() {
+  const [resp, boxResp] = await Promise.all([
+    fetch("data/dataset.json"),
+    fetch("data/boxes_corpus.json").catch(() => null),
+  ]);
+  DATA = await resp.json();
+  if (boxResp && boxResp.ok) {
+    const bdata = await boxResp.json();
+    (bdata.frames || []).forEach((fr) => { BOX_MAP[fr.frame_id] = fr; });
+  }
+  DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
+  computeAxisDomain();
+
+  // Dynamic prose figures
+  const socTot = document.getElementById("soc-ped-total");
+  if (socTot && DATA.totals.box_valid_figures) socTot.textContent = DATA.totals.box_valid_figures.toLocaleString();
+  document.getElementById("hat-men-total").textContent = DATA.totals.men_hat_coded.toLocaleString();
+  document.getElementById("hat-rho").textContent = String(DATA.summary.hat_all.trend.spearman_rho);
+  const preJfkEra = DATA.summary.hat_all.eras.find((e) => e.era === "1955–1960");
+  if (preJfkEra && preJfkEra.rate !== null) document.getElementById("hat-prejfk").textContent = pct(preJfkEra.rate, 1);
+
+  document.getElementById("gaze-faces-total").textContent = DATA.totals.visible_faces.toLocaleString();
+  document.getElementById("gaze-rho").textContent = String(DATA.summary.gaze_all.trend.spearman_rho);
+  if (DATA.summary.gaze_all.eras[0]) document.getElementById("gaze-e1").textContent = pct(DATA.summary.gaze_all.eras[0].rate, 1);
+  if (DATA.summary.gaze_all.eras[3]) document.getElementById("gaze-e4").textContent = pct(DATA.summary.gaze_all.eras[3].rate, 1);
+
+  document.getElementById("motor-cross").textContent = String(Math.round(DATA.summary.motor_crossover_year));
+  document.getElementById("motor-rho").textContent = String(DATA.summary.motor_all.trend.spearman_rho);
+  document.getElementById("fem-rho").textContent = String(DATA.summary.female_all.trend.spearman_rho);
+  document.getElementById("asl-rho").textContent = String(DATA.summary.asl.trend.spearman_rho);
+
+  renderMasthead();
+  renderSocialChart("solo");
+  renderSocialSpecimens();
+  renderSocialControls();
+  renderHatChart("all");
+  renderHatSpecimens();
+  renderGazeChart("all");
+  renderDistanceControl();
+  renderMotorChart("three");
+  renderFemaleAndAslCharts();
+
+  populateEraFilter();
+  renderArchive();
+  renderWorldMap();
+  renderSigns();
+  initComparator();
+  renderAudit();
+  initCitations();
+  initInspectorEvents();
+  bindGlobalControls();
+  syncFromHash();
+}
+
+init().catch((err) => {
+  console.error("Failed to boot The Street and the Lens:", err);
+});
