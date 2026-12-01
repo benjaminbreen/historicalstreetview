@@ -77,7 +77,7 @@ const CITATIONS = {
 };
 
 const HERO_ERA_BUCKETS = [
-  { label: "1896–1904", lo: 1896, hi: 1904 },
+  { label: "1888–1904", lo: 1888, hi: 1904 },
   { label: "1905–1919", lo: 1905, hi: 1919 },
   { label: "1920–1929", lo: 1920, hi: 1929 },
   { label: "1930–1944", lo: 1930, hi: 1944 },
@@ -250,9 +250,9 @@ function computeAxisDomain() {
   X_MIN = minY - 2;
   X_MAX = maxY + 2;
   if (maxY - minY > 100) {
-    YEAR_TICKS = [1896, 1910, 1925, 1940, 1955, 1970, 1985, 2000, 2015, 2024];
+    YEAR_TICKS = [1888, 1905, 1920, 1935, 1950, 1965, 1980, 1995, 2010, 2024];
   } else {
-    YEAR_TICKS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975];
+    YEAR_TICKS = [1888, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975];
   }
 }
 
@@ -622,8 +622,8 @@ function renderMasthead() {
   const items = [
     { val: String(t.films_with_usable_street), label: `Archival street reels (${t.frames_usable} frames)` },
     { val: String(t.cities), label: `Cities across ${t.countries} countries` },
-    { val: (t.box_valid_figures || 1981).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
-    { val: "129 yrs", label: "Unscripted street cinema" },
+    { val: (t.box_valid_figures || 2684).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
+    { val: "137 yrs", label: "Unscripted street cinema" },
   ];
   items.forEach((it) => {
     strip.appendChild(
@@ -716,8 +716,8 @@ function renderSocialChart(mode = "solo") {
     drawEraCurve(svg, bg.lingering_everyday.eras, xScale, yScale, "#a23628", { offsetX: 3, dash: "5 3", labelDy: 14 });
     const legY = H - 8;
     [
-      { c: "#175a55", t: "Solo pedestrians (92% → 51–65% in 1933–75 → 72–80%)" },
-      { c: "#a23628", t: "Lingering at +1.0s (32–43% → 54–59% in 1933–99 → 28–42%)" },
+      { c: "#175a55", t: "Solo pedestrians (80% → 57–65% in 1933–75 → 66–80%)" },
+      { c: "#a23628", t: "Lingering at +1.0s (35–39% → 49–57% in 1933–99 → 28–42%)" },
     ].reduce((lx, it) => {
       svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
       svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
@@ -733,15 +733,15 @@ function renderSocialChart(mode = "solo") {
     drawEraCurve(svg, bg.children_share.eras, xScale, yScale, "#175a55", { offsetX: 3, labelDy: 14 });
     const legY = H - 8;
     [
-      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 81% → 0%)" },
-      { c: "#175a55", t: "Children's share of boxed pedestrians (14.9% → 0–1.7%)" },
+      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 68% → 0%)" },
+      { c: "#175a55", t: "Children's share of boxed pedestrians (11.2% → 0–2.4%)" },
     ].reduce((lx, it) => {
       svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
       svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
       return lx + it.t.length * 5.6 + 24;
     }, M.left);
     container.appendChild(svg);
-    footnote.textContent = "Across 1,745 age-verified boxes in 162 films, children fell from 14.9% (1896–1911) and 9.2%–10.0% (1912–1975) to 0.0%–1.7% after 1978. Inside large metropolises only, children fell more than fivefold (6.8% to 1.2%).";
+    footnote.textContent = "Across 2,331 age-verified boxes in 203 films, children fell from 11.2% (1888–1911) and 8.2%–10.0% (1912–1975) to 0.0%–2.4% after 1976. Inside large metropolises only, children fell fivefold (6.0% to 1.2%).";
     return;
   }
 
@@ -895,18 +895,18 @@ function renderSocialControls() {
   [
     {
       name: "1933–1975 solo-walking dip",
-      val: soloPeak ? `OR = ${soloPeak.odds_ratio.toFixed(2)} (p = ${soloPeak.p_value.toFixed(4)})` : "OR = 0.32 (p = 0.0024)",
-      sub: `${(soloReg?.total_obs || 868).toLocaleString()} non-ambiguous boxes across ${soloReg?.n_films || 140} films, controlling for parades, camera type, city size, region, and winter coats.`,
+      val: soloPeak ? `OR = ${soloPeak.odds_ratio.toFixed(2)} (p = ${soloPeak.p_value.toFixed(4)})` : "OR = 0.40 (p = 0.0062)",
+      sub: `${(soloReg?.total_obs || 1236).toLocaleString()} non-ambiguous boxes across ${soloReg?.n_films || 177} films, controlling for parades, camera type, city size, region, and winter coats.`,
     },
     {
       name: "1933–1975 lingering peak (+1.0s)",
-      val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 2.24 (p = 0.0052)",
-      sub: `${(lingReg?.total_obs || 1687).toLocaleString()} temporal-pair boxes across ${lingReg?.n_films || 158} films; unaffected by parades (p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.91"}) or handheld cameras (p = ${lingHandheld ? lingHandheld.p_value.toFixed(2) : "0.89"}).`,
+      val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 2.01 (p = 0.0119)",
+      sub: `${(lingReg?.total_obs || 2250).toLocaleString()} temporal-pair boxes across ${lingReg?.n_films || 200} films; unaffected by parades (p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.55"}) or handheld cameras (p = ${lingHandheld ? lingHandheld.p_value.toFixed(2) : "0.80"}).`,
     },
     {
       name: "Children on city streets",
-      val: "14.9% → 1.7%",
-      sub: `${(childReg?.total_obs || 1745).toLocaleString()} age-verified boxes; inside big metropolises alone, children fell more than fivefold (6.8% in 1896–1975 to 1.2% after 1978).`,
+      val: "11.2% → 1.7%",
+      sub: `${(childReg?.total_obs || 2331).toLocaleString()} age-verified boxes; inside big metropolises alone, children fell fivefold (6.0% in 1888–1975 to 1.2% after 1976).`,
     },
   ].forEach((c) => {
     strip.appendChild(
@@ -1026,11 +1026,11 @@ function renderHatChart(mode = "all") {
   if (mode === "region") {
     footnote.textContent = "U.S. streets dropped hats earlier in the 1930s–40s, while European streets held onto formal hats slightly longer before plunging below 30% in 1955–1960.";
   } else if (isBoxed && DATA.summary.box_grounded) {
-    footnote.textContent = "Counted strictly inside individually verified pixel boxes (1,064 adult men across 151 films). In 1955–1960, only 23.7% wore hats.";
+    footnote.textContent = "Counted strictly inside individually verified pixel boxes (1,439 adult men across 190 films). In 1955–1960, only 23.7% wore hats.";
   } else if (mode === "everyday") {
     footnote.textContent = "Everyday non-parade streets only, excluding military parades and civic ceremonies.";
   } else {
-    footnote.textContent = "Share of adult men wearing outdoor hats or caps across 1896–2024. The shaded band marks 1955–1961, just before JFK's inauguration.";
+    footnote.textContent = "Share of adult men wearing outdoor hats or caps across 1888–2024. The shaded band marks 1955–1961, just before JFK's inauguration.";
   }
 }
 
@@ -1239,7 +1239,7 @@ function renderMotorChart(mode = "three") {
     }, M.left);
 
     container.appendChild(svg);
-    footnote.textContent = "Share of all 1,242 counted road and rail vehicles (1896–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.";
+    footnote.textContent = "Share of all 1,451 counted road and rail vehicles (1888–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.";
     return;
   }
 
