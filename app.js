@@ -1304,6 +1304,94 @@ function buildDetailTimelineSvg(insts) {
   return svg;
 }
 
+function buildHoverSamples(insts, maxN = 12) {
+  if (!insts || !insts.length) return [];
+  const out = [insts[0]];
+  const seenFilms = new Set([insts[0].film]);
+  // Prioritize 1 distinct high-quality specimen per film, then fill remaining if < maxN
+  const rest = insts.slice(1).sort((a, b) => (a.fo ?? 0) - (b.fo ?? 0) || b.sc - a.sc || a.y - b.y);
+  for (const x of rest) {
+    if (out.length >= maxN) break;
+    if (!seenFilms.has(x.film)) {
+      seenFilms.add(x.film);
+      out.push(x);
+    }
+  }
+  if (out.length < Math.min(maxN, insts.length)) {
+    const usedIds = new Set(out.map((x) => `${x.fid}_${x.bid}`));
+    for (const x of rest) {
+      if (out.length >= maxN) break;
+      const k = `${x.fid}_${x.bid}`;
+      if (!usedIds.has(k)) {
+        usedIds.add(k);
+        out.push(x);
+      }
+    }
+  }
+  return out;
+}
+
+function attachWardrobeHoverCycle(card, imgEl, badgeEl, counterEl, barFillEl, samples, label) {
+  if (!samples || samples.length <= 1) return;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  let timer = null;
+  let preloaded = false;
+  let idx = 0;
+
+  const show = (i, cycling) => {
+    const s = samples[i];
+    imgEl.src = s.img;
+    imgEl.alt = `${label} — ${s.y} ${s.c}`;
+    badgeEl.textContent = `${s.y} · ${s.c}`;
+    if (counterEl) {
+      counterEl.textContent = `${i + 1}/${samples.length}`;
+      counterEl.classList.toggle("is-visible", cycling);
+    }
+    if (barFillEl) {
+      barFillEl.style.width = cycling ? `${((i + 1) / samples.length) * 100}%` : "0%";
+    }
+  };
+
+  const start = () => {
+    if (timer) return;
+    if (!preloaded) {
+      preloaded = true;
+      samples.slice(1).forEach((s) => {
+        const pre = new Image();
+        pre.src = s.img;
+      });
+    }
+    card.classList.add("is-cycling");
+    // Quick first flip so hover feels immediately alive, then steady 520ms flipbook cadence
+    timer = setTimeout(() => {
+      idx = 1 % samples.length;
+      show(idx, true);
+      timer = setInterval(() => {
+        idx = (idx + 1) % samples.length;
+        show(idx, true);
+      }, 520);
+    }, 240);
+  };
+
+  const stop = () => {
+    if (timer) {
+      clearTimeout(timer);
+      clearInterval(timer);
+      timer = null;
+    }
+    card.classList.remove("is-cycling");
+    idx = 0;
+    show(0, false);
+  };
+
+  card.addEventListener("mouseenter", start);
+  card.addEventListener("mouseleave", stop);
+  card.addEventListener("focus", start);
+  card.addEventListener("blur", stop);
+}
+
 function renderWardrobePreview() {
   const row = document.getElementById("wardrobe-preview");
   if (!row || !WARDROBE) return;
@@ -1312,6 +1400,11 @@ function renderWardrobePreview() {
   featuredKeys.forEach((k) => {
     const it = WARDROBE_MAP[k];
     if (!it) return;
+    const samples = buildHoverSamples(it.instances, 12);
+    const imgEl = el("img", { src: it.hero.img, alt: `${it.label} (${it.hero.y} ${it.hero.c})`, loading: "lazy" });
+    const badgeEl = el("span", { class: "w-plate-badge", text: `${it.hero.y} · ${it.hero.c}` });
+    const counterEl = el("span", { class: "w-plate-cycle-idx", text: `1/${samples.length}` });
+    const barFillEl = el("span", { class: "w-plate-progress-fill" });
     const card = el("button", {
       type: "button",
       class: "w-card",
@@ -1321,8 +1414,10 @@ function renderWardrobePreview() {
       },
     }, [
       el("div", { class: "w-card-plate is-compact" }, [
-        el("img", { src: it.hero.img, alt: `${it.label} (${it.hero.y} ${it.hero.c})`, loading: "lazy" }),
-        el("span", { class: "w-plate-badge", text: `${it.hero.y} · ${it.hero.c}` }),
+        imgEl,
+        counterEl,
+        badgeEl,
+        el("span", { class: "w-plate-progress" }, [barFillEl]),
       ]),
       el("div", { class: "w-card-head" }, [
         el("span", { class: "w-card-title", text: it.label.replace(/ & .*/, "") }),
@@ -1330,6 +1425,7 @@ function renderWardrobePreview() {
       ]),
       el("p", { class: "w-card-meta", text: `${it.year_min}–${it.year_max}` }),
     ]);
+    attachWardrobeHoverCycle(card, imgEl, badgeEl, counterEl, barFillEl, samples, it.label);
     row.appendChild(card);
   });
 }
@@ -1402,7 +1498,7 @@ function renderWardrobeCatalog() {
 
   const totTags = rows.reduce((s, r) => s + r.count, 0);
   if (meta) {
-    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} tagged pedestrian crops (1888–2024) — click any item to view every example`;
+    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} tagged pedestrian crops (1888–2024) — hover any card to flip through examples, click to inspect all`;
   }
 
   grid.innerHTML = "";
@@ -1414,15 +1510,22 @@ function renderWardrobeCatalog() {
   rows.forEach((r) => {
     const it = r.item;
     const catLabel = it.category === "headwear" ? "Headwear" : it.category === "garment" ? "Garment" : "Accessory";
+    const samples = buildHoverSamples(r.matched, 12);
+    const imgEl = el("img", { src: r.hero.img, alt: `${it.label} — ${r.hero.y} ${r.hero.c}`, loading: "lazy" });
+    const badgeEl = el("span", { class: "w-plate-badge", text: `${r.hero.y} · ${r.hero.c}` });
+    const counterEl = el("span", { class: "w-plate-cycle-idx", text: `1/${samples.length}` });
+    const barFillEl = el("span", { class: "w-plate-progress-fill" });
     const card = el("button", {
       type: "button",
       class: "w-card",
       onClick: () => openWardrobeItem(it.key, true),
     }, [
       el("div", { class: "w-card-plate" }, [
-        el("img", { src: r.hero.img, alt: `${it.label} — ${r.hero.y} ${r.hero.c}`, loading: "lazy" }),
+        imgEl,
+        counterEl,
         el("span", { class: "w-plate-cat", text: catLabel }),
-        el("span", { class: "w-plate-badge", text: `${r.hero.y} · ${r.hero.c}` }),
+        badgeEl,
+        el("span", { class: "w-plate-progress" }, [barFillEl]),
       ]),
       el("div", { class: "w-card-head" }, [
         el("span", { class: "w-card-title", text: it.label }),
@@ -1432,6 +1535,7 @@ function renderWardrobeCatalog() {
       buildSparklineSvg(r.spark),
       el("p", { class: "w-card-sub", text: `${r.nCountries} countries · Click to inspect all ${r.count} crops →` }),
     ]);
+    attachWardrobeHoverCycle(card, imgEl, badgeEl, counterEl, barFillEl, samples, it.label);
     grid.appendChild(card);
   });
 }
