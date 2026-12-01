@@ -1,8 +1,8 @@
-# The Street and the Lens (1888–2024)
+# Historical Streetview (1888–2024)
 
 **A 137-year visual history of everyday public life, built from 379 unscripted archival street films across 121 cities and 48 countries.**
 
-*The Street and the Lens* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 771 figure-bearing frames (`3,419` individually verified pedestrians), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 771 figure-bearing frames (`3,419` individually verified pedestrians), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 

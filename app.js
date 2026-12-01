@@ -649,7 +649,7 @@ function renderMasthead() {
   const span = Array.isArray(DATA.span) ? `${DATA.span[0]}–${DATA.span[1]}` : (DATA.span || "1896–2024");
   document.getElementById("brand-span").textContent = span;
   document.getElementById("nav-archive-count").textContent = String(t.films_examined);
-  document.title = `The Street and the Lens (${span})`;
+  document.title = `Historical Streetview (${span})`;
 
   const strip = document.getElementById("stat-strip");
   strip.innerHTML = "";
@@ -3168,6 +3168,37 @@ function bindGlobalControls() {
     });
   });
 
+  // Random archival street time-jump (pre-2000 box-grounded reels)
+  function openRandomStreet() {
+    const pool = DATA.films.filter((f) => f.usable_frames > 0 && f.year <= 1999 && f.box_valid_figures > 0);
+    const list = pool.length ? pool : DATA.films.filter((f) => f.usable_frames > 0);
+    if (!list.length) return;
+    let pick = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && pick.film_id === STATE.inspectorFilmId) {
+      pick = list[(list.indexOf(pick) + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length];
+    }
+    const bestIdx = pick.frames.findIndex((fr) => fr.usable_outdoor_street && (fr.box_count || 0) > 0);
+    STATE.overlays = { figures: true, hats: true, social: false, motion: false };
+    openInspector(pick.film_id, bestIdx >= 0 ? bestIdx : 0);
+  }
+  const randHeaderBtn = document.getElementById("random-street-btn");
+  if (randHeaderBtn) randHeaderBtn.addEventListener("click", openRandomStreet);
+  const randInspBtn = document.getElementById("insp-random-film");
+  if (randInspBtn) randInspBtn.addEventListener("click", openRandomStreet);
+
+  // Subtle reading-progress hairline along the header bottom
+  const progFill = document.getElementById("scroll-progress-fill");
+  const updateScrollProgress = () => {
+    if (!progFill) return;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pctScroll = max > 40 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    progFill.style.width = `${pctScroll.toFixed(1)}%`;
+  };
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
@@ -3179,6 +3210,7 @@ function bindGlobalControls() {
       if (e.key === "ArrowRight") { e.preventDefault(); stepInspectorFrame(1); return; }
       if (e.key === "[") { stepInspectorFilm(-1); return; }
       if (e.key === "]") { stepInspectorFilm(1); return; }
+      if (e.key === "r" || e.key === "R") { openRandomStreet(); return; }
       if (e.key === "z" || e.key === "Z") { setInspectorZoom(!STATE.inspectorZoomed); return; }
       if (e.key === "t" || e.key === "T") {
         const t1Btn = document.getElementById("insp-t1-toggle");
@@ -3215,6 +3247,10 @@ function bindGlobalControls() {
       setView("archive");
       if (STATE.archiveMode === "signs") setArchiveMode("grid");
       document.getElementById("filter-query").focus();
+      return;
+    }
+    if (e.key === "r" || e.key === "R") {
+      openRandomStreet();
       return;
     }
     if (e.key === "1") setView("findings");
@@ -3396,5 +3432,5 @@ async function init() {
 }
 
 init().catch((err) => {
-  console.error("Failed to boot The Street and the Lens:", err);
+  console.error("Failed to boot Historical Streetview:", err);
 });
