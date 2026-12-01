@@ -709,6 +709,15 @@ function renderMasthead() {
   document.getElementById("nav-archive-count").textContent = String(t.films_examined);
   document.title = `Historical Streetview (${span})`;
 
+  const hFilms = document.getElementById("hero-films-count");
+  const hCities = document.getElementById("hero-cities-count");
+  const hStart = document.getElementById("hero-start-year");
+  const hEnd = document.getElementById("hero-end-year");
+  if (hFilms) hFilms.textContent = t.films_with_usable_street.toLocaleString();
+  if (hCities) hCities.textContent = String(t.cities);
+  if (hStart && Array.isArray(DATA.span)) hStart.textContent = String(DATA.span[0]);
+  if (hEnd && Array.isArray(DATA.span)) hEnd.textContent = String(DATA.span[1]);
+
   const strip = document.getElementById("stat-strip");
   strip.innerHTML = "";
   const items = [
@@ -3758,6 +3767,15 @@ function bindGlobalControls() {
     btn.addEventListener("click", (e) => {
       if (btn.tagName === "A") e.preventDefault();
       setView(btn.dataset.goto);
+      if (btn.dataset.archiveMode) setArchiveMode(btn.dataset.archiveMode);
+    });
+  });
+  document.querySelectorAll("[data-scroll]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (STATE.view !== "findings") setView("findings", false);
+      const target = document.getElementById(link.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 

@@ -336,11 +336,25 @@ button, select, input { font-family: inherit; }
 
 .masthead-lead {
   font-family: var(--serif);
-  font-size: clamp(1.08rem, 1.7vw, 1.24rem);
-  line-height: 1.48;
+  font-size: clamp(1.06rem, 1.6vw, 1.2rem);
+  line-height: 1.56;
   color: var(--ink-2);
-  max-width: 660px;
+  max-width: 780px;
   margin: 0;
+}
+
+.lead-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.lead-link:hover {
+  color: var(--teal);
+  text-decoration-color: var(--teal);
 }
 
 /* Quiet single-line typographic colophon beneath the hero filmstrip */
@@ -479,6 +493,7 @@ button, select, input { font-family: inherit; }
 .finding-block {
   padding: 64px 0;
   border-bottom: 1px solid var(--hairline);
+  scroll-margin-top: 68px;
 }
 
 .finding-header {
