@@ -182,6 +182,7 @@ const STATE = {
   archiveMode: "grid",
   wardrobeCat: "all",
   wardrobeItemKey: null,
+  wardrobeDedupe: "one_per_film",
   highlightBoxId: null,
   sortKey: "year",
   sortDir: 1,
@@ -655,7 +656,7 @@ function renderMasthead() {
   const items = [
     { val: String(t.films_with_usable_street), label: `Archival street reels (${t.frames_usable} frames)` },
     { val: String(t.cities), label: `Cities across ${t.countries} countries` },
-    { val: (t.box_valid_figures || 2684).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
+    { val: (t.box_valid_figures || 3419).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
     { val: "137 yrs", label: "Unscripted street cinema" },
   ];
   items.forEach((it) => {
@@ -1461,29 +1462,52 @@ function renderWardrobeDetail() {
   const matched = filterWardrobeInstances(it.instances, f);
   const sortMode = document.getElementById("w-detail-sort")?.value || "best";
 
-  const list = [...matched];
+  // Stats and timeline reflect all matching crops; gallery respects 1-per-film deduplication
+  const allMatched = [...matched];
+  const yrs = allMatched.map((x) => x.y).sort((a, b) => a - b);
+  const menN = allMatched.filter((x) => x.g === "man").length;
+  const womN = allMatched.filter((x) => x.g === "woman").length;
+  const chN = allMatched.filter((x) => x.g === "child").length;
+  const usN = allMatched.filter((x) => x.r === "US").length;
+  const intlN = allMatched.length - usN;
+  const filmsN = new Set(allMatched.map((x) => x.film)).size;
+
+  // Deduplicate to 1 best crop per distinct film when "one_per_film" is active
+  let list;
+  if (STATE.wardrobeDedupe === "one_per_film") {
+    const byFilm = new Map();
+    const ranked = [...allMatched].sort((a, b) => (a.fo ?? 0) - (b.fo ?? 0) || b.sc - a.sc || a.y - b.y);
+    ranked.forEach((x) => {
+      if (!byFilm.has(x.film)) byFilm.set(x.film, x);
+    });
+    list = [...byFilm.values()];
+  } else {
+    list = [...allMatched];
+  }
+
   if (sortMode === "earliest") list.sort((a, b) => a.y - b.y || b.sc - a.sc);
   else if (sortMode === "latest") list.sort((a, b) => b.y - a.y || b.sc - a.sc);
+  else if (STATE.wardrobeDedupe === "all") list.sort((a, b) => (a.fo ?? 0) - (b.fo ?? 0) || b.sc - a.sc || a.y - b.y);
   else list.sort((a, b) => b.sc - a.sc || a.y - b.y);
 
-  const yrs = list.map((x) => x.y).sort((a, b) => a - b);
-  const menN = list.filter((x) => x.g === "man").length;
-  const womN = list.filter((x) => x.g === "woman").length;
-  const chN = list.filter((x) => x.g === "child").length;
-  const usN = list.filter((x) => x.r === "US").length;
-  const intlN = list.length - usN;
-  const filmsN = new Set(list.map((x) => x.film)).size;
+  // Sync dedupe pill counts & active state
+  document.querySelectorAll("#w-detail-dedupe-controls .tab-link").forEach((btn) => {
+    const mode = btn.dataset.dedupe;
+    btn.classList.toggle("active", mode === STATE.wardrobeDedupe);
+    if (mode === "one_per_film") btn.textContent = `1 per film (${filmsN})`;
+    else btn.textContent = `All crops (${allMatched.length})`;
+  });
 
   document.getElementById("w-detail-kicker").textContent =
-    `${it.category.toUpperCase()} · ${list.length} VERIFIED SPECIMENS${list.length !== it.count ? ` (FILTERED FROM ${it.count})` : ""}`;
-  document.getElementById("w-detail-title").textContent = `${list.length.toLocaleString()} ${it.label}`;
+    `${it.category.toUpperCase()} · ${allMatched.length} TAGGED CROPS ACROSS ${filmsN} FILMS${allMatched.length !== it.count ? ` (FILTERED FROM ${it.count})` : ""}`;
+  document.getElementById("w-detail-title").textContent = `${allMatched.length.toLocaleString()} ${it.label}`;
   document.getElementById("w-detail-desc").textContent = it.description;
 
   const statsEl = document.getElementById("w-detail-stats");
   statsEl.innerHTML = "";
   [
     ["Span", yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]} (med ${yrs[Math.floor(yrs.length / 2)]})` : "—"],
-    ["Films", String(filmsN)],
+    ["Unique films", String(filmsN)],
     ["Gender", `${menN}M · ${womN}W · ${chN}C`],
     ["Geography", `${usN} U.S. · ${intlN} International`],
   ].forEach(([k, v]) => {
@@ -1492,10 +1516,12 @@ function renderWardrobeDetail() {
 
   const chartBox = document.getElementById("w-detail-chart");
   chartBox.innerHTML = "";
-  chartBox.appendChild(buildDetailTimelineSvg(list));
+  chartBox.appendChild(buildDetailTimelineSvg(allMatched));
 
   document.getElementById("w-detail-wall-count").textContent =
-    `Showing all ${list.length} cropped specimens — click any image to jump straight to that film still`;
+    STATE.wardrobeDedupe === "one_per_film"
+      ? `Showing 1 top specimen per film (${list.length} distinct films, no repeat subjects) — click any image to open that film still`
+      : `Showing all ${list.length} cropped specimens across ${filmsN} films (interleaved 1 per film first) — click any image to open that film still`;
 
   const wall = document.getElementById("w-specimen-wall");
   wall.innerHTML = "";
@@ -1557,6 +1583,12 @@ function initWardrobeControls() {
   if (backBtn) backBtn.addEventListener("click", () => closeWardrobeItem(true));
   const detailSort = document.getElementById("w-detail-sort");
   if (detailSort) detailSort.addEventListener("change", renderWardrobeDetail);
+  document.querySelectorAll("#w-detail-dedupe-controls .tab-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      STATE.wardrobeDedupe = btn.dataset.dedupe;
+      renderWardrobeDetail();
+    });
+  });
 
   const shareItemBtn = document.getElementById("w-share-item-btn");
   if (shareItemBtn) {
@@ -1739,7 +1771,8 @@ function renderMotorChart(mode = "three") {
     }, M.left);
 
     container.appendChild(svg);
-    footnote.textContent = "Share of all 1,451 counted road and rail vehicles (1888–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.";
+    const totVeh = DATA.totals.automobiles + DATA.totals.horse_vehicles + DATA.totals.streetcars;
+    footnote.textContent = `Share of all ${totVeh.toLocaleString()} counted road and rail vehicles (1888–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.`;
     return;
   }
 
@@ -3194,9 +3227,9 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp] = await Promise.all([
-    fetch("data/dataset.json"),
-    fetch("data/boxes_corpus.json").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=10").catch(() => null),
+    fetch("data/dataset.json?v=11"),
+    fetch("data/boxes_corpus.json?v=11").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=11").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
