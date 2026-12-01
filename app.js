@@ -3196,7 +3196,7 @@ async function init() {
   const [resp, boxResp, wardResp] = await Promise.all([
     fetch("data/dataset.json"),
     fetch("data/boxes_corpus.json").catch(() => null),
-    fetch("data/wardrobe_catalog.json").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=10").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
