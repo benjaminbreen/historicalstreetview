@@ -541,9 +541,17 @@ function setArchiveMode(mode) {
 function syncFromHash() {
   const raw = window.location.hash.replace(/^#/, "");
   if (raw.startsWith("film/")) {
-    const fid = decodeURIComponent(raw.slice(5));
+    const parts = raw.slice(5).split("/");
+    const fid = decodeURIComponent(parts[0] || "");
+    const fnum = parts[1] ? parseInt(parts[1], 10) : 1;
+    const ov = parts[2] || "";
     if (FILM_MAP[fid]) {
-      openInspector(fid, 0, false);
+      const film = FILM_MAP[fid];
+      const fIdx = Math.max(0, Math.min(film.frames.length - 1, (Number.isFinite(fnum) ? fnum : 1) - 1));
+      if (ov && ["figures", "hats", "social", "motion"].includes(ov)) {
+        STATE.overlays = { figures: ov === "figures", hats: ov === "hats", social: ov === "social", motion: ov === "motion" };
+      }
+      openInspector(fid, fIdx, false);
       return;
     }
   }
@@ -2392,6 +2400,32 @@ function initInspectorEvents() {
       if (film) renderInspectorOverlays(film.frames[STATE.inspectorFrameIdx]);
     });
   });
+
+  // Share deep-link button (copies exact film + frame + active overlay URL)
+  const shareBtn = document.getElementById("insp-copy-link");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      const film = FILM_MAP[STATE.inspectorFilmId];
+      if (!film) return;
+      const fnum = (film.frames[STATE.inspectorFrameIdx]?.frame_num) || (STATE.inspectorFrameIdx + 1);
+      const activeOv = ["social", "motion", "hats", "figures"].find((k) => STATE.overlays[k]) || "";
+      const hash = activeOv
+        ? `#film/${encodeURIComponent(film.film_id)}/${fnum}/${activeOv}`
+        : `#film/${encodeURIComponent(film.film_id)}/${fnum}`;
+      const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+      history.replaceState(null, "", hash);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(() => {
+          shareBtn.textContent = "Copied!";
+          setTimeout(() => { shareBtn.textContent = "Share"; }, 1600);
+        }).catch(() => {
+          window.prompt("Copy link to this frame:", fullUrl);
+        });
+      } else {
+        window.prompt("Copy link to this frame:", fullUrl);
+      }
+    });
+  }
 
   // +1.0s blink-comparator toggle
   const t1Btn = document.getElementById("insp-t1-toggle");

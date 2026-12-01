@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Street and the Lens</title>
-  <meta name="description" content="Quantitative visual history from unscripted archival street cinema: headwear, camera gaze, urban transit, public crowds, and editing pace." />
+  <title>The Street and the Lens (1888–2024)</title>
+  <meta name="description" content="137 years of everyday city life across 312 unscripted street films, 106 cities, and 2,684 box-verified pedestrians—with every chart linked directly to the underlying frames." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Street and the Lens (1888–2024)" />
+  <meta property="og:description" content="How have city sidewalks changed since the earliest surviving motion pictures? 312 archival street films, 106 cities across 46 countries, and 2,684 box-verified pedestrians." />
+  <meta property="og:image" content="media/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Street and the Lens (1888–2024)" />
+  <meta name="twitter:description" content="137 years of everyday city life across 312 unscripted street films, 106 cities, and 2,684 box-verified pedestrians." />
+  <meta name="twitter:image" content="media/og-card.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -412,12 +423,12 @@
         </div>
 
         <div class="preset-strip" id="compare-presets">
-          <button type="button" class="preset-link active" data-left="1896_london_westminster" data-right="2023_london_streets">London 1896 / 2023</button>
-          <button type="button" class="preset-link" data-left="1902_nyc_lower_broadway" data-right="2023_nyc_brooklyn_streets">New York 1902 / 2023</button>
-          <button type="button" class="preset-link" data-left="1900_paris_opera" data-right="2022_paris_streets">Paris 1900 / 2022</button>
-          <button type="button" class="preset-link" data-left="1964_tokyo_streets" data-right="2022_tokyo_shibuya_rush">Tokyo 1964 / 2022</button>
-          <button type="button" class="preset-link" data-left="1913_amsterdam_suffrage" data-right="2023_amsterdam_streets">Amsterdam 1913 / 2023</button>
-          <button type="button" class="preset-link" data-left="1906_sf_market_street" data-right="1998_sf_streets">San Francisco 1906 / 1998</button>
+          <button type="button" class="preset-link active" data-left="1889_london_hyde_park_fg" data-right="1969_london_savile_row">London 1889 / 1969</button>
+          <button type="button" class="preset-link" data-left="1902_nyc_lower_broadway" data-right="1993_nyc_hd_dvhs_1080p">New York 1902 / 1993</button>
+          <button type="button" class="preset-link" data-left="1898_paris_late1890s_tour" data-right="1987_paris_super8">Paris 1898 / 1987</button>
+          <button type="button" class="preset-link" data-left="1928_tokyo_home_movie" data-right="1999_tokyo_streets_1999">Tokyo 1928 / 1999</button>
+          <button type="button" class="preset-link" data-left="1913_amsterdam_suffrage" data-right="1998_amsterdam_visit">Amsterdam 1913 / 1998</button>
+          <button type="button" class="preset-link" data-left="1906_sf_market_street" data-right="1996_sf_farmers_market">San Francisco 1906 / 1996</button>
         </div>
 
         <div class="comparator-grid">
@@ -561,6 +572,7 @@
             <button type="button" class="ov-btn ov-t1" id="insp-t1-toggle" title="Blink frame +1.0s later to verify motion (T)" hidden>+1.0s</button>
           </div>
           <div class="stage-actions">
+            <button type="button" class="stage-btn" id="insp-copy-link" title="Copy direct link to this frame">Share</button>
             <button type="button" class="stage-btn" id="insp-clip-toggle" hidden>Play clip</button>
             <button type="button" class="stage-btn" id="insp-zoom-toggle" title="Toggle 2x zoom (Z)">Zoom</button>
             <button type="button" class="stage-btn stage-close" id="insp-close" aria-label="Close inspector (Esc)">Esc &times;</button>
@@ -605,6 +617,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=7"></script>
+  <script type="module" src="app.js?v=8"></script>
 </body>
 </html>
