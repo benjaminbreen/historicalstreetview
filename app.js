@@ -336,6 +336,31 @@ function monotoneSplinePath(pts) {
   return path;
 }
 
+function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false) {
+  const x1 = xScale(2000);
+  const x2 = xScale(2019);
+  if (x2 <= x1 + 6) return;
+  svg.appendChild(svgEl("rect", {
+    x: x1, y: M.top, width: x2 - x1, height: ih,
+    fill: "#cfc7b8", opacity: "0.22", "pointer-events": "none",
+  }));
+  [x1, x2].forEach((bx) => {
+    svg.appendChild(svgEl("line", {
+      x1: bx, x2: bx, y1: M.top, y2: M.top + ih,
+      stroke: "#bdb5a6", "stroke-width": 0.9, "stroke-dasharray": "2 3", "pointer-events": "none",
+    }));
+  });
+  svg.appendChild(svgEl("text", {
+    x: (x1 + x2) / 2,
+    y: M.top + 11,
+    "text-anchor": "middle",
+    fill: "#7c766c",
+    "font-family": "IBM Plex Mono, monospace",
+    "font-size": compact ? 7.8 : 8.5,
+    "pointer-events": "none",
+  }, compact ? "2000–19 pause" : "2000–19 · sparse (privacy pause)"));
+}
+
 function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
   const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11 } = opts;
   const pts = [];
@@ -346,50 +371,77 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     const y = yScale(e.rate);
     const lo = e.ci_lo ?? e.ci_low;
     const hi = e.ci_hi ?? e.ci_high;
-    pts.push({ x, y, e, yHi: hi !== undefined && hi !== null ? yScale(hi) : null, yLo: lo !== undefined && lo !== null ? yScale(lo) : null });
+    const isModern = (e.end !== undefined ? e.end : mid) > 1999;
+    pts.push({ x, y, e, isModern, yHi: hi !== undefined && hi !== null ? yScale(hi) : null, yLo: lo !== undefined && lo !== null ? yScale(lo) : null });
   });
   if (!pts.length) return;
 
-  // Soft translucent 95% confidence ribbon instead of spiky error bars
-  if (showCI && pts.length >= 2) {
-    const upper = pts.map((p) => ({ x: p.x, y: p.yHi ?? p.y }));
-    const lower = [...pts].reverse().map((p) => ({ x: p.x, y: p.yLo ?? p.y }));
+  const archivalPts = pts.filter((p) => !p.isModern);
+  const modernPts = pts.filter((p) => p.isModern);
+
+  const drawRibbon = (segPts, opacity) => {
+    if (!showCI || segPts.length < 2) return;
+    const upper = segPts.map((p) => ({ x: p.x, y: p.yHi ?? p.y }));
+    const lower = [...segPts].reverse().map((p) => ({ x: p.x, y: p.yLo ?? p.y }));
     const upperPath = monotoneSplinePath(upper);
     const lowerPath = monotoneSplinePath(lower).replace(/^M/, "L");
     svg.appendChild(
       svgEl("path", {
         d: `${upperPath} ${lowerPath} Z`,
         fill: color,
-        "fill-opacity": "0.10",
+        "fill-opacity": String(opacity),
         stroke: "none",
+        "pointer-events": "none",
+      })
+    );
+  };
+
+  // Continuous solid spline strictly across densely sampled 1888–1999 archival eras
+  if (archivalPts.length >= 2) {
+    drawRibbon(archivalPts, 0.10);
+    svg.appendChild(
+      svgEl("path", {
+        d: monotoneSplinePath(archivalPts),
+        fill: "none",
+        stroke: color,
+        "stroke-width": 2.4,
+        "stroke-linecap": "round",
+        "stroke-dasharray": dash || "",
         "pointer-events": "none",
       })
     );
   }
 
-  // Smooth editorial curve
-  svg.appendChild(
-    svgEl("path", {
-      d: monotoneSplinePath(pts),
-      fill: "none",
-      stroke: color,
-      "stroke-width": 2.4,
-      "stroke-linecap": "round",
-      "stroke-dasharray": dash || "",
-      "pointer-events": "none",
-    })
-  );
+  // Sparse 2000–2024 contemporary reference connected via honest dashed bridge across the 2000–2019 privacy pause
+  if (modernPts.length) {
+    const bridgePts = archivalPts.length ? [archivalPts[archivalPts.length - 1], ...modernPts] : modernPts;
+    if (bridgePts.length >= 2) {
+      drawRibbon(bridgePts, 0.055);
+      svg.appendChild(
+        svgEl("path", {
+          d: monotoneSplinePath(bridgePts),
+          fill: "none",
+          stroke: color,
+          "stroke-width": 2.0,
+          "stroke-opacity": "0.72",
+          "stroke-linecap": "round",
+          "stroke-dasharray": dash ? "2 4" : "3.5 4.5",
+          "pointer-events": "none",
+        })
+      );
+    }
+  }
 
-  // Clean circular era nodes + crisp non-colliding percentage labels
-  pts.forEach(({ x, y, e }) => {
+  // Clean circular era nodes (filled for 1888–1999 archival, open-ring for 2000–2024 reference)
+  pts.forEach(({ x, y, e, isModern }) => {
     svg.appendChild(
       svgEl("circle", {
         cx: x,
         cy: y,
-        r: 3.7,
-        fill: color,
-        stroke: "#faf9f6",
-        "stroke-width": 1.8,
+        r: isModern ? 3.5 : 3.7,
+        fill: isModern ? "#faf9f6" : color,
+        stroke: isModern ? color : "#faf9f6",
+        "stroke-width": isModern ? 2.1 : 1.8,
         "pointer-events": "none",
       })
     );
@@ -403,6 +455,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
             y: ly,
             "text-anchor": "middle",
             fill: color,
+            "fill-opacity": isModern ? "0.84" : "1",
             stroke: "#faf9f6",
             "stroke-width": 3.8,
             "paint-order": "stroke",
@@ -729,6 +782,7 @@ function renderSocialChart(mode = "solo") {
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#175a55", opacity: "0.055" }));
     svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#175a55", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": 9.2 }, "Mid-century social window (1933–1975)"));
   }
+  drawPrivacyPauseBand(svg, xScale, M, ih);
 
   // Horizontal gridlines
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
@@ -976,6 +1030,7 @@ function renderHatChart(mode = "all") {
   const preX1 = xScale(1955);
   const preX2 = xScale(1961);
   svg.appendChild(svgEl("rect", { x: preX1, y: M.top, width: preX2 - preX1, height: ih, fill: "#a23628", opacity: "0.055" }));
+  drawPrivacyPauseBand(svg, xScale, M, ih);
 
   // Minimal horizontal gridlines
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
@@ -1141,6 +1196,7 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#a23628", opacity: "0.055" }));
     svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#a23628", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": 9 }, "20-yr lag (1955–1975)"));
   }
+  drawPrivacyPauseBand(svg, xScale, M, ih);
 
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
     const y = yScale(v);
@@ -1732,6 +1788,7 @@ function renderGazeChart(mode = "all") {
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Direct camera gaze over time" });
   const crosshair = attachCrosshair(svg, M, W, H, ih);
+  drawPrivacyPauseBand(svg, xScale, M, ih);
 
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
     const y = yScale(v);
@@ -1849,6 +1906,7 @@ function renderMotorChart(mode = "three") {
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Urban transit modes over time" });
   const crosshair = attachCrosshair(svg, M, W, H, ih);
+  drawPrivacyPauseBand(svg, xScale, M, ih);
 
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
     const y = yScale(v);
@@ -1963,6 +2021,7 @@ function renderFemaleAndAslCharts() {
   const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r / 0.8))) * ih;
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Women share of pedestrians" });
+  drawPrivacyPauseBand(svg, xScale, M, ih, true);
   [0, 0.25, 0.5, 0.75].forEach((v) => {
     const y = yScale(v);
     svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
@@ -2532,7 +2591,171 @@ function initComparator() {
 }
 
 /* ==================== METHOD & AUDIT ==================== */
+function renderRobustnessChecks() {
+  const rob = DATA.summary?.robustness;
+  const densWrap = document.getElementById("method-density-chart");
+  const tblWrap = document.getElementById("method-robustness-table");
+  if (!rob) return;
+
+  // 1. 5-year archival coverage histogram
+  if (densWrap && rob.density_5yr?.length) {
+    densWrap.innerHTML = "";
+    const bins = rob.density_5yr;
+    const W = 900;
+    const H = 136;
+    const M = { top: 22, right: 16, bottom: 30, left: 32 };
+    const iw = W - M.left - M.right;
+    const ih = H - M.top - M.bottom;
+    const maxN = Math.max(22, ...bins.map((b) => b.usable_films));
+    const step = iw / bins.length;
+    const bw = Math.max(6, step - 4);
+    const yScale = (n) => M.top + ih - (n / maxN) * ih;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "5-year archival street film coverage from 1888 to 2024" });
+
+    // Subtle shaded privacy pause across 2000-2019 bins
+    const pStartIdx = bins.findIndex((b) => b.sparse_privacy_pause);
+    const pEndIdx = bins.reduce((acc, b, i) => (b.sparse_privacy_pause ? i : acc), -1);
+    if (pStartIdx >= 0 && pEndIdx >= pStartIdx) {
+      const px1 = M.left + pStartIdx * step - 2;
+      const px2 = M.left + (pEndIdx + 1) * step + 2;
+      svg.appendChild(svgEl("rect", { x: px1, y: M.top - 4, width: px2 - px1, height: ih + 4, fill: "#cfc7b8", opacity: "0.28", rx: 2 }));
+      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "#7c766c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, "2000–19 privacy pause"));
+    }
+
+    [0, 10, 20].forEach((v) => {
+      const y = yScale(v);
+      svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0 ? "#c8c1b4" : "#e5e0d6" }));
+      svg.appendChild(svgEl("text", { x: M.left - 6, y: y + 3, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, String(v)));
+    });
+
+    bins.forEach((b, i) => {
+      const x = M.left + i * step + (step - bw) / 2;
+      const y = yScale(b.usable_films);
+      const h = Math.max(1.5, M.top + ih - y);
+      const fill = b.sparse_privacy_pause ? "#a8a195" : (b.start >= 2020 ? "#8a9a96" : "#175a55");
+      const bar = svgEl("rect", {
+        x, y, width: bw, height: h, rx: 1.5,
+        fill, "fill-opacity": b.sparse_privacy_pause ? "0.55" : "0.82",
+        style: "cursor:pointer",
+      });
+      bar.addEventListener("mouseenter", (evt) => {
+        bar.setAttribute("fill-opacity", "1");
+        showTooltip(evt, `${b.label}${b.sparse_privacy_pause ? " (privacy pause)" : ""}`, [
+          `Usable street reels: ${b.usable_films}`,
+          `Box-verified reels: ${b.box_films} · Hat-plotted: ${b.hat_films}`,
+        ]);
+      });
+      bar.addEventListener("mouseleave", () => {
+        bar.setAttribute("fill-opacity", b.sparse_privacy_pause ? "0.55" : "0.82");
+        hideTooltip();
+      });
+      svg.appendChild(bar);
+
+      if (b.usable_films >= 4) {
+        svg.appendChild(svgEl("text", {
+          x: x + bw / 2, y: Math.max(M.top + 8, y - 3),
+          "text-anchor": "middle", fill: "#68635b",
+          "font-family": "IBM Plex Mono, monospace", "font-size": 8,
+        }, String(b.usable_films)));
+      }
+      if (i === 0 || b.start % 15 === 0 || b.start === 1995 || b.start === 2020) {
+        svg.appendChild(svgEl("text", {
+          x: x + bw / 2, y: M.top + ih + 15,
+          "text-anchor": "middle", fill: "#8c867c",
+          "font-family": "IBM Plex Mono, monospace", "font-size": 8.8,
+        }, String(b.start)));
+      }
+    });
+    densWrap.appendChild(svg);
+  }
+
+  // 2. Sensitivity & Robustness Check Table (Full 1888–2024 vs Strict 1888–1999 Archival-Only vs Equal-Weight-Per-Film)
+  if (tblWrap && rob.archival_pre2000) {
+    const pre = rob.archival_pre2000;
+    const bg = DATA.summary.box_grounded;
+    const cas = DATA.summary.casualization;
+    const getOr = (reg) => {
+      const c = reg?.coefficients?.[1];
+      return c ? `OR = ${c.odds_ratio.toFixed(2)} (${fmtP(c.p_value)})` : "—";
+    };
+    const eraEq = (series, eraName) => {
+      const e = series?.eras?.find((x) => x.era === eraName);
+      if (!e || e.rate === null || e.equal_film_rate === null) return "—";
+      return `${pct(e.rate, 1)} pooled / ${pct(e.equal_film_rate, 1)} eq-film`;
+    };
+
+    const rows = [
+      {
+        finding: "Men's headwear collapse (post-1954)",
+        full: `ρ = ${DATA.summary.hat_all.trend.spearman_rho} · crossover ~${DATA.summary.hat_crossover_year} · ${getOr(bg.regressions.hat_post1954)}`,
+        archival: `ρ = ${pre.hat_all_trend.spearman_rho} · crossover ~${pre.hat_crossover_year} · ${getOr(pre.box_hat_post1954)}`,
+        eq: `1955–60: ${eraEq(DATA.summary.hat_all, "1955–1960")}`,
+      },
+      {
+        finding: "Formal dress collapse (post-1975)",
+        full: `ρ = ${cas.formal_all.trend.spearman_rho} · ${getOr(cas.regressions.formal_post1975)}`,
+        archival: `ρ = ${pre.casualization?.formal_trend?.spearman_rho ?? "—"} · ${getOr(pre.casualization?.formal_post1975)}`,
+        eq: `1976–99: ${eraEq(cas.formal_all, "1976–1999")}`,
+      },
+      {
+        finding: "Casual clothing surge (post-1975)",
+        full: `ρ = ${cas.casual_all.trend.spearman_rho} · ${getOr(cas.regressions.casual_post1975)}`,
+        archival: `ρ = ${pre.casualization?.casual_trend?.spearman_rho ?? "—"} · ${getOr(pre.casualization?.casual_post1975)}`,
+        eq: `1976–99: ${eraEq(cas.casual_all, "1976–1999")}`,
+      },
+      {
+        finding: "Mid-century solo walking trough (1933–75)",
+        full: `${getOr(bg.regressions.solo_1933_1975_trough)}`,
+        archival: `${getOr(pre.box_solo_trough)}`,
+        eq: `1955–75: ${eraEq(bg.solo_all, "1955–1975")}`,
+      },
+      {
+        finding: "Mid-century lingering peak (+1.0s, 1933–75)",
+        full: `${getOr(bg.regressions.lingering_1933_1975_peak)}`,
+        archival: `${getOr(pre.box_lingering_peak)}`,
+        eq: `1933–54: ${eraEq(bg.lingering_all, "1933–1954")}`,
+      },
+      {
+        finding: "Direct camera gaze decline",
+        full: `ρ = ${DATA.summary.gaze_all.trend.spearman_rho} (${fmtP(DATA.summary.gaze_all.trend.spearman_p)}, ${DATA.summary.gaze_all.trend.n_films} films)`,
+        archival: `ρ = ${pre.gaze_all_trend.spearman_rho} (${fmtP(pre.gaze_all_trend.spearman_p)}, ${pre.gaze_all_trend.n_films} films)`,
+        eq: `1888–1903: ${eraEq(DATA.summary.gaze_all, "1888–1903")}`,
+      },
+      {
+        finding: "Motorization crossover (autos > horses)",
+        full: `ρ = ${DATA.summary.motor_all.trend.spearman_rho} · crossover ~${DATA.summary.motor_crossover_year}`,
+        archival: `ρ = ${pre.motor_all_trend.spearman_rho} · crossover ~${pre.motor_crossover_year}`,
+        eq: `1920–32: ${eraEq(DATA.summary.motor_all, "1920–1932")}`,
+      },
+    ];
+
+    tblWrap.innerHTML = "";
+    tblWrap.appendChild(
+      el("table", { class: "ledger-table compact" }, [
+        el("thead", {}, [
+          el("tr", {}, [
+            el("th", { text: "Headline finding" }),
+            el("th", { text: `Full corpus (1888–2024, ${DATA.totals.films_with_usable_street} films)` }),
+            el("th", { text: `Strict archival only (1888–1999, ${pre.usable_films} films)` }),
+            el("th", { text: "Pooled vs. equal-weight / film" }),
+          ]),
+        ]),
+        el("tbody", {}, rows.map((r) =>
+          el("tr", {}, [
+            el("td", { class: "cell-title", text: r.finding }),
+            el("td", { class: "num", style: "text-align:left;", text: r.full }),
+            el("td", { class: "num", style: "text-align:left;color:var(--teal);font-weight:500;", text: r.archival }),
+            el("td", { class: "num", style: "text-align:left;", text: r.eq }),
+          ])
+        )),
+      ])
+    );
+  }
+}
+
 function renderAudit() {
+  renderRobustnessChecks();
   const a = DATA.audit;
   const bAud = a.box_level?.combined_29;
   const kpis = document.getElementById("audit-kpis");
@@ -3630,10 +3853,10 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp] = await Promise.all([
-    fetch("data/dataset.json?v=14"),
-    fetch("data/boxes_corpus.json?v=14").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=14").catch(() => null),
-    fetch("data/signs_boxes.json?v=14").catch(() => null),
+    fetch("data/dataset.json?v=15"),
+    fetch("data/boxes_corpus.json?v=15").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=15").catch(() => null),
+    fetch("data/signs_boxes.json?v=15").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
