@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <header class="site-header">
@@ -33,14 +33,14 @@
         <header class="masthead">
           <h1 id="hero-title">The Street and the Lens</h1>
           <p class="masthead-lead" id="hero-lead">
-            How have city sidewalks changed since the invention of cinema? An open visual history of 213 unscripted street films from 70 cities (1896–2024), with every chart linked directly to the underlying frames and clickable figure boxes.
+            How have city sidewalks changed since the invention of cinema? An open visual history of 260 unscripted street films from 88 cities across 38 countries (1896–2024), with every chart linked directly to the underlying frames and clickable figure boxes.
           </p>
           <div class="ledger-strip" id="stat-strip" aria-label="Corpus summary"></div>
         </header>
 
         <section class="strip-band" aria-label="Selected archival reels">
           <div class="band-head">
-            <span class="micro-label">Eight eras from the archive (1896–2010) — hover to play, click to inspect</span>
+            <span class="micro-label">Eight eras from the archive (1896–1999) — hover to play, click to inspect</span>
             <div class="band-actions">
               <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle reels</button>
               <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
@@ -58,7 +58,7 @@
                 In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
               </p>
               <p class="finding-copy">
-                Stretching those same measures back to 1896 reveals that 1980 was not a timeless baseline, but the tail end of a forty-year mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger more than twice as much as in either the early 1900s or the 21st century.
+                Stretching those same measures back to 1896 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger more than twice as much as in the early 1900s, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 21st century.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -92,7 +92,7 @@
             <summary>Read methodology &amp; statistical details</summary>
             <div class="drawer-body" id="social-method-body">
               <p>
-                Every foreground pedestrian in 388 usable street frames (132 films; 1,712 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted exactly 1.0 second later. Dense crowds, marches, and queues where companionship cannot be established (921 boxes, 54%) are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
+                Every foreground pedestrian in 471 usable street frames (165 films; 1,981 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted exactly 1.0 second later. Dense crowds, marches, and queues where companionship cannot be established (1,113 boxes, 56%) are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
               </p>
               <dl class="drawer-stats" id="social-method-stats"></dl>
             </div>
@@ -136,7 +136,7 @@
             <summary>Read methodology &amp; statistical details</summary>
             <div class="drawer-body">
               <p>
-                Across <span id="hat-men-total">2,600</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.821</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">27.2%</strong> in 1955–1960 and 7%–11% after 1978. Re-counting strictly inside 942 individually boxed adult men yields the same curve (21.9% in 1955–1960, &rho; = -0.798, controlled post-1954 OR = 0.04, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
+                Across <span id="hat-men-total">2,853</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.791</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">26.6%</strong> in 1955–1960 and 7%–11% after 2000. Re-counting strictly inside 1,064 individually boxed adult men yields the same curve (23.7% in 1955–1960, &rho; = -0.757, controlled post-1954 OR = 0.055, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
               </p>
             </div>
           </details>
@@ -171,7 +171,7 @@
             <summary>Read methodology &amp; statistical details</summary>
             <div class="drawer-body">
               <p>
-                Across <span id="gaze-faces-total">1,642</span> resolved foreground faces (1896–2024), direct lens gaze fell from <strong id="gaze-e1">39.5%</strong> in 1896–1903 to <strong id="gaze-e4">13.5%</strong> in 1920–1932 and stayed between 8% and 14% through 2024 (Spearman &rho; = <span id="gaze-rho">-0.275</span>, p = 0.020). Overt waves and hat-tips dropped from 14.0% to near zero after 1932.
+                Across <span id="gaze-faces-total">1,793</span> resolved foreground faces (1896–2024), direct lens gaze fell from <strong id="gaze-e1">39.5%</strong> in 1896–1903 to <strong id="gaze-e4">18.8%</strong> in 1920–1932 and stayed between 9% and 14% through 2024 (Spearman &rho; = <span id="gaze-rho">-0.25</span>, p = 0.023). Overt waves and hat-tips dropped from 14.0% to near zero after 1932.
               </p>
               <dl class="drawer-stats" id="distance-strip"></dl>
             </div>
@@ -223,7 +223,7 @@
             <summary>Read methodology &amp; statistical details</summary>
             <div class="drawer-body">
               <p>
-                Across 1,131 coded road and rail vehicles (1896–2024), horse-drawn traffic fell from 69.2% (1896–1903) to 0.5% (1946–1954) and 0% after 1954. Automobile share crossed 50% of road vehicles in 1918 (Spearman &rho; = <span id="motor-rho">0.78</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
+                Across 1,242 coded road and rail vehicles (1896–2024), horse-drawn traffic fell from 69.2% (1896–1903) to 0.5% (1946–1954) and 0% after 1960. Automobile share crossed 50% of road vehicles in 1918 (Spearman &rho; = <span id="motor-rho">0.655</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
               </p>
             </div>
           </details>
@@ -261,7 +261,7 @@
             <summary>Read methodology &amp; statistical details</summary>
             <div class="drawer-body">
               <p>
-                In the full frame corpus, women's share of identifiable adults rose from 8%–18% before 1932 to 19%–33% mid-century (Spearman &rho; = <span id="fem-rho">0.254</span>, p = 0.0199); among 1,357 individually boxed adults, women rose from 14%–17% (1896–1932) to 48%–49% (2000–2024). Automated <code>ffmpeg</code> scene-cut detection (threshold 0.34, minimum 1.2s gap) shows median shot length tightening from 25–50s to 9–14s after 1945 (&rho; = <span id="asl-rho">-0.209</span>, p = 0.0087).
+                In the full frame corpus, women's share of identifiable adults rose from 8%–23% before 1932 to 21%–30% across mid- and late-century reels and 44%–52% after 2000 (Spearman &rho; = <span id="fem-rho">0.353</span>, p &lt; 0.0001); among 1,592 individually boxed adults, women rose from 17%–19% (1896–1932) to 48%–49% (2000–2024). Automated <code>ffmpeg</code> scene-cut detection (threshold 0.34, minimum 1.2s gap) shows median shot length tightening from 25–50s in early cinema to 9–14s in 1933–1975 before rising again in unedited handheld reels after 1978 (full-span &rho; = <span id="asl-rho">-0.104</span>).
               </p>
             </div>
           </details>
@@ -275,7 +275,7 @@
         <div class="end-cta">
           <span>Every chart above is built from inspectable frames and bounding boxes.</span>
           <div class="end-cta-actions">
-            <button type="button" class="text-action" data-goto="archive">Browse all 213 reels &rarr;</button>
+            <button type="button" class="text-action" data-goto="archive">Browse all 260 reels &rarr;</button>
             <button type="button" class="text-action" data-goto="compare">Side-by-side compare &rarr;</button>
           </div>
         </div>
@@ -320,7 +320,7 @@
           </select>
           <select id="filter-preset" aria-label="Filter by subset">
             <option value="all">All films</option>
-            <option value="has-boxes">With verified figure boxes (132)</option>
+            <option value="has-boxes">With verified figure boxes (165)</option>
             <option value="usable">Usable street footage</option>
             <option value="has-clip">With video preview</option>
             <option value="bareheaded">Mostly bareheaded (&lt;50%)</option>
@@ -375,7 +375,7 @@
           <div class="sign-gallery" id="sign-gallery"></div>
           <div class="sign-index-block">
             <div class="band-head">
-              <span class="micro-label">Complete index — <span id="sign-table-count">190</span> transcribed signs</span>
+              <span class="micro-label">Complete index — <span id="sign-table-count">380</span> transcribed signs</span>
               <input type="search" class="inline-search" id="sign-search" placeholder="Filter transcriptions..." aria-label="Filter sign transcriptions" />
             </div>
             <div class="table-wrap">
@@ -481,23 +481,23 @@
 
             <h3>Pixel-grounded +1.0s verification</h3>
             <p>
-              To make every count auditable on the image itself, all 560 usable street frames were processed locally with <code>YOLO11m-pose</code> (foreground persons and head keypoints) and head-constrained <code>Grounding DINO-tiny</code> (hat proposals). For the 388 frames containing resolved foreground figures (1,751 proposals; 172 distant or empty frames skipped), each proposal was paired with a second still extracted exactly 1.0 second later from the source video.
+              To make every count auditable on the image itself, all 668 usable street frames were processed locally with <code>YOLO11m-pose</code> (foreground persons and head keypoints) and head-constrained <code>Grounding DINO-tiny</code> (hat proposals). For the 471 frames containing resolved foreground figures (2,027 proposals; 197 distant or empty frames skipped), each proposal was paired with a second still extracted exactly 1.0 second later from the source video.
             </p>
             <p>
-              Set-of-Mark verification on each 2-panel sheet rejected 39 non-person false positives (horses, mannequins, shadows, reflections, duplicate splits), yielding 1,712 verified pedestrian boxes across 132 films. Dense queues, parades, and streams where companionship cannot be verified are separated as <code>queue_or_ambiguous</code> (54% of boxes) rather than forced into solo or group counts. Measuring motion across +1.0s pairs also corrected a single-frame bias that had overestimated lingering in 1896–1932 street films.
+              Set-of-Mark verification on each 2-panel sheet rejected 46 non-person false positives (horses, mannequins, shadows, reflections, duplicate splits), yielding 1,981 verified pedestrian boxes across 165 films. Dense queues, parades, and streams where companionship cannot be verified are separated as <code>queue_or_ambiguous</code> (56% of boxes) rather than forced into solo or group counts. Measuring motion across +1.0s pairs also corrected a single-frame bias that had overestimated lingering in 1896–1932 street films.
             </p>
 
             <h3>Model benchmark &amp; statistical controls</h3>
             <p>
-              Before scaling across all 388 figure-bearing frames, four verification architectures were benchmarked on 15 stratified frames (82 gold boxes): local <code>SigLIP-base</code> + tracker failed post-1940 bareheaded recognition (24% accuracy); local <code>Qwen2.5-VL-7B-4bit</code> and <code>Flash Lite</code> dropped to 66%–69% post-1940 headwear and 30%–35% social 3-way; <code>Flash</code> Set-of-Mark matched gold labels at 100% valid person, 95.8% headwear (100% post-1940), 98.5% sex/age, 89.2% 1s motion, and 79.0% social 3-way, and was selected for full-corpus scaling.
+              Before scaling across all 471 figure-bearing frames, four verification architectures were benchmarked on 15 stratified frames (82 gold boxes): local <code>SigLIP-base</code> + tracker failed post-1940 bareheaded recognition (24% accuracy); local <code>Qwen2.5-VL-7B-4bit</code> and <code>Flash Lite</code> dropped to 66%–69% post-1940 headwear and 30%–35% social 3-way; <code>Flash</code> Set-of-Mark matched gold labels at 100% valid person, 95.8% headwear (100% post-1940), 98.5% sex/age, 89.2% 1s motion, and 79.0% social 3-way, and was selected for full-corpus scaling.
             </p>
             <p>
-              Era confidence intervals use 2,000 film-clustered bootstrap resamples. Film-clustered logistic regressions controlling for parades, handheld walking cameras, metropolis vs. regional tier, U.S. vs. international origin, and winter clothing confirm the 1933–1975 solo trough (OR = 0.23, p = 0.0017), the 1933–1975 lingering peak (OR = 2.56, p = 0.0046), and the post-1954 headwear collapse (OR = 0.04, p &lt; 0.0001).
+              Era confidence intervals use 2,000 film-clustered bootstrap resamples. Film-clustered logistic regressions controlling for parades, handheld walking cameras, metropolis vs. regional tier, U.S. vs. international origin, and winter clothing confirm the 1933–1975 solo trough (OR = 0.32, p = 0.0024), the 1933–1975 lingering peak (OR = 2.24, p = 0.0052), and the post-1954 headwear collapse (OR = 0.055, p &lt; 0.0001).
             </p>
 
             <h3>Archival limits &amp; null tests</h3>
             <p>
-              Open film archives remain weighted toward North America and Western Europe, and 2012–2024 street reels skew toward handheld walking tours in large metropolises. Controlling for metropolis filming attenuates the raw drop in visible children (metropolis OR = 0.16, p &lt; 0.0001), though children still fell fivefold inside metropolises alone (5.7% in 1896–1975 to 1.1% in 1978–2024).
+              Following international and 1978–1999 archival expansion (38 countries, 88 cities; U.S. share reduced to 50.5%, with collection paused on new 21st-century footage out of respect for contemporary passersby), 2012–2024 street reels still skew toward handheld walking tours in large metropolises. Controlling for metropolis filming attenuates the raw drop in visible children (metropolis OR = 0.19, p &lt; 0.0001), though children still fell more than fivefold inside metropolises alone (6.8% in 1896–1975 to 1.2% in 1978–2024).
             </p>
             <p>
               Two exploratory measurements failed reliability or resolution thresholds and are excluded from headline claims: downward head-tilt gaze achieved low blind-audit reliability on low-resolution reels (r = 0.17), and a 68-strip stride-cadence pilot at 0.30s intervals yielded 13 measurable unobstructed clips quantized to ~100 steps/min.
@@ -505,7 +505,7 @@
 
             <h3>Citation</h3>
             <div class="citation-box">
-              <p id="citation-text">The Street and the Lens: Quantitative Visual History from Unscripted Archival Street Cinema (1896–2024). Open dataset (213 films, 1,065 frames, 1,712 verified pedestrian boxes) and frame archive.</p>
+              <p id="citation-text">The Street and the Lens: Quantitative Visual History from Unscripted Archival Street Cinema (1896–2024). Open dataset (260 films, 1,300 frames, 1,981 verified pedestrian boxes) and frame archive.</p>
               <button type="button" class="text-action" id="copy-cite-btn">Copy</button>
             </div>
           </div>
@@ -605,6 +605,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>
