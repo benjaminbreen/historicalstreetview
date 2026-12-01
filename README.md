@@ -17,7 +17,10 @@
 2. **Men took off their hats before 1961 on four continents.**
    Contrary to popular lore blaming John F. Kennedy's bareheaded January 1961 inauguration, outdoor male headwear stayed above **90%** through 1932 before collapsing in the 1950s: in `1955–1960` only **26.6%** of adult men in the full corpus (**23.7%** among `1,439` individually boxed adult men) wore hats (Spearman ρ = -0.767 full / -0.743 boxed, `p < 0.0001`; post-1954 controlled OR = 0.053, with no significant U.S. vs. international gap, `p = 0.88`).
 
-3. **Pedestrians learned to ignore the camera by the 1920s.**
+3. **The Great Casualization lagged twenty years behind the hat collapse.**
+   Coding all `2,684` verified pedestrians (`2,372` with resolved dress formality; `5,679` garment, headwear, and accessory tags across **41 cataloged item types**) reveals a sharp two-stage break: in `1955–1960`, bareheaded pedestrians still wore formal street dress (**`61.5%`** suits, coats, and formal dresses vs. **`9.0%`** casual wear). Only after the late 1960s and 1970s did formal street attire collapse to **`9.3%`** (`1976–1999`) and **`1.2%`** (`2012–2024`; controlled post-1975 `OR = 0.031, p < 0.0001`), while casual wear (T-shirts, blue jeans, shorts, hoodies) surged from `0%` (`1888–1919`) to **`67.3%`** (`1976–1999`, controlled `OR = 59.3, p < 0.0001`). Every item—from **104 Bowler Hats** and **23 Top Hats** to **211 T-Shirts** and **104 Blue Jeans**—is browsable in the site's interactive **Wardrobe Catalog** (`3,648` cropped specimen stills linked directly back to their source frames).
+
+4. **Pedestrians learned to ignore the camera by the 1920s.**
    Across `2,178` foreground faces, direct camera gaze dropped from **36.8%** in `1888–1903` to **20.8%** in `1920–1932` and stayed between 9% and 14% through 2024 (Spearman ρ = -0.344, `p = 0.0003`). Overt waving and hat-tipping toward the operator fell from **11.4%** to near zero after 1932.
 
 4. **Automobiles overtook horses around 1918.**
@@ -75,15 +78,18 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 ├── app.js                 # Zero-dependency vanilla JS charts, box overlays, blink comparator, citations
 ├── vercel.json            # Clean URLs and cache headers for Vercel
 ├── data/
-│   ├── boxes.csv          # Flat table of all 2,767 proposals / 2,684 verified pedestrian boxes
-│   ├── boxes_corpus.json  # Pixel-exact normalized coordinates + +1.0s labels for 626 frames
-│   ├── dataset.csv        # Flat frame-level CSV (1,558 rows across 312 films)
-│   └── dataset.json       # Complete corpus, era CIs, regressions, audits, and map aggregates
+│   ├── boxes.csv             # Flat table of all 2,767 proposals / 2,684 verified pedestrian boxes
+│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s & dress labels for 626 frames
+│   ├── dataset.csv           # Flat frame-level CSV (1,558 rows across 312 films)
+│   ├── dataset.json          # Complete corpus, era CIs, casualization & social regressions, audits
+│   └── wardrobe_catalog.json # Ranked 41-item clothing & accessory index (5,679 tags)
 └── media/
-    ├── frames/            # 1,558 sampled WebP stills (800px wide)
-    ├── frames_t1/         # 626 companion +1.0s WebP stills for the blink comparator
-    ├── clips/             # 141 looping muted H.264 archival preview clips
-    └── signs/             # Magnified WebP crops of historical background signage
+    ├── frames/               # 1,558 sampled WebP stills (800px wide)
+    ├── frames_t1/            # 626 companion +1.0s WebP stills for the blink comparator
+    ├── clips/                # 141 looping muted H.264 archival preview clips
+    ├── signs/                # Magnified WebP crops of historical background signage
+    ├── wardrobe/             # 3,648 cropped body & head WebP specimen grabs for the Wardrobe Catalog
+    └── og-card.png           # 1200×630 Open Graph / social preview card
 ```
 
 ### Keyboard Shortcuts in the Web App

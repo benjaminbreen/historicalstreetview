@@ -19,18 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#findings">
         <span class="brand-name">The Street and the Lens</span>
-        <span class="brand-span" id="brand-span">1896–1975</span>
+        <span class="brand-span" id="brand-span">1888–2024</span>
       </a>
       <nav class="primary-nav" aria-label="Primary views">
         <button type="button" class="nav-tab active" data-view="findings">Findings</button>
         <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count"></span></button>
+        <button type="button" class="nav-tab" data-view="wardrobe">Wardrobe <span class="nav-count" id="nav-wardrobe-count">41</span></button>
         <button type="button" class="nav-tab" data-view="compare">Compare</button>
         <button type="button" class="nav-tab" data-view="method">Method &amp; Data</button>
       </nav>
@@ -149,6 +150,50 @@
               <p>
                 Across <span id="hat-men-total">3,736</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.767</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">26.6%</strong> in 1955–1960 and 7%–11% after 2000. Re-counting strictly inside 1,439 individually boxed adult men yields the same curve (23.7% in 1955–1960, &rho; = -0.743, controlled post-1954 OR = 0.053, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
               </p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: The Great Casualization -->
+        <article class="finding-block" id="casualization">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Hats left in the 1950s; formal dress lasted twenty years longer</h2>
+              <p class="finding-copy">
+                Did street clothing become casual all at once? Coding all 2,684 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, more than six in ten pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse below 10% as casual clothing surged past two-thirds of passersby.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="casual-mode-controls" role="tablist" aria-label="Dress casualization series">
+                <button type="button" class="tab-link active" data-mode="formal-vs-casual">Formal vs. Casual</button>
+                <button type="button" class="tab-link" data-mode="gender">Men vs. Women</button>
+                <button type="button" class="tab-link" data-mode="hat-types">Hat styles</button>
+                <button type="button" class="tab-link" data-mode="carried">Carried objects</button>
+              </div>
+              <span class="micro-label">2,372 formality-verified pedestrians</span>
+            </div>
+            <div class="chart-stage" id="casual-chart"></div>
+            <p class="figure-note" id="casual-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">From the Wardrobe Catalog — click any item to inspect every cropped example</span>
+              <button type="button" class="text-action" data-goto="wardrobe">Explore all 41 items &rarr;</button>
+            </div>
+            <div class="wardrobe-preview-grid" id="wardrobe-preview"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Read methodology &amp; statistical details</summary>
+            <div class="drawer-body">
+              <p>
+                Every valid pedestrian box across 622 frames (2,684 figures; 2,372 with resolved clothing formality, 312 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 5,679 visual tags across 41 cataloged item types.
+              </p>
+              <dl class="drawer-stats" id="casual-method-stats"></dl>
             </div>
           </details>
         </article>
@@ -286,6 +331,7 @@
         <div class="end-cta">
           <span>Every chart above is built from inspectable frames and bounding boxes.</span>
           <div class="end-cta-actions">
+            <button type="button" class="text-action" data-goto="wardrobe">Open Wardrobe Catalog (41 items) &rarr;</button>
             <button type="button" class="text-action" data-goto="archive">Browse all 312 reels &rarr;</button>
             <button type="button" class="text-action" data-goto="compare">Side-by-side compare &rarr;</button>
           </div>
@@ -408,7 +454,91 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: COMPARE LIGHT TABLE ==================== -->
+    <!-- ==================== VIEW 3: WARDROBE CATALOG ==================== -->
+    <section class="view" id="view-wardrobe" data-view-panel="wardrobe" hidden>
+      <div class="shell shell-wide">
+        <div id="wardrobe-catalog-panel">
+          <div class="workbench-head">
+            <div>
+              <h1 class="view-title">Wardrobe Catalog</h1>
+              <p class="view-sub" id="wardrobe-meta">Loading 41 clothing &amp; object categories across 2,684 pedestrians (1888–2024)...</p>
+            </div>
+          </div>
+
+          <div class="wardrobe-cat-pills" id="wardrobe-cat-pills" role="tablist" aria-label="Clothing category">
+            <button type="button" class="tab-link active" data-wcat="all">All items</button>
+            <button type="button" class="tab-link" data-wcat="headwear">Headwear</button>
+            <button type="button" class="tab-link" data-wcat="garment">Garments</button>
+            <button type="button" class="tab-link" data-wcat="accessory">Carried &amp; Accessories</button>
+          </div>
+
+          <div class="filter-toolbar" id="wardrobe-filters">
+            <div class="search-field">
+              <input type="search" id="w-filter-query" placeholder="Search item (e.g. top hat, bowler, jeans, cane)..." aria-label="Search clothing items" />
+            </div>
+            <select id="w-filter-gender" aria-label="Filter by gender">
+              <option value="all">All people</option>
+              <option value="man">Men</option>
+              <option value="woman">Women</option>
+              <option value="child">Children</option>
+            </select>
+            <select id="w-filter-region" aria-label="Filter by region">
+              <option value="all">All regions</option>
+              <option value="US">United States</option>
+              <option value="Intl">International</option>
+            </select>
+            <select id="w-filter-era" aria-label="Filter by era">
+              <option value="all">All eras (1888–2024)</option>
+              <option value="1888-1919">Early cinema (1888–1919)</option>
+              <option value="1920-1945">Interwar &amp; WWII (1920–1945)</option>
+              <option value="1946-1975">Mid-century (1946–1975)</option>
+              <option value="1976-1999">Late 20th c. (1976–1999)</option>
+              <option value="2000-2024">21st century (2000–2024)</option>
+            </select>
+            <select id="w-sort" aria-label="Sort catalog">
+              <option value="count">Sort: Most common</option>
+              <option value="earliest">Sort: Earliest median year</option>
+              <option value="latest">Sort: Latest median year</option>
+              <option value="span">Sort: Longest lifespan</option>
+              <option value="alpha">Sort: A–Z</option>
+            </select>
+            <button type="button" class="text-action" id="w-reset-btn" hidden>Clear</button>
+          </div>
+
+          <div class="wardrobe-grid" id="wardrobe-grid"></div>
+        </div>
+
+        <div id="wardrobe-detail-panel" hidden>
+          <div class="w-detail-back">
+            <button type="button" class="text-action" id="w-back-btn">&larr; Back to all items</button>
+            <button type="button" class="text-action" id="w-share-item-btn">Copy link to this item</button>
+          </div>
+          <div class="w-detail-head">
+            <div>
+              <span class="micro-label" id="w-detail-kicker"></span>
+              <h1 class="w-detail-title" id="w-detail-title"></h1>
+              <p class="w-detail-desc" id="w-detail-desc"></p>
+              <div class="w-detail-stats" id="w-detail-stats"></div>
+            </div>
+            <div class="w-detail-chart" id="w-detail-chart"></div>
+          </div>
+
+          <div class="w-detail-toolbar">
+            <span class="micro-label" id="w-detail-wall-count">Click any crop to open the source film still with that figure highlighted</span>
+            <div class="band-actions">
+              <select id="w-detail-sort" aria-label="Sort specimens">
+                <option value="best">Best specimens first</option>
+                <option value="earliest">Chronological (earliest first)</option>
+                <option value="latest">Reverse chronological (latest first)</option>
+              </select>
+            </div>
+          </div>
+          <div class="w-specimen-wall" id="w-specimen-wall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: COMPARE LIGHT TABLE ==================== -->
     <section class="view" id="view-compare" data-view-panel="compare" hidden>
       <div class="shell shell-wide">
         <div class="workbench-head">
@@ -550,7 +680,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span id="footer-summary">The Street and the Lens · Library of Congress, Internet Archive, Open Beelden, UK National Archives, Wikimedia Commons</span>
-      <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>1</kbd>–<kbd>4</kbd> views &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> frames &middot; <kbd>B</kbd> boxes &middot; <kbd>T</kbd> +1s &middot; <kbd>Z</kbd> zoom</span>
+      <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>1</kbd>–<kbd>5</kbd> views &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> frames &middot; <kbd>B</kbd> boxes &middot; <kbd>T</kbd> +1s &middot; <kbd>Z</kbd> zoom</span>
     </div>
   </footer>
 
@@ -617,6 +747,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
 </body>
 </html>

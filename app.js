@@ -34,6 +34,14 @@ const CITATIONS = {
     url: "https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html",
     linkLabel: "UChicago",
   },
+  "clemente-2014": {
+    authors: "Deirdre Clemente,",
+    title: "",
+    work: "Dress Casual: How College Students Redefined American Style",
+    pub: "(Chapel Hill: Univ. of North Carolina Press, 2014).",
+    url: "https://uncpress.org/book/9781469614076/dress-casual/",
+    linkLabel: "UNC Press",
+  },
   "gunning-1986": {
     authors: "Tom Gunning,",
     title: "“The Cinema of Attraction: Early Film, Its Spectator and the Avant-Garde,”",
@@ -158,18 +166,23 @@ const WORLD_POLYS = [
   [[167,-46],[172,-43],[178,-37],[174,-36],[170,-42]],
 ];
 
-const VIEWS = ["findings", "archive", "compare", "method"];
+const VIEWS = ["findings", "archive", "wardrobe", "compare", "method"];
 
 let DATA = null;
+let WARDROBE = null;
+let WARDROBE_MAP = {};
 let FILM_MAP = {};
 let BOX_MAP = {};
-let X_MIN = 1894;
-let X_MAX = 1977;
-let YEAR_TICKS = [1896, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975];
+let X_MIN = 1886;
+let X_MAX = 2026;
+let YEAR_TICKS = [1888, 1905, 1920, 1935, 1950, 1965, 1980, 1995, 2010, 2024];
 
 const STATE = {
   view: "findings",
   archiveMode: "grid",
+  wardrobeCat: "all",
+  wardrobeItemKey: null,
+  highlightBoxId: null,
   sortKey: "year",
   sortDir: 1,
   filteredFilms: [],
@@ -555,9 +568,21 @@ function syncFromHash() {
       return;
     }
   }
+  if (raw.startsWith("wardrobe/")) {
+    const itemKey = decodeURIComponent(raw.slice(9));
+    if (STATE.inspectorFilmId) closeInspector(false);
+    setView("wardrobe", false);
+    if (WARDROBE_MAP[itemKey]) {
+      openWardrobeItem(itemKey, false);
+    } else {
+      closeWardrobeItem(false);
+    }
+    return;
+  }
   if (VIEWS.includes(raw)) {
     if (STATE.inspectorFilmId) closeInspector(false);
     setView(raw, false);
+    if (raw === "wardrobe") closeWardrobeItem(false);
   }
 }
 
@@ -1083,6 +1108,473 @@ function renderHatSpecimens() {
       ])
     );
   });
+}
+
+/* ==================== THE GREAT CASUALIZATION & WARDROBE CATALOG ==================== */
+function renderCasualizationChart(mode = "formal-vs-casual") {
+  const container = document.getElementById("casual-chart");
+  const footnote = document.getElementById("casual-footnote");
+  const cas = DATA.summary.casualization;
+  if (!container || !cas) return;
+  container.innerHTML = "";
+
+  const W = 924;
+  const H = 330;
+  const M = { top: 26, right: 26, bottom: 48, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
+  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "The Great Casualization: formal vs. casual dress, hat styles, and carried objects (1888–2024)" });
+  attachCrosshair(svg, M, W, H, ih);
+
+  // Subtle shaded lag band: 1955–1975 (hats gone, formal dress holding until 1970s)
+  if (mode === "formal-vs-casual") {
+    const x1 = xScale(1955);
+    const x2 = xScale(1975);
+    svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#a23628", opacity: "0.055" }));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#a23628", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": 9 }, "20-yr lag (1955–1975)"));
+  }
+
+  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
+    const y = yScale(v);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+  });
+
+  YEAR_TICKS.forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+  });
+
+  const legY = H - 8;
+  let legItems = [];
+
+  if (mode === "formal-vs-casual") {
+    // Draw men's boxed hats as a quiet dashed reference curve so the 20-year lag is unmistakable!
+    if (DATA.summary.box_grounded?.hat_all) {
+      drawEraCurve(svg, DATA.summary.box_grounded.hat_all.eras, xScale, yScale, "#8c867c", { showCI: false, showLabels: false, dash: "4 4" });
+    }
+    drawEraCurve(svg, cas.formal_all.eras, xScale, yScale, "#175a55", { labelDy: -10 });
+    drawEraCurve(svg, cas.casual_all.eras, xScale, yScale, "#a23628", { labelDy: 15 });
+    legItems = [
+      { c: "#175a55", t: "Formal street dress (suits, coats, dresses)" },
+      { c: "#a23628", t: "Casual wear (T-shirts, jeans, shorts)" },
+      { c: "#8c867c", t: "Men's hats (dashed reference)" },
+    ];
+    footnote.textContent = "Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at 61.5% before plunging to 9.3% after 1975 as casual wear jumped from 9% to 67%.";
+  } else if (mode === "gender") {
+    drawEraCurve(svg, cas.formal_men.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10 });
+    drawEraCurve(svg, cas.formal_women.eras, xScale, yScale, "#9a6a1c", { offsetX: 3, dash: "5 3", labelDy: 15 });
+    legItems = [
+      { c: "#175a55", t: "Men in formal dress (suits, overcoats, ties)" },
+      { c: "#9a6a1c", t: "Women in formal dress (tailored dresses, coats, suits)" },
+    ];
+    footnote.textContent = "Formal street dress fell steeply for both men and women after 1975, dropping below 10% across late-20th-century sidewalks.";
+  } else if (mode === "hat-types") {
+    drawEraCurve(svg, cas.hat_bowler.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -9 });
+    drawEraCurve(svg, cas.hat_fedora.eras, xScale, yScale, "#9a6a1c", { showCI: false, labelDy: -9 });
+    drawEraCurve(svg, cas.hat_flatcap.eras, xScale, yScale, "#68635b", { showCI: false, dash: "4 3", labelDy: 14 });
+    drawEraCurve(svg, cas.hat_baseball.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -9 });
+    legItems = [
+      { c: "#175a55", t: "Bowlers, top hats & boaters" },
+      { c: "#9a6a1c", t: "Fedoras & trilbies" },
+      { c: "#68635b", t: "Flat caps" },
+      { c: "#a23628", t: "Baseball caps & beanies" },
+    ];
+    footnote.textContent = "Share of hatted pedestrians by hat silhouette: rigid Edwardian bowlers, boaters, and top hats gave way to fedoras by mid-century, and then to baseball caps and beanies after 1975.";
+  } else {
+    drawEraCurve(svg, cas.carry_classic.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -10 });
+    drawEraCurve(svg, cas.carry_backpack.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: 14 });
+    legItems = [
+      { c: "#175a55", t: "Walking canes, umbrellas & briefcases" },
+      { c: "#a23628", t: "Backpacks & rucksacks" },
+    ];
+    footnote.textContent = "Share of all verified pedestrians visibly carrying classic street accessories (canes, umbrellas, briefcases) versus backpacks.";
+  }
+
+  legItems.reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.3, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * 5.65 + 24;
+  }, M.left);
+
+  container.appendChild(svg);
+}
+
+function renderCasualizationControls() {
+  const strip = document.getElementById("casual-method-stats");
+  const regs = DATA.summary.casualization?.regressions;
+  if (!strip || !regs) return;
+  strip.innerHTML = "";
+  const f75 = regs.formal_post1975?.coefficients?.find((c) => c.term === "post1975");
+  const c75 = regs.casual_post1975?.coefficients?.find((c) => c.term === "post1975");
+  const f60 = regs.formal_post1960?.coefficients?.find((c) => c.term === "post1960");
+  [
+    {
+      name: "Post-1975 collapse of formal dress",
+      val: f75 ? `OR = ${f75.odds_ratio.toFixed(3)} (${fmtP(f75.p_value)})` : "OR = 0.031 (p < 0.0001)",
+      sub: `${(regs.formal_post1975?.total_obs || 2372).toLocaleString()} pedestrians across ${regs.formal_post1975?.n_films || 201} films, controlling for parades, city size, region, and winter weather.`,
+    },
+    {
+      name: "Post-1975 surge in casual wear",
+      val: c75 ? `OR = ${c75.odds_ratio.toFixed(1)} (${fmtP(c75.p_value)})` : "OR = 59.3 (p < 0.0001)",
+      sub: "Casual attire (T-shirts, jeans, shorts, hoodies) jumped from 0% (1888–1919) and 9.0% (1955–1960) to 67.3% in 1976–1999.",
+    },
+    {
+      name: "Post-1960 transition window",
+      val: f60 ? `OR = ${f60.odds_ratio.toFixed(3)} (${fmtP(f60.p_value)})` : "OR = 0.069 (p < 0.0001)",
+      sub: "Formal dress fell gradually in 1961–1975 (43.6%) before dropping off a cliff in 1976–1999 (9.3%).",
+    },
+  ].forEach((c) => {
+    strip.appendChild(
+      el("div", { class: "drawer-stat-item" }, [
+        el("dt", { text: c.name }),
+        el("dd", {}, [c.val, el("span", { class: "drawer-stat-sub", text: c.sub })]),
+      ])
+    );
+  });
+}
+
+function buildSparklineSvg(spark) {
+  const W = 180;
+  const H = 22;
+  const svg = svgEl("svg", { class: "w-spark", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" });
+  const maxC = Math.max(1, ...spark.map((s) => s.count));
+  const bw = (W - (spark.length - 1) * 3) / spark.length;
+  spark.forEach((s, i) => {
+    const bh = s.count > 0 ? Math.max(2.5, (s.count / maxC) * (H - 3)) : 1;
+    const x = i * (bw + 3);
+    const y = H - bh;
+    svg.appendChild(svgEl("rect", {
+      x: x.toFixed(1), y: y.toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: 1,
+      fill: s.count > 0 ? "#175a55" : "#ddd7cb",
+      opacity: s.count > 0 ? "0.82" : "0.7",
+    }));
+  });
+  return svg;
+}
+
+function buildDetailTimelineSvg(insts) {
+  const eras = [
+    ["1888", 1888, 1903], ["1904", 1904, 1911], ["1912", 1912, 1919], ["1920", 1920, 1932],
+    ["1933", 1933, 1945], ["1946", 1946, 1954], ["1955", 1955, 1960], ["1961", 1961, 1975],
+    ["1976", 1976, 1999], ["2000", 2000, 2011], ["2012", 2012, 2024],
+  ];
+  const counts = eras.map(([lbl, lo, hi]) => ({
+    lbl, lo, hi, n: insts.filter((x) => x.y >= lo && x.y <= hi).length,
+  }));
+  const maxN = Math.max(1, ...counts.map((c) => c.n));
+  const W = 420;
+  const H = 112;
+  const padL = 8;
+  const padR = 8;
+  const padT = 18;
+  const padB = 22;
+  const plotH = H - padT - padB;
+  const gap = 5;
+  const bw = (W - padL - padR - gap * (counts.length - 1)) / counts.length;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;display:block;" });
+  svg.appendChild(svgEl("text", { x: padL, y: 11, fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9 }, "INSTANCES BY ERA (1888–2024)"));
+  counts.forEach((c, i) => {
+    const x = padL + i * (bw + gap);
+    const bh = c.n > 0 ? Math.max(3, (c.n / maxN) * plotH) : 1.5;
+    const y = padT + plotH - bh;
+    svg.appendChild(svgEl("rect", {
+      x: x.toFixed(1), y: y.toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: 1.5,
+      fill: c.n > 0 ? "#175a55" : "#e2ddd2",
+    }));
+    if (c.n > 0) {
+      svg.appendChild(svgEl("text", {
+        x: (x + bw / 2).toFixed(1), y: Math.max(padT + 8, y - 3).toFixed(1),
+        "text-anchor": "middle", fill: "#141311", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5,
+      }, String(c.n)));
+    }
+    if (i % 2 === 0 || i === counts.length - 1) {
+      svg.appendChild(svgEl("text", {
+        x: (x + bw / 2).toFixed(1), y: H - 6, "text-anchor": "middle",
+        fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.2,
+      }, c.lbl));
+    }
+  });
+  return svg;
+}
+
+function renderWardrobePreview() {
+  const row = document.getElementById("wardrobe-preview");
+  if (!row || !WARDROBE) return;
+  row.innerHTML = "";
+  const featuredKeys = ["bowler_or_derby", "top_hat", "fedora_or_trilby", "long_skirt_or_dress", "t_shirt", "jeans_or_denim"];
+  featuredKeys.forEach((k) => {
+    const it = WARDROBE_MAP[k];
+    if (!it) return;
+    const card = el("button", {
+      type: "button",
+      class: "w-card",
+      onClick: () => {
+        setView("wardrobe", false);
+        openWardrobeItem(it.key, true);
+      },
+    }, [
+      el("div", { class: "w-card-plate is-compact" }, [
+        el("img", { src: it.hero.img, alt: `${it.label} (${it.hero.y} ${it.hero.c})`, loading: "lazy" }),
+        el("span", { class: "w-plate-badge", text: `${it.hero.y} · ${it.hero.c}` }),
+      ]),
+      el("div", { class: "w-card-head" }, [
+        el("span", { class: "w-card-title", text: it.label.replace(/ & .*/, "") }),
+        el("span", { class: "w-card-count", text: String(it.count) }),
+      ]),
+      el("p", { class: "w-card-meta", text: `${it.year_min}–${it.year_max}` }),
+    ]);
+    row.appendChild(card);
+  });
+}
+
+function getWardrobeFilterValues() {
+  return {
+    q: (document.getElementById("w-filter-query")?.value || "").trim().toLowerCase(),
+    gender: document.getElementById("w-filter-gender")?.value || "all",
+    region: document.getElementById("w-filter-region")?.value || "all",
+    era: document.getElementById("w-filter-era")?.value || "all",
+    sort: document.getElementById("w-sort")?.value || "count",
+  };
+}
+
+function filterWardrobeInstances(insts, f) {
+  let lo = 0, hi = 9999;
+  if (f.era !== "all") {
+    const [a, b] = f.era.split("-").map(Number);
+    lo = a; hi = b;
+  }
+  return insts.filter((x) => {
+    if (f.gender !== "all" && x.g !== f.gender) return false;
+    if (f.region !== "all" && x.r !== f.region) return false;
+    if (x.y < lo || x.y > hi) return false;
+    return true;
+  });
+}
+
+function renderWardrobeCatalog() {
+  const grid = document.getElementById("wardrobe-grid");
+  const meta = document.getElementById("wardrobe-meta");
+  const resetBtn = document.getElementById("w-reset-btn");
+  if (!grid || !WARDROBE) return;
+
+  const f = getWardrobeFilterValues();
+  const hasFilter = STATE.wardrobeCat !== "all" || f.q || f.gender !== "all" || f.region !== "all" || f.era !== "all";
+  if (resetBtn) resetBtn.hidden = !hasFilter;
+
+  const rows = [];
+  WARDROBE.items.forEach((it) => {
+    if (STATE.wardrobeCat !== "all" && it.category !== STATE.wardrobeCat) return;
+    if (f.q && !it.label.toLowerCase().includes(f.q) && !it.description.toLowerCase().includes(f.q) && !it.key.includes(f.q)) return;
+    const matched = filterWardrobeInstances(it.instances, f);
+    if (!matched.length) return;
+    const yrs = matched.map((x) => x.y).sort((a, b) => a - b);
+    const med = yrs[Math.floor(yrs.length / 2)];
+    const spark = it.sparkline.map((s) => ({
+      ...s,
+      count: matched.filter((x) => x.y >= s.start && x.y <= s.end).length,
+    }));
+    rows.push({
+      item: it,
+      matched,
+      count: matched.length,
+      hero: matched[0],
+      yMin: yrs[0],
+      yMax: yrs[yrs.length - 1],
+      yMed: med,
+      nFilms: new Set(matched.map((x) => x.film)).size,
+      nCountries: new Set(matched.map((x) => x.co).filter(Boolean)).size,
+      spark,
+    });
+  });
+
+  if (f.sort === "count") rows.sort((a, b) => b.count - a.count || a.yMed - b.yMed);
+  else if (f.sort === "earliest") rows.sort((a, b) => a.yMed - b.yMed || b.count - a.count);
+  else if (f.sort === "latest") rows.sort((a, b) => b.yMed - a.yMed || b.count - a.count);
+  else if (f.sort === "span") rows.sort((a, b) => (b.yMax - b.yMin) - (a.yMax - a.yMin) || b.count - a.count);
+  else if (f.sort === "alpha") rows.sort((a, b) => a.item.label.localeCompare(b.item.label));
+
+  const totTags = rows.reduce((s, r) => s + r.count, 0);
+  if (meta) {
+    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} tagged pedestrian crops (1888–2024) — click any item to view every example`;
+  }
+
+  grid.innerHTML = "";
+  if (!rows.length) {
+    grid.appendChild(el("p", { class: "view-sub", text: "No clothing items match the current filters." }));
+    return;
+  }
+
+  rows.forEach((r) => {
+    const it = r.item;
+    const catLabel = it.category === "headwear" ? "Headwear" : it.category === "garment" ? "Garment" : "Accessory";
+    const card = el("button", {
+      type: "button",
+      class: "w-card",
+      onClick: () => openWardrobeItem(it.key, true),
+    }, [
+      el("div", { class: "w-card-plate" }, [
+        el("img", { src: r.hero.img, alt: `${it.label} — ${r.hero.y} ${r.hero.c}`, loading: "lazy" }),
+        el("span", { class: "w-plate-cat", text: catLabel }),
+        el("span", { class: "w-plate-badge", text: `${r.hero.y} · ${r.hero.c}` }),
+      ]),
+      el("div", { class: "w-card-head" }, [
+        el("span", { class: "w-card-title", text: it.label }),
+        el("span", { class: "w-card-count", text: String(r.count) }),
+      ]),
+      el("p", { class: "w-card-meta", text: `${r.yMin}–${r.yMax} · med ${r.yMed} · ${r.nFilms} films` }),
+      buildSparklineSvg(r.spark),
+      el("p", { class: "w-card-sub", text: `${r.nCountries} countries · Click to inspect all ${r.count} crops →` }),
+    ]);
+    grid.appendChild(card);
+  });
+}
+
+function openWardrobeItem(key, pushHash = true) {
+  if (!WARDROBE_MAP[key]) return;
+  STATE.wardrobeItemKey = key;
+  document.getElementById("wardrobe-catalog-panel").hidden = true;
+  document.getElementById("wardrobe-detail-panel").hidden = false;
+  if (pushHash) history.replaceState(null, "", `#wardrobe/${encodeURIComponent(key)}`);
+  renderWardrobeDetail();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function closeWardrobeItem(pushHash = true) {
+  STATE.wardrobeItemKey = null;
+  const catP = document.getElementById("wardrobe-catalog-panel");
+  const detP = document.getElementById("wardrobe-detail-panel");
+  if (catP) catP.hidden = false;
+  if (detP) detP.hidden = true;
+  if (pushHash && STATE.view === "wardrobe") history.replaceState(null, "", "#wardrobe");
+}
+
+function renderWardrobeDetail() {
+  const it = WARDROBE_MAP[STATE.wardrobeItemKey];
+  if (!it) return;
+  const f = getWardrobeFilterValues();
+  const matched = filterWardrobeInstances(it.instances, f);
+  const sortMode = document.getElementById("w-detail-sort")?.value || "best";
+
+  const list = [...matched];
+  if (sortMode === "earliest") list.sort((a, b) => a.y - b.y || b.sc - a.sc);
+  else if (sortMode === "latest") list.sort((a, b) => b.y - a.y || b.sc - a.sc);
+  else list.sort((a, b) => b.sc - a.sc || a.y - b.y);
+
+  const yrs = list.map((x) => x.y).sort((a, b) => a - b);
+  const menN = list.filter((x) => x.g === "man").length;
+  const womN = list.filter((x) => x.g === "woman").length;
+  const chN = list.filter((x) => x.g === "child").length;
+  const usN = list.filter((x) => x.r === "US").length;
+  const intlN = list.length - usN;
+  const filmsN = new Set(list.map((x) => x.film)).size;
+
+  document.getElementById("w-detail-kicker").textContent =
+    `${it.category.toUpperCase()} · ${list.length} VERIFIED SPECIMENS${list.length !== it.count ? ` (FILTERED FROM ${it.count})` : ""}`;
+  document.getElementById("w-detail-title").textContent = `${list.length.toLocaleString()} ${it.label}`;
+  document.getElementById("w-detail-desc").textContent = it.description;
+
+  const statsEl = document.getElementById("w-detail-stats");
+  statsEl.innerHTML = "";
+  [
+    ["Span", yrs.length ? `${yrs[0]}–${yrs[yrs.length - 1]} (med ${yrs[Math.floor(yrs.length / 2)]})` : "—"],
+    ["Films", String(filmsN)],
+    ["Gender", `${menN}M · ${womN}W · ${chN}C`],
+    ["Geography", `${usN} U.S. · ${intlN} International`],
+  ].forEach(([k, v]) => {
+    statsEl.appendChild(el("span", {}, [`${k}: `, el("strong", { text: v })]));
+  });
+
+  const chartBox = document.getElementById("w-detail-chart");
+  chartBox.innerHTML = "";
+  chartBox.appendChild(buildDetailTimelineSvg(list));
+
+  document.getElementById("w-detail-wall-count").textContent =
+    `Showing all ${list.length} cropped specimens — click any image to jump straight to that film still`;
+
+  const wall = document.getElementById("w-specimen-wall");
+  wall.innerHTML = "";
+  const isHead = it.crop_mode === "head";
+  list.forEach((inst) => {
+    const btn = el("button", {
+      type: "button",
+      class: "w-grab",
+      title: `${inst.y} ${inst.c}, ${inst.co} — Box #${inst.bid} (click to open full film still)`,
+      onClick: () => {
+        const film = FILM_MAP[inst.film];
+        if (!film) return;
+        const fIdx = Math.max(0, film.frames.findIndex((fr) => fr.frame_id === inst.fid));
+        STATE.highlightBoxId = inst.bid;
+        STATE.overlays = { figures: true, hats: it.category === "headwear", social: false, motion: false };
+        openInspector(inst.film, fIdx >= 0 ? fIdx : 0);
+      },
+    }, [
+      el("div", { class: `w-grab-frame${isHead ? " is-head" : ""}` }, [
+        el("img", { src: inst.img, alt: `${it.label} in ${inst.c} (${inst.y})`, loading: "lazy" }),
+      ]),
+      el("span", { class: "w-grab-yr", text: String(inst.y) }),
+      el("span", { class: "w-grab-place", text: `${inst.c}, ${inst.co}` }),
+    ]);
+    wall.appendChild(btn);
+  });
+}
+
+function initWardrobeControls() {
+  document.querySelectorAll("#wardrobe-cat-pills .tab-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#wardrobe-cat-pills .tab-link").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      STATE.wardrobeCat = btn.dataset.wcat;
+      renderWardrobeCatalog();
+    });
+  });
+  ["w-filter-query", "w-filter-gender", "w-filter-region", "w-filter-era", "w-sort"].forEach((id) => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.addEventListener(id === "w-filter-query" ? "input" : "change", () => {
+      renderWardrobeCatalog();
+      if (STATE.wardrobeItemKey) renderWardrobeDetail();
+    });
+  });
+  const resetBtn = document.getElementById("w-reset-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      STATE.wardrobeCat = "all";
+      document.querySelectorAll("#wardrobe-cat-pills .tab-link").forEach((b) => b.classList.toggle("active", b.dataset.wcat === "all"));
+      document.getElementById("w-filter-query").value = "";
+      document.getElementById("w-filter-gender").value = "all";
+      document.getElementById("w-filter-region").value = "all";
+      document.getElementById("w-filter-era").value = "all";
+      renderWardrobeCatalog();
+    });
+  }
+  const backBtn = document.getElementById("w-back-btn");
+  if (backBtn) backBtn.addEventListener("click", () => closeWardrobeItem(true));
+  const detailSort = document.getElementById("w-detail-sort");
+  if (detailSort) detailSort.addEventListener("change", renderWardrobeDetail);
+
+  const shareItemBtn = document.getElementById("w-share-item-btn");
+  if (shareItemBtn) {
+    shareItemBtn.addEventListener("click", () => {
+      if (!STATE.wardrobeItemKey) return;
+      const hash = `#wardrobe/${encodeURIComponent(STATE.wardrobeItemKey)}`;
+      const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+      history.replaceState(null, "", hash);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(() => {
+          shareItemBtn.textContent = "Copied!";
+          setTimeout(() => { shareItemBtn.textContent = "Copy link to this item"; }, 1600);
+        }).catch(() => window.prompt("Copy link:", fullUrl));
+      } else {
+        window.prompt("Copy link:", fullUrl);
+      }
+    });
+  }
 }
 
 function renderGazeChart(mode = "all") {
@@ -1913,15 +2405,22 @@ function closeInspector(restoreHash = true) {
   STATE.inspectorClipMode = false;
   STATE.inspectorShowT1 = false;
   STATE.inspectorZoomed = false;
+  STATE.highlightBoxId = null;
   const vid = document.getElementById("insp-video");
   vid.pause();
   vid.removeAttribute("src");
   document.getElementById("inspector-overlay").hidden = true;
   document.body.style.overflow = "";
-  if (restoreHash) history.replaceState(null, "", `#${STATE.view}`);
+  if (restoreHash) {
+    const backHash = STATE.view === "wardrobe" && STATE.wardrobeItemKey
+      ? `#wardrobe/${encodeURIComponent(STATE.wardrobeItemKey)}`
+      : `#${STATE.view}`;
+    history.replaceState(null, "", backHash);
+  }
 }
 
 function stepInspectorFilm(delta) {
+  STATE.highlightBoxId = null;
   const list = STATE.filteredFilms.length ? STATE.filteredFilms : DATA.films;
   const idx = list.findIndex((f) => f.film_id === STATE.inspectorFilmId);
   const nextIdx = (idx + delta + list.length) % list.length;
@@ -1931,6 +2430,7 @@ function stepInspectorFilm(delta) {
 function stepInspectorFrame(delta) {
   const film = FILM_MAP[STATE.inspectorFilmId];
   if (!film) return;
+  STATE.highlightBoxId = null;
   STATE.inspectorClipMode = false;
   STATE.inspectorShowT1 = false;
   STATE.inspectorZoomed = false;
@@ -2060,6 +2560,16 @@ function renderInspectorOverlays(fr) {
       });
       g.appendChild(rect);
 
+      // Gold pulse ring when jumping directly from a Wardrobe Catalog specimen crop!
+      if (STATE.highlightBoxId && String(b.id) === String(STATE.highlightBoxId)) {
+        g.appendChild(svgEl("rect", {
+          class: "det-highlight-ring",
+          x: Math.max(1, bx1 - 4), y: Math.max(1, by1 - 4),
+          width: Math.max(8, bx2 - bx1 + 8), height: Math.max(8, by2 - by1 + 8),
+          fill: "none", stroke: "#facc15", "stroke-width": 3.2, rx: 2,
+        }));
+      }
+
       // Compact numbered tag
       const lbl = String(b.id);
       const tw = lbl.length > 1 ? 22 : 16;
@@ -2101,6 +2611,13 @@ function renderInspectorOverlays(fr) {
         `${b.sex_age} · ${b.headwear} · ${b.motion}`,
         `Social: ${b.social.replaceAll("_", " ")}${b.paired_with?.length ? ` (with #${b.paired_with.join(", #")})` : ""}`,
       ];
+      if (b.formality && b.formality !== "unclear") {
+        const wParts = [b.formality.replaceAll("_", " ")];
+        if (b.hat_type && b.hat_type !== "none" && b.hat_type !== "other_hat") wParts.push(b.hat_type.replaceAll("_", " "));
+        if (b.garments?.length) wParts.push(b.garments.map((x) => x.replaceAll("_", " ")).join(", "));
+        if (b.accessories?.length) wParts.push(b.accessories.map((x) => x.replaceAll("_", " ")).join(", "));
+        lines.push(`Dress: ${wParts.join(" · ")}`);
+      }
       if (b.note) lines.push(b.note);
       showTooltip(evt, `Figure #${b.id}`, lines);
     });
@@ -2461,6 +2978,7 @@ function bindGlobalControls() {
   [
     ["#social-mode-controls", renderSocialChart],
     ["#hat-mode-controls", renderHatChart],
+    ["#casual-mode-controls", renderCasualizationChart],
     ["#gaze-mode-controls", renderGazeChart],
     ["#motor-mode-controls", renderMotorChart],
   ].forEach(([sel, fn]) => {
@@ -2564,8 +3082,9 @@ function bindGlobalControls() {
     }
     if (e.key === "1") setView("findings");
     else if (e.key === "2") setView("archive");
-    else if (e.key === "3") setView("compare");
-    else if (e.key === "4") setView("method");
+    else if (e.key === "3") setView("wardrobe");
+    else if (e.key === "4") setView("compare");
+    else if (e.key === "5") setView("method");
     else if (e.key === " " && STATE.view === "compare") {
       e.preventDefault();
       document.getElementById("comp-play-both").click();
@@ -2674,14 +3193,21 @@ function initCitations() {
 
 /* ==================== BOOT ==================== */
 async function init() {
-  const [resp, boxResp] = await Promise.all([
+  const [resp, boxResp, wardResp] = await Promise.all([
     fetch("data/dataset.json"),
     fetch("data/boxes_corpus.json").catch(() => null),
+    fetch("data/wardrobe_catalog.json").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
     const bdata = await boxResp.json();
     (bdata.frames || []).forEach((fr) => { BOX_MAP[fr.frame_id] = fr; });
+  }
+  if (wardResp && wardResp.ok) {
+    WARDROBE = await wardResp.json();
+    (WARDROBE.items || []).forEach((it) => { WARDROBE_MAP[it.key] = it; });
+    const navWC = document.getElementById("nav-wardrobe-count");
+    if (navWC) navWC.textContent = String(WARDROBE.n_catalog_items || WARDROBE.items.length);
   }
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();
@@ -2710,6 +3236,9 @@ async function init() {
   renderSocialControls();
   renderHatChart("all");
   renderHatSpecimens();
+  renderCasualizationChart("formal-vs-casual");
+  renderCasualizationControls();
+  renderWardrobePreview();
   renderGazeChart("all");
   renderDistanceControl();
   renderMotorChart("three");
@@ -2719,6 +3248,8 @@ async function init() {
   renderArchive();
   renderWorldMap();
   renderSigns();
+  renderWardrobeCatalog();
+  initWardrobeControls();
   initComparator();
   renderAudit();
   initCitations();
