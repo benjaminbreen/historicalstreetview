@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -800,32 +800,43 @@
   </main>
 
   <footer class="site-footer">
-    <div class="shell">
+    <div class="foot-backdrop" aria-hidden="true"></div>
+    <div class="foot-sprockets foot-sprockets-top" aria-hidden="true"></div>
+    <div class="shell foot-content">
+      <div class="foot-edge-code" aria-hidden="true">
+        <span>35MM ARCHIVAL SAFETY</span>
+        <span>&#9656; 1888A</span>
+        <span>&#9656; 1906A</span>
+        <span>&#9656; 1933A</span>
+        <span>&#9656; 1955A</span>
+        <span>&#9656; 1976A</span>
+        <span>&#9656; 2024A</span>
+      </div>
+
       <div class="foot-top">
         <div class="foot-brand-col">
           <a class="foot-mark" href="#findings">
             <svg class="foot-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect x="2" y="2" width="60" height="60" rx="11" fill="#141311" />
-              <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="10.25" stroke="#2f2c27" stroke-width="1.5" />
-              <rect x="6" y="13" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="6" y="29" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="6" y="45" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="54.5" y="13" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="54.5" y="29" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="54.5" y="45" width="3.5" height="6" rx="1" fill="#5e594f" />
-              <rect x="13" y="12" width="38" height="40" rx="2.5" stroke="#f9f8f4" stroke-width="1.8" />
-              <path d="M15 49 L27 38 M49 49 L37 38" stroke="#6f6a60" stroke-width="1.3" stroke-linecap="round" />
+              <rect x="2" y="2" width="60" height="60" rx="11" fill="#1e1c19" />
+              <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="10.25" stroke="#454038" stroke-width="1.5" />
+              <rect x="6" y="13" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="6" y="29" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="6" y="45" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="54.5" y="13" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="54.5" y="29" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="54.5" y="45" width="3.5" height="6" rx="1" fill="#706a5f" />
+              <rect x="13" y="12" width="38" height="40" rx="2.5" stroke="#f4f1ea" stroke-width="1.8" />
+              <path d="M15 49 L27 38 M49 49 L37 38" stroke="#857f73" stroke-width="1.3" stroke-linecap="round" />
               <rect x="23" y="23" width="16" height="24" rx="1" stroke="#2dd4bf" stroke-width="2" />
-              <circle cx="31" cy="29" r="2.7" fill="#f9f8f4" />
-              <path d="M31 32 L31 39 M31 39 L27.8 45 M31 39 L34.2 45 M27.5 34.5 L34.5 34.5" stroke="#f9f8f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="31" cy="29" r="2.7" fill="#f4f1ea" />
+              <path d="M31 32 L31 39 M31 39 L27.8 45 M31 39 L34.2 45 M27.5 34.5 L34.5 34.5" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M25.5 23.2 L36.5 23.2" stroke="#f472b6" stroke-width="2.4" stroke-linecap="round" />
               <rect x="27.8" y="18.2" width="6.4" height="4.8" rx="1.3" fill="#f472b6" />
               <circle cx="44.5" cy="18.5" r="2.5" fill="#d94b38" />
             </svg>
             <span>Historical Streetview</span>
           </a>
-          <p class="foot-stats" id="footer-stats">420 archival street films &middot; 130 cities &middot; 51 countries &middot; 3,802 box-verified pedestrians (1888–2024)</p>
-          <p class="foot-sources" id="footer-summary">Sources: Library of Congress, Internet Archive, Open Beelden, UK National Archives, Wikimedia Commons</p>
+          <p class="foot-tagline">An open visual history of everyday public life, stitched from unscripted city films.</p>
         </div>
 
         <ul class="foot-links">
@@ -835,23 +846,26 @@
           <li><a href="#compare" data-goto="compare">Compare</a></li>
           <li><a href="#method" data-goto="method">Method &amp; Data</a></li>
           <li><a href="#cameos" data-goto="cameos" class="foot-cameo-link">Notable Cameos <span class="foot-dot" aria-hidden="true"></span></a></li>
-          <li><a href="data/boxes.csv" download="historical_streetview_boxes.csv">Download Boxes CSV</a></li>
-          <li><a href="data/dataset.json" download="historical_streetview.json">Open Dataset JSON</a></li>
-          <li><a href="https://github.com/benjaminbreen/historicalstreetview" target="_blank" rel="noopener">Source on GitHub &nearr;</a></li>
+          <li><a href="data/dataset.json" download="historical_streetview.json">Open Data</a></li>
+          <li><a href="https://github.com/benjaminbreen/historicalstreetview" target="_blank" rel="noopener">GitHub &nearr;</a></li>
           <li><a href="https://historyproblems.com/" target="_blank" rel="noopener">Open Problems in History &nearr;</a></li>
         </ul>
       </div>
 
       <div class="foot-sig">
-        <p class="signature">
-          Made by <a class="sig-name" href="https://benjaminpbreen.com/" target="_blank" rel="noopener">Benjamin Breen</a>
-          <a class="sig-logo" href="https://resobscura.substack.com/" target="_blank" rel="noopener" aria-label="Res Obscura">
-            <img src="media/res-obscura.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-          </a>
-        </p>
+        <div class="foot-sig-center">
+          <p class="signature">
+            Made by <a class="sig-name" href="https://benjaminpbreen.com/" target="_blank" rel="noopener">Benjamin Breen</a>
+            <a class="sig-logo" href="https://resobscura.substack.com/" target="_blank" rel="noopener" aria-label="Res Obscura">
+              <img src="media/res-obscura.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
+            </a>
+          </p>
+          <a class="coffee-link" href="https://buy.stripe.com/5kQaEXfJLgRGbqrf1L4F201" target="_blank" rel="noopener">Buy me a coffee &rarr;</a>
+        </div>
         <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>R</kbd> random &middot; <kbd>B</kbd> boxes &middot; <kbd>S</kbd> signs &middot; <kbd>T</kbd> +1s</span>
       </div>
     </div>
+    <div class="foot-sprockets foot-sprockets-bottom" aria-hidden="true"></div>
   </footer>
 
   <!-- ==================== FORENSIC PLATE LIGHTBOX (CAMEOS) ==================== -->
@@ -938,6 +952,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=16"></script>
+  <script type="module" src="app.js?v=17"></script>
 </body>
 </html>

@@ -712,10 +712,10 @@ function renderMasthead() {
   const strip = document.getElementById("stat-strip");
   strip.innerHTML = "";
   const items = [
-    { val: String(t.films_with_usable_street), label: `Archival street reels (${t.frames_usable} frames)` },
-    { val: String(t.cities), label: `Cities across ${t.countries} countries` },
-    { val: (t.box_valid_figures || 3419).toLocaleString(), label: "Box-tracked pedestrians (+1s)" },
-    { val: "137 yrs", label: "Unscripted street cinema" },
+    { val: String(t.films_with_usable_street), label: "Street films" },
+    { val: String(t.cities), label: `Cities in ${t.countries} countries` },
+    { val: (t.box_valid_figures || 3802).toLocaleString(), label: "Pedestrians" },
+    { val: span, label: "Span of footage" },
   ];
   items.forEach((it) => {
     strip.appendChild(
@@ -4028,11 +4028,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=16"),
-    fetch("data/boxes_corpus.json?v=16").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=16").catch(() => null),
-    fetch("data/signs_boxes.json?v=16").catch(() => null),
-    fetch("data/cameos.json?v=16").catch(() => null),
+    fetch("data/dataset.json?v=17"),
+    fetch("data/boxes_corpus.json?v=17").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=17").catch(() => null),
+    fetch("data/signs_boxes.json?v=17").catch(() => null),
+    fetch("data/cameos.json?v=17").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
@@ -4051,10 +4051,6 @@ async function init() {
   }
   if (cameosResp && cameosResp.ok) {
     CAMEOS = await cameosResp.json();
-  }
-  const footStats = document.getElementById("footer-stats");
-  if (footStats && DATA.totals) {
-    footStats.textContent = `${DATA.totals.films_examined.toLocaleString()} archival street films · ${DATA.totals.cities} cities · ${DATA.totals.countries} countries · ${DATA.totals.box_valid_figures.toLocaleString()} box-verified pedestrians (${DATA.span[0]}–${DATA.span[1]})`;
   }
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();

@@ -38,6 +38,21 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+/* Subtle archival silver-halide / 35mm paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.036;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 a { color: inherit; }
@@ -1980,30 +1995,85 @@ button, select, input { font-family: inherit; }
   gap: 16px;
 }
 
-/* ==================== FOOTER (EDITORIAL TWO-TIER) & TOOLTIP ==================== */
+/* ==================== FOOTER (35MM DARKROOM CELLULOID STRIP) ==================== */
 .site-footer {
-  margin-top: 44px;
-  font-size: 0.82rem;
-  color: var(--ink-2);
+  margin-top: 64px;
+  position: relative;
+  overflow: hidden;
+  background: #141311;
+  color: #dcd6ca;
+  font-size: 0.84rem;
+  border-top: 1px solid #2a2722;
 }
 
-.site-footer .shell {
+/* Ghosted 1906 Market Street archival film frame emulsion */
+.foot-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 85% 95% at 50% 45%, rgba(20, 19, 17, 0.58) 0%, rgba(20, 19, 17, 0.94) 78%, #141311 100%),
+    url("media/frames/1906_sf_market_street_f1.webp");
+  background-size: cover;
+  background-position: center 42%;
+  filter: grayscale(1) contrast(1.12);
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 35mm film sprocket-hole rails top & bottom */
+.foot-sprockets {
+  position: relative;
+  z-index: 2;
+  height: 18px;
+  background-color: #0e0d0c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Crect x='11' y='4.5' width='14' height='9' rx='2.2' fill='%23292622' stroke='%233b3630' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.foot-sprockets-top {
+  border-bottom: 1px solid #26231e;
+}
+
+.foot-sprockets-bottom {
+  border-top: 1px solid #26231e;
+}
+
+.foot-content {
+  position: relative;
+  z-index: 2;
   max-width: var(--maxw-wide);
 }
 
+.foot-edge-code {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 6px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: rgba(214, 174, 108, 0.54);
+  user-select: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .foot-top {
-  border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--hairline);
+  border-top: 1px solid rgba(244, 241, 234, 0.12);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.12);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 28px 52px;
+  gap: 28px 56px;
   flex-wrap: wrap;
-  padding: 28px 0 30px;
+  padding: 28px 0 32px;
 }
 
 .foot-brand-col {
-  max-width: 440px;
+  max-width: 390px;
 }
 
 .foot-mark {
@@ -2011,61 +2081,55 @@ button, select, input { font-family: inherit; }
   align-items: center;
   gap: 10px;
   font-family: var(--serif);
-  font-size: 1.18rem;
-  font-weight: 500;
+  font-size: 1.24rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #f6f3ec;
   text-decoration: none;
   margin-bottom: 10px;
 }
 
 .foot-mark:hover {
-  color: var(--teal);
+  color: #ffffff;
 }
 
 .foot-logo {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   border-radius: 5px;
 }
 
-.foot-stats {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+.foot-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.96rem;
   line-height: 1.55;
-  color: var(--ink-2);
-  margin: 0 0 6px;
-}
-
-.foot-sources {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--ink-3);
+  color: #b4ada0;
   margin: 0;
 }
 
 .foot-links {
   list-style: none;
   margin: 0;
-  padding: 2px 0 0;
+  padding: 4px 0 0;
   display: grid;
   grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
   grid-auto-columns: max-content;
-  column-gap: 44px;
-  row-gap: 7px;
+  column-gap: 48px;
+  row-gap: 8px;
 }
 
 .foot-links a {
-  color: var(--ink-2);
+  color: #cbc4b7;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   transition: color 0.14s ease;
 }
 
 .foot-links a:hover {
-  color: var(--ink);
+  color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2073,22 +2137,29 @@ button, select, input { font-family: inherit; }
 .foot-cameo-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-weight: 500;
-  color: var(--ink) !important;
+  color: #f6f3ec !important;
 }
 
 .foot-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--teal);
+  background: #2dd4bf;
   display: inline-block;
 }
 
 .foot-sig {
   position: relative;
-  padding: 26px 0 36px;
+  padding: 26px 0 30px;
+}
+
+.foot-sig-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .signature {
@@ -2100,20 +2171,21 @@ button, select, input { font-family: inherit; }
   font-family: var(--sans);
   font-size: 0.92rem;
   font-weight: 400;
-  color: var(--ink-3);
+  color: #a49d90;
 }
 
 .signature .sig-name {
   font-weight: 600;
-  color: var(--ink);
+  color: #f6f3ec;
   text-decoration: none;
-  border-bottom: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.34);
   padding-bottom: 2px;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .signature .sig-name:hover {
-  border-bottom-color: var(--ink);
+  color: #ffffff;
+  border-bottom-color: #f6f3ec;
 }
 
 .signature .sig-logo {
@@ -2122,7 +2194,7 @@ button, select, input { font-family: inherit; }
   height: 28px;
   border-radius: 50%;
   margin-left: 2px;
-  box-shadow: 0 0 0 1px var(--hairline-strong);
+  box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.28);
   transition: transform 0.28s ease;
 }
 
@@ -2137,21 +2209,44 @@ button, select, input { font-family: inherit; }
   border-radius: 50%;
 }
 
+.coffee-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #d7b272;
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid rgba(215, 178, 114, 0.32);
+  border-radius: 999px;
+  background: rgba(215, 178, 114, 0.06);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.coffee-link:hover {
+  background: rgba(215, 178, 114, 0.15);
+  border-color: rgba(215, 178, 114, 0.65);
+  color: #f3d69d;
+}
+
 .footer-keys {
   position: absolute;
   right: 0;
-  top: 31px;
-  font-size: 0.72rem;
-  color: var(--ink-3);
+  top: 32px;
+  font-size: 0.7rem;
+  color: #857e72;
 }
 
 .footer-keys kbd {
   font-family: var(--mono);
-  font-size: 0.66rem;
-  border: 1px solid var(--hairline-strong);
+  font-size: 0.65rem;
+  border: 1px solid rgba(244, 241, 234, 0.2);
   border-radius: 2px;
   padding: 0 4px;
-  color: var(--ink-2);
+  color: #bfb8ab;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 /* ==================== NOTABLE CAMEOS (CURATOR'S CABINET) ==================== */
