@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
   <header class="site-header">
@@ -455,29 +455,48 @@
           </p>
         </div>
 
-        <!-- Sub-view D: Ephemeral Signage Plates & Index -->
+        <!-- Sub-view D: Pixel-Grounded Street Signs Wall & Index -->
         <div id="archive-panel-signs" hidden>
-          <div class="sign-gallery" id="sign-gallery"></div>
-          <div class="sign-index-block">
-            <div class="band-head">
-              <span class="micro-label">Complete index — <span id="sign-table-count">418</span> transcribed signs</span>
-              <input type="search" class="inline-search" id="sign-search" placeholder="Filter transcriptions..." aria-label="Filter sign transcriptions" />
+          <div class="tab-links wardrobe-cats" id="sign-cat-pills" role="tablist" aria-label="Sign categories"></div>
+          <div class="filter-toolbar" style="margin-bottom:18px;">
+            <div class="search-field">
+              <input type="search" id="sign-search" placeholder="Search 478 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
             </div>
-            <div class="table-wrap">
-              <table class="ledger-table compact" id="signs-table">
-                <thead>
-                  <tr>
-                    <th>Year</th>
-                    <th>City</th>
-                    <th>Transcription</th>
-                    <th>Position</th>
-                    <th class="num">Frame</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
+            <select id="sign-era-filter" aria-label="Filter signs by era">
+              <option value="all">All eras (1895–2024)</option>
+              <option value="1888-1919">Early cinema (1888–1919)</option>
+              <option value="1920-1945">Interwar &amp; WWII (1920–1945)</option>
+              <option value="1946-1975">Mid-century (1946–1975)</option>
+              <option value="1976-1999">Late 20th c. (1976–1999)</option>
+              <option value="2000-2024">21st century (2000–2024)</option>
+            </select>
+            <select id="sign-sort" aria-label="Sort signs">
+              <option value="best">Best legibility first</option>
+              <option value="earliest">Chronological (earliest)</option>
+              <option value="latest">Reverse chronological</option>
+            </select>
           </div>
+          <p class="micro-label" id="sign-wall-count" style="margin-bottom:14px;">Click any cropped sign to jump straight to that film still with its gold sign box highlighted</p>
+          <div class="sign-gallery" id="sign-gallery"></div>
+          <details class="method-drawer" style="margin-top:28px;">
+            <summary>Complete text index (<span id="sign-table-count">478</span> verified signs)</summary>
+            <div class="drawer-body">
+              <div class="table-wrap">
+                <table class="ledger-table compact" id="signs-table">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>City</th>
+                      <th>Transcription</th>
+                      <th>Category</th>
+                      <th class="num">Frame</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -712,7 +731,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span id="footer-summary">Historical Streetview · Library of Congress, Internet Archive, Open Beelden, UK National Archives, Wikimedia Commons</span>
-      <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>R</kbd> random street &middot; <kbd>1</kbd>–<kbd>5</kbd> views &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> frames &middot; <kbd>B</kbd> boxes &middot; <kbd>T</kbd> +1s &middot; <kbd>Z</kbd> zoom</span>
+      <span class="footer-keys">Keys: <kbd>/</kbd> search &middot; <kbd>R</kbd> random street &middot; <kbd>1</kbd>–<kbd>5</kbd> views &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> frames &middot; <kbd>B</kbd> boxes &middot; <kbd>S</kbd> signs &middot; <kbd>T</kbd> +1s &middot; <kbd>Z</kbd> zoom</span>
     </div>
   </footer>
 
@@ -731,6 +750,7 @@
             <button type="button" class="ov-btn ov-pink" data-ov="hats" title="Toggle hat &amp; head boxes"><span class="ov-dot"></span>Hats</button>
             <button type="button" class="ov-btn ov-social" data-ov="social" title="Toggle solo / group / ambiguous"><span class="ov-dot"></span>Social</button>
             <button type="button" class="ov-btn ov-motion" data-ov="motion" title="Toggle lingering vs. moving (1s pair)"><span class="ov-dot"></span>Motion</button>
+            <button type="button" class="ov-btn ov-signs" data-ov="signs" title="Toggle verified street sign boxes (S)"><span class="ov-dot"></span>Signs</button>
             <span class="ov-sep" aria-hidden="true"></span>
             <button type="button" class="ov-btn ov-t1" id="insp-t1-toggle" title="Blink frame +1.0s later to verify motion (T)" hidden>+1.0s</button>
           </div>
@@ -780,6 +800,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=13"></script>
+  <script type="module" src="app.js?v=14"></script>
 </body>
 </html>

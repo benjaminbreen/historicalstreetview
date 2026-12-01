@@ -1272,17 +1272,23 @@ button, select, input { font-family: inherit; }
 /* ==================== SIGNAGE VIEW ==================== */
 .sign-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 20px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--hairline);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 16px;
+  padding-bottom: 24px;
 }
 
 .sign-card {
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
 }
 
 .sign-crop {
+  position: relative;
   aspect-ratio: 16 / 10;
   background: var(--darkroom);
   border: 1px solid var(--hairline);
@@ -1290,7 +1296,12 @@ button, select, input { font-family: inherit; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.sign-card:hover .sign-crop {
+  border-color: var(--ink-2);
 }
 
 .sign-crop img {
@@ -1298,13 +1309,32 @@ button, select, input { font-family: inherit; }
   height: 100%;
   object-fit: contain;
   display: block;
+  transition: transform 0.22s ease;
+}
+
+.sign-card:hover .sign-crop img {
+  transform: scale(1.04);
+}
+
+.sign-cat-badge {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: rgba(18, 17, 15, 0.8);
+  color: #fcd34d;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  border-radius: 2px;
 }
 
 .sign-meta {
   font-family: var(--mono);
-  font-size: 0.71rem;
+  font-size: 0.69rem;
   color: var(--ink-3);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .sign-text {
@@ -1597,6 +1627,37 @@ button, select, input { font-family: inherit; }
 .ov-pink .ov-dot { background: #f472b6; }
 .ov-social .ov-dot { background: #2dd4bf; }
 .ov-motion .ov-dot { background: #fb923c; }
+.ov-signs .ov-dot { background: #f59e0b; }
+
+.ov-btn.ov-signs.active {
+  border-color: #f59e0b;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.rail-signs li.is-boxed {
+  cursor: pointer;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border-radius: 2px;
+  transition: background 0.12s ease;
+}
+
+.rail-signs li.is-boxed:hover {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.rail-sign-num {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.22);
+  padding: 0 4px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
 
 .ov-btn:hover { border-color: #8f887c; color: #faf9f6; }
 .ov-btn.active { background: rgba(250, 249, 246, 0.11); color: #ffffff; border-color: #faf9f6; }

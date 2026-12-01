@@ -171,6 +171,8 @@ const VIEWS = ["findings", "archive", "wardrobe", "compare", "method"];
 let DATA = null;
 let WARDROBE = null;
 let WARDROBE_MAP = {};
+let SIGNS_DATA = null;
+let SIGN_BOX_MAP = {};
 let FILM_MAP = {};
 let BOX_MAP = {};
 let X_MIN = 1886;
@@ -183,7 +185,9 @@ const STATE = {
   wardrobeCat: "all",
   wardrobeItemKey: null,
   wardrobeDedupe: "one_per_film",
+  signCat: "all",
   highlightBoxId: null,
+  highlightSignId: null,
   sortKey: "year",
   sortDir: 1,
   filteredFilms: [],
@@ -192,7 +196,7 @@ const STATE = {
   inspectorClipMode: false,
   inspectorShowT1: false,
   inspectorZoomed: false,
-  overlays: { figures: false, hats: false, social: false, motion: false },
+  overlays: { figures: false, hats: false, social: false, motion: false, signs: false },
   heroClipIds: [],
   heroAllPlaying: false,
   socialSpecMode: "social",
@@ -1096,7 +1100,7 @@ function renderHatSpecimens() {
       el("div", {
         class: "specimen",
         onClick: () => {
-          STATE.overlays = { figures: true, hats: true, social: false, motion: false };
+          STATE.overlays = { figures: true, hats: true, social: false, motion: false, signs: true };
           openInspector(film.film_id, sp.frame_idx);
         },
       }, [
@@ -2269,49 +2273,136 @@ function renderWorldMap() {
   container.appendChild(svg);
 }
 
+const SIGN_CAT_NAMES = {
+  storefront: "Storefront",
+  billboard_ad: "Billboard / Ad",
+  street_or_traffic: "Street / Traffic",
+  transit_or_vehicle: "Transit",
+  theater_or_cinema: "Theater / Cinema",
+  banner_or_protest: "Banner / Protest",
+  civic_or_clock: "Civic / Clock",
+};
+
 function renderSigns() {
   const gal = document.getElementById("sign-gallery");
-  gal.innerHTML = "";
-  document.getElementById("signs-tab-count").textContent = String(DATA.signs.length);
-  document.getElementById("sign-table-count").textContent = String(DATA.signs.length);
+  const pillsWrap = document.getElementById("sign-cat-pills");
+  const wallCount = document.getElementById("sign-wall-count");
+  if (!gal) return;
 
-  DATA.sign_gallery.forEach((sg) => {
-    const film = FILM_MAP[sg.film_id];
-    const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === sg.frame_id)) : 0;
-    gal.appendChild(
-      el("article", { class: "sign-card", onClick: () => openInspector(sg.film_id, fIdx) }, [
-        el("div", { class: "sign-crop" }, [
-          el("img", { src: sg.crop_rel, alt: `${sg.text} (${sg.year}, ${sg.city})`, loading: "lazy" }),
-        ]),
-        el("div", { class: "sign-meta", text: `${sg.year} · ${sg.city}` }),
-        el("h3", { class: "sign-text", text: sg.text }),
-        el("p", { class: "sign-note", text: sg.note }),
-      ])
-    );
-  });
+  const items = SIGNS_DATA?.items || [];
+  document.getElementById("signs-tab-count").textContent = String(items.length || DATA.signs.length);
+  document.getElementById("sign-table-count").textContent = String(items.length || DATA.signs.length);
 
-  const renderSignTable = (q = "") => {
-    const tbody = document.querySelector("#signs-table tbody");
-    tbody.innerHTML = "";
-    const needle = q.trim().toLowerCase();
-    DATA.signs
-      .filter((s) => !needle || `${s.year} ${s.city} ${s.text} ${s.location || ""}`.toLowerCase().includes(needle))
-      .forEach((s) => {
-        const film = FILM_MAP[s.film_id];
-        const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === s.frame_id)) : 0;
-        tbody.appendChild(
-          el("tr", { class: "clickable-row", onClick: () => openInspector(s.film_id, fIdx) }, [
-            el("td", { text: String(s.year) }),
-            el("td", { text: s.city }),
-            el("td", { class: "cell-title", text: s.text }),
-            el("td", { text: s.location || "—" }),
-            el("td", { class: "num", text: `f${fIdx + 1}` }),
+  if (pillsWrap && SIGNS_DATA && !pillsWrap.dataset.built) {
+    pillsWrap.dataset.built = "1";
+    const cats = [{ key: "all", label: `All signs (${items.length})` }, ...SIGNS_DATA.categories.map((c) => ({ key: c.key, label: `${c.label} (${c.count})` }))];
+    cats.forEach((c) => {
+      const btn = el("button", {
+        type: "button",
+        class: `tab-link${STATE.signCat === c.key ? " active" : ""}`,
+        "data-scat": c.key,
+        text: c.label,
+        onClick: () => {
+          STATE.signCat = c.key;
+          pillsWrap.querySelectorAll(".tab-link").forEach((b) => b.classList.toggle("active", b.dataset.scat === c.key));
+          drawSignsView();
+        },
+      });
+      pillsWrap.appendChild(btn);
+    });
+  }
+
+  const drawSignsView = () => {
+    const q = (document.getElementById("sign-search")?.value || "").trim().toLowerCase();
+    const eraVal = document.getElementById("sign-era-filter")?.value || "all";
+    const sortVal = document.getElementById("sign-sort")?.value || "best";
+    let lo = 0, hi = 9999;
+    if (eraVal !== "all") {
+      const [a, b] = eraVal.split("-").map(Number);
+      lo = a; hi = b;
+    }
+
+    const filtered = items.filter((s) => {
+      if (STATE.signCat !== "all" && s.cat !== STATE.signCat) return false;
+      if (s.y < lo || s.y > hi) return false;
+      if (q && !`${s.y} ${s.c} ${s.co} ${s.text} ${SIGN_CAT_NAMES[s.cat] || ""}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (sortVal === "earliest") filtered.sort((a, b) => a.y - b.y || b.sc - a.sc);
+    else if (sortVal === "latest") filtered.sort((a, b) => b.y - a.y || b.sc - a.sc);
+    else filtered.sort((a, b) => b.sc - a.sc || a.y - b.y);
+
+    const nFilms = new Set(filtered.map((s) => s.film)).size;
+    if (wallCount) {
+      wallCount.textContent = `Showing ${filtered.length} pixel-grounded street signs across ${nFilms} films — click any crop to open that film still with its gold sign box highlighted`;
+    }
+
+    gal.innerHTML = "";
+    if (!filtered.length) {
+      gal.appendChild(el("p", { class: "view-sub", text: "No street signs match the current filters." }));
+    } else {
+      filtered.forEach((sg) => {
+        const film = FILM_MAP[sg.film];
+        const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === sg.fid)) : 0;
+        gal.appendChild(
+          el("button", {
+            type: "button",
+            class: "sign-card",
+            onClick: () => {
+              STATE.highlightBoxId = null;
+  STATE.highlightSignId = null;
+              STATE.highlightSignId = sg.sid;
+              STATE.overlays = { figures: false, hats: false, social: false, motion: false, signs: true };
+              openInspector(sg.film, fIdx);
+            },
+          }, [
+            el("div", { class: "sign-crop" }, [
+              el("img", { src: sg.img, alt: `${sg.text} (${sg.y}, ${sg.c})`, loading: "lazy" }),
+              el("span", { class: "sign-cat-badge", text: SIGN_CAT_NAMES[sg.cat] || sg.cat }),
+            ]),
+            el("div", { class: "sign-meta", text: `${sg.y} · ${sg.c}, ${sg.co}` }),
+            el("h3", { class: "sign-text", text: sg.text }),
           ])
         );
       });
+    }
+
+    const tbody = document.querySelector("#signs-table tbody");
+    if (tbody) {
+      tbody.innerHTML = "";
+      filtered.forEach((sg) => {
+        const film = FILM_MAP[sg.film];
+        const fIdx = film ? Math.max(0, film.frames.findIndex((fr) => fr.frame_id === sg.fid)) : 0;
+        tbody.appendChild(
+          el("tr", {
+            class: "clickable-row",
+            onClick: () => {
+              STATE.highlightBoxId = null;
+  STATE.highlightSignId = null;
+              STATE.highlightSignId = sg.sid;
+              STATE.overlays = { figures: false, hats: false, social: false, motion: false, signs: true };
+              openInspector(sg.film, fIdx);
+            },
+          }, [
+            el("td", { text: String(sg.y) }),
+            el("td", { text: sg.c }),
+            el("td", { class: "cell-title", text: sg.text }),
+            el("td", { text: SIGN_CAT_NAMES[sg.cat] || sg.cat }),
+            el("td", { class: "num", text: `f${sg.fn}` }),
+          ])
+        );
+      });
+    }
   };
-  renderSignTable();
-  document.getElementById("sign-search").addEventListener("input", (e) => renderSignTable(e.target.value));
+
+  drawSignsView();
+  if (!gal.dataset.bound) {
+    gal.dataset.bound = "1";
+    document.getElementById("sign-search")?.addEventListener("input", drawSignsView);
+    document.getElementById("sign-era-filter")?.addEventListener("change", drawSignsView);
+    document.getElementById("sign-sort")?.addEventListener("change", drawSignsView);
+  }
 }
 
 /* ==================== COMPARE LIGHT TABLE ==================== */
@@ -2543,6 +2634,7 @@ function closeInspector(restoreHash = true) {
   STATE.inspectorShowT1 = false;
   STATE.inspectorZoomed = false;
   STATE.highlightBoxId = null;
+  STATE.highlightSignId = null;
   const vid = document.getElementById("insp-video");
   vid.pause();
   vid.removeAttribute("src");
@@ -2558,6 +2650,7 @@ function closeInspector(restoreHash = true) {
 
 function stepInspectorFilm(delta) {
   STATE.highlightBoxId = null;
+  STATE.highlightSignId = null;
   const list = STATE.filteredFilms.length ? STATE.filteredFilms : DATA.films;
   const idx = list.findIndex((f) => f.film_id === STATE.inspectorFilmId);
   const nextIdx = (idx + delta + list.length) % list.length;
@@ -2568,6 +2661,7 @@ function stepInspectorFrame(delta) {
   const film = FILM_MAP[STATE.inspectorFilmId];
   if (!film) return;
   STATE.highlightBoxId = null;
+  STATE.highlightSignId = null;
   STATE.inspectorClipMode = false;
   STATE.inspectorShowT1 = false;
   STATE.inspectorZoomed = false;
@@ -2592,10 +2686,14 @@ function renderInspectorOverlays(fr) {
   const t1Btn = document.getElementById("insp-t1-toggle");
   const t1Badge = document.getElementById("insp-t1-badge");
   const entry = BOX_MAP[fr.frame_id];
-  const boxes = entry ? entry.boxes.filter((b) => b.valid_person !== false) : [];
+  const boxes = entry && entry.boxes ? entry.boxes.filter((b) => b.valid_person !== false) : [];
+  const crowdHeads = entry && entry.crowd_heads ? entry.crowd_heads.filter((h) => h.valid_person !== false) : [];
+  const signEntry = SIGN_BOX_MAP[fr.frame_id];
+  const signs = signEntry && signEntry.signs ? signEntry.signs : [];
   const hasT1 = !!(entry && entry.t1_path);
+  const hasAnyPeople = boxes.length > 0 || crowdHeads.length > 0;
 
-  if (!boxes.length || STATE.inspectorClipMode) {
+  if ((!hasAnyPeople && !signs.length) || STATE.inspectorClipMode) {
     bar.hidden = true;
     svg.style.display = "none";
     legend.hidden = true;
@@ -2606,7 +2704,19 @@ function renderInspectorOverlays(fr) {
 
   bar.hidden = false;
   document.querySelectorAll("#insp-overlay-bar .ov-btn[data-ov]").forEach((btn) => {
-    btn.classList.toggle("active", !!STATE.overlays[btn.dataset.ov]);
+    const k = btn.dataset.ov;
+    if (k === "signs") {
+      btn.hidden = signs.length === 0;
+      const dot = btn.querySelector(".ov-dot");
+      btn.innerHTML = "";
+      if (dot) btn.appendChild(dot);
+      btn.append(`Signs${signs.length ? ` (${signs.length})` : ""}`);
+    } else if (k === "social" || k === "motion") {
+      btn.hidden = boxes.length === 0;
+    } else {
+      btn.hidden = !hasAnyPeople;
+    }
+    btn.classList.toggle("active", !!STATE.overlays[k] && !btn.hidden);
   });
   if (t1Btn) {
     t1Btn.hidden = !hasT1;
@@ -2619,7 +2729,13 @@ function renderInspectorOverlays(fr) {
   }
   svg.classList.toggle("is-t1-ghost", STATE.inspectorShowT1 && hasT1);
 
-  const anyOn = Object.values(STATE.overlays).some(Boolean);
+  const showFig = STATE.overlays.figures && hasAnyPeople;
+  const showHat = STATE.overlays.hats && hasAnyPeople;
+  const showSoc = STATE.overlays.social && boxes.length > 0;
+  const showMot = STATE.overlays.motion && boxes.length > 0;
+  const showSigns = STATE.overlays.signs && signs.length > 0;
+
+  const anyOn = showFig || showHat || showSoc || showMot || showSigns;
   svg.style.display = anyOn ? "block" : "none";
   legend.hidden = !anyOn;
   if (zoomHint) zoomHint.hidden = anyOn || STATE.inspectorClipMode;
@@ -2628,16 +2744,11 @@ function renderInspectorOverlays(fr) {
     return;
   }
 
-  const W = entry.width || fr.width || 800;
-  const H = entry.height || fr.height || 600;
+  const W = (entry && entry.width) || (signEntry && signEntry.width) || fr.width || 800;
+  const H = (entry && entry.height) || (signEntry && signEntry.height) || fr.height || 600;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = "";
   svg.classList.remove("has-focus");
-
-  const showFig = STATE.overlays.figures;
-  const showHat = STATE.overlays.hats;
-  const showSoc = STATE.overlays.social;
-  const showMot = STATE.overlays.motion;
 
   const boxById = {};
   boxes.forEach((b) => { boxById[b.id] = b; });
@@ -2675,9 +2786,8 @@ function renderInspectorOverlays(fr) {
     const g = svgEl("g", { class: "det-group", "data-box-id": String(b.id) });
     const [bx1, by1, bx2, by2] = [b.box[0] * W, b.box[1] * H, b.box[2] * W, b.box[3] * H];
 
-    // Determine primary person-box stroke when Figures, Social, or Motion is active
     if (showFig || showSoc || showMot) {
-      let stroke = "#c084fc"; // purple for Figures
+      let stroke = "#c084fc";
       let dash = "";
       if (showSoc) {
         if (b.social === "solo") stroke = "#2dd4bf";
@@ -2689,15 +2799,13 @@ function renderInspectorOverlays(fr) {
         else { stroke = "#a8a29e"; dash = "5 3"; }
       }
 
-      const rect = svgEl("rect", {
+      g.appendChild(svgEl("rect", {
         class: "det-hit",
         x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
         fill: stroke, "fill-opacity": "0.08",
         stroke, "stroke-width": 2, "stroke-dasharray": dash,
-      });
-      g.appendChild(rect);
+      }));
 
-      // Gold pulse ring when jumping directly from a Wardrobe Catalog specimen crop!
       if (STATE.highlightBoxId && String(b.id) === String(STATE.highlightBoxId)) {
         g.appendChild(svgEl("rect", {
           class: "det-highlight-ring",
@@ -2707,7 +2815,6 @@ function renderInspectorOverlays(fr) {
         }));
       }
 
-      // Compact numbered tag
       const lbl = String(b.id);
       const tw = lbl.length > 1 ? 22 : 16;
       const ty = Math.max(0, by1 - 15);
@@ -2715,14 +2822,14 @@ function renderInspectorOverlays(fr) {
       g.appendChild(svgEl("text", { x: bx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 10, "font-weight": 600 }, lbl));
     }
 
-    // Pink Hat / Bareheaded head boxes
+    // Pink Hat / Dashed Bareheaded boxes (FIX: never draw dashed "bareheaded" box on unclear headwear!)
     if (showHat) {
       const hb = b.hat_box || b.head_box;
-      if (hb) {
+      const isHatted = b.headwear === "hatted";
+      const isBare = b.headwear === "bareheaded";
+      if (hb && (isHatted || isBare)) {
         const [hx1, hy1, hx2, hy2] = [hb[0] * W, hb[1] * H, hb[2] * W, hb[3] * H];
-        const isHatted = b.headwear === "hatted";
-        const isBare = b.headwear === "bareheaded";
-        const hStroke = isHatted ? "#f472b6" : isBare ? "#94a3b8" : "#78716c";
+        const hStroke = isHatted ? "#f472b6" : "#94a3b8";
         const hDash = isHatted ? "" : "3 3";
         g.appendChild(svgEl("rect", {
           class: "det-hit",
@@ -2740,7 +2847,6 @@ function renderInspectorOverlays(fr) {
       }
     }
 
-    // Hover tooltip on any box
     g.addEventListener("mouseenter", (evt) => {
       svg.classList.add("has-focus");
       g.classList.add("is-focused");
@@ -2767,10 +2873,88 @@ function renderInspectorOverlays(fr) {
     svg.appendChild(g);
   });
 
-  // Compact darkroom legend (dashed swatches match dashed boxes!)
+  // Dense-crowd foreground head/hat boxes (torso-occluded crowds like 1953 Moscow)
+  if (crowdHeads.length && (showFig || showHat)) {
+    crowdHeads.forEach((h) => {
+      const isHatted = h.headwear === "hatted";
+      const isBare = h.headwear === "bareheaded";
+      if (!showFig && !isHatted && !isBare) return;
+      const g = svgEl("g", { class: "det-group", "data-box-id": String(h.id) });
+      const [hx1, hy1, hx2, hy2] = [h.head_box[0] * W, h.head_box[1] * H, h.head_box[2] * W, h.head_box[3] * H];
+      const stroke = showHat ? (isHatted ? "#f472b6" : isBare ? "#94a3b8" : "#38bdf8") : "#38bdf8";
+      const dash = showHat && isBare ? "3 3" : "";
+      g.appendChild(svgEl("rect", {
+        class: "det-hit",
+        x: hx1, y: hy1, width: Math.max(4, hx2 - hx1), height: Math.max(4, hy2 - hy1),
+        fill: stroke, "fill-opacity": isHatted && showHat ? "0.16" : "0.08",
+        stroke, "stroke-width": 1.8, "stroke-dasharray": dash,
+      }));
+      g.addEventListener("mouseenter", (evt) => {
+        svg.classList.add("has-focus");
+        g.classList.add("is-focused");
+        const hatLbl = h.hat_type && h.hat_type !== "none" && h.hat_type !== "other_hat" ? ` (${h.hat_type.replaceAll("_", " ")})` : "";
+        const lines = [
+          `${h.sex_age} · ${h.headwear}${hatLbl}`,
+          `Crowd head detection · Gaze: ${h.gaze}`,
+        ];
+        if (h.note) lines.push(h.note);
+        showTooltip(evt, `Crowd Head #${h.id - 100}`, lines);
+      });
+      g.addEventListener("mouseleave", () => {
+        svg.classList.remove("has-focus");
+        g.classList.remove("is-focused");
+        hideTooltip();
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  // Pixel-grounded Street Sign boxes (warm gold #f59e0b)
+  if (showSigns) {
+    signs.forEach((sg) => {
+      const g = svgEl("g", { class: "det-group det-sign-group", "data-sign-id": String(sg.sid) });
+      const [sx1, sy1, sx2, sy2] = [sg.box[0] * W, sg.box[1] * H, sg.box[2] * W, sg.box[3] * H];
+      g.appendChild(svgEl("rect", {
+        class: "det-hit",
+        x: sx1, y: sy1, width: Math.max(6, sx2 - sx1), height: Math.max(6, sy2 - sy1),
+        fill: "#f59e0b", "fill-opacity": "0.14",
+        stroke: "#f59e0b", "stroke-width": 2.2,
+      }));
+      if (STATE.highlightSignId && String(sg.sid) === String(STATE.highlightSignId)) {
+        g.appendChild(svgEl("rect", {
+          class: "det-highlight-ring",
+          x: Math.max(1, sx1 - 4), y: Math.max(1, sy1 - 4),
+          width: Math.max(10, sx2 - sx1 + 8), height: Math.max(10, sy2 - sy1 + 8),
+          fill: "none", stroke: "#fde047", "stroke-width": 3.4, rx: 2,
+        }));
+      }
+      const lbl = `S${sg.sid}`;
+      const tw = lbl.length > 2 ? 26 : 20;
+      const ty = Math.max(0, sy1 - 15);
+      g.appendChild(svgEl("rect", { x: sx1, y: ty, width: tw, height: 15, fill: "#f59e0b", rx: 1.5 }));
+      g.appendChild(svgEl("text", { x: sx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
+
+      g.addEventListener("mouseenter", (evt) => {
+        svg.classList.add("has-focus");
+        g.classList.add("is-focused");
+        showTooltip(evt, `Sign S${sg.sid}: “${sg.text}”`, [
+          `${SIGN_CAT_NAMES[sg.cat] || sg.cat} · ${sg.y} ${sg.c}`,
+        ]);
+      });
+      g.addEventListener("mouseleave", () => {
+        svg.classList.remove("has-focus");
+        g.classList.remove("is-focused");
+        hideTooltip();
+      });
+      svg.appendChild(g);
+    });
+  }
+
+  // Compact darkroom legend
   legend.innerHTML = "";
   const legEntries = [];
-  if (showFig && !showSoc && !showMot) legEntries.push(["#c084fc", "Detected figure", false]);
+  if (showFig && !showSoc && !showMot && boxes.length) legEntries.push(["#c084fc", "Detected figure", false]);
+  if (crowdHeads.length && (showFig || showHat)) legEntries.push(["#38bdf8", `Crowd head (+${crowdHeads.length})`, false]);
   if (showHat) {
     legEntries.push(["#f472b6", "Verified hat/cap", false]);
     legEntries.push(["#94a3b8", "Bareheaded (dashed)", true]);
@@ -2784,6 +2968,9 @@ function renderInspectorOverlays(fr) {
     legEntries.push(["#fb923c", "Lingering (1s)", false]);
     legEntries.push(["#2dd4bf", "Moving (1s)", false]);
     legEntries.push(["#a8a29e", "Unclear / scene cut (dashed)", true]);
+  }
+  if (showSigns) {
+    legEntries.push(["#f59e0b", `Street sign (${signs.length})`, false]);
   }
   legEntries.forEach(([col, txt, isDashed]) => {
     legend.appendChild(el("span", { class: "ov-leg-item" }, [
@@ -2971,6 +3158,47 @@ function renderInspector() {
     body.appendChild(ul);
   }
 
+  const crowdHeads = boxEntry && boxEntry.crowd_heads ? boxEntry.crowd_heads.filter((h) => h.valid_person !== false) : [];
+  if (crowdHeads.length) {
+    const cHat = crowdHeads.filter((h) => h.headwear === "hatted").length;
+    const cDen = crowdHeads.filter((h) => h.headwear === "hatted" || h.headwear === "bareheaded").length;
+    body.appendChild(el("p", {
+      class: "rail-section-label",
+      text: `Crowd heads (+${crowdHeads.length} verified · ${cDen ? `${cHat}/${cDen} hatted` : "torso-occluded crowd"})`,
+    }));
+    const cul = el("ul", { class: "rail-box-list" });
+    crowdHeads.forEach((h) => {
+      const hatCls = h.headwear === "hatted" ? "rail-tag-hat" : "";
+      cul.appendChild(el("li", {
+        class: "rail-box-item",
+        onMouseenter: () => {
+          if (!STATE.overlays.figures && !STATE.overlays.hats) {
+            STATE.overlays.figures = true;
+            STATE.overlays.hats = true;
+            renderInspectorOverlays(fr);
+          }
+          const svg = document.getElementById("insp-box-svg");
+          svg.classList.add("has-focus");
+          svg.querySelectorAll(".det-group").forEach((g) => g.classList.toggle("is-focused", g.dataset.boxId === String(h.id)));
+        },
+        onMouseleave: () => {
+          const svg = document.getElementById("insp-box-svg");
+          svg.classList.remove("has-focus");
+          svg.querySelectorAll(".det-group").forEach((g) => g.classList.remove("is-focused"));
+        },
+      }, [
+        el("span", {}, [
+          el("span", { class: "rail-box-num", text: `C${h.id - 100}` }),
+          h.note || h.sex_age,
+        ]),
+        el("span", { class: "rail-box-tags" }, [
+          el("span", { class: hatCls, text: h.headwear === "hatted" ? "hat" : h.headwear === "bareheaded" ? "bare" : "?" }),
+        ]),
+      ]));
+    });
+    body.appendChild(cul);
+  }
+
   if (fr.notable_detail) {
     body.appendChild(el("p", { class: "rail-section-label", text: "Observation" }));
     body.appendChild(el("p", { class: "rail-detail", text: fr.notable_detail }));
@@ -2989,7 +3217,36 @@ function renderInspector() {
     body.appendChild(wkv);
   }
 
-  if (fr.readable_signs && fr.readable_signs.length) {
+  const boxedSigns = SIGN_BOX_MAP[fr.frame_id]?.signs || [];
+  if (boxedSigns.length) {
+    body.appendChild(el("p", { class: "rail-section-label", text: `Boxed street signs (${boxedSigns.length} · press S)` }));
+    const ul = el("ul", { class: "rail-signs" });
+    boxedSigns.forEach((sg) => {
+      const li = el("li", {
+        class: "is-boxed",
+        onMouseenter: () => {
+          if (!STATE.overlays.signs) {
+            STATE.overlays.signs = true;
+            renderInspectorOverlays(fr);
+          }
+          const svg = document.getElementById("insp-box-svg");
+          svg.classList.add("has-focus");
+          svg.querySelectorAll(".det-group").forEach((g) => g.classList.toggle("is-focused", g.dataset.signId === String(sg.sid)));
+        },
+        onMouseleave: () => {
+          const svg = document.getElementById("insp-box-svg");
+          svg.classList.remove("has-focus");
+          svg.querySelectorAll(".det-group").forEach((g) => g.classList.remove("is-focused"));
+        },
+      }, [
+        el("span", { class: "rail-sign-num", text: `S${sg.sid}` }),
+        sg.text,
+        el("span", { text: SIGN_CAT_NAMES[sg.cat] || sg.cat }),
+      ]);
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  } else if (fr.readable_signs && fr.readable_signs.length) {
     body.appendChild(el("p", { class: "rail-section-label", text: `Background signage (${fr.readable_signs.length})` }));
     const ul = el("ul", { class: "rail-signs" });
     fr.readable_signs.forEach((sg) => {
@@ -3178,7 +3435,7 @@ function bindGlobalControls() {
       pick = list[(list.indexOf(pick) + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length];
     }
     const bestIdx = pick.frames.findIndex((fr) => fr.usable_outdoor_street && (fr.box_count || 0) > 0);
-    STATE.overlays = { figures: true, hats: true, social: false, motion: false };
+    STATE.overlays = { figures: true, hats: true, social: false, motion: false, signs: true };
     openInspector(pick.film_id, bestIdx >= 0 ? bestIdx : 0);
   }
   const randHeaderBtn = document.getElementById("random-street-btn");
@@ -3221,6 +3478,12 @@ function bindGlobalControls() {
         const anyOn = STATE.overlays.figures || STATE.overlays.hats;
         STATE.overlays.figures = !anyOn;
         STATE.overlays.hats = !anyOn;
+        const film = FILM_MAP[STATE.inspectorFilmId];
+        if (film) renderInspectorOverlays(film.frames[STATE.inspectorFrameIdx]);
+        return;
+      }
+      if (e.key === "s" || e.key === "S") {
+        STATE.overlays.signs = !STATE.overlays.signs;
         const film = FILM_MAP[STATE.inspectorFilmId];
         if (film) renderInspectorOverlays(film.frames[STATE.inspectorFrameIdx]);
         return;
@@ -3366,10 +3629,11 @@ function initCitations() {
 
 /* ==================== BOOT ==================== */
 async function init() {
-  const [resp, boxResp, wardResp] = await Promise.all([
-    fetch("data/dataset.json?v=11"),
-    fetch("data/boxes_corpus.json?v=11").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=11").catch(() => null),
+  const [resp, boxResp, wardResp, signsResp] = await Promise.all([
+    fetch("data/dataset.json?v=14"),
+    fetch("data/boxes_corpus.json?v=14").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=14").catch(() => null),
+    fetch("data/signs_boxes.json?v=14").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
@@ -3381,6 +3645,10 @@ async function init() {
     (WARDROBE.items || []).forEach((it) => { WARDROBE_MAP[it.key] = it; });
     const navWC = document.getElementById("nav-wardrobe-count");
     if (navWC) navWC.textContent = String(WARDROBE.n_catalog_items || WARDROBE.items.length);
+  }
+  if (signsResp && signsResp.ok) {
+    SIGNS_DATA = await signsResp.json();
+    SIGN_BOX_MAP = SIGNS_DATA.by_frame || {};
   }
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();
