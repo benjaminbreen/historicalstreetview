@@ -166,13 +166,14 @@ const WORLD_POLYS = [
   [[167,-46],[172,-43],[178,-37],[174,-36],[170,-42]],
 ];
 
-const VIEWS = ["findings", "archive", "wardrobe", "compare", "method"];
+const VIEWS = ["findings", "archive", "wardrobe", "compare", "method", "cameos"];
 
 let DATA = null;
 let WARDROBE = null;
 let WARDROBE_MAP = {};
 let SIGNS_DATA = null;
 let SIGN_BOX_MAP = {};
+let CAMEOS = null;
 let FILM_MAP = {};
 let BOX_MAP = {};
 let X_MIN = 1886;
@@ -2829,6 +2830,169 @@ function renderAudit() {
   });
 }
 
+/* ==================== NOTABLE CAMEOS (CURATOR'S CABINET) ==================== */
+function openPlateLightbox(item) {
+  const lb = document.getElementById("plate-lightbox");
+  if (!lb) return;
+  document.getElementById("plate-lb-meta").textContent = `${item.date_label} · ${item.city}, ${item.country} · ${item.archive_name}`;
+  document.getElementById("plate-lb-title").textContent = `${item.name} — Forensic Comparison Plate`;
+  const srcLink = document.getElementById("plate-lb-src");
+  if (item.source_url) {
+    srcLink.href = item.source_url;
+    srcLink.hidden = false;
+  } else {
+    srcLink.hidden = true;
+  }
+  const img = document.getElementById("plate-lb-img");
+  img.src = item.plate_img;
+  img.alt = `Forensic comparison plate for ${item.name} (${item.date_label})`;
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closePlateLightbox() {
+  const lb = document.getElementById("plate-lightbox");
+  if (!lb || lb.hidden) return;
+  lb.hidden = true;
+  if (!STATE.inspectorFilmId) document.body.style.overflow = "";
+}
+
+function renderCameos() {
+  if (!CAMEOS) return;
+  const discWrap = document.getElementById("cameos-discoveries");
+  const corpWrap = document.getElementById("cameos-corpus");
+  const negTbody = document.querySelector("#cameos-negatives-table tbody");
+
+  const eraStatStr = (era11) => {
+    const hatE = DATA.summary?.hat_all?.eras?.find((e) => e.era === era11);
+    const formE = DATA.summary?.casualization?.formal_all?.eras?.find((e) => e.era === era11);
+    const casE = DATA.summary?.casualization?.casual_all?.eras?.find((e) => e.era === era11);
+    const parts = [];
+    if (hatE && hatE.rate !== null) parts.push(`Men's hats ${pct(hatE.rate, 0)}`);
+    if (formE && formE.rate !== null) parts.push(`Formal dress ${pct(formE.rate, 0)}`);
+    if (casE && casE.rate !== null) parts.push(`Casual ${pct(casE.rate, 0)}`);
+    return parts.join(" · ");
+  };
+
+  if (discWrap) {
+    discWrap.innerHTML = "";
+    (CAMEOS.discoveries || []).forEach((item) => {
+      let showingAlt = false;
+      const heroImg = el("img", {
+        src: item.hero_img,
+        alt: `${item.name} (${item.date_label}, ${item.city})`,
+        loading: "lazy",
+        decoding: "async",
+      });
+      const frameTag = el("span", { class: "cameo-frame-tag", text: `${item.date_label} · ${item.city}` });
+      const frameWrap = el("div", {
+        class: "cameo-frame-wrap",
+        title: "Click to inspect full forensic comparison plate",
+        onClick: () => openPlateLightbox(item),
+      }, [heroImg, frameTag]);
+
+      const actionBtns = [
+        el("button", {
+          type: "button",
+          class: "text-action",
+          text: "Inspect forensic plate →",
+          onClick: () => openPlateLightbox(item),
+        }),
+      ];
+      if (item.alt_img) {
+        const swapBtn = el("button", {
+          type: "button",
+          class: "text-action",
+          text: "Show street crossing still",
+          onClick: () => {
+            showingAlt = !showingAlt;
+            heroImg.src = showingAlt ? item.alt_img : item.hero_img;
+            swapBtn.textContent = showingAlt ? "Show ruins still" : "Show street crossing still";
+          },
+        });
+        actionBtns.unshift(swapBtn);
+      }
+
+      const mediaCol = el("div", { class: "cameo-media-col" }, [
+        frameWrap,
+        el("div", { class: "cameo-media-actions" }, actionBtns),
+      ]);
+
+      const statLine = eraStatStr(item.era_11);
+      const badgeCls = item.status_tone === "probable" ? "cameo-badge cameo-badge-probable" : "cameo-badge cameo-badge-verified";
+
+      const bodyCol = el("div", { class: "cameo-body-col" }, [
+        el("div", { class: "cameo-meta-row" }, [
+          el("span", { class: badgeCls, text: item.status }),
+          el("span", { class: "micro-label", text: `${item.date_label} · ${item.city}, ${item.country}` }),
+        ]),
+        el("h3", { class: "cameo-title", text: item.name }),
+        el("p", { class: "cameo-subtitle", text: item.subtitle }),
+        el("p", { class: "cameo-beat", text: item.baseline_beat }),
+        el("p", { class: "cameo-summary", text: item.summary }),
+        el("div", { class: "cameo-context-box" }, [
+          el("div", { class: "cameo-context-head" }, [
+            el("strong", { text: `Against our ${item.era_11} street baseline` }),
+            statLine ? el("span", { class: "cameo-context-stats", text: statLine }) : null,
+          ]),
+          el("p", { text: item.street_context }),
+        ]),
+        el("div", { class: "cameo-prov" }, [
+          el("span", { text: `Archive: ${item.archive_name} · ${item.reel_id}` }),
+          el("span", { text: `Timestamps: ${item.timestamps}` }),
+          item.source_url
+            ? el("a", { href: item.source_url, target: "_blank", rel: "noopener", text: "Source record ↗" })
+            : null,
+        ]),
+      ]);
+
+      discWrap.appendChild(el("article", { class: "cameo-card" }, [mediaCol, bodyCol]));
+    });
+  }
+
+  if (corpWrap) {
+    corpWrap.innerHTML = "";
+    (CAMEOS.corpus_cameos || []).forEach((c) => {
+      const card = el("article", {
+        class: "cameo-corpus-card",
+        onClick: () => {
+          STATE.overlays = { figures: true, hats: true, social: false, motion: false, signs: true };
+          openInspector(c.film_id, c.frame_idx);
+        },
+      }, [
+        el("div", { class: "cameo-corpus-thumb" }, [
+          el("img", { src: c.img, alt: `${c.name} (${c.date_label})`, loading: "lazy", decoding: "async" }),
+          el("span", { class: "cameo-frame-tag", text: `${c.date_label} · ${c.city}` }),
+        ]),
+        el("h3", { text: c.name }),
+        el("p", { text: c.caption }),
+      ]);
+      corpWrap.appendChild(card);
+    });
+  }
+
+  if (negTbody) {
+    negTbody.innerHTML = "";
+    (CAMEOS.negative_audits || []).forEach((n) => {
+      negTbody.appendChild(el("tr", {}, [
+        el("td", { class: "cell-title", text: n.target }),
+        el("td", { text: n.audited }),
+        el("td", { text: n.verdict }),
+      ]));
+    });
+  }
+
+  const lb = document.getElementById("plate-lightbox");
+  const lbClose = document.getElementById("plate-lb-close");
+  if (lb && !lb.dataset.bound) {
+    lb.dataset.bound = "1";
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closePlateLightbox();
+    });
+    if (lbClose) lbClose.addEventListener("click", closePlateLightbox);
+  }
+}
+
 /* ==================== FILM & FRAME INSPECTOR LIGHTBOX ==================== */
 function openInspector(filmId, frameIdx = null, updateHash = true) {
   const film = FILM_MAP[filmId];
@@ -3583,12 +3747,17 @@ function bindGlobalControls() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
   });
-  document.querySelector(".brand").addEventListener("click", (e) => {
-    e.preventDefault();
-    setView("findings");
+  document.querySelectorAll(".brand, .foot-mark").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      setView("findings");
+    });
   });
   document.querySelectorAll("[data-goto]").forEach((btn) => {
-    btn.addEventListener("click", () => setView(btn.dataset.goto));
+    btn.addEventListener("click", (e) => {
+      if (btn.tagName === "A") e.preventDefault();
+      setView(btn.dataset.goto);
+    });
   });
 
   // Chart mode switchers
@@ -3683,6 +3852,12 @@ function bindGlobalControls() {
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+    const plateLb = document.getElementById("plate-lightbox");
+    if (plateLb && !plateLb.hidden) {
+      if (e.key === "Escape") { closePlateLightbox(); return; }
+      return;
+    }
 
     if (STATE.inspectorFilmId) {
       if (e.key === "Escape") { closeInspector(); return; }
@@ -3852,11 +4027,12 @@ function initCitations() {
 
 /* ==================== BOOT ==================== */
 async function init() {
-  const [resp, boxResp, wardResp, signsResp] = await Promise.all([
-    fetch("data/dataset.json?v=15"),
-    fetch("data/boxes_corpus.json?v=15").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=15").catch(() => null),
-    fetch("data/signs_boxes.json?v=15").catch(() => null),
+  const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
+    fetch("data/dataset.json?v=16"),
+    fetch("data/boxes_corpus.json?v=16").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=16").catch(() => null),
+    fetch("data/signs_boxes.json?v=16").catch(() => null),
+    fetch("data/cameos.json?v=16").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
@@ -3872,6 +4048,13 @@ async function init() {
   if (signsResp && signsResp.ok) {
     SIGNS_DATA = await signsResp.json();
     SIGN_BOX_MAP = SIGNS_DATA.by_frame || {};
+  }
+  if (cameosResp && cameosResp.ok) {
+    CAMEOS = await cameosResp.json();
+  }
+  const footStats = document.getElementById("footer-stats");
+  if (footStats && DATA.totals) {
+    footStats.textContent = `${DATA.totals.films_examined.toLocaleString()} archival street films · ${DATA.totals.cities} cities · ${DATA.totals.countries} countries · ${DATA.totals.box_valid_figures.toLocaleString()} box-verified pedestrians (${DATA.span[0]}–${DATA.span[1]})`;
   }
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();
@@ -3916,6 +4099,7 @@ async function init() {
   initWardrobeControls();
   initComparator();
   renderAudit();
+  renderCameos();
   initCitations();
   initInspectorEvents();
   bindGlobalControls();
