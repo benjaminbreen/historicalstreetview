@@ -322,65 +322,61 @@ button, select, input { font-family: inherit; }
 
 /* ==================== FINDINGS MASTHEAD ==================== */
 .masthead {
-  padding-bottom: 42px;
-  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 24px;
 }
 
 .masthead h1 {
   font-family: var(--serif);
   font-size: clamp(2.35rem, 4.4vw, 3.35rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.022em;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .masthead-lead {
   font-family: var(--serif);
-  font-size: clamp(1.12rem, 1.8vw, 1.28rem);
-  line-height: 1.5;
+  font-size: clamp(1.08rem, 1.7vw, 1.24rem);
+  line-height: 1.48;
   color: var(--ink-2);
-  max-width: 680px;
-  margin: 0 0 34px;
+  max-width: 660px;
+  margin: 0;
 }
 
-/* Hairline numeric ledger (no boxed cards) */
-.ledger-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Quiet single-line typographic colophon beneath the hero filmstrip */
+.colophon-strip {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 26px;
+  padding-top: 14px;
   border-top: 1px solid var(--hairline);
-  padding-top: 18px;
-  gap: 0;
+  font-size: 0.78rem;
+  color: var(--ink-3);
 }
 
-.ledger-item {
-  padding: 0 18px 0 0;
+.colophon-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
 }
 
-.ledger-item + .ledger-item {
-  padding-left: 18px;
-  border-left: 1px solid var(--hairline);
-}
-
-.ledger-val {
+.colophon-val {
   font-family: var(--mono);
-  font-size: 1.32rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
-.ledger-label {
-  font-size: 0.76rem;
+.colophon-label {
   color: var(--ink-3);
-  margin-top: 4px;
-  line-height: 1.35;
 }
 
-/* ==================== HERO FILMSTRIP ==================== */
+/* ==================== HERO FILMSTRIP (OPTICAL 35MM GATE) ==================== */
 .strip-band {
-  padding: 32px 0 48px;
+  padding: 6px 0 38px;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -395,13 +391,14 @@ button, select, input { font-family: inherit; }
 .filmstrip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px 16px;
+  gap: 20px 16px;
 }
 
 .clip-era {
   font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: 5px;
 }
@@ -421,7 +418,15 @@ button, select, input { font-family: inherit; }
   aspect-ratio: 4 / 3;
   background: var(--darkroom);
   overflow: hidden;
-  border: 1px solid var(--hairline);
+  border-radius: 0;
+  border: 1px solid #1c1a17;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(20, 19, 17, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.clip-tile:hover .clip-media {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 16px rgba(20, 19, 17, 0.2);
 }
 
 .clip-media img,
@@ -776,7 +781,9 @@ button, select, input { font-family: inherit; }
   aspect-ratio: 4 / 3;
   background: var(--darkroom);
   overflow: hidden;
-  border: 1px solid var(--hairline);
+  border-radius: 0;
+  border: 1px solid #1c1a17;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(20, 19, 17, 0.14);
   margin-bottom: 9px;
   display: flex;
   align-items: center;
@@ -983,7 +990,9 @@ button, select, input { font-family: inherit; }
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  border: 1px solid var(--hairline);
+  border-radius: 0;
+  border: 1px solid #1c1a17;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(20, 19, 17, 0.14);
   background: var(--darkroom);
 }
 
@@ -2339,8 +2348,9 @@ button, select, input { font-family: inherit; }
 .cameo-frame-wrap {
   position: relative;
   background: #141311;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 2px;
+  border: 1px solid #1c1a17;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(20, 19, 17, 0.16);
   overflow: hidden;
   aspect-ratio: 4 / 3;
   cursor: pointer;
@@ -2515,8 +2525,9 @@ button, select, input { font-family: inherit; }
 .cameo-corpus-thumb {
   aspect-ratio: 4 / 3;
   background: #141311;
-  border: 1px solid var(--hairline);
-  border-radius: 2px;
+  border: 1px solid #1c1a17;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(20, 19, 17, 0.14);
   overflow: hidden;
   position: relative;
 }
@@ -3036,6 +3047,105 @@ button, select, input { font-family: inherit; }
 .rob-badge-muted {
   background: rgba(140, 134, 124, 0.14);
   color: var(--ink-2);
+}
+
+/* ==================== FULL-BLEED DARKROOM INTERLUDE (WARDROBE LIGHT TABLE) ==================== */
+.darkroom-interlude {
+  background: #141311;
+  color: #f4f1ea;
+  border-top: 1px solid #2b2722;
+  border-bottom: 1px solid #2b2722;
+  padding: 58px 0 64px;
+  margin: 0;
+  position: relative;
+}
+
+#casualization {
+  border-bottom: none;
+  padding-bottom: 48px;
+}
+
+.interlude-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+}
+
+.interlude-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d7b272;
+  margin-bottom: 8px;
+}
+
+.interlude-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #faf8f3;
+  margin: 0 0 8px;
+}
+
+.interlude-sub {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #a8a194;
+  margin: 0;
+  max-width: 580px;
+}
+
+.interlude-cta {
+  color: #f4f1ea !important;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.35);
+  padding-bottom: 2px;
+}
+
+.interlude-cta:hover {
+  color: #2dd4bf !important;
+  border-bottom-color: #2dd4bf;
+  text-decoration: none;
+}
+
+.darkroom-interlude .w-card-plate {
+  border-radius: 0;
+  border: 1px solid #2e2a25;
+  background: #0b0a09;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.darkroom-interlude .w-card:hover .w-card-plate {
+  border-color: #2dd4bf;
+}
+
+.darkroom-interlude .w-card-title {
+  color: #f6f3ec;
+}
+
+.darkroom-interlude .w-card:hover .w-card-title {
+  color: #2dd4bf;
+}
+
+.darkroom-interlude .w-card-count {
+  color: #2dd4bf;
+}
+
+.darkroom-interlude .w-card-meta,
+.darkroom-interlude .w-card-sub {
+  color: #9e978a;
+}
+
+.darkroom-interlude .w-spark rect {
+  fill: #2dd4bf;
 }
 
 /* ==================== RESPONSIVE ==================== */

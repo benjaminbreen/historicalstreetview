@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=18" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -74,20 +74,20 @@
         <header class="masthead">
           <h1 id="hero-title">Historical Streetview</h1>
           <p class="masthead-lead" id="hero-lead">
-            How have city sidewalks changed since the earliest surviving motion pictures? An open visual history of 420 unscripted street films from 130 cities across 51 countries (1888–2024), with every chart linked directly to the underlying frames and clickable figure boxes.
+            How city sidewalks changed between Louis Le Prince's Leeds Bridge (1888) and the present—measured directly from unscripted archival film.
           </p>
-          <div class="ledger-strip" id="stat-strip" aria-label="Corpus summary"></div>
         </header>
 
         <section class="strip-band" aria-label="Selected archival reels">
           <div class="band-head">
-            <span class="micro-label">Eight eras from the archive (1888–1999) — hover to play, click to inspect</span>
+            <span class="micro-label">Eight eras &middot; hover to play</span>
             <div class="band-actions">
-              <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle reels</button>
+              <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle</button>
               <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
             </div>
           </div>
           <div class="filmstrip" id="hero-filmstrip"></div>
+          <div class="colophon-strip" id="stat-strip" aria-label="Corpus summary"></div>
         </section>
 
         <!-- Lead Finding: 130-Year Extension of MIT PNAS (2025) Street Social Life -->
@@ -112,7 +112,7 @@
                 <button type="button" class="tab-link" data-mode="everyday">Everyday streets (both)</button>
                 <button type="button" class="tab-link" data-mode="children">Children</button>
               </div>
-              <span class="micro-label">Click any film dot to inspect</span>
+              <span class="micro-label">Select any film</span>
             </div>
             <div class="chart-stage" id="social-chart"></div>
             <p class="figure-note" id="social-footnote"></p>
@@ -120,7 +120,7 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">How the figures are counted — click any still to inspect, or blink +1.0s to see movement</span>
+              <span class="micro-label">Selected stills &middot; click to inspect or blink +1.0s</span>
               <div class="band-actions">
                 <button type="button" class="text-action" id="social-spec-mode-btn">Color by: Social</button>
                 <button type="button" class="text-action" id="social-spec-box-btn">Hide boxes</button>
@@ -130,7 +130,7 @@
           </div>
 
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body" id="social-method-body">
               <p>
                 Every foreground pedestrian in 864 usable street frames (283 films; 3,802 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
@@ -159,7 +159,7 @@
                 <button type="button" class="tab-link" data-mode="region">U.S. vs. International</button>
                 <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
               </div>
-              <span class="micro-label">Click any film dot to inspect</span>
+              <span class="micro-label">Select any film</span>
             </div>
             <div class="chart-stage" id="hat-chart"></div>
             <p class="figure-note" id="hat-footnote"></p>
@@ -167,14 +167,14 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">Example stills with verified hat (pink) and bareheaded (dashed) boxes</span>
+              <span class="micro-label">Selected stills &middot; hat (pink) vs. bareheaded</span>
               <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
             </div>
             <div class="specimen-row" id="hat-compare"></div>
           </div>
 
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
                 Across <span id="hat-men-total">4,946</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.76</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">26.6%</strong> in 1955–1960 and 7%–11% after 2000. Re-counting strictly inside 1,830 individually boxed adult men yields the same curve (23.7% in 1955–1960, &rho; = -0.753, controlled post-1954 OR = 0.053, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
@@ -202,22 +202,14 @@
                 <button type="button" class="tab-link" data-mode="hat-types">Hat styles</button>
                 <button type="button" class="tab-link" data-mode="carried">Carried objects</button>
               </div>
-              <span class="micro-label">3,004 formality-verified pedestrians</span>
+              <span class="micro-label">3,315 pedestrians</span>
             </div>
             <div class="chart-stage" id="casual-chart"></div>
             <p class="figure-note" id="casual-footnote"></p>
           </div>
 
-          <div class="specimen-band">
-            <div class="band-head">
-              <span class="micro-label">From the Wardrobe Catalog — click any item to inspect every cropped example</span>
-              <button type="button" class="text-action" data-goto="wardrobe">Explore all 41 items &rarr;</button>
-            </div>
-            <div class="wardrobe-preview-grid" id="wardrobe-preview"></div>
-          </div>
-
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
                 Every valid pedestrian box across 855 frames (3,802 figures; 3,315 with resolved clothing formality, 487 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 7,679 visual tags across 41 cataloged item types.
@@ -226,7 +218,24 @@
             </div>
           </details>
         </article>
+      </div>
 
+      <!-- Full-bleed Darkroom Interlude: Wardrobe Light Table -->
+      <section class="darkroom-interlude" aria-label="Wardrobe Catalog light table">
+        <div class="shell shell-wide">
+          <div class="interlude-head">
+            <div>
+              <span class="interlude-kicker">Wardrobe light table &middot; 41 garment &amp; object categories</span>
+              <h2>A century of street dress, cropped from the frame</h2>
+              <p class="interlude-sub">Hover any plate to flip through twelve distinct films; click to open its full timeline and specimen wall.</p>
+            </div>
+            <button type="button" class="text-action interlude-cta" data-goto="wardrobe">Open full Wardrobe Catalog &rarr;</button>
+          </div>
+          <div class="wardrobe-preview-grid" id="wardrobe-preview"></div>
+        </div>
+      </section>
+
+      <div class="shell">
         <!-- Finding: Gaze -->
         <article class="finding-block" id="gaze">
           <div class="finding-header">
@@ -253,7 +262,7 @@
           </div>
 
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
                 Across <span id="gaze-faces-total">2,178</span> resolved foreground faces (1888–2024), direct lens gaze fell from <strong id="gaze-e1">36.8%</strong> in 1888–1903 to <strong id="gaze-e4">20.8%</strong> in 1920–1932 and stayed between 9% and 14% through 2024 (Spearman &rho; = <span id="gaze-rho">-0.344</span>, p = 0.0003). Overt waves and hat-tips dropped from 11.4% to near zero after 1932.
@@ -305,7 +314,7 @@
           </div>
 
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
                 Across 1,451 coded road and rail vehicles (1888–2024), horse-drawn traffic fell from 76.2% (1888–1903) to 0.5% (1946–1954) and 0% after 1960. Automobile share crossed 50% of road vehicles in 1918 (Spearman &rho; = <span id="motor-rho">0.71</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
@@ -343,7 +352,7 @@
           </div>
 
           <details class="method-drawer">
-            <summary>Read methodology &amp; statistical details</summary>
+            <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
                 In the full frame corpus, women's share of identifiable adults rose from 11%–21% before 1920 to 22%–30% across mid- and late-century reels and 44%–52% after 2000 (Spearman &rho; = <span id="fem-rho">0.327</span>, p &lt; 0.0001); among 2,144 individually boxed adults, women rose from 20%–22% (1888–1932) to 48%–49% (2000–2024). Automated <code>ffmpeg</code> scene-cut detection (threshold 0.34, minimum 1.2s gap) shows median shot length tightening from 20–50s in early cinema to 9–14s in 1933–1975 before rising again in unedited handheld reels after 1976 (full-span &rho; = <span id="asl-rho">-0.069</span>).
@@ -358,11 +367,11 @@
         </section>
 
         <div class="end-cta">
-          <span>Every chart above is built from inspectable frames and bounding boxes.</span>
+          <span>Continue into the archive</span>
           <div class="end-cta-actions">
-            <button type="button" class="text-action" data-goto="wardrobe">Open Wardrobe Catalog (41 items) &rarr;</button>
-            <button type="button" class="text-action" data-goto="archive">Browse all 420 reels &rarr;</button>
-            <button type="button" class="text-action" data-goto="compare">Side-by-side compare &rarr;</button>
+            <button type="button" class="text-action" data-goto="wardrobe">Wardrobe Catalog &rarr;</button>
+            <button type="button" class="text-action" data-goto="archive">All 420 reels &rarr;</button>
+            <button type="button" class="text-action" data-goto="compare">Compare reels &rarr;</button>
           </div>
         </div>
       </div>
@@ -952,6 +961,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=17"></script>
+  <script type="module" src="app.js?v=18"></script>
 </body>
 </html>

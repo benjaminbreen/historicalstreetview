@@ -686,7 +686,7 @@ function renderHeroFilmstrip() {
         },
       },
       [
-        bkt ? el("span", { class: "clip-era", text: bkt.label }) : null,
+        bkt ? el("span", { class: "clip-era", text: `${String(idx + 1).padStart(2, "0")}A · ${bkt.label}` }) : null,
         el("div", { class: "clip-media" }, [
           el("img", { src: poster, alt: `${film.city} (${film.year})` }),
           vid,
@@ -712,16 +712,17 @@ function renderMasthead() {
   const strip = document.getElementById("stat-strip");
   strip.innerHTML = "";
   const items = [
-    { val: String(t.films_with_usable_street), label: "Street films" },
-    { val: String(t.cities), label: `Cities in ${t.countries} countries` },
-    { val: (t.box_valid_figures || 3802).toLocaleString(), label: "Pedestrians" },
-    { val: span, label: "Span of footage" },
+    { val: String(t.films_with_usable_street), label: "street films" },
+    { val: String(t.cities), label: `cities in ${t.countries} countries` },
+    { val: (t.box_valid_figures || 3802).toLocaleString(), label: "pedestrians" },
+    { val: span, label: "span" },
   ];
   items.forEach((it) => {
     strip.appendChild(
-      el("div", { class: "ledger-item" }, [
-        el("div", { class: "ledger-val", text: it.val }),
-        el("div", { class: "ledger-label", text: it.label }),
+      el("span", { class: "colophon-item" }, [
+        el("strong", { class: "colophon-val", text: it.val }),
+        " ",
+        el("span", { class: "colophon-label", text: it.label }),
       ])
     );
   });
@@ -4028,11 +4029,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=17"),
-    fetch("data/boxes_corpus.json?v=17").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=17").catch(() => null),
-    fetch("data/signs_boxes.json?v=17").catch(() => null),
-    fetch("data/cameos.json?v=17").catch(() => null),
+    fetch("data/dataset.json?v=18"),
+    fetch("data/boxes_corpus.json?v=18").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=18").catch(() => null),
+    fetch("data/signs_boxes.json?v=18").catch(() => null),
+    fetch("data/cameos.json?v=18").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
