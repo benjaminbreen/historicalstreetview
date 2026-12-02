@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=26" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -701,6 +701,7 @@
             <a href="#method-checks">Checking the labels</a>
             <a href="#method-periods">Comparing periods</a>
             <a href="#method-files">Data &amp; citation</a>
+            <a href="#method-human-audit">Human audit</a>
           </nav>
 
           <div class="method-reading">
@@ -793,6 +794,13 @@
                 <li><a href="data/wardrobe_catalog.json" download>Wardrobe catalog <small>JSON ↓</small></a><span>Clothing and accessory categories, with cropped examples linked to their source frames.</span></li>
               </ul>
               <div class="citation-box"><div><h3>Cite the dataset</h3><p id="citation-text"></p></div><button type="button" class="text-action" id="copy-cite-btn">Copy</button></div>
+            </section>
+
+            <section id="method-human-audit">
+              <h2>Human gold-standard audit</h2>
+              <p id="method-human-lead"></p>
+              <div id="method-human-table"></div>
+              <div id="method-human-notes"></div>
             </section>
           </div>
         </div>
@@ -1052,6 +1060,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=25"></script>
+  <script type="module" src="app.js?v=26"></script>
 </body>
 </html>

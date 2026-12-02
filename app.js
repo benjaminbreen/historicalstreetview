@@ -2886,6 +2886,61 @@ function renderAudit() {
     bins.map(b => [b.label, b.usable_films, b.box_films, b.hat_films]));
   renderMethodComparisons();
 
+  const hg = audit.human_gold;
+  const hgWrap = document.getElementById("method-human-table");
+  const hgLead = document.getElementById("method-human-lead");
+  const hgNotes = document.getElementById("method-human-notes");
+  if (hg && hgWrap && hgLead) {
+    const c = hg.counts || {};
+    hgLead.textContent = `To check the automated labels against a historian’s eye, ${hg.auditor || "Benjamin Breen"} scored an era-stratified blind sample across ${c.boxes_coded || 0} pedestrian boxes (using the same +1.0s blink comparator, with model-rejected false positives mixed in blindly), ${c.signs_coded || 0} street signs, and ${c.frames_coded || 0} full street frames (with excluded frames mixed in blindly). Model labels stayed hidden during coding.`;
+    hgWrap.replaceChildren();
+    const byId = Object.fromEntries((hg.metrics || []).map(m => [m.id, m]));
+    const sem = hg.sign_effective_match;
+    const fmtRow = (label, m, customRes = null) => {
+      if (!m) return null;
+      const res = customRes || (m.type === "numeric"
+        ? `MAE ${m.mae.toFixed(2)} (±1: ${pct(m.accuracy, 0)})`
+        : pct(m.accuracy, 1));
+      const kap = m.kappa !== null && m.kappa !== undefined ? m.kappa.toFixed(2) : "—";
+      return [label, String(m.n), res, kap];
+    };
+    const rows = [
+      fmtRow("Frame usability (street vs. excluded)", byId.frame_usable),
+      fmtRow("Horse-drawn vehicles per frame", byId.horse_vehicles),
+      fmtRow("Streetcars per frame", byId.streetcars),
+      fmtRow("Automobiles per frame", byId.automobiles),
+      fmtRow("Scene type (everyday vs. parade/event)", byId.scene_type),
+      fmtRow("Street sign precision (real sign vs. false positive)", byId.sign_valid),
+      byId.sign_text ? [
+        "Street sign transcription",
+        String(byId.sign_text.n),
+        sem ? `${sem.matched}/${sem.n} matched (${pct(sem.clean_char_sim, 1)} char sim)` : `${pct(byId.sign_text.accuracy, 1)} char sim`,
+        "—",
+      ] : null,
+      fmtRow("Pedestrian box valid vs. false positive", byId.valid_person),
+      fmtRow("Headwear (post-1940, resolved)", byId.headwear_post1940),
+      fmtRow("Headwear (all eras, resolved)", byId.headwear),
+      fmtRow("Apparent sex and age category", byId.sex_age),
+      fmtRow("Movement over +1.0s (lingering vs. moving)", byId.motion),
+      fmtRow("Companionship (alone, group, or ambiguous)", byId.social),
+      fmtRow("Direct camera gaze (resolved faces)", byId.gaze),
+      fmtRow("Dress formality (formal vs. casual)", byId.formality_binary),
+      fmtRow("Dress formality (4-way incl. smart casual & trad/work)", byId.formality),
+    ].filter(Boolean);
+    methodTable(
+      hgWrap,
+      "Blind historian labels compared with the deployed pipeline. Cohen’s κ adjusts agreement for chance; dashes indicate counts or free-text measures.",
+      ["Measure", "Sample", "Agreement / error", "Cohen’s κ"],
+      rows
+    );
+    if (hgNotes && Array.isArray(hg.notes)) {
+      hgNotes.replaceChildren(
+        el("p", { class: "method-note", text: "What the disagreements showed:" }),
+        el("ul", { class: "method-note-list" }, hg.notes.map(txt => el("li", { text: txt })))
+      );
+    }
+  }
+
   const citation = document.getElementById("citation-text");
   citation.textContent = `Historical Streetview: Quantitative Visual History from Unscripted Archival Street Cinema (${stats.span}). Open dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
   const copy = document.getElementById("copy-cite-btn");
@@ -4149,11 +4204,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=25"),
-    fetch("data/boxes_corpus.json?v=25").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=25").catch(() => null),
-    fetch("data/signs_boxes.json?v=25").catch(() => null),
-    fetch("data/cameos.json?v=25").catch(() => null),
+    fetch("data/dataset.json?v=26"),
+    fetch("data/boxes_corpus.json?v=26").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=26").catch(() => null),
+    fetch("data/signs_boxes.json?v=26").catch(() => null),
+    fetch("data/cameos.json?v=26").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {

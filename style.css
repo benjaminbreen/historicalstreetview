@@ -1549,6 +1549,8 @@ button, select, input { font-family: inherit; }
 .method-reading details[open] { padding-bottom: .85rem; }
 .method-reading details summary::marker { font-size: .77em; }
 .method-reading details p, .method-reading .method-note { font-size: .94rem; line-height: 1.6; color: var(--ink-2); }
+.method-reading .method-note-list { margin: .5rem 0 0; padding-left: 1.15rem; font-size: .93rem; line-height: 1.62; color: var(--ink-2); }
+.method-reading .method-note-list li + li { margin-top: .45rem; }
 .method-reading details details { margin-top: .7rem; border-bottom: 0; }
 .method-example { margin: 1.2rem 0; background: var(--paper-subtle); }
 .method-stills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px; }
