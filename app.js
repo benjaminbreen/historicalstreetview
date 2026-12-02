@@ -1,3 +1,6 @@
+import { createAboutPage } from "./about/about.js";
+import { createFilmAtlas } from "./maps/film-atlas.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 // Reusable citation registry — drop data-cite="<key>" on any inline element to auto-generate numbered marginalia + mobile footnotes
@@ -150,25 +153,12 @@ const HAT_SPECIMENS = [
   },
 ];
 
-const WORLD_POLYS = [
-  [[-168,66],[-156,71],[-135,69],[-110,69],[-82,68],[-60,55],[-55,47],[-67,44],[-76,35],[-81,25],[-97,26],[-87,21],[-83,9],[-78,8],[-88,14],[-105,20],[-117,32],[-124,42],[-130,54],[-150,60],[-164,59]],
-  [[-52,60],[-42,60],[-20,72],[-28,82],[-56,81],[-70,76],[-54,68]],
-  [[-78,9],[-68,11],[-60,8],[-50,0],[-35,-6],[-39,-15],[-41,-22],[-52,-33],[-65,-42],[-68,-54],[-74,-52],[-72,-35],[-71,-18],[-81,-5],[-78,2]],
-  [[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[8,54],[10,58],[5,61],[14,68],[28,71],[42,67],[42,50],[38,45],[28,41],[22,37],[16,38],[12,44],[5,43],[-5,36]],
-  [[-6,50],[2,51],[1,53],[-2,58],[-6,58],[-5,54]],
-  [[-17,15],[-6,36],[10,37],[25,32],[33,31],[43,12],[51,11],[41,-2],[40,-15],[35,-25],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[-8,5],[-16,11]],
-  [[44,-25],[47,-25],[50,-15],[48,-12],[44,-19]],
-  [[42,67],[70,72],[105,76],[140,72],[175,66],[162,55],[142,54],[135,43],[129,35],[121,39],[122,30],[114,22],[108,16],[103,2],[98,16],[90,22],[80,8],[72,20],[66,25],[56,26],[48,30],[36,36],[35,31],[44,13],[59,22],[52,25],[48,30],[38,45],[42,50]],
-  [[130,31],[136,34],[141,36],[141,41],[145,44],[141,45],[138,38],[132,34]],
-  [[96,5],[105,-6],[115,-8],[126,-8],[122,-1],[106,-2]],
-  [[120,18],[126,11],[122,7],[119,14]],
-  [[114,-22],[122,-17],[132,-12],[136,-15],[143,-11],[146,-18],[153,-26],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
-  [[167,-46],[172,-43],[178,-37],[174,-36],[170,-42]],
-];
-
-const VIEWS = ["findings", "archive", "wardrobe", "compare", "method", "cameos"];
+const VIEWS = ["findings", "archive", "wardrobe", "compare", "method", "cameos", "about"];
 
 let DATA = null;
+let archiveAtlas;
+let aboutPage;
+let aboutSourceLink;
 let WARDROBE = null;
 let WARDROBE_MAP = {};
 let SIGNS_DATA = null;
@@ -183,6 +173,7 @@ let YEAR_TICKS = [1888, 1905, 1920, 1935, 1950, 1965, 1980, 1995, 2010, 2024];
 const STATE = {
   view: "findings",
   archiveMode: "grid",
+  archiveCity: null,
   wardrobeCat: "all",
   wardrobeItemKey: null,
   wardrobeDedupe: "one_per_film",
@@ -203,6 +194,7 @@ const STATE = {
   socialSpecMode: "social",
   socialSpecBoxes: true,
   hatSpecBoxes: true,
+  motorEra: null,
   comparePlaying: true,
 };
 
@@ -337,7 +329,7 @@ function monotoneSplinePath(pts) {
   return path;
 }
 
-function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false) {
+function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = true) {
   const x1 = xScale(2000);
   const x2 = xScale(2019);
   if (x2 <= x1 + 6) return;
@@ -351,6 +343,7 @@ function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false) {
       stroke: "#bdb5a6", "stroke-width": 0.9, "stroke-dasharray": "2 3", "pointer-events": "none",
     }));
   });
+  if (!showLabel) return;
   svg.appendChild(svgEl("text", {
     x: (x1 + x2) / 2,
     y: M.top + 11,
@@ -577,12 +570,24 @@ function attachCrosshair(svg, M, W, H, ih) {
 }
 
 /* ==================== NAVIGATION & HASH ROUTING ==================== */
+function closeMobileMenu() {
+  const toggle = document.getElementById("mobile-menu");
+  if (toggle.getAttribute("aria-expanded") === "false") return;
+  const nav = document.getElementById("primary-nav");
+  if (nav.contains(document.activeElement) && toggle.offsetWidth) toggle.focus({ preventScroll: true });
+  toggle.setAttribute("aria-expanded", "false");
+}
+
 function setView(viewName, pushHash = true) {
+  closeMobileMenu();
   if (!VIEWS.includes(viewName)) viewName = "findings";
+  const enteringAbout = viewName === "about" && STATE.view !== "about";
   STATE.view = viewName;
 
   document.querySelectorAll(".nav-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.view === viewName);
+    if (b.dataset.view === viewName) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
   });
   document.querySelectorAll("[data-view-panel]").forEach((sec) => {
     const active = sec.dataset.viewPanel === viewName;
@@ -590,8 +595,12 @@ function setView(viewName, pushHash = true) {
     sec.classList.toggle("active", active);
   });
 
+  if (enteringAbout) {
+    aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA, openAboutFrame);
+    aboutPage.refresh();
+  }
   if (pushHash && !STATE.inspectorFilmId) {
-    const targetHash = `#${viewName}`;
+    const targetHash = viewName === "archive" && STATE.archiveMode === "map" ? "#archive/map" : `#${viewName}`;
     if (window.location.hash !== targetHash) {
       history.replaceState(null, "", targetHash);
     }
@@ -599,7 +608,7 @@ function setView(viewName, pushHash = true) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function setArchiveMode(mode) {
+function setArchiveMode(mode, updateHash = true) {
   STATE.archiveMode = mode;
   document.querySelectorAll("#archive-mode-switch .mode-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.amode === mode);
@@ -608,10 +617,29 @@ function setArchiveMode(mode) {
     document.getElementById(`archive-panel-${m}`).hidden = m !== mode;
   });
   document.getElementById("archive-filters").hidden = mode === "signs";
+  if (mode === "map") renderWorldMap();
+  if (updateHash && STATE.view === "archive" && !STATE.inspectorFilmId) {
+    history.replaceState(null, "", mode === "map" ? "#archive/map" : "#archive");
+  }
 }
 
 function syncFromHash() {
   const raw = window.location.hash.replace(/^#/, "");
+  if (raw.startsWith("method-")) {
+    const section = document.getElementById(raw);
+    if (section?.matches("#view-method .method-reading > section")) {
+      if (STATE.inspectorFilmId) closeInspector(false);
+      setView("method", false);
+      section.scrollIntoView();
+      return;
+    }
+  }
+  if (raw === "archive/map") {
+    if (STATE.inspectorFilmId) closeInspector(false);
+    setView("archive", false);
+    setArchiveMode("map", false);
+    return;
+  }
   if (raw.startsWith("film/")) {
     const parts = raw.slice(5).split("/");
     const fid = decodeURIComponent(parts[0] || "");
@@ -620,8 +648,8 @@ function syncFromHash() {
     if (FILM_MAP[fid]) {
       const film = FILM_MAP[fid];
       const fIdx = Math.max(0, Math.min(film.frames.length - 1, (Number.isFinite(fnum) ? fnum : 1) - 1));
-      if (ov && ["figures", "hats", "social", "motion"].includes(ov)) {
-        STATE.overlays = { figures: ov === "figures", hats: ov === "hats", social: ov === "social", motion: ov === "motion" };
+      if (["figures", "hats", "social", "motion", "signs"].includes(ov)) {
+        STATE.overlays = { figures: ov === "figures", hats: ov === "hats", social: ov === "social", motion: ov === "motion", signs: ov === "signs" };
       }
       openInspector(fid, fIdx, false);
       return;
@@ -706,14 +734,16 @@ function renderMasthead() {
   const t = DATA.totals;
   const span = Array.isArray(DATA.span) ? `${DATA.span[0]}–${DATA.span[1]}` : (DATA.span || "1896–2024");
   document.getElementById("brand-span").textContent = span;
-  document.getElementById("nav-archive-count").textContent = String(t.films_examined);
+  const archiveCount = DATA.films.length.toLocaleString();
+  const usableCount = DATA.films.filter(film => film.usable_frames > 0).length.toLocaleString();
+  document.querySelectorAll("[data-archive-total]").forEach(node => { node.textContent = archiveCount; });
   document.title = `Historical Streetview (${span})`;
 
   const hFilms = document.getElementById("hero-films-count");
   const hCities = document.getElementById("hero-cities-count");
   const hStart = document.getElementById("hero-start-year");
   const hEnd = document.getElementById("hero-end-year");
-  if (hFilms) hFilms.textContent = t.films_with_usable_street.toLocaleString();
+  if (hFilms) hFilms.textContent = usableCount;
   if (hCities) hCities.textContent = String(t.cities);
   if (hStart && Array.isArray(DATA.span)) hStart.textContent = String(DATA.span[0]);
   if (hEnd && Array.isArray(DATA.span)) hEnd.textContent = String(DATA.span[1]);
@@ -721,7 +751,7 @@ function renderMasthead() {
   const strip = document.getElementById("stat-strip");
   strip.innerHTML = "";
   const items = [
-    { val: String(t.films_with_usable_street), label: "street films" },
+    { val: usableCount, label: "films with usable street footage" },
     { val: String(t.cities), label: `cities in ${t.countries} countries` },
     { val: (t.box_valid_figures || 3802).toLocaleString(), label: "pedestrians" },
     { val: span, label: "span" },
@@ -1901,14 +1931,86 @@ function renderDistanceControl() {
   });
 }
 
+function drawMotorLegend(container, svg, series, left, height, compact) {
+  if (!compact) {
+    let x = left;
+    for (const item of series) {
+      svg.appendChild(svgEl("circle", { cx: x + 3.5, cy: height - 11, r: 3.5, fill: item.color }));
+      svg.appendChild(svgEl("text", { x: x + 11, y: height - 8, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, item.label));
+      x += item.label.length * 6.3 + 28;
+    }
+    return;
+  }
+  const legend = el("div", { class: "motor-legend" });
+  legend.classList.toggle("has-values", !!series[0].eras);
+  for (const item of series) {
+    const key = el("span", { class: "motor-legend-item", text: item.label });
+    key.style.setProperty("--series-color", item.color);
+    key.classList.toggle("is-dashed", !!item.dash);
+    key.classList.toggle("is-dot", !!item.dot);
+    if (item.eras) key.append(el("b"));
+    legend.append(key);
+  }
+  container.append(legend);
+  return legend;
+}
+
+function bindMotorEras(svg, legend, series, xScale, crosshair) {
+  const eras = series[0].eras;
+  if (!eras.length) return;
+  const positions = eras.map(era => xScale(era.mid_year ?? (era.start + era.end) / 2));
+  const values = legend.querySelectorAll("b");
+  const period = el("strong");
+  legend.before(el("div", { class: "motor-era" }, [period, el("span", { text: "Tap the plot to explore" })]));
+  svg.setAttribute("role", "slider");
+  svg.setAttribute("tabindex", "0");
+  svg.setAttribute("aria-label", "Vehicle shares by era");
+  svg.setAttribute("aria-valuemin", "1");
+  svg.setAttribute("aria-valuemax", String(eras.length));
+  let selected;
+  function select(index) {
+    selected = Math.max(0, Math.min(index, eras.length - 1));
+    const era = eras[selected].era;
+    STATE.motorEra = era;
+    period.textContent = era;
+    crosshair.moveTo(positions[selected]);
+    const summary = series.map((item, i) => {
+      const rate = item.eras.find(point => point.era === era)?.rate;
+      values[i].textContent = pct(rate, 1);
+      return item.label + " " + values[i].textContent;
+    });
+    svg.setAttribute("aria-valuenow", String(selected + 1));
+    svg.setAttribute("aria-valuetext", [era, ...summary].join(", "));
+  }
+  function selectAt(event) {
+    const rect = svg.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * svg.viewBox.baseVal.width / rect.width;
+    const nearest = positions.reduce((best, pos, i) => Math.abs(pos - x) < Math.abs(positions[best] - x) ? i : best, 0);
+    if (selected !== nearest) select(nearest);
+  }
+  svg.addEventListener("click", selectAt);
+  svg.addEventListener("pointermove", event => { if (event.buttons === 1) selectAt(event); });
+  svg.addEventListener("keydown", event => {
+    const keys = { ArrowRight: selected + 1, ArrowUp: selected + 1, ArrowLeft: selected - 1, ArrowDown: selected - 1, Home: 0, End: eras.length - 1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    select(keys[event.key]);
+  });
+  select(eras.findIndex(era => era.era === STATE.motorEra));
+}
+
 function renderMotorChart(mode = "three") {
   const container = document.getElementById("motor-chart");
   const footnote = document.getElementById("motor-footnote");
   container.innerHTML = "";
 
-  const W = 924;
-  const H = 316;
-  const M = { top: 22, right: mode === "three" ? 26 : 54, bottom: 48, left: 46 };
+  const compact = matchMedia("(max-width: 760px)").matches;
+  const W = compact ? container.clientWidth : 924;
+  if (!W) return; // The Findings panel is hidden. Its resize observer redraws it when shown.
+  const H = compact ? 296 : 316;
+  const M = compact
+    ? { top: 38, right: mode === "three" ? 18 : 44, bottom: 28, left: 42 }
+    : { top: 22, right: mode === "three" ? 26 : 54, bottom: 48, left: 46 };
   const iw = W - M.left - M.right;
   const ih = H - M.top - M.bottom;
   const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
@@ -1917,53 +2019,56 @@ function renderMotorChart(mode = "three") {
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Urban transit modes over time" });
   const crosshair = attachCrosshair(svg, M, W, H, ih);
-  drawPrivacyPauseBand(svg, xScale, M, ih);
+  drawPrivacyPauseBand(svg, xScale, M, ih, false, !compact);
+  const sparseNote = compact ? " The shaded years (2000–19) have limited footage." : "";
+  const axisText = { fill: compact ? "#5b564e" : "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? 12 : 10 };
+  const yearTicks = compact ? YEAR_TICKS.filter((_, i) => i % 3 === 0 || i === YEAR_TICKS.length - 1) : YEAR_TICKS;
+  container.append(svg);
 
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
     const y = yScale(v);
     svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
-    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
+    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", ...axisText }, `${Math.round(v * 100)}%`));
   });
 
-  YEAR_TICKS.forEach((yr) => {
+  yearTicks.forEach((yr) => {
     const x = xScale(yr);
     svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
+    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", ...axisText }, String(yr)));
   });
 
+  const crossoverYear = DATA.summary.motor_crossover_year;
+  if (Number.isFinite(crossoverYear) && (compact || mode !== "three")) {
+    const cx = xScale(crossoverYear);
+    svg.appendChild(svgEl("line", { x1: cx, x2: cx, y1: compact ? 23 : M.top, y2: mode === "three" ? yScale(.5) : M.top + ih,
+      stroke: "#175a55", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: ".7" }));
+    svg.appendChild(svgEl("text", { x: cx + 5, y: compact ? 19 : M.top + 12, fill: "#175a55", "font-family": "Inter, sans-serif", "font-size": compact ? 12 : 10 },
+      compact ? `c. ${Math.round(crossoverYear)} · Autos overtake horses` : `50% (~${crossoverYear})`));
+  }
+
   if (mode === "three") {
-    drawEraCurve(svg, DATA.summary.transit_horse.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -8 });
-    drawEraCurve(svg, DATA.summary.transit_streetcar.eras, xScale, yScale, "#8f6218", { dash: "5 3", showCI: false, labelDy: 14 });
-    drawEraCurve(svg, DATA.summary.transit_auto.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -8 });
-
-    const legY = H - 8;
-    [
-      { c: "#a23628", t: "Horse-drawn" },
-      { c: "#8f6218", t: "Streetcar / tram" },
-      { c: "#175a55", t: "Automobile" },
-    ].reduce((lx, it) => {
-      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
-      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-      return lx + it.t.length * 6.3 + 28;
-    }, M.left);
-
-    container.appendChild(svg);
+    const series = [
+      { color: "#a23628", label: "Horse-drawn", eras: DATA.summary.transit_horse.eras },
+      { color: "#8f6218", label: "Streetcar", eras: DATA.summary.transit_streetcar.eras, dash: "5 3" },
+      { color: "#175a55", label: "Automobile", eras: DATA.summary.transit_auto.eras },
+    ];
+    series.forEach(item => drawEraCurve(svg, item.eras, xScale, yScale, item.color, {
+      showCI: false, showLabels: !compact, dash: item.dash, labelDy: item.dash ? 14 : -8,
+    }));
+    const legend = drawMotorLegend(container, svg, series, M.left, H, compact);
+    if (compact) bindMotorEras(svg, legend, series, xScale, crosshair);
     const totVeh = DATA.totals.automobiles + DATA.totals.horse_vehicles + DATA.totals.streetcars;
-    footnote.textContent = `Share of all ${totVeh.toLocaleString()} counted road and rail vehicles (1888–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.`;
+    footnote.textContent = `Share of all ${totVeh.toLocaleString()} counted road and rail vehicles (1888–2024). The final working horse-drawn vehicle in the corpus is a 1957 cart in Beijing, China.` + sparseNote;
     return;
   }
 
   [0, 75, 150, 225, 300].forEach((mVal) => {
     const y = yReg(mVal * 1000);
-    svg.appendChild(svgEl("text", { x: W - M.right + 8, y: y + 3.5, "text-anchor": "start", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${mVal}M`));
+    svg.appendChild(svgEl("text", { x: W - M.right + 8, y: y + 3.5, "text-anchor": "start", ...axisText }, `${mVal}M`));
   });
 
   const regPts = DATA.fhwa_us_registrations.map((d) => ({ x: xScale(d.year), y: yReg(d.vehicles_k) }));
   svg.appendChild(svgEl("path", { d: monotoneSplinePath(regPts), fill: "none", stroke: "#8c867c", "stroke-width": 1.6, "stroke-dasharray": "4 4" }));
-
-  const cxCross = xScale(DATA.summary.motor_crossover_year);
-  svg.appendChild(svgEl("line", { x1: cxCross, x2: cxCross, y1: M.top, y2: M.top + ih, stroke: "#175a55", "stroke-width": 1.1, "stroke-dasharray": "3 3", opacity: "0.7" }));
-  svg.appendChild(svgEl("text", { x: cxCross + 5, y: M.top + 12, fill: "#175a55", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `50% (~${DATA.summary.motor_crossover_year})`));
 
   const pred = mode === "everyday" ? (fr) => fr.scene_type !== "parade_or_event" : () => true;
   const yearSeen = {};
@@ -1998,25 +2103,44 @@ function renderMotorChart(mode = "three") {
   });
 
   const series = mode === "everyday" ? DATA.summary.motor_everyday : DATA.summary.motor_all;
-  drawEraCurve(svg, series.eras, xScale, yScale, "#175a55", { showCI: false });
+  drawEraCurve(svg, series.eras, xScale, yScale, "#175a55", { showCI: false, showLabels: !compact });
+  drawMotorLegend(container, svg, [
+    { color: "#175a55", label: "Auto share per film & era" },
+    { color: "#b53d2d", label: "Horse-majority film", dot: true },
+    { color: "#8c867c", label: "U.S. registrations (right axis)", dash: "4 4" },
+  ], M.left, H, compact);
 
-  const legY = H - 8;
-  [
-    { c: "#175a55", t: "Auto share per film & era" },
-    { c: "#a23628", t: "Horse-majority film" },
-    { c: "#8c867c", t: "FHWA U.S. registrations (right axis)" },
-  ].reduce((lx, it) => {
-    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-    return lx + it.t.length * 6.0 + 26;
-  }, M.left);
-
-  container.appendChild(svg);
   const trE = DATA.summary.motor_everyday.trend;
   const trA = DATA.summary.motor_all.trend;
-  footnote.textContent = mode === "everyday"
+  footnote.textContent = (mode === "everyday"
     ? `Everyday streets only (${trE.n_films} films, Spearman ρ = ${trE.spearman_rho}, ${fmtP(trE.spearman_p)}).`
-    : `All ${trA.n_films} films with road vehicles (${DATA.totals.automobiles} autos, ${DATA.totals.horse_vehicles} horse vehicles).`;
+    : `All ${trA.n_films} films with road vehicles (${DATA.totals.automobiles} autos, ${DATA.totals.horse_vehicles} horse vehicles).`) + sparseNote;
+}
+
+function initMotorChart() {
+  const container = document.getElementById("motor-chart");
+  const picker = document.getElementById("motor-mode");
+  const tabs = document.querySelectorAll("#motor-mode-controls .tab-link");
+  function chooseMode(mode) {
+    picker.value = mode;
+    tabs.forEach(tab => {
+      tab.classList.toggle("active", tab.dataset.mode === mode);
+      tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode));
+    });
+    renderMotorChart(mode);
+  }
+  tabs.forEach(tab => {
+    picker.add(new Option(tab.textContent, tab.dataset.mode));
+    tab.addEventListener("click", () => chooseMode(tab.dataset.mode));
+  });
+  picker.addEventListener("change", () => chooseMode(picker.value));
+  chooseMode("three");
+  function redrawAtCurrentWidth() {
+    if (!container.clientWidth) return;
+    const width = matchMedia("(max-width: 760px)").matches ? container.clientWidth : 924;
+    if (container.querySelector("svg")?.viewBox.baseVal.width !== width) renderMotorChart(picker.value);
+  }
+  new ResizeObserver(() => requestAnimationFrame(redrawAtCurrentWidth)).observe(container);
 }
 
 function renderFemaleAndAslCharts() {
@@ -2121,10 +2245,18 @@ function getFilteredFilms() {
   const preset = document.getElementById("filter-preset").value;
   const q = document.getElementById("filter-query").value.trim().toLowerCase();
 
-  const hasFilters = era !== "all" || region !== "all" || cam !== "all" || preset !== "all" || q !== "";
+  const city = STATE.archiveCity;
+  const chip = document.getElementById("filter-city");
+  chip.hidden = !city;
+  if (city) {
+    chip.textContent = city.city + ", " + city.country + " ×";
+    chip.setAttribute("aria-label", "Remove location filter for " + city.city + ", " + city.country);
+  }
+  const hasFilters = !!city || era !== "all" || region !== "all" || cam !== "all" || preset !== "all" || q !== "";
   document.getElementById("reset-filters-btn").hidden = !hasFilters;
 
   return DATA.films.filter((f) => {
+    if (city && (f.city !== city.city || f.country !== city.country || !f.usable_frames)) return false;
     if (era !== "all" && f.era !== era) return false;
     if (region === "USA" && f.region_group !== "USA") return false;
     if (region === "International" && f.region_group === "USA") return false;
@@ -2176,6 +2308,7 @@ function renderArchive() {
 
   renderArchiveGrid(films);
   renderArchiveTable(films);
+  if (STATE.archiveMode === "map") renderWorldMap();
 }
 
 function renderArchiveGrid(films) {
@@ -2262,85 +2395,15 @@ function renderArchiveTable(films) {
 }
 
 function renderWorldMap() {
-  const container = document.getElementById("world-map");
-  container.innerHTML = "";
-  const W = 1040;
-  const H = 460;
-  const projX = (lon) => ((lon + 180) / 360) * W;
-  const projY = (lat) => ((85 - lat) / 145) * H;
-
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "World map of filmed cities" });
-  svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#f4f2ec" }));
-
-  [-30, 0, 30, 60].forEach((lat) => {
-    const y = projY(lat);
-    svg.appendChild(svgEl("line", { x1: 0, x2: W, y1: y, y2: y, stroke: "#e5e1d8", "stroke-width": 0.8, "stroke-dasharray": lat === 0 ? "" : "2 4" }));
-  });
-  [-120, -60, 0, 60, 120].forEach((lon) => {
-    const x = projX(lon);
-    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: 0, y2: H, stroke: "#e5e1d8", "stroke-width": 0.8, "stroke-dasharray": "2 4" }));
-  });
-
-  WORLD_POLYS.forEach((poly) => {
-    const pts = poly.map(([lon, lat]) => `${projX(lon).toFixed(1)},${projY(lat).toFixed(1)}`).join(" ");
-    svg.appendChild(svgEl("polygon", { points: pts, fill: "#e3dfd5", stroke: "#d0cabd", "stroke-width": 0.9 }));
-  });
-
-  (DATA.city_map || []).forEach((c) => {
-    const cx = projX(c.lon);
-    const cy = projY(c.lat);
-    const r = Math.min(13, Math.max(4.4, 3.2 + Math.sqrt(c.n_films) * 2.3));
-    const minY = Math.min(...c.years);
-    const maxY = Math.max(...c.years);
-    const fill = c.country === "USA" ? "#175a55" : "#a23628";
-
-    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.8", stroke: "#faf9f6", "stroke-width": 1.2, style: "cursor:pointer" });
-    dot.addEventListener("mouseenter", (evt) => {
-      dot.setAttribute("stroke", "#141311");
-      dot.setAttribute("stroke-width", "2");
-      const hatTxt = c.men_hatted + c.men_bare > 0 ? `${pct(c.men_hatted / (c.men_hatted + c.men_bare), 0)} hatted (${c.men_hatted + c.men_bare} men)` : "No hat-coded men";
-      showTooltip(evt, `${c.city}, ${c.country}`, [
-        `${c.n_films} usable film${c.n_films > 1 ? "s" : ""} (${minY === maxY ? minY : `${minY}–${maxY}`})`,
-        hatTxt,
-        "Click to filter archive",
-      ]);
-    });
-    dot.addEventListener("mouseleave", () => {
-      dot.setAttribute("stroke", "#faf9f6");
-      dot.setAttribute("stroke-width", "1.2");
-      hideTooltip();
-    });
-    dot.addEventListener("click", () => {
-      document.getElementById("filter-era").value = "all";
-      document.getElementById("filter-region").value = "all";
-      document.getElementById("filter-camera").value = "all";
-      document.getElementById("filter-preset").value = "usable";
-      document.getElementById("filter-query").value = c.city.split(",")[0];
-      renderArchive();
+  if (!archiveAtlas) {
+    archiveAtlas = createFilmAtlas(document.getElementById("archive-panel-map"), DATA.city_map, city => {
+      STATE.archiveCity = city;
       setArchiveMode("grid");
+      renderArchive();
+      document.getElementById("filter-city").focus({ preventScroll: true });
     });
-    svg.appendChild(dot);
-  });
-
-  [
-    ["New York", 40.71, -74.01, 15, 4],
-    ["San Francisco", 37.77, -122.42, -13, 4, "end"],
-    ["London", 51.51, -0.13, -15, -10, "end"],
-    ["Moscow", 55.76, 37.62, 10, -4],
-    ["Tokyo", 35.68, 139.69, 10, 4],
-    ["Baghdad", 33.31, 44.37, 8, 12],
-    ["Johannesburg", -26.20, 28.05, 10, 4],
-    ["Santiago", -33.45, -70.67, -9, 4, "end"],
-    ["Melbourne", -37.81, 144.96, -9, 12, "end"],
-  ].forEach(([lbl, lat, lon, dx, dy, anchor = "start"]) => {
-    svg.appendChild(
-      svgEl("text", { x: projX(lon) + dx, y: projY(lat) + dy, "text-anchor": anchor, fill: "#141311", stroke: "#f4f2ec", "stroke-width": 3, "paint-order": "stroke", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, lbl)
-    );
-  });
-
-  document.getElementById("map-summary-label").textContent =
-    `${DATA.totals.films_with_usable_street} usable street films across ${DATA.totals.cities} cities and ${DATA.totals.countries} countries — click any city to filter`;
-  container.appendChild(svg);
+  }
+  archiveAtlas.update(STATE.filteredFilms);
 }
 
 const SIGN_CAT_NAMES = {
@@ -2602,19 +2665,18 @@ function initComparator() {
 }
 
 /* ==================== METHOD & AUDIT ==================== */
-function renderRobustnessChecks() {
+function renderCoverageChart() {
   const rob = DATA.summary?.robustness;
   const densWrap = document.getElementById("method-density-chart");
-  const tblWrap = document.getElementById("method-robustness-table");
   if (!rob) return;
 
   // 1. 5-year archival coverage histogram
   if (densWrap && rob.density_5yr?.length) {
     densWrap.innerHTML = "";
     const bins = rob.density_5yr;
-    const W = 900;
-    const H = 136;
-    const M = { top: 22, right: 16, bottom: 30, left: 32 };
+    const W = 720;
+    const H = 155;
+    const M = { top: 29, right: 16, bottom: 30, left: 32 };
     const iw = W - M.left - M.right;
     const ih = H - M.top - M.bottom;
     const maxN = Math.max(22, ...bins.map((b) => b.usable_films));
@@ -2622,7 +2684,7 @@ function renderRobustnessChecks() {
     const bw = Math.max(6, step - 4);
     const yScale = (n) => M.top + ih - (n / maxN) * ih;
 
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "5-year archival street film coverage from 1888 to 2024" });
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Films with usable street footage by period" });
 
     // Subtle shaded privacy pause across 2000-2019 bins
     const pStartIdx = bins.findIndex((b) => b.sparse_privacy_pause);
@@ -2631,13 +2693,13 @@ function renderRobustnessChecks() {
       const px1 = M.left + pStartIdx * step - 2;
       const px2 = M.left + (pEndIdx + 1) * step + 2;
       svg.appendChild(svgEl("rect", { x: px1, y: M.top - 4, width: px2 - px1, height: ih + 4, fill: "#cfc7b8", opacity: "0.28", rx: 2 }));
-      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "#7c766c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, "2000–19 privacy pause"));
+      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "#7c766c", "font-family": "IBM Plex Mono, monospace", "font-size": 11 }, "2000–19"));
     }
 
     [0, 10, 20].forEach((v) => {
       const y = yScale(v);
       svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0 ? "#c8c1b4" : "#e5e0d6" }));
-      svg.appendChild(svgEl("text", { x: M.left - 6, y: y + 3, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, String(v)));
+      svg.appendChild(svgEl("text", { x: M.left - 6, y: y + 3, "text-anchor": "end", fill: "#5b564e", "font-family": "IBM Plex Mono, monospace", "font-size": 11 }, String(v)));
     });
 
     bins.forEach((b, i) => {
@@ -2648,13 +2710,13 @@ function renderRobustnessChecks() {
       const bar = svgEl("rect", {
         x, y, width: bw, height: h, rx: 1.5,
         fill, "fill-opacity": b.sparse_privacy_pause ? "0.55" : "0.82",
-        style: "cursor:pointer",
+        style: "cursor:default",
       });
       bar.addEventListener("mouseenter", (evt) => {
         bar.setAttribute("fill-opacity", "1");
         showTooltip(evt, `${b.label}${b.sparse_privacy_pause ? " (privacy pause)" : ""}`, [
-          `Usable street reels: ${b.usable_films}`,
-          `Box-verified reels: ${b.box_films} · Hat-plotted: ${b.hat_films}`,
+          `Films with usable street footage: ${b.usable_films}`,
+          `With pedestrian annotations: ${b.box_films} · With a headwear rate: ${b.hat_films}`,
         ]);
       });
       bar.addEventListener("mouseleave", () => {
@@ -2667,177 +2729,175 @@ function renderRobustnessChecks() {
         svg.appendChild(svgEl("text", {
           x: x + bw / 2, y: Math.max(M.top + 8, y - 3),
           "text-anchor": "middle", fill: "#68635b",
-          "font-family": "IBM Plex Mono, monospace", "font-size": 8,
+          "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
         }, String(b.usable_films)));
       }
       if (i === 0 || b.start % 15 === 0 || b.start === 1995 || b.start === 2020) {
         svg.appendChild(svgEl("text", {
           x: x + bw / 2, y: M.top + ih + 15,
-          "text-anchor": "middle", fill: "#8c867c",
-          "font-family": "IBM Plex Mono, monospace", "font-size": 8.8,
+          "text-anchor": "middle", fill: "#5b564e",
+          "font-family": "IBM Plex Mono, monospace", "font-size": 11,
         }, String(b.start)));
       }
     });
     densWrap.appendChild(svg);
   }
 
-  // 2. Sensitivity & Robustness Check Table (Full 1888–2024 vs Strict 1888–1999 Archival-Only vs Equal-Weight-Per-Film)
-  if (tblWrap && rob.archival_pre2000) {
-    const pre = rob.archival_pre2000;
-    const bg = DATA.summary.box_grounded;
-    const cas = DATA.summary.casualization;
-    const getOr = (reg) => {
-      const c = reg?.coefficients?.[1];
-      return c ? `OR = ${c.odds_ratio.toFixed(2)} (${fmtP(c.p_value)})` : "—";
-    };
-    const eraEq = (series, eraName) => {
-      const e = series?.eras?.find((x) => x.era === eraName);
-      if (!e || e.rate === null || e.equal_film_rate === null) return "—";
-      return `${pct(e.rate, 1)} pooled / ${pct(e.equal_film_rate, 1)} eq-film`;
-    };
+}
 
-    const rows = [
-      {
-        finding: "Men's headwear collapse (post-1954)",
-        full: `ρ = ${DATA.summary.hat_all.trend.spearman_rho} · crossover ~${DATA.summary.hat_crossover_year} · ${getOr(bg.regressions.hat_post1954)}`,
-        archival: `ρ = ${pre.hat_all_trend.spearman_rho} · crossover ~${pre.hat_crossover_year} · ${getOr(pre.box_hat_post1954)}`,
-        eq: `1955–60: ${eraEq(DATA.summary.hat_all, "1955–1960")}`,
-      },
-      {
-        finding: "Formal dress collapse (post-1975)",
-        full: `ρ = ${cas.formal_all.trend.spearman_rho} · ${getOr(cas.regressions.formal_post1975)}`,
-        archival: `ρ = ${pre.casualization?.formal_trend?.spearman_rho ?? "—"} · ${getOr(pre.casualization?.formal_post1975)}`,
-        eq: `1976–99: ${eraEq(cas.formal_all, "1976–1999")}`,
-      },
-      {
-        finding: "Casual clothing surge (post-1975)",
-        full: `ρ = ${cas.casual_all.trend.spearman_rho} · ${getOr(cas.regressions.casual_post1975)}`,
-        archival: `ρ = ${pre.casualization?.casual_trend?.spearman_rho ?? "—"} · ${getOr(pre.casualization?.casual_post1975)}`,
-        eq: `1976–99: ${eraEq(cas.casual_all, "1976–1999")}`,
-      },
-      {
-        finding: "Mid-century solo walking trough (1933–75)",
-        full: `${getOr(bg.regressions.solo_1933_1975_trough)}`,
-        archival: `${getOr(pre.box_solo_trough)}`,
-        eq: `1955–75: ${eraEq(bg.solo_all, "1955–1975")}`,
-      },
-      {
-        finding: "Mid-century lingering peak (+1.0s, 1933–75)",
-        full: `${getOr(bg.regressions.lingering_1933_1975_peak)}`,
-        archival: `${getOr(pre.box_lingering_peak)}`,
-        eq: `1933–54: ${eraEq(bg.lingering_all, "1933–1954")}`,
-      },
-      {
-        finding: "Direct camera gaze decline",
-        full: `ρ = ${DATA.summary.gaze_all.trend.spearman_rho} (${fmtP(DATA.summary.gaze_all.trend.spearman_p)}, ${DATA.summary.gaze_all.trend.n_films} films)`,
-        archival: `ρ = ${pre.gaze_all_trend.spearman_rho} (${fmtP(pre.gaze_all_trend.spearman_p)}, ${pre.gaze_all_trend.n_films} films)`,
-        eq: `1888–1903: ${eraEq(DATA.summary.gaze_all, "1888–1903")}`,
-      },
-      {
-        finding: "Motorization crossover (autos > horses)",
-        full: `ρ = ${DATA.summary.motor_all.trend.spearman_rho} · crossover ~${DATA.summary.motor_crossover_year}`,
-        archival: `ρ = ${pre.motor_all_trend.spearman_rho} · crossover ~${pre.motor_crossover_year}`,
-        eq: `1920–32: ${eraEq(DATA.summary.motor_all, "1920–1932")}`,
-      },
-    ];
+function methodTable(container, caption, headings, rows) {
+  const scroll = el("div", { class: "method-table-scroll", tabindex: "0", role: "region", "aria-label": caption });
+  scroll.append(el("table", { class: "method-table" }, [
+    el("caption", { text: caption }),
+    el("thead", {}, [el("tr", {}, headings.map(text => el("th", { scope: "col", text })))]),
+    el("tbody", {}, rows.map(row => el("tr", {}, row.map((value, index) =>
+      index === 0 ? el("th", { scope: "row", text: value }) : el("td", { text: value })
+    )))),
+  ]));
+  container.append(scroll);
+}
 
-    tblWrap.innerHTML = "";
-    tblWrap.appendChild(
-      el("table", { class: "ledger-table compact" }, [
-        el("thead", {}, [
-          el("tr", {}, [
-            el("th", { text: "Headline finding" }),
-            el("th", { text: `Full corpus (1888–2024, ${DATA.totals.films_with_usable_street} films)` }),
-            el("th", { text: `Strict archival only (1888–1999, ${pre.usable_films} films)` }),
-            el("th", { text: "Pooled vs. equal-weight / film" }),
-          ]),
-        ]),
-        el("tbody", {}, rows.map((r) =>
-          el("tr", {}, [
-            el("td", { class: "cell-title", text: r.finding }),
-            el("td", { class: "num", style: "text-align:left;", text: r.full }),
-            el("td", { class: "num", style: "text-align:left;color:var(--teal);font-weight:500;", text: r.archival }),
-            el("td", { class: "num", style: "text-align:left;", text: r.eq }),
-          ])
-        )),
-      ])
-    );
-  }
+function renderMethodComparisons() {
+  const s = DATA.summary;
+  const bg = s.box_grounded, dress = s.casualization;
+  const pre = s.robustness.archival_pre2000;
+  const estimates = document.getElementById("method-robustness-table");
+  const odds = model => {
+    const c = model.coefficients[1];
+    return `${c.odds_ratio} (${c.or_ci_lo}–${c.or_ci_hi}), ${fmtP(c.p_value)}`;
+  };
+  const periods = [
+    ["Alone among classified pedestrians, 1933–75", bg.regressions.solo_1933_1975_trough, pre.box_solo_trough],
+    ["Lingering, 1933–75", bg.regressions.lingering_1933_1975_peak, pre.box_lingering_peak],
+    ["Men wearing hats, from 1955", bg.regressions.hat_post1954, pre.box_hat_post1954],
+    ["Formal dress, from 1976", dress.regressions.formal_post1975, pre.casualization.formal_post1975],
+    ["Casual dress, from 1976", dress.regressions.casual_post1975, pre.casualization.casual_post1975],
+    ["Children among pedestrians, from 1976", bg.regressions.children_post1975, pre.box_children_post1975],
+  ];
+  estimates.replaceChildren();
+  const periodsHeaders = ["Measure", DATA.span.join("–"), pre.span.join("–")];
+  methodTable(estimates, "Adjusted odds in the named period compared with all other years in that sample. Parentheses give the 95% confidence interval.", periodsHeaders,
+    periods.map(([label, full, earlier]) => [label, odds(full), odds(earlier)]));
+  estimates.append(el("p", { text: `The full sample includes ${DATA.totals.films_with_usable_street} usable films and the earlier sample includes ${pre.usable_films}. Each model uses the films with observations for its particular measure. A small p-value indicates that a difference this large would be unusual under the model if the periods had equal odds.` }));
+  const trends = [
+    ["Men wearing hats", s.hat_all.trend, pre.hat_all_trend],
+    ["Looking at the camera", s.gaze_all.trend, pre.gaze_all_trend],
+    ["Motor share of road vehicles", s.motor_all.trend, pre.motor_all_trend],
+    ["Formal dress", dress.formal_all.trend, pre.casualization.formal_trend],
+    ["Casual dress", dress.casual_all.trend, pre.casualization.casual_trend],
+  ];
+  const rank = trend => `${trend.spearman_rho} (${trend.n_films} films), ${fmtP(trend.spearman_p)}`;
+  methodTable(estimates, "Correlation between a film’s year and its rate (Spearman’s ρ). Negative values mean later films generally had lower rates.", periodsHeaders,
+    trends.map(([label, full, earlier]) => [label, rank(full), rank(earlier)]));
+  estimates.append(el("p", { text: `The fitted curves put the year when half of men wore hats at ${s.hat_crossover_year} in the full sample and ${pre.hat_crossover_year} in the earlier sample. The corresponding halfway points for motor vehicles versus horse-drawn vehicles are ${s.motor_crossover_year} and ${pre.motor_crossover_year}. These dates are estimates from the films.` }));
+
+  const weights = document.getElementById("method-weight-table");
+  weights.replaceChildren();
+  const examples = [
+    ["Men wearing hats", s.hat_all, "1955–1960"],
+    ["Alone among classified pedestrians", bg.solo_all, "1955–1975"],
+    ["Lingering", bg.lingering_all, "1933–1954"],
+    ["Formal dress", dress.formal_all, "1976–1999"],
+    ["Casual dress", dress.casual_all, "1976–1999"],
+    ["Looking at the camera", s.gaze_all, "1888–1903"],
+    ["Motor vehicles", s.motor_all, "1920–1932"],
+  ];
+  methodTable(weights, "Two ways to calculate the same period’s rate", ["Measure and period", "Pooled rate", "Film average", "Films in average"],
+    examples.map(([label, series, era]) => {
+      const row = series.eras.find(item => item.era === era);
+      return [`${label}, ${era}`, pct(row?.rate, 1), pct(row?.equal_film_rate, 1), row?.equal_film_n ?? "—"];
+    }));
+  weights.append(el("p", { text: "For the film average, a film needs at least four observations for men’s headwear, five for camera gaze, one for vehicles and three for walking, lingering or dress." }));
 }
 
 function renderAudit() {
-  renderRobustnessChecks();
-  const a = DATA.audit;
-  const bAud = a.box_level?.combined_29;
-  const kpis = document.getElementById("audit-kpis");
-  kpis.innerHTML = "";
-  const cards = bAud
-    ? [
-        { val: pct(bAud.valid_person_match, 1), lbl: `Valid person (${bAud.n_boxes} boxes)` },
-        { val: pct(bAud.headwear_match, 1), lbl: `Box headwear (n = ${bAud.headwear_n})` },
-        { val: pct(bAud.motion_1s_match, 1), lbl: `1s motion (n = ${bAud.motion_n})` },
-        { val: pct(bAud.social_3way_match, 1), lbl: `Social 3-way (n = ${bAud.social_n})` },
-      ]
-    : [
-        { val: pct(a.usable_frame_agreement, 1), lbl: `Frame match (${a.usable_frames_matched}/${a.n_frames_audited})` },
-        { val: `r = ${a.hat_rate.pearson_r.toFixed(3)}`, lbl: "Hat rate" },
-      ];
-  cards.forEach((k) => {
-    kpis.appendChild(
-      el("div", { class: "audit-kpi" }, [
-        el("div", { class: "audit-kpi-val", text: k.val }),
-        el("div", { class: "audit-kpi-lbl", text: k.lbl }),
-      ])
-    );
+  const t = DATA.totals, s = DATA.summary, audit = DATA.audit;
+  const boxes = s.box_grounded, a = audit.box_level.combined_29, bench = audit.model_benchmark;
+  const bins = s.robustness.density_5yr;
+  const nf = value => value.toLocaleString("en-US");
+  const stats = {
+    ...t, span: DATA.span.join("–"),
+    socialResolved: boxes.totals.social_resolved, motionResolved: boxes.totals.motion_resolved,
+    proposals: boxes.n_proposals, sparseFilms: bins.filter(b => b.sparse_privacy_pause).reduce((sum, b) => sum + b.usable_films, 0),
+    auditFrames: a.n_frames, auditBoxes: a.n_boxes, personAgreement: pct(a.valid_person_match, 0),
+    benchFrames: bench.n_frames, benchBoxes: bench.n_gold_boxes,
+  };
+  document.querySelectorAll("[data-method-value]").forEach(node => {
+    node.textContent = nf(stats[node.dataset.methodValue]);
   });
 
-  // Compact 4-model verification benchmark table (15 stratified frames, 82 gold boxes)
-  const benchWrap = document.getElementById("bench-table-wrap");
-  if (benchWrap && a.model_benchmark?.models) {
-    benchWrap.innerHTML = "";
-    const tbl = el("table", { class: "ledger-table compact" }, [
-      el("thead", {}, [
-        el("tr", {}, [
-          el("th", { text: "Verifier (82 gold boxes)" }),
-          el("th", { class: "num", text: "Hats >1940" }),
-          el("th", { class: "num", text: "1s Motion" }),
-          el("th", { class: "num", text: "Social 3-way" }),
-        ]),
-      ]),
-      el("tbody", {}, a.model_benchmark.models.map((m) =>
-        el("tr", {}, [
-          el("td", { class: "cell-title", text: m.name }),
-          el("td", { class: "num", text: pct(m.headwear_post1940, 0) }),
-          el("td", { class: "num", text: pct(m.motion_1s, 0) }),
-          el("td", { class: "num", text: m.social_3way === null ? "—" : pct(m.social_3way, 0) }),
-        ])
-      )),
-    ]);
-    benchWrap.appendChild(tbl);
+  const frames = Object.values(BOX_MAP);
+  if (frames.length) {
+    const later = frames.filter(f => f.t1_path && f.delta_s === 1).length;
+    const earlier = frames.filter(f => f.t1_path && f.delta_s === -1).length;
+    const missing = frames.filter(f => !f.t1_path).length;
+    const crowdFrames = frames.filter(f => f.crowd_heads?.some(head => head.valid_person !== false));
+    const heads = crowdFrames.reduce((sum, f) => sum + f.crowd_heads.filter(head => head.valid_person !== false).length, 0);
+    const reviewedFilms = new Set(frames.map(frame => frame.film_id)).size;
+    document.getElementById("method-pair-copy").textContent = `The review covered ${nf(frames.length)} frames from ${nf(reviewedFilms)} films. At least one pedestrian box was accepted in ${t.box_films} films. The archive includes a still taken one second later for ${nf(later)} frames and one second earlier for ${nf(earlier)}. A companion image is missing in ${nf(missing)} cases.`;
+    const notes = [`In dense crowds, ${nf(heads)} visible heads were marked separately in ${crowdFrames.length} frames where bodies were obscured.`];
+    if (SIGNS_DATA) notes.push(`The sign index records ${nf(SIGNS_DATA.n_signs)} signs in ${nf(SIGNS_DATA.n_frames)} frames, with an image and transcription for each.`);
+    document.getElementById("method-additional-counts").textContent = notes.join(" ");
+  }
+  if (WARDROBE) {
+    const dressCopy = document.getElementById("method-dress-copy");
+    dressCopy.textContent = `Clothing was clear enough to classify for ${nf(WARDROBE.n_resolved_formality)} of ${nf(WARDROBE.n_valid_pedestrians)} pedestrian observations. The dress percentages use those observations. The categories are formal, smart casual, casual, and traditional or work clothing.`;
+    dressCopy.hidden = false;
   }
 
+  const auditWrap = document.getElementById("audit-kpis");
+  auditWrap.replaceChildren();
+  methodTable(auditWrap, "Agreement between two readings of the same numbered boxes", ["Judgment", "Boxes compared", "Agreement"], [
+    ["Hat or bare head", a.headwear_n, pct(a.headwear_match, 1)],
+    ["Apparent sex and age category", a.sex_age_n, pct(a.sex_age_match, 1)],
+    ["Moving or staying in place", a.motion_n, pct(a.motion_1s_match, 1)],
+    ["Alone, with companions, or uncertain", a.social_n, pct(a.social_3way_match, 1)],
+  ]);
+  auditWrap.append(el("p", { class: "method-note", text: "The number compared varies. For headwear, for example, a box counts only when both reviews could tell whether the person wore a hat. The companionship check includes uncertain labels." }));
+  const benchWrap = document.getElementById("bench-table-wrap");
+  benchWrap.replaceChildren();
+  methodTable(benchWrap, "Agreement with the reference labels. A dash means that method did not report a result.", ["Model", "Person", "Headwear", "Headwear after 1940", "Sex / age", "Movement", "Companionship"],
+    bench.models.map(m => [m.name, ...[m.valid_person, m.headwear, m.headwear_post1940, m.sex_age, m.motion_1s, m.social_3way].map(v => pct(v, 1))]));
+  document.getElementById("method-film-audit").textContent = `A separate review repeated the frame counts for ${audit.n_films_audited} films. The two reviews agreed on whether a frame was usable in ${audit.usable_frames_matched} of ${audit.n_frames_audited} frames (${pct(audit.usable_frame_agreement, 1)}). For the ${audit.hat_rate.n_films} films with comparable hat counts, the two estimates differed by ${(100 * audit.hat_rate.mae).toFixed(1)} percentage points on average.`;
   const tbody = document.querySelector("#audit-table tbody");
-  tbody.innerHTML = "";
-  a.per_film.forEach((pf) => {
-    const fObj = FILM_MAP[pf.film_id];
-    const place = fObj ? fObj.city : pf.title;
-    tbody.appendChild(
-      el("tr", { class: "clickable-row", onClick: () => openInspector(pf.film_id) }, [
-        el("td", { class: "cell-title", text: `${pf.year} · ${place}` }),
-        el("td", { class: "num", text: `${pct(pf.gaze_primary)} / ${pct(pf.gaze_audit)}` }),
-        el("td", { class: "num", text: `${pct(pf.auto_primary)} / ${pct(pf.auto_audit)}` }),
-        el("td", { class: "num", text: `${pct(pf.hat_primary)} / ${pct(pf.hat_audit)}` }),
-      ])
-    );
+  tbody.replaceChildren();
+  audit.per_film.forEach(pf => {
+    const film = FILM_MAP[pf.film_id];
+    const index = Math.max(0, film.frames.findIndex(frame => frame.usable_outdoor_street));
+    tbody.append(el("tr", {}, [
+      el("th", { scope: "row" }, [el("a", { text: `${pf.year} · ${film.city}`, title: pf.title, href: `#film/${encodeURIComponent(pf.film_id)}/${index + 1}` })]),
+      ...["gaze", "auto", "hat"].map(k => el("td", { text: `${pct(pf[k + "_primary"], 1)} / ${pct(pf[k + "_audit"], 1)}` })),
+    ]));
   });
 
-  const copyBtn = document.getElementById("copy-cite-btn");
-  copyBtn.addEventListener("click", () => {
-    const txt = document.getElementById("citation-text").textContent;
-    navigator.clipboard?.writeText(txt).catch(() => {});
-    copyBtn.textContent = "Copied";
-    setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
-  });
+  const hat = s.hat_all.eras.find(e => e.era === "1955–1960");
+  if (hat) document.getElementById("method-hat-example").textContent = `Take men’s hats in ${hat.era}. Across ${hat.n_films} films, ${hat.total_num} of ${hat.total_den} men whose headwear could be judged wore a hat. That gives a pooled rate of ${pct(hat.rate, 1)}. The 95% interval is ${pct(hat.ci_lo, 1)} to ${pct(hat.ci_hi, 1)}, which gives a sense of how much the estimate depends on the films in the sample.`;
+  const pilot = s.cadence_pilot;
+  document.getElementById("method-null-tests").textContent = `Two questions proved too difficult for these images. A film that ranked high for downward glances in one review could rank low in the other (correlation 0.17). Only ${pilot.measurable_strips} of ${pilot.strips_inspected} short clips showed an uninterrupted stride that could be timed. At 0.30 seconds between images, different walking speeds rounded to about ${pilot.median_spm} steps per minute. Neither measure appears among the findings.`;
+  renderCoverageChart();
+  const density = document.getElementById("method-density-values");
+  density.replaceChildren();
+  methodTable(density, "Films available in each period", ["Years", "Usable street films", "Films with pedestrian annotations", "Films with a headwear rate"],
+    bins.map(b => [b.label, b.usable_films, b.box_films, b.hat_films]));
+  renderMethodComparisons();
+
+  const citation = document.getElementById("citation-text");
+  citation.textContent = `Historical Streetview: Quantitative Visual History from Unscripted Archival Street Cinema (${stats.span}). Open dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
+  const copy = document.getElementById("copy-cite-btn");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      copy.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "Text selected";
+    }
+    setTimeout(() => { copy.textContent = "Copy"; }, 1800);
+  };
 }
 
 /* ==================== NOTABLE CAMEOS (CURATOR'S CABINET) ==================== */
@@ -3025,6 +3085,16 @@ function openInspector(filmId, frameIdx = null, updateHash = true) {
   renderInspector();
 }
 
+function openAboutFrame(link, film, index, overlay, id) {
+  aboutSourceLink = link;
+  STATE.highlightSignId = overlay === "signs" ? id : null;
+  STATE.highlightBoxId = overlay === "figures" ? id : null;
+  STATE.overlays = { figures: overlay === "figures", hats: false, social: false, motion: false, signs: overlay === "signs" };
+  openInspector(film.film_id, index, false);
+  history.replaceState(null, "", link.hash);
+  document.getElementById("insp-close").focus({ preventScroll: true });
+}
+
 function closeInspector(restoreHash = true) {
   STATE.inspectorFilmId = null;
   STATE.inspectorClipMode = false;
@@ -3037,6 +3107,10 @@ function closeInspector(restoreHash = true) {
   vid.removeAttribute("src");
   document.getElementById("inspector-overlay").hidden = true;
   document.body.style.overflow = "";
+  if (aboutSourceLink) {
+    if (restoreHash && STATE.view === "about") aboutSourceLink.focus({ preventScroll: true });
+    aboutSourceLink = null;
+  }
   if (restoreHash) {
     const backHash = STATE.view === "wardrobe" && STATE.wardrobeItemKey
       ? `#wardrobe/${encodeURIComponent(STATE.wardrobeItemKey)}`
@@ -3118,7 +3192,7 @@ function renderInspectorOverlays(fr) {
   if (t1Btn) {
     t1Btn.hidden = !hasT1;
     t1Btn.classList.toggle("active", STATE.inspectorShowT1 && hasT1);
-    const deltaTxt = entry.delta_s ? `${entry.delta_s > 0 ? "+" : ""}${entry.delta_s.toFixed(1)}s` : "+1.0s";
+    const deltaTxt = entry?.delta_s ? `${entry.delta_s > 0 ? "+" : ""}${entry.delta_s.toFixed(1)}s` : "+1.0s";
     t1Btn.textContent = STATE.inspectorShowT1 ? "Back to t" : deltaTxt;
   }
   if (t1Badge) {
@@ -3716,7 +3790,7 @@ function initInspectorEvents() {
       const film = FILM_MAP[STATE.inspectorFilmId];
       if (!film) return;
       const fnum = (film.frames[STATE.inspectorFrameIdx]?.frame_num) || (STATE.inspectorFrameIdx + 1);
-      const activeOv = ["social", "motion", "hats", "figures"].find((k) => STATE.overlays[k]) || "";
+      const activeOv = ["social", "motion", "hats", "figures", "signs"].find((k) => STATE.overlays[k]) || "";
       const hash = activeOv
         ? `#film/${encodeURIComponent(film.film_id)}/${fnum}/${activeOv}`
         : `#film/${encodeURIComponent(film.film_id)}/${fnum}`;
@@ -3753,6 +3827,18 @@ function initInspectorEvents() {
 
 /* ==================== GLOBAL EVENTS & KEYBOARD ==================== */
 function bindGlobalControls() {
+  const toggle = document.getElementById("mobile-menu");
+  const header = toggle.closest("header");
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target) || event.target.closest(".header-donate")) closeMobileMenu();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!header.contains(event.target)) closeMobileMenu();
+  });
+  matchMedia("(max-width: 760px)").addEventListener("change", closeMobileMenu);
   // Top view tabs
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
@@ -3785,7 +3871,6 @@ function bindGlobalControls() {
     ["#hat-mode-controls", renderHatChart],
     ["#casual-mode-controls", renderCasualizationChart],
     ["#gaze-mode-controls", renderGazeChart],
-    ["#motor-mode-controls", renderMotorChart],
   ].forEach(([sel, fn]) => {
     document.querySelectorAll(`${sel} .tab-link`).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3814,7 +3899,13 @@ function bindGlobalControls() {
     document.getElementById(id).addEventListener("change", renderArchive);
   });
   document.getElementById("filter-query").addEventListener("input", renderArchive);
+  document.getElementById("filter-city").addEventListener("click", () => {
+    STATE.archiveCity = null;
+    renderArchive();
+    document.getElementById("filter-query").focus({ preventScroll: true });
+  });
   document.getElementById("reset-filters-btn").addEventListener("click", () => {
+    STATE.archiveCity = null;
     document.getElementById("filter-era").value = "all";
     document.getElementById("filter-region").value = "all";
     document.getElementById("filter-camera").value = "all";
@@ -3869,6 +3960,11 @@ function bindGlobalControls() {
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      closeMobileMenu();
+      toggle.focus();
+      return;
+    }
     const tag = document.activeElement?.tagName;
     const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
@@ -3938,6 +4034,7 @@ function bindGlobalControls() {
     else if (e.key === "3") setView("wardrobe");
     else if (e.key === "4") setView("compare");
     else if (e.key === "5") setView("method");
+    else if (e.key === "6") setView("about");
     else if (e.key === " " && STATE.view === "compare") {
       e.preventDefault();
       document.getElementById("comp-play-both").click();
@@ -4103,12 +4200,11 @@ async function init() {
   renderWardrobePreview();
   renderGazeChart("all");
   renderDistanceControl();
-  renderMotorChart("three");
+  initMotorChart();
   renderFemaleAndAslCharts();
 
   populateEraFilter();
   renderArchive();
-  renderWorldMap();
   renderSigns();
   renderWardrobeCatalog();
   initWardrobeControls();

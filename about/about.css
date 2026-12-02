@@ -1,0 +1,51 @@
+.about-shell { max-width: 990px; }
+.about-intro { max-width: 48rem; padding-top: .6rem; }
+.about-intro > p { margin: 1.5rem 0 0; font: 400 clamp(1.23rem,2.2vw,1.55rem)/1.44 var(--serif); }
+.about-intro > p a, .about-frame-links a { text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.about-intro > p a:hover { color: var(--vermilion); }
+.has-sign-heading #about-title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.about-typecase { position: relative; width: fit-content; max-width: 100%; }
+.about-letters { --glyph-height: clamp(3.9rem,7.65vw,6.1rem); display: flex; align-items: baseline; gap: clamp(2px,.45vw,7px); padding: .25rem 0; }
+.about-letters button { position: relative; flex: 0 1 auto; min-width: 0; height: var(--glyph-height); width: calc(var(--glyph-height) * var(--letter-ratio)); padding: 0; border: 0; background: transparent; cursor: zoom-in; transform: rotate(var(--tilt, -1.4deg)); }
+.about-letters button:nth-child(2) { --tilt: 1.6deg; }
+.about-letters button:nth-child(3) { --tilt: -.7deg; }
+.about-letters button:nth-child(4) { --tilt: 1deg; }
+.about-letters button:nth-child(5) { --tilt: -1.1deg; }
+.about-letters svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.about-letters button:is(:hover,:focus-visible,[aria-expanded="true"]) { transform: translateY(-3px) rotate(0); }
+.about-letters button:focus-visible, .about-reveal:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.about-sign { position: absolute; z-index: 5; top: calc(100% + .5rem); left: 0; width: max-content; max-width: min(18rem, calc(100vw - 48px));
+  padding: .65rem 2.3rem .65rem .7rem; background: var(--paper); border: 1px solid var(--hairline-strong); box-shadow: 0 5px 16px #27251d21; }
+.about-sign a { display: grid; gap: .4rem; font: .78rem/1.45 var(--sans); color: var(--ink-2); text-underline-offset: .15em; }
+.about-sign img { max-width: 100%; max-height: 8.5rem; width: auto; height: auto; }
+.about-sign button { position: absolute; top: 0; right: 0; width: 34px; height: 34px; font: 1.35rem/1 var(--sans); border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.about-passerby { position: relative; width: min(85%, 20rem); margin: clamp(1.25rem, 3vw, 2rem) auto 0; }
+.about-reveal { display: block; width: 100%; border: 0; padding: 0; background: transparent; color: var(--ink); cursor: zoom-in; text-align: left; }
+.is-revealed .about-reveal { cursor: zoom-out; }
+.about-scene { display: block; width: 100%; height: clamp(145px,42vw,220px); overflow: hidden; }
+.about-camera { transform-origin: 0 0; transform: var(--portrait-view); }
+.is-revealed .about-camera { transform: none; }
+.about-street { opacity: 0; }
+.is-revealed .about-street { opacity: 1; }
+.is-revealed:not(.is-switching) .about-walker { opacity: 0; }
+.about-playback { position: absolute; top: .25rem; right: .25rem; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--hairline-strong); border-radius: 50%; background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.about-playback:hover, .about-playback:focus-visible { color: var(--teal); border-color: currentColor; }
+.about-playback svg { width: 13px; height: 13px; fill: currentColor; }
+.about-playback .play-icon, .about-playback.is-paused .pause-icon { display: none; }
+.about-playback.is-paused .play-icon { display: inline; }
+.about-caption, .about-frame-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; }
+.about-caption { margin-top: .45rem; padding-top: .5rem; border-top: 1px solid var(--hairline-strong); }
+.about-place { font: .76rem/1.5 var(--mono); color: var(--ink-2); }
+.about-action, .about-frame-links { font: .81rem/1.5 var(--sans); }
+.about-action { text-decoration: underline; text-underline-offset: .17em; }
+.about-frame-links { margin-top: .55rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-switching .about-camera { transition: transform .52s cubic-bezier(.22,.72,.17,1); }
+  .about-street { transition: opacity .46s ease; }
+  .about-letters button { transition: transform .15s ease; }
+}
+@media (max-width: 680px) {
+  .about-typecase + p { margin-top: 1.05rem; }
+  .about-shell .featured-text { margin-top: 1.2rem; }
+  .about-letters { --glyph-height: clamp(3.15rem,14vw,4.85rem); }
+}

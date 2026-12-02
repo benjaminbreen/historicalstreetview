@@ -19,7 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="maps/film-atlas.css" />
+  <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -48,20 +50,17 @@
         <span class="brand-name">Historical Streetview</span>
         <span class="brand-span" id="brand-span">1888–2024</span>
       </a>
+      <button type="button" id="mobile-menu" class="btn-outline" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <div class="header-right">
-        <nav class="primary-nav" aria-label="Primary views">
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
           <button type="button" class="nav-tab active" data-view="findings">Findings</button>
-          <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count"></span></button>
+          <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count" data-archive-total></span></button>
           <button type="button" class="nav-tab" data-view="wardrobe">Wardrobe <span class="nav-count" id="nav-wardrobe-count">41</span></button>
           <button type="button" class="nav-tab" data-view="compare">Compare</button>
           <button type="button" class="nav-tab" data-view="method">Method &amp; Data</button>
+          <button type="button" class="nav-tab" data-view="about">About</button>
+          <a class="btn-outline header-donate" href="https://buy.stripe.com/5kQaEXfJLgRGbqrf1L4F201" target="_blank" rel="noopener">Donate</a>
         </nav>
-        <button type="button" class="random-street-btn" id="random-street-btn" title="Drop into a random archival street (Shortcut: R)">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 5h2.5l6.5 6H14M11.5 8.5L14 11l-2.5 2.5M2 11h2.5l2-1.8M9.5 6.8L11 5h3M11.5 2.5L14 5l-2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="random-btn-label">Random street</span>
-        </button>
       </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
@@ -72,9 +71,17 @@
     <section class="view active" id="view-findings" data-view-panel="findings">
       <div class="shell">
         <header class="masthead">
-          <h1 id="hero-title">Historical Streetview</h1>
+          <div class="masthead-title-row">
+            <h1 id="hero-title">Historical Streetview</h1>
+            <button type="button" class="random-street-btn" id="random-street-btn" aria-label="Random street" aria-keyshortcuts="R" title="Open a random street (R)">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 5h2.5l6.5 6H14M11.5 8.5L14 11l-2.5 2.5M2 11h2.5l2-1.8M9.5 6.8L11 5h3M11.5 2.5L14 5l-2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="random-btn-label">Random street</span>
+            </button>
+          </div>
           <p class="masthead-lead" id="hero-lead">
-            How have city sidewalks changed since the earliest surviving motion pictures? This site is an open visual history of <a class="lead-link" href="#archive" data-goto="archive"><span id="hero-films-count">325</span> street films</a> from <a class="lead-link" href="#archive" data-goto="archive" data-archive-mode="map"><span id="hero-cities-count">130</span> cities</a> between the years <span id="hero-start-year">1888</span> and <span id="hero-end-year">2024</span>. It is the result of a professional historian using AI agents to visually analyze public domain recordings, tracking trends across time such as <a class="lead-link" href="#hats" data-scroll="hats">hat-wearing</a>, <a class="lead-link" href="#casualization" data-scroll="casualization">formal vs casual clothing</a>, <a class="lead-link" href="#wardrobe" data-goto="wardrobe">clothing styles</a>, and <a class="lead-link" href="#vehicles" data-scroll="vehicles">the transition from horses to automobiles</a>.
+            How have city sidewalks changed since the earliest surviving motion pictures? The <a class="lead-link" href="#archive" data-goto="archive" data-archive-mode="grid">archive holds <span data-archive-total>420</span> films</a> made between <span id="hero-start-year">1888</span> and <span id="hero-end-year">2024</span>. Of those, <span id="hero-films-count">325</span> contain usable street footage from <a class="lead-link" href="#archive/map" data-goto="archive" data-archive-mode="map"><span id="hero-cities-count">130</span> cities</a>. It is the result of a professional historian using AI agents to visually analyze public domain recordings, tracking trends across time such as <a class="lead-link" href="#hats" data-scroll="hats">hat-wearing</a>, <a class="lead-link" href="#casualization" data-scroll="casualization">formal vs casual clothing</a>, <a class="lead-link" href="#wardrobe" data-goto="wardrobe">clothing styles</a>, and <a class="lead-link" href="#vehicles" data-scroll="vehicles">the transition from horses to automobiles</a>.
           </p>
         </header>
 
@@ -285,30 +292,35 @@
           </div>
           <div class="figure-block">
             <div class="figure-bar">
-              <div class="tab-links" id="motor-mode-controls" role="tablist" aria-label="Transit series">
+              <div class="tab-links" id="motor-mode-controls" role="group" aria-label="Chart view">
                 <button type="button" class="tab-link active" data-mode="three">Three modes</button>
                 <button type="button" class="tab-link" data-mode="all">Autos vs. U.S. registrations</button>
                 <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
               </div>
-              <span class="micro-label">Horse · Streetcar · Automobile</span>
+              <label class="motor-picker" for="motor-mode">Chart view
+                <select id="motor-mode"></select>
+              </label>
             </div>
             <div class="chart-stage" id="motor-chart"></div>
             <p class="figure-note" id="motor-footnote"></p>
           </div>
 
           <div class="diptych">
-            <div class="diptych-meta">
-              <span class="micro-label">Single-reel crossover · San Francisco, 1917</span>
-              <button type="button" class="text-action" data-open-film="1917_sf_bakery_trucks">Inspect reel &rarr;</button>
-            </div>
+            <h3 class="diptych-meta">San Francisco, 1917</h3>
             <div class="diptych-grid">
-              <figure class="diptych-fig" data-open-film="1917_sf_bakery_trucks" data-open-frame="0">
-                <img src="media/frames/1917_sf_bakery_trucks_f1.webp" alt="Motorized Langendorf Royal Bread delivery trucks in 1917 San Francisco" loading="lazy" />
-                <figcaption>Frame 1 (23s) — Motorized Langendorf Royal Bread fleet.</figcaption>
+              <figure class="diptych-fig">
+                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="0" aria-label="Inspect the delivery trucks at 0:23">
+                  <img src="media/frames/1917_sf_bakery_trucks_f1.webp" alt="Motorized Langendorf Royal Bread delivery trucks in 1917 San Francisco" loading="lazy" />
+                </button>
+                <figcaption>The same bakery used both trucks and horse-drawn wagons. Its delivery trucks appear at 0:23.
+                  <button type="button" class="text-action" data-open-film="1917_sf_bakery_trucks" data-open-frame="0">Inspect reel &rarr;</button>
+                </figcaption>
               </figure>
-              <figure class="diptych-fig" data-open-film="1917_sf_bakery_trucks" data-open-frame="4">
-                <img src="media/frames/1917_sf_bakery_trucks_f5.webp" alt="Horse-drawn Langendorf Royal Bread wagons in 1917 San Francisco" loading="lazy" />
-                <figcaption>Frame 5 (158s) — Horse-drawn bread wagons in matching livery minutes later.</figcaption>
+              <figure class="diptych-fig">
+                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="4" aria-label="Inspect the horse-drawn wagons at 2:38">
+                  <img src="media/frames/1917_sf_bakery_trucks_f5.webp" alt="Horse-drawn Langendorf Royal Bread wagons in 1917 San Francisco" loading="lazy" />
+                </button>
+                <figcaption>At 2:38, the horse-drawn wagons carry the same Langendorf lettering.</figcaption>
               </figure>
             </div>
           </div>
@@ -370,7 +382,7 @@
           <span>Continue into the archive</span>
           <div class="end-cta-actions">
             <button type="button" class="text-action" data-goto="wardrobe">Wardrobe Catalog &rarr;</button>
-            <button type="button" class="text-action" data-goto="archive">All 420 reels &rarr;</button>
+            <button type="button" class="text-action" data-goto="archive">All <span data-archive-total>420</span> reels &rarr;</button>
             <button type="button" class="text-action" data-goto="compare">Compare reels &rarr;</button>
           </div>
         </div>
@@ -422,6 +434,7 @@
             <option value="high-gaze">High gaze (&ge;35%)</option>
             <option value="has-signs">With legible signs</option>
           </select>
+          <button type="button" class="text-action" id="filter-city" hidden></button>
           <button type="button" class="text-action" id="reset-filters-btn" hidden>Clear</button>
         </div>
 
@@ -456,13 +469,30 @@
 
         <!-- Sub-view C: Interactive World Map -->
         <div id="archive-panel-map" hidden>
-          <div class="map-head">
-            <span class="micro-label" id="map-summary-label">Click any city dot to filter the archive</span>
-          </div>
-          <div class="chart-stage map-stage" id="world-map"></div>
-          <p class="figure-note" id="map-footnote">
-            Dot radius scales with usable street films per city. Teal marks U.S. locations; vermilion marks international cities.
-          </p>
+          <figure class="film-atlas" aria-label="Atlas of filming locations">
+            <div class="atlas-bar">
+              <p id="map-summary-label" aria-live="polite"></p>
+              <div class="atlas-tools" role="group" aria-label="Map controls">
+                <select data-atlas-city aria-label="Open films from a location"><option value="">Find a city…</option></select>
+                <button type="button" data-atlas-action="out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+                <button type="button" data-atlas-action="in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" data-atlas-action="reset" disabled>Reset</button>
+              </div>
+            </div>
+            <div class="atlas-frame" id="world-map">
+              <svg class="atlas-plot" role="group" tabindex="0" aria-label="Filming locations. Open a city to see its films, or zoom into a numbered group."></svg>
+              <details class="atlas-info"><summary aria-label="About this map"><span aria-hidden="true">i</span></summary>
+                <div>Locations follow the film catalogue. Some reels cover several cities. Larger dots represent more usable films. Relief from <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain and its providers</a>. Coastlines and rivers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</div>
+              </details>
+              <div class="atlas-peek" id="atlas-city-preview" hidden></div>
+              <p class="atlas-empty" hidden>No mapped films match these filters.</p>
+            </div>
+            <figcaption class="atlas-legend">
+              <span><i class="atlas-dot us"></i>United States</span>
+              <span><i class="atlas-dot intl"></i>International</span>
+              <span><i class="atlas-group-key" aria-hidden="true">3</i>Zoom into a group</span>
+            </figcaption>
+          </figure>
         </div>
 
         <!-- Sub-view D: Pixel-Grounded Street Signs Wall & Index -->
@@ -656,96 +686,156 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: METHOD & DATA ==================== -->
-    <section class="view" id="view-method" data-view-panel="method" hidden>
-      <div class="shell">
-        <div class="workbench-head">
-          <div>
-            <h1 class="view-title">Method &amp; Data</h1>
-            <p class="view-sub">Sampling protocol, blind reliability audit, archival limits, and open dataset exports.</p>
-          </div>
-          <div class="download-row">
-            <a class="btn-solid" href="data/boxes.csv" download="street_and_lens_boxes.csv">Download Boxes CSV</a>
-            <a class="btn-outline" href="data/dataset.csv" download="street_and_lens_frames.csv">Frames CSV</a>
-            <a class="btn-outline" href="data/dataset.json" download="street_and_lens.json">Full JSON</a>
-          </div>
-        </div>
-
-        <div class="robustness-block">
-          <div class="robustness-head">
-            <h3>Sampling coverage &amp; sensitivity checks (1888–2024 vs. 1888–1999 archival-only)</h3>
-            <span class="rob-badge">Every 5-yr archival window 1895–1999: 7–21 usable reels</span>
-          </div>
-          <p class="robustness-sub">
-            Archival street footage is inherently uneven across history—and we intentionally paused adding new 21st-century street footage out of respect for contemporary passersby, leaving 2000–2019 visibly sparse (shaded in every timeline chart, with 2000–2024 bridged by a dashed line rather than a solid spline). Below is our exact 5-year reel coverage alongside two sensitivity checks confirming that every headline finding holds strictly inside 1888–1999 (excluding all 21st-century video) and under equal-weight-per-film averaging.
-          </p>
-          <div class="density-chart-wrap" id="method-density-chart"></div>
-          <div class="table-wrap" id="method-robustness-table"></div>
-        </div>
-
+    <!-- ==================== METHOD & DATA ==================== -->
+    <section class="view" id="view-method" data-view-panel="method" aria-labelledby="method-title" hidden>
+      <div class="shell method-shell">
+        <header class="method-header">
+          <h1 class="view-title" id="method-title">Method &amp; Data</h1>
+          <p class="method-byline">This page was written by GPT-6.2 Astra</p>
+          <p class="method-lead">A single frame can show whether someone wore a hat. A second frame can show whether they moved. Historical Streetview keeps the pictures alongside the counts so readers can check those judgments themselves.</p>
+        </header>
         <div class="method-layout">
-          <div class="method-prose">
-            <h3>Corpus &amp; frame sampling</h3>
-            <p id="method-corpus-copy">
-              Dated public-domain actuality, newsreel, travelogue, and amateur reels were drawn from the Library of Congress, Internet Archive (Prelinger Archives, Open Beelden/Polygoon, UK National Archives, and amateur collections), and Wikimedia Commons. Fiction films, animations, and modern colorizations were excluded.
-            </p>
-            <p>
-              An automated sampler scored candidate timestamps for luminance and edge detail to skip black leader and intertitles, retaining five evenly spaced 800-pixel WebP frames per film. Interleaved mixed-era coding passes prevented chronological coder drift.
-            </p>
+          <nav class="method-contents" aria-label="Method and data sections">
+            <a href="#method-sample">The film sample</a>
+            <a href="#method-counts">Counting a street scene</a>
+            <a href="#method-checks">Checking the labels</a>
+            <a href="#method-periods">Comparing periods</a>
+            <a href="#method-files">Data &amp; citation</a>
+          </nav>
 
-            <h3>Pixel-grounded +1.0s verification</h3>
-            <p>
-              To make every count auditable on the image itself, all 1,149 usable street frames were processed locally with <code>YOLO11m-pose</code> (foreground persons and head keypoints) and head-constrained <code>Grounding DINO-tiny</code> (hat proposals). For the 864 frames containing resolved foreground figures (3,936 proposals; 285 distant or empty frames skipped), each proposal was paired with a second still extracted ~1.0 second later from the source video.
-            </p>
-            <p>
-              Set-of-Mark verification on each 2-panel sheet rejected 134 non-person false positives (horses, carriages, statues, billboards, mannequins, shadows, reflections, duplicate splits), yielding 3,802 verified pedestrian boxes across 283 films (plus 424 dense-crowd foreground heads across 34 torso-occluded crowd scenes and 478 pixel-grounded street signs). Dense queues, parades, and streams where companionship cannot be verified are separated as <code>queue_or_ambiguous</code> rather than forced into solo or group counts. Measuring motion across +1.0s pairs also corrected a single-frame bias that had overestimated lingering in 1888–1932 street films.
-            </p>
+          <div class="method-reading">
+            <section id="method-sample">
+              <h2>The film sample</h2>
+              <p>The archive lists <strong data-method-value="films_examined"></strong> films from <span data-method-value="span"></span>. Of those, <strong data-method-value="films_with_usable_street"></strong> contain a sampled frame that shows an outdoor street clearly enough to study. The other films stay in the archive so readers can see what was examined.</p>
+              <p>The usable films cover <span data-method-value="cities"></span> cities in <span data-method-value="countries"></span> countries. They include early street views, newsreels, travel films and home movies from the Library of Congress, the Internet Archive and Wikimedia Commons. The project excluded fiction, animation and modern colorizations.</p>
+              <p>A sampling program looked at several points in each film and favored well-exposed, detailed images over blank film or title cards. It kept up to five stills per film. Of <span data-method-value="frames_sampled"></span> sampled stills, <span data-method-value="frames_usable"></span> qualified for the street counts.</p>
+              <details>
+                <summary>Film coverage by year</summary>
+                <p>Each bar counts films with at least one usable street frame. The first bar covers 1888–1894. Each later bar covers five years. The shaded period, 2000–2019, has only <span data-method-value="sparseFilms"></span> films. The project paused collecting recent footage out of respect for the people in it.</p>
+                <div class="density-chart-wrap" id="method-density-chart"></div>
+                <details><summary>Read the counts as a table</summary><div id="method-density-values"></div></details>
+              </details>
+            </section>
 
-            <h3>Model benchmark &amp; statistical controls</h3>
-            <p>
-              Before scaling across all 864 figure-bearing frames, four verification architectures were benchmarked on 15 stratified frames (82 gold boxes): local <code>SigLIP-base</code> + tracker failed post-1940 bareheaded recognition (24% accuracy); local <code>Qwen2.5-VL-7B-4bit</code> and <code>Flash Lite</code> dropped to 66%–69% post-1940 headwear and 30%–35% social 3-way; <code>Flash</code> Set-of-Mark matched gold labels at 100% valid person, 95.8% headwear (100% post-1940), 98.5% sex/age, 89.2% 1s motion, and 79.0% social 3-way, and was selected for full-corpus scaling.
-            </p>
-            <p>
-              Era confidence intervals use 2,000 film-clustered bootstrap resamples. Film-clustered logistic regressions controlling for parades, handheld walking cameras, metropolis vs. regional tier, U.S. vs. international origin, and winter clothing confirm the 1933–1975 solo trough (OR = 0.47, p = 0.0026; archival 1888–1999 OR = 0.49, p = 0.0041), the 1933–1975 lingering peak (OR = 1.64, p = 0.0288; archival OR = 1.63, p = 0.0314), the post-1954 headwear collapse (OR = 0.054, p &lt; 0.0001; archival OR = 0.061), and the post-1975 casualization surge (formal OR = 0.062, casual OR = 29.9, both p &lt; 0.0001; archival formal OR = 0.078, casual OR = 26.0).
-            </p>
+            <section id="method-counts">
+              <h2>Counting a street scene</h2>
+              <p>Some questions use the whole picture. The camera-gaze count, for instance, compares the number of faces looking at the camera with the number of visible faces. For questions about movement or companions, a computer model first drew boxes around likely pedestrians. A second pass checked each numbered box against the film.</p>
+              <figure class="method-example">
+                <div class="method-stills">
+                  <figure><img src="media/frames/1901_glasgow_jamaica_st_f5.webp" alt="A man in a bowler hat crosses the foreground of a crowded Glasgow street." width="800" height="602" loading="lazy"><figcaption>First frame</figcaption></figure>
+                  <figure><img src="media/frames_t1/1901_glasgow_jamaica_st_f5_t1.webp" alt="A second view of the same crowd as people advance toward the camera." width="560" height="421" loading="lazy"><figcaption>One second later</figcaption></figure>
+                </div>
+                <figcaption><strong>Glasgow, 1901.</strong> All nine marked people were moving. Only one could be classified as walking alone. For the other eight, the crowd made it hard to tell who was together. <a href="#film/1901_glasgow_jamaica_st/5/figures">Inspect the nine figures</a></figcaption>
+              </figure>
+              <p>Across the archive, the share of people alone uses the <span data-method-value="socialResolved"></span> observations classified as alone or with companions. People standing still can count as alone. Queues and uncertain cases stay out of that calculation.</p>
+              <p>The lingering rate uses the <span data-method-value="motionResolved"></span> observations where movement could be judged. Here, “lingering” means staying in place over the brief interval between images. The film rarely tells us how long someone stayed.</p>
+              <details>
+                <summary>How the people, hats and signs were marked</summary>
+                <p>YOLO11m-pose located bodies and head positions. Grounding DINO-tiny searched near the heads for hats. An AI verifier reviewed the numbered candidates in mixed-year batches. It rejected <span data-method-value="box_rejected_fp"></span> of <span data-method-value="proposals"></span> candidate boxes, including duplicate figures and objects mistaken for people. That left <span data-method-value="box_valid_figures"></span> pedestrian observations. A person can appear in more than one still.</p>
+                <p id="method-pair-copy"></p>
+                <p id="method-additional-counts"></p>
+                <p id="method-dress-copy" hidden></p>
+              </details>
+            </section>
 
-            <h3>Archival limits &amp; null tests</h3>
-            <p>
-              Following international, pioneer-era (1888–1899), and targeted pre-2000 gap-fill expansions across 1940–1945, 1970–1979, and 1995–1999 (51 countries, 130 cities; U.S. share 44.0%, with collection paused on new 21st-century footage out of respect for contemporary passersby and staged single-subject vlogs excluded), 2012–2024 street reels still skew toward handheld walking tours in large metropolises. Controlling for metropolis filming attenuates the raw drop in visible children, though children still fell sharply inside metropolises alone. In the Wardrobe Catalog, specimen galleries default to one top crop per distinct film so no single reel or recurring passerby dominates any category, with an optional toggle to inspect every tagged crop.
-            </p>
-            <p>
-              Two exploratory measurements failed reliability or resolution thresholds and are excluded from headline claims: downward head-tilt gaze achieved low blind-audit reliability on low-resolution reels (r = 0.17), and a 68-strip stride-cadence pilot at 0.30s intervals yielded 13 measurable unobstructed clips quantized to ~100 steps/min.
-            </p>
+            <section id="method-checks">
+              <h2>Checking the labels</h2>
+              <p>A second review labeled the same images without seeing the first answers. In <span data-method-value="auditFrames"></span> frames, the two reviews agreed on whether a box contained a person in <span data-method-value="personAgreement"></span> of <span data-method-value="auditBoxes"></span> cases. They agreed less often on who was together. Both reviews could still overlook the same pedestrian.</p>
+              <div id="audit-kpis"></div>
+              <details>
+                <summary>How the four models compared</summary>
+                <p>Before the main review, four methods were tested against reference labels for <span data-method-value="benchBoxes"></span> numbered boxes in <span data-method-value="benchFrames"></span> frames. Flash had the highest agreement on hats, movement and companionship and was chosen for the larger review. The table gives the percentage of comparable labels that matched in this test.</p>
+                <div id="bench-table-wrap"></div>
+              </details>
+              <details>
+                <summary>Repeat counts for individual films</summary>
+                <p id="method-film-audit"></p>
+                <div class="method-table-scroll audit-scroll" tabindex="0" role="region" aria-label="Repeat counts by film">
+                  <table class="method-table" id="audit-table">
+                    <caption>Each pair gives the original percentage followed by the second review. The motor share is cars divided by cars plus horse-drawn vehicles. A dash means there was no rate to compare.</caption>
+                    <thead><tr><th scope="col">Film</th><th scope="col">Faces looking at camera</th><th scope="col">Motor share of road vehicles</th><th scope="col">Men wearing hats</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
 
-            <h3>Citation</h3>
-            <div class="citation-box">
-              <p id="citation-text">Historical Streetview: Quantitative Visual History from Unscripted Archival Street Cinema (1888–2024). Open dataset (420 films, 2,098 frames, 3,802 verified pedestrian boxes) and frame archive.</p>
-              <button type="button" class="text-action" id="copy-cite-btn">Copy</button>
-            </div>
-          </div>
+            <section id="method-periods">
+              <h2>Comparing periods</h2>
+              <p id="method-hat-example"></p>
+              <p>A busy intersection contributes more people than a quiet pavement. To see how much that matters, the analysis also calculates a percentage for each qualifying film, then averages those percentages with each film counting once. A second check repeats the comparisons using only films made before 2000.</p>
+              <details>
+                <summary>Period estimates and statistical tests</summary>
+                <p>For each period, the analysis resampled whole films with replacement 2,000 times. Keeping each film’s observations together allows for people in the same scene sharing the weather, the occasion and the camera angle. The middle 95% of the resulting estimates gives the interval on the charts.</p>
+                <p>The models below compare the odds of each recorded outcome across periods. An odds ratio of 1 means equal odds. For example, a ratio of 0.47 means the estimated odds were 53% lower in the specified period. Odds are the number of cases with the outcome divided by the number without it.</p>
+                <p>The comparisons account for parades or events, city size and U.S. versus international location. The clothing, hat and walking models also account for heavy winter dress. Models of walking, lingering and children also account for handheld walking cameras. The uncertainty estimates group observations from the same film together.</p>
+                <div id="method-robustness-table"></div>
+              </details>
+              <details>
+                <summary>Giving each film equal weight</summary>
+                <p>The pooled rate counts every qualifying observation. The film average gives equal weight to each film with enough observations for that measure. The last column shows how many films met that minimum.</p>
+                <div id="method-weight-table"></div>
+              </details>
+              <h3>What the camera misses</h3>
+              <p>Early cameras attracted onlookers. Newsreels often followed parades, and recent walking tours favor large cities. These choices change who appears on screen. The percentages describe the streets in this collection. They cannot tell us how often someone in the general population went outside or wore a hat.</p>
+              <p id="method-null-tests"></p>
+            </section>
 
-          <div class="method-audit">
-            <h3>Blind reliability audits</h3>
-            <p class="audit-intro" id="audit-intro">
-              Box-level blind re-verification across 29 frames (155 boxes, 1896–2023) plus film-level blind re-coding across 40 films (200 frames) for aggregate street variables.
-            </p>
-            <div class="audit-strip" id="audit-kpis"></div>
-            <div class="table-wrap" id="bench-table-wrap" style="margin-bottom:20px;"></div>
-            <div class="table-wrap audit-scroll">
-              <table class="ledger-table compact" id="audit-table">
-                <thead>
-                  <tr>
-                    <th>Film</th>
-                    <th class="num">Gaze</th>
-                    <th class="num">Auto</th>
-                    <th class="num">Hat</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
+            <section id="method-files">
+              <h2>Data &amp; citation</h2>
+              <p>For a spreadsheet, start with the frames. To follow a single pedestrian across the files, match the frame ID and box ID.</p>
+              <ul class="method-downloads">
+                <li><a href="data/dataset.csv" download="street_and_lens_frames.csv">Sampled frames <small>CSV ↓</small></a><span>One row per still, including its film, timestamp, street counts and reason for exclusion where applicable.</span></li>
+                <li><a href="data/boxes.csv" download="street_and_lens_boxes.csv">Pedestrian boxes <small>CSV ↓</small></a><span>One row per candidate. Filter <code>valid_person</code> to keep accepted observations.</span></li>
+                <li><a href="data/dataset.json" download="street_and_lens.json">Films and results <small>JSON ↓</small></a><span>Film records, source links, period estimates, model results and repeat counts.</span></li>
+                <li><a href="data/boxes_corpus.json" download>Annotated people <small>JSON ↓</small></a><span>Image coordinates, companion-frame paths, clothing labels and separately marked heads in crowds.</span></li>
+                <li><a href="data/signs_boxes.json" download>Street signs <small>JSON ↓</small></a><span>Sign locations, cropped images and transcriptions.</span></li>
+                <li><a href="data/wardrobe_catalog.json" download>Wardrobe catalog <small>JSON ↓</small></a><span>Clothing and accessory categories, with cropped examples linked to their source frames.</span></li>
+              </ul>
+              <div class="citation-box"><div><h3>Cite the dataset</h3><p id="citation-text"></p></div><button type="button" class="text-action" id="copy-cite-btn">Copy</button></div>
+            </section>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-about" data-view-panel="about" aria-labelledby="about-title" hidden>
+      <div class="shell about-shell">
+        <div class="about-intro">
+          <h1 id="about-title" class="view-title">About Historical Streetview</h1>
+          <div class="about-typecase" hidden>
+            <div class="about-letters" role="group" aria-label="ABOUT, in letters taken from street signs"></div>
+            <div class="about-sign" id="about-sign" role="region" aria-label="Original street sign" hidden></div>
+          </div>
+          <p>I’m <a href="https://benjaminpbreen.com/">Benjamin Breen</a>, a historian at UC Santa Cruz. I write the newsletter <a href="https://resobscura.substack.com/"><i>Res Obscura</i></a> and made this archive to study everyday habits that turn up in public domain films depicting street life across time and space. This site is primarily based on films hosted by the <a href="https://archive.org/">Internet Archive</a> — many thanks to the Internet Archive for all the amazing work they do for historians and everyone else interested in the past.</p>
+          <p>A note on AI usage: the code and analysis of films on this site are almost entirely the work of Gemini 4 Neon, Fable 5.2, and GPT Astra 6.2. The <a href="#method" data-goto="method">Methods page</a> was also entirely written by AI. This page, however, is written by yours truly, and a human was in the loop for all design choices.</p>
+          <p>Please consider a <a href="https://buy.stripe.com/5kQaEXfJLgRGbqrf1L4F201" target="_blank" rel="noopener">donation</a> to support the cost of hosting and developing this site, which is offered entirely free as a research and teaching tool. If you’d like to contact me or suggest a change or addition to the site, please <a href="mailto:breen85@gmail.com">get in touch</a>.</p>
+        </div>
+        <aside class="featured-text" aria-labelledby="about-feature-title">
+          <h2 id="about-feature-title"><a href="https://historyproblems.com/">Open Problems in History <span aria-hidden="true">↗</span></a></h2>
+          <p>Historical Streetview grew out of my collection of unanswered historical questions. You can follow an archival lead there or suggest a question of your own.</p>
+        </aside>
+        <figure class="about-passerby" hidden>
+          <button type="button" class="about-reveal" aria-expanded="false">
+            <svg class="about-scene" viewBox="0 0 636 478" aria-hidden="true" focusable="false">
+              <defs><image id="about-filmstrip" width="2445" height="1452"/></defs>
+              <g class="about-camera">
+                <svg class="about-street" width="636" height="478" overflow="hidden"><use href="#about-filmstrip"/></svg>
+                <svg class="about-walker" width="170" height="326" overflow="hidden"><use href="#about-filmstrip"/></svg>
+              </g>
+            </svg>
+            <span class="about-caption"><span class="about-place"></span><span class="about-action">Show the street</span></span>
+          </button>
+          <button class="about-playback" type="button" aria-label="Pause animation">
+            <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+              <path class="pause-icon" d="M5 3h3v12H5zm5 0h3v12h-3z"/>
+              <path class="play-icon" d="M5 2.5 15 9 5 15.5z"/>
+            </svg>
+          </button>
+          <figcaption class="about-frame-links" hidden>
+            <a class="about-original">Watch the original film ↗</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -854,6 +944,7 @@
           <li><a href="#wardrobe" data-goto="wardrobe">Wardrobe Catalog</a></li>
           <li><a href="#compare" data-goto="compare">Compare</a></li>
           <li><a href="#method" data-goto="method">Method &amp; Data</a></li>
+          <li><a href="#about" data-goto="about">About</a></li>
           <li><a href="#cameos" data-goto="cameos" class="foot-cameo-link">Notable Cameos <span class="foot-dot" aria-hidden="true"></span></a></li>
           <li><a href="data/dataset.json" download="historical_streetview.json">Open Data</a></li>
           <li><a href="https://github.com/benjaminbreen/historicalstreetview" target="_blank" rel="noopener">GitHub &nearr;</a></li>
@@ -961,6 +1052,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=19"></script>
+  <script type="module" src="app.js?v=24"></script>
 </body>
 </html>
