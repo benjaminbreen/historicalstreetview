@@ -1,8 +1,8 @@
 # Historical Streetview (1888–2024)
 
-**A 137-year visual history of everyday public life, built from 461 unscripted archival street films across 145 cities and 53 countries.**
+**A 137-year visual history of everyday public life, built from 500 unscripted archival street films across 146 cities and 53 countries.**
 
-*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 930 figure-bearing frames (`4,136` individually verified pedestrians, plus `424` dense-crowd foreground heads and `579` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 971 figure-bearing frames (`4,301` individually verified pedestrians, plus `424` dense-crowd foreground heads and `589` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 
@@ -78,18 +78,18 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 ├── app.js                 # Zero-dependency vanilla JS charts, box overlays, blink comparator, citations
 ├── vercel.json            # Clean URLs and cache headers for Vercel
 ├── data/
-│   ├── boxes.csv             # Flat table of all 4,276 proposals / 4,136 verified pedestrian boxes
-│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 930 frames
-│   ├── dataset.csv           # Flat frame-level CSV (2,301 rows across 461 films)
+│   ├── boxes.csv             # Flat table of all 4,445 proposals / 4,301 verified pedestrian boxes
+│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 971 frames
+│   ├── dataset.csv           # Flat frame-level CSV (2,492 rows across 500 films)
 │   ├── dataset.json          # Complete corpus, era CIs, robustness checks, regressions, audits
-│   ├── signs_boxes.json      # 579 pixel-grounded verified street sign bounding boxes & transcriptions
-│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (8,261 tags, 1-per-film deduplicated)
+│   ├── signs_boxes.json      # 589 pixel-grounded verified street sign bounding boxes & transcriptions
+│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (8,538 tags, 1-per-film deduplicated)
 └── media/
-    ├── frames/               # 2,301 sampled WebP stills (800px wide)
-    ├── frames_t1/            # 930 companion +1.0s WebP stills for the blink comparator
-    ├── clips/                # 202 looping muted H.264 archival preview clips
-    ├── signs_v2/             # 579 cropped WebP street sign stills
-    ├── wardrobe/             # 5,498 cropped body & head WebP specimen grabs for the Wardrobe Catalog
+    ├── frames/               # 2,492 sampled WebP stills (800px wide)
+    ├── frames_t1/            # 971 companion +1.0s WebP stills for the blink comparator
+    ├── clips/                # 232 looping muted H.264 archival preview clips
+    ├── signs_v2/             # 589 cropped WebP street sign stills
+    ├── wardrobe/             # 5,695 cropped body & head WebP specimen grabs for the Wardrobe Catalog
     └── og-card.png           # 1200×630 Open Graph / social preview card
 ```
 

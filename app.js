@@ -2682,6 +2682,7 @@ const TIME_MACHINE_CITIES = [
       { id: "1890_london_trafalgar_donisthorpe", caption: "Trafalgar Square — Wordsworth Donisthorpe's 1890 Kinesigraph street test." },
       { id: "1920_london_seeing", caption: "Post-WWI London — double-decker motor buses alongside bowlers and flat caps." },
       { id: "1945_london_proud_city", caption: "1945 — postwar London sidewalks still dressed in overcoats, suits, and felt hats." },
+      { id: "1967_london_summer_streets", caption: "Summer 1967 — Swinging London sidewalks: miniskirts, bare heads, and Coca-Cola signage." },
       { id: "1969_london_savile_row", caption: "January 1969 — bareheaded crowds gathering outside Apple Corps on Savile Row." },
       { id: "2023_london_streets", caption: "2023 — contemporary London sidewalks in puffer jackets, trainers, and backpacks." },
     ],
@@ -2691,7 +2692,9 @@ const TIME_MACHINE_CITIES = [
     stops: [
       { id: "1902_nyc_lower_broadway", caption: "Lower Broadway — wall-to-wall derbies, boaters, and horse-drawn drays." },
       { id: "1919_nyc_77th_division_parade", caption: "Fifth Avenue, 1919 — homecoming crowds beneath the Victory Arch." },
+      { id: "1939_nyc_the_city_part2", caption: "1939 — Ralph Steiner's The City (Prelinger): bustling Midtown sidewalks and fedoras." },
       { id: "1940_nyc_around_world", caption: "1940 — fedoras and tailored suits across mid-century Manhattan neighborhoods." },
+      { id: "1957_nyc_city_of_magic", caption: "1957 — Prelinger's City of Magic capturing late-1950s New York street culture." },
       { id: "1960_nyc_greenwich_village", caption: "1960 — Greenwich Village on the cusp of bareheaded street culture." },
       { id: "1970_nyc_stonewall_march", caption: "June 1970 — T-shirts, open collars, and bare heads on Christopher Street." },
       { id: "1993_nyc_hd_dvhs_1080p", caption: "1993 — early 1080p Sony HDVS footage of Midtown sneakers, hoodies, and denim." },
@@ -2705,8 +2708,22 @@ const TIME_MACHINE_CITIES = [
       { id: "1919_paris_bd_italiens_kahn", caption: "1919 — Albert Kahn's Archive of the Planet along Boulevard des Italiens." },
       { id: "1920_paris_boulevards", caption: "1920 — straw boaters, brisk café sidewalks, and early Parisian motor traffic." },
       { id: "1944_paris_liberation_streets", caption: "August 1944 — jubilant, mostly bareheaded crowds during the Liberation of Paris." },
+      { id: "1950_paris_europe_window", caption: "1950 — Prelinger travelogue catching postwar Parisian sidewalk cafés under striped umbrellas." },
+      { id: "1961_paris_ketcham_europe", caption: "1961 — candid Kodachrome home-movie street corners, motorbikes, and bareheaded passersby." },
       { id: "1987_paris_super8", caption: "1987 — Super 8 home-movie sidewalks in casual jackets and denim." },
       { id: "2022_paris_streets", caption: "2022 — contemporary Parisian streets with backpacks, trainers, and smartphones." },
+    ],
+  },
+  {
+    id: "chicago", name: "Chicago", country: "USA",
+    stops: [
+      { id: "1897_chicago_madison", caption: "1897 — Corner of Madison & State Streets: cable cars, horse wagons, and 100% hats." },
+      { id: "1931_chicago_loop", caption: "1931 — Depression-era Chicago Loop in fedoras, overcoats, and streetcars." },
+      { id: "1936_chicago_city_prelinger", caption: "1936 — Prelinger downtown Chicago street life and mid-1930s traffic." },
+      { id: "1942_chicago_to_market", caption: "1942 — wartime Chicago sidewalks and outdoor signage (Prelinger Archives)." },
+      { id: "1956_chicago_transit_hm", caption: "1956 — mid-century transit avenues as postwar sedans take over the Loop." },
+      { id: "1969_chicago_apollo11_parade", caption: "August 1969 — 16mm Kodachrome crowds cheering the Apollo 11 astronauts down State Street." },
+      { id: "1978_chicago_maxwell_st", caption: "1978 — Maxwell Street open-air market in T-shirts, denim, and hoodies." },
     ],
   },
   {
@@ -2716,6 +2733,7 @@ const TIME_MACHINE_CITIES = [
       { id: "1908_moscow_clad_in_snow", caption: "1908 — horse-drawn sledges and fur-hatted winter market crowds (Pathé)." },
       { id: "1918_moscow_sukharevskaya", caption: "1918 — revolutionary-era Sukharevskaya Square in overcoats and caps." },
       { id: "1947_moscow_city", caption: "1947 — postwar Moscow's 800th anniversary avenues and pedestrians." },
+      { id: "1958_moscow_may_day_crowds", caption: "May 1958 — Khrushchev-era Red Square and Moscow boulevards packed with spring crowds." },
       { id: "1985_moscow_visit_1985", caption: "1985 — late-Soviet street crowds in transitional 1980s everyday dress." },
       { id: "2008_moscow_tverskaya_street", caption: "Tverskaya Street, 2008 — the exact same avenue 112 years after the Lumière brothers." },
     ],
@@ -2737,6 +2755,8 @@ const TIME_MACHINE_CITIES = [
       { id: "1906_sf_market_street", caption: "April 1906 — Market Street days before the earthquake: cable cars, horses, and 100% hats." },
       { id: "1915_sf_fillmore_street_parade", caption: "1915 — Fillmore Street during the Panama-Pacific Exposition year." },
       { id: "1945_sf_vj_day_streets", caption: "August 1945 — V-J Day crowds filling downtown San Francisco." },
+      { id: "1960_sf_mood_of_sf", caption: "ca. 1960 — Prelinger's Mood of San Francisco: hilltop streets, flower stalls, and Muni buses." },
+      { id: "1967_sf_antiwar_march_hm", caption: "1967 — 8mm Prelinger home movie of anti-war marchers near Golden Gate Park." },
       { id: "1973_sf_visit_8mm", caption: "1973 — 8mm street scenes of jeans, long hair, and casual California dress." },
       { id: "1996_sf_farmers_market", caption: "1996 — UN Plaza Farmers' Market in tees, windbreakers, and canvas totes." },
       { id: "2007_sf_pillow_fight_plaza", caption: "2007 — Justin Herman Plaza in hoodies, sneakers, and early digital cameras." },
@@ -2757,6 +2777,7 @@ const TIME_MACHINE_CITIES = [
     id: "la", name: "Los Angeles", country: "USA",
     stops: [
       { id: "1898_la_spring_st", caption: "1898 — South Spring Street before the automobile: horse buggies and streetcars." },
+      { id: "1933_la_griffith_park_demo", caption: "1933 — Depression-era relief workers gathering in Griffith Park (Prelinger)." },
       { id: "1946_la_downtown_color", caption: "1946 — Kodachrome downtown Los Angeles in fedoras, suits, and postwar sedans." },
       { id: "1952_la_sunset_blvd", caption: "1952 — Sunset Boulevard at the height of mid-century car culture." },
       { id: "1972_la_broadway_downtown", caption: "1972 — Downtown Broadway bustling with bareheaded 1970s shoppers." },
@@ -4850,11 +4871,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=27"),
-    fetch("data/boxes_corpus.json?v=27").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=27").catch(() => null),
-    fetch("data/signs_boxes.json?v=27").catch(() => null),
-    fetch("data/cameos.json?v=27").catch(() => null),
+    fetch("data/dataset.json?v=28"),
+    fetch("data/boxes_corpus.json?v=28").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=28").catch(() => null),
+    fetch("data/signs_boxes.json?v=28").catch(() => null),
+    fetch("data/cameos.json?v=28").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
