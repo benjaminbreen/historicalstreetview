@@ -1,30 +1,30 @@
 # Historical Streetview (1888–2024)
 
-**A 137-year visual history of everyday public life, built from 420 unscripted archival street films across 130 cities and 51 countries.**
+**A 137-year visual history of everyday public life, built from 461 unscripted archival street films across 145 cities and 53 countries.**
 
-*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 864 figure-bearing frames (`3,802` individually verified pedestrians, plus `424` dense-crowd foreground heads and `478` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 930 figure-bearing frames (`4,136` individually verified pedestrians, plus `424` dense-crowd foreground heads and `478` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 
 ## Key Findings
 
 1. **Mid-century streets (1933–1975) were a forty-year social anomaly.**
-   A July 2025 MIT *PNAS* study (Salazar-Miranda et al.) compared William H. Whyte's 1980 New York street films to 2010 footage and found that lingering halved and group encounters fell while solo walking held near two-thirds. Extending those same measures back to 1888 across `3,802` box-verified pedestrians (`+1.0s` temporal pairs, with dense queues and crowds separated as `queue_or_ambiguous`) shows that 1980 sat on the trailing edge of a mid-century peak:
-   - **Solo walking** dipped to **45%–59%** in `1933–1975`, compared with **73%–80%** in `1888–1932`, **53.2%** in `1976–1999`, and **75%–80%** in `2000–2024` (controlled film-clustered logistic regression `1933–1975` OR = 0.47, `p = 0.0026`; strict `1888–1999` archival-only OR = 0.49, `p = 0.0041`).
-   - **Lingering (`+1.0s` pairs)** rose in the exact same `1933–1975` window (**50%–58%**, controlled OR = 1.64, `p = 0.0288`; strict `1888–1999` archival-only OR = 1.63, `p = 0.0314`) compared with **34%–39%** in `1888–1932` (`30%–36%` on stationary cameras), remained elevated on `1976–1999` sidewalks (**51.1%** across 61 reels), and fell steeply in the 21st century (**41.7%** in `2000–2011`, **28.2%** in `2012–2024`).
-   - **Children on city streets** fell from **11.9%** of boxed pedestrians (`1888–1911`) and **11.3%** (`1933–1954`) to **7.4%** in `1976–1999` and **0.0%–1.8%** in `2000–2024`.
+   A July 2025 MIT *PNAS* study (Salazar-Miranda et al.) compared William H. Whyte's 1980 New York street films to 2010 footage and found that lingering halved and group encounters fell while solo walking held near two-thirds. Extending those same measures back to 1888 across `4,136` box-verified pedestrians (`+1.0s` temporal pairs, with dense queues and crowds separated as `queue_or_ambiguous`) shows that 1980 sat on the trailing edge of a mid-century peak:
+   - **Solo walking** dipped to **45.4%–59.4%** in `1933–1975`, compared with **71.4%–79.9%** in `1888–1932`, **53.2%** in `1976–1999`, **58.9%** in `2000–2009`, and **76.7%** in `2010–2024` (controlled film-clustered logistic regression `1933–1975` OR = 0.50, `p = 0.0044`; strict `1888–2009` archival-only OR = 0.51, `p = 0.0061`).
+   - **Lingering (`+1.0s` pairs)** rose in the exact same `1933–1975` window (**50.0%–58.2%**, controlled OR = 1.51, `p = 0.062`; strict `1888–2009` archival-only OR = 1.50) compared with **35.1%–37.1%** in `1888–1932`, remained elevated on `1976–1999` (**51.1%**) and `2000–2009` (**72.1%**, plaza/event-heavy) sidewalks, and fell steeply in `2010–2024` (**27.9%**).
+   - **Children on city streets** fell from **11%–12%** of boxed pedestrians (`1888–1954`) to **7.4%** in `1976–1999` and near zero in contemporary walking-tour reels.
 
 2. **Men took off their hats before 1961 on four continents.**
-   Contrary to popular lore blaming John F. Kennedy's bareheaded January 1961 inauguration, outdoor male headwear stayed near **92%–100%** through 1932 before collapsing in the 1950s: in `1955–1960` only **26.5%** of all coded men (**23.7%** of individually boxed adult men; `5,571` men coded across `228` films; Spearman ρ = -0.790, `p < 0.0001`; logistic crossover **~1956.1**, strict `1888–1999` archival-only **~1955.8**; post-1954 controlled OR = 0.054) wore hats.
+   Contrary to popular lore blaming John F. Kennedy's bareheaded January 1961 inauguration, outdoor male headwear stayed near **92%–99%** through 1932 before collapsing in the 1950s: in `1955–1960` only **26.5%** of all coded men (`5,891` men coded across `244` films; Spearman ρ = -0.778, `p < 0.0001`; logistic crossover **~1957.4**, strict `1888–2009` archival-only **~1957.2**; post-1954 controlled OR = 0.051) wore hats.
 
 3. **The Great Casualization lagged twenty years behind the hat collapse.**
-   Coding all `3,802` verified pedestrians (`3,315` with resolved dress formality across `277` films; `7,679` garment, headwear, and accessory tags across **41 cataloged item types**) reveals a sharp two-stage break: in `1955–1960`, bareheaded pedestrians still wore formal street dress (**`61.5%`** suits, coats, and formal dresses vs. **`9.0%`** casual wear). Only after the late 1960s and 1970s did formal street attire collapse to **`11.7%`** (`1976–1999`, `61` films) and **`1.3%`** (`2012–2024`; controlled post-1975 `OR = 0.062, p < 0.0001`; strict `1888–1999` archival-only `OR = 0.078`), while casual wear (T-shirts, blue jeans, shorts, hoodies) surged from `0%` (`1888–1919`) to **`65.6%`** (`1976–1999`) and **`68.0%`** (`2012–2024`; controlled `OR = 29.9, p < 0.0001`; strict `1888–1999` archival-only `OR = 26.0`). Every item—from **104 Bowler Hats** and **24 Top Hats** to **366 T-Shirts** and **129 Blue Jeans**—is browsable in the site's interactive **Wardrobe Catalog** (`5,066` cropped specimen stills defaulting to one top crop per distinct film, with 12-specimen hover flipbooks and an optional toggle to view all crops).
+   Coding all `4,136` verified pedestrians (`3,587` with resolved dress formality across `303` films; `8,261` garment, headwear, and accessory tags across **42 cataloged item types**) reveals a sharp two-stage break: in `1955–1960`, bareheaded pedestrians still wore formal street dress (**`61.5%`** suits, coats, and formal dresses vs. **`9.0%`** casual wear). Only after the late 1960s and 1970s did formal street attire collapse to **`11.7%`** (`1976–1999`, `61` films), **`3.0%`** (`2000–2009`, `18` films), and **`1.3%`** (`2010–2024`; controlled post-1975 `OR = 0.053, p < 0.0001`; strict `1888–2009` archival-only `OR = 0.061`), while casual wear (T-shirts, blue jeans, shorts, hoodies) surged from `0%` (`1888–1919`) to **`65.6%`** (`1976–1999`), **`64.2%`** (`2000–2009`), and **`67.4%`** (`2010–2024`; controlled `OR = 32.1, p < 0.0001`; strict `1888–2009` archival-only `OR = 29.7`). Every item—from **109 Bowler Hats** and **24 Top Hats** to **415 T-Shirts** and **147 Blue Jeans**—is browsable in the site's interactive **Wardrobe Catalog** (`5,498` cropped specimen stills defaulting to one top crop per distinct film, with 12-specimen hover flipbooks and an optional toggle to view all crops).
 
 4. **Pedestrians learned to ignore the camera by the 1920s.**
-   Across `2,930` foreground faces, direct camera gaze dropped from **~37%** in `1888–1903` to **~20%** in `1920–1932` and stayed low through 2024 (`Spearman ρ = -0.365, p < 0.0001`; strict `1888–1999` archival-only `ρ = -0.387, p = 0.000001`). Overt waving and hat-tipping toward the operator fell to near zero after 1932.
+   Across `3,085` foreground faces, direct camera gaze dropped from **37.3%** in `1888–1903` to **20.3%** in `1920–1932` and stayed low through 2024 (`Spearman ρ = -0.382, p < 0.0001`; strict `1888–2009` archival-only `ρ = -0.412, p < 0.0001`). Overt waving and hat-tipping toward the operator fell to near zero after 1932.
 
-5. **Automobiles overtook horses around 1918–1919.**
-   Across `1,885` road and rail vehicles, horse-drawn traffic fell from **~75%** (`1888–1903`) to **<1%** (`1946–1954`) and **0%** after 1960 (crossover **~1918.7** in both full and archival-only samples; the latest working horse cart in the corpus appears in 1957 Beijing), tracking historical U.S. Federal Highway Administration motor-vehicle registrations (Table MV-200).
+5. **Automobiles overtook horses around 1917.**
+   Across `2,014` road and rail vehicles, horse-drawn traffic fell from **78.1%** (`1888–1903`) to **1.0%** (`1946–1954`) and **0%** after 1960 (crossover **~1917.3** in both full and `1888–2009` archival-only samples; the latest working horse cart in the corpus appears in 1957 Beijing), tracking historical U.S. Federal Highway Administration motor-vehicle registrations (Table MV-200).
 
 6. **Women on camera rose toward parity as 20th-century editing sped up.**
    Women's share of boxed adults on camera rose from **~20%–22%** (`1888–1932`) to **~27%–31%** (`1933–1999`) and **~48%–49%** (`2000–2024`). Over the same period, automated scene-cut detection shows median shot length tightening from **20–50 seconds** in single-take early views to **9–14 seconds** across `1933–1975` before rising again in unedited handheld and walking-tour reels after 1976.
@@ -34,22 +34,22 @@
 ## Corpus & Verification Method
 
 ### Archival Sources, Coverage & Sensitivity Checks
-Dated public-domain pioneer motion pictures, actuality views, newsreels, travelogues, Albert Kahn *Archives de la Planète* films, regional film archives (California Revealed, Chicago Film Archives, City of Vancouver Archives, BAVC, Al Larvick Conservation Fund), home movies, and camcorder reels were drawn from:
-- Wikimedia Commons (including Louis Le Prince 1888, William Friese-Greene 1889–1890, Lumière 1895–1897, Robert W. Paul 1896, Peter Elfelt 1897, Mitchell & Kenyon, Albert Kahn *Archives de la Planète* 1919–1927, and Dutch Open Beelden / Polygoon 1930s–1980s)
+Dated public-domain pioneer motion pictures, actuality views, newsreels, travelogues, Albert Kahn *Archives de la Planète* films, regional film archives (California Revealed, Chicago Film Archives, City of Vancouver Archives, BAVC, Al Larvick Conservation Fund, EYE Filmmuseum, Global Lives Project), home movies, and camcorder reels were drawn from:
+- Wikimedia Commons (including Louis Le Prince 1888, William Friese-Greene 1889–1890, Wordsworth Donisthorpe 1890, Lumière 1895–1897, Robert W. Paul 1896, Peter Elfelt 1897, Mitchell & Kenyon, Albert Kahn *Archives de la Planète* 1919–1927, and Dutch Open Beelden / Polygoon 1930s–1980s)
 - Library of Congress (Paper Print & Early Motion Picture collections)
-- Internet Archive (Prelinger Archives, California Revealed, BAVC, Al Larvick Conservation Fund, City of Vancouver Archives, and international 8mm/Super 8/VHS/HDVS reels)
+- Internet Archive (Prelinger Archives, Ford Educational Weekly, EYE Filmmuseum, Global Lives Project, California Revealed, BAVC, Al Larvick Conservation Fund, City of Vancouver Archives, and international 8mm/Super 8/VHS/MiniDV reels)
 - UK National Archives & BFI public-domain views
 
-The corpus is **majority-international**, spanning **51 countries and 130 cities** (`44.0%` United States, `56.0%` international across Europe, East & South Asia, Latin America, the Middle East, North & Southern Africa, Canada, and Australia). Every 5-year archival window from `1895` through `1999` contains **7–21 usable street reels**. Collection has been intentionally paused on new 21st-century footage (`2000–2024`) out of respect for contemporary living passersby; accordingly, all timeline charts shade `2000–2019` as a sparse privacy pause and connect `2000–2024` via a dashed reference bridge rather than a solid spline. Every headline finding is verified inside **Method & Data** under both **strict `1888–1999` archival-only** filtering (`303` usable films, zero 21st-century reels) and **equal-weight-per-film** averaging. Fiction films, animations, modern colorizations, and staged single-subject vlogs (`2017_shenzhen_alley_walk`) are excluded (remaining visible in the Archive with `0` usable frames for transparency).
+The corpus is **majority-international**, spanning **53 countries and 145 cities** (`43.4%` United States, `56.6%` international across Europe, East & South Asia, Latin America, the Middle East, North & Southern Africa, Canada, and Australia). Every 5-year archival window from `1895` through `2009` contains **7–21 usable street reels** (plus `4` pioneer reels in `1888–1894`). Collection has been intentionally paused on new smartphone-era footage (`2010–2024`) out of respect for contemporary living passersby; accordingly, all timeline charts draw a continuous solid archival spline across `1888–2009`, shade `2010–2019` as a sparse privacy pause, and connect `2010–2024` via a dashed reference bridge. Every headline finding is verified inside **Method & Data** under both **strict `1888–2009` archival-only** filtering (`342` usable films, zero `>= 2010` reels) and **equal-weight-per-film** averaging. Fiction films, animations, AI-colorized re-uploads, and staged single-subject vlogs (`2017_shenzhen_alley_walk`) are excluded (remaining visible in the Archive with `0` usable frames for transparency).
 
 ### Frame Sampling & Pixel-Grounded `+1.0s` Pipeline
-1. **Sampling:** Up to five evenly spaced 800px WebP frames were extracted per reel (`2,098` frames total), skipping black leader and intertitles. Each frame was screened for genuine unscripted outdoor street or public-crowd footage (`1,149` usable street frames across `325` reels).
-2. **Local Detection:** All `1,149` usable street frames were processed locally with `YOLO11m-pose` (foreground persons + head keypoints) and head-constrained `Grounding DINO-tiny` (hat candidates). `285` empty or distant frames with no resolved foreground figures were skipped; the remaining **`864` figure-bearing frames (`283` films)** yielded `3,936` person proposals.
+1. **Sampling:** Up to five evenly spaced 800px WebP frames were extracted per reel (`2,301` frames total), skipping black leader and intertitles. Each frame was screened for genuine unscripted outdoor street or public-crowd footage (`1,242` usable street frames across `355` reels).
+2. **Local Detection:** All `1,242` usable street frames were processed locally with `YOLO11m-pose` (foreground persons + head keypoints) and head-constrained `Grounding DINO-tiny` (hat candidates). `312` empty or distant frames with no resolved foreground figures were skipped; the remaining **`930` figure-bearing frames (`309` films)** yielded `4,276` person proposals.
 3. **Temporal `+1.0s` Pair Sheets:** For every figure-bearing frame, a companion frame was extracted `~1.0` second later from the source video so lingering vs. moving and paired vs. solo walking are judged from actual movement rather than a single still photograph.
-4. **Set-of-Mark Verification:** Numbered 2-panel sheets (`t` and `t+1.0s`) were verified in mixed-era batches to reject `134` non-person false positives (horses, carriages, statues, billboards, mannequins, shadows, reflections, duplicate splits), yielding **`3,802` verified individual pedestrians** (plus `424` dense-crowd foreground heads across `34` torso-occluded crowd scenes and `478` pixel-grounded street signs across `280` frames). Dense queues, parades, and streams where companionship cannot be verified are separated as `queue_or_ambiguous`.
+4. **Set-of-Mark Verification:** Numbered 2-panel sheets (`t` and `t+1.0s`) were verified in mixed-era batches to reject `140` non-person false positives (horses, carriages, statues, billboards, mannequins, shadows, reflections, duplicate splits), yielding **`4,136` verified individual pedestrians** (plus `424` dense-crowd foreground heads across `34` torso-occluded crowd scenes and `478` pixel-grounded street signs across `280` frames). Dense queues, parades, and streams where companionship cannot be verified are separated as `queue_or_ambiguous`.
 
 ### Model Benchmark & Blind Reliability Audits
-Before scaling across all `864` frames, four verification architectures were benchmarked against `82` gold boxes across `15` stratified frames:
+Before scaling across all `930` frames, four verification architectures were benchmarked against `82` gold boxes across `15` stratified frames:
 
 | Verifier (`82` gold boxes) | Valid Person | Headwear (>1940) | `1s` Motion | Social 3-Way |
 | :--- | :---: | :---: | :---: | :---: |
@@ -78,18 +78,18 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 ├── app.js                 # Zero-dependency vanilla JS charts, box overlays, blink comparator, citations
 ├── vercel.json            # Clean URLs and cache headers for Vercel
 ├── data/
-│   ├── boxes.csv             # Flat table of all 3,936 proposals / 3,802 verified pedestrian boxes
-│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 864 frames
-│   ├── dataset.csv           # Flat frame-level CSV (2,098 rows across 420 films)
+│   ├── boxes.csv             # Flat table of all 4,276 proposals / 4,136 verified pedestrian boxes
+│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 930 frames
+│   ├── dataset.csv           # Flat frame-level CSV (2,301 rows across 461 films)
 │   ├── dataset.json          # Complete corpus, era CIs, robustness checks, regressions, audits
 │   ├── signs_boxes.json      # 478 pixel-grounded verified street sign bounding boxes & transcriptions
-│   └── wardrobe_catalog.json # Ranked 41-item clothing & accessory index (7,679 tags, 1-per-film deduplicated)
+│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (8,261 tags, 1-per-film deduplicated)
 └── media/
-    ├── frames/               # 2,098 sampled WebP stills (800px wide)
-    ├── frames_t1/            # 864 companion +1.0s WebP stills for the blink comparator
-    ├── clips/                # 183 looping muted H.264 archival preview clips
+    ├── frames/               # 2,301 sampled WebP stills (800px wide)
+    ├── frames_t1/            # 930 companion +1.0s WebP stills for the blink comparator
+    ├── clips/                # 202 looping muted H.264 archival preview clips
     ├── signs_v2/             # 478 cropped WebP street sign stills
-    ├── wardrobe/             # 5,066 cropped body & head WebP specimen grabs for the Wardrobe Catalog
+    ├── wardrobe/             # 5,498 cropped body & head WebP specimen grabs for the Wardrobe Catalog
     └── og-card.png           # 1200×630 Open Graph / social preview card
 ```
 

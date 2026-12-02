@@ -330,12 +330,12 @@ function monotoneSplinePath(pts) {
 }
 
 function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = true) {
-  const x1 = xScale(2000);
+  const x1 = xScale(2010);
   const x2 = xScale(2019);
   if (x2 <= x1 + 6) return;
   svg.appendChild(svgEl("rect", {
     x: x1, y: M.top, width: x2 - x1, height: ih,
-    fill: "#cfc7b8", opacity: "0.22", "pointer-events": "none",
+    fill: "#cfc7b8", opacity: "0.24", "pointer-events": "none",
   }));
   [x1, x2].forEach((bx) => {
     svg.appendChild(svgEl("line", {
@@ -345,14 +345,14 @@ function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = t
   });
   if (!showLabel) return;
   svg.appendChild(svgEl("text", {
-    x: (x1 + x2) / 2,
+    x: x2 - 2,
     y: M.top + 11,
-    "text-anchor": "middle",
+    "text-anchor": "end",
     fill: "#7c766c",
     "font-family": "IBM Plex Mono, monospace",
-    "font-size": compact ? 7.8 : 8.5,
+    "font-size": compact ? 7.6 : 8.2,
     "pointer-events": "none",
-  }, compact ? "2000–19 pause" : "2000–19 · sparse (privacy pause)"));
+  }, compact ? "2010–19 pause" : "2010–19 · privacy pause"));
 }
 
 function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
@@ -365,7 +365,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     const y = yScale(e.rate);
     const lo = e.ci_lo ?? e.ci_low;
     const hi = e.ci_hi ?? e.ci_high;
-    const isModern = (e.end !== undefined ? e.end : mid) > 1999;
+    const isModern = (e.end !== undefined ? e.end : mid) > 2009;
     pts.push({ x, y, e, isModern, yHi: hi !== undefined && hi !== null ? yScale(hi) : null, yLo: lo !== undefined && lo !== null ? yScale(lo) : null });
   });
   if (!pts.length) return;
@@ -390,7 +390,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     );
   };
 
-  // Continuous solid spline strictly across densely sampled 1888–1999 archival eras
+  // Continuous solid spline strictly across densely sampled 1888–2009 archival eras
   if (archivalPts.length >= 2) {
     drawRibbon(archivalPts, 0.10);
     svg.appendChild(
@@ -406,7 +406,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     );
   }
 
-  // Sparse 2000–2024 contemporary reference connected via honest dashed bridge across the 2000–2019 privacy pause
+  // Post-2009 contemporary reference connected via honest dashed bridge across the 2010–2019 privacy pause
   if (modernPts.length) {
     const bridgePts = archivalPts.length ? [archivalPts[archivalPts.length - 1], ...modernPts] : modernPts;
     if (bridgePts.length >= 2) {
@@ -426,7 +426,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     }
   }
 
-  // Clean circular era nodes (filled for 1888–1999 archival, open-ring for 2000–2024 reference)
+  // Clean circular era nodes (filled for 1888–2009 archival, open-ring for 2010–2024 reference)
   pts.forEach(({ x, y, e, isModern }) => {
     svg.appendChild(
       svgEl("circle", {
@@ -1311,24 +1311,29 @@ function renderCasualizationControls() {
   const regs = DATA.summary.casualization?.regressions;
   if (!strip || !regs) return;
   strip.innerHTML = "";
+  const cas = DATA.summary.casualization;
   const f75 = regs.formal_post1975?.coefficients?.find((c) => c.term === "post1975");
   const c75 = regs.casual_post1975?.coefficients?.find((c) => c.term === "post1975");
   const f60 = regs.formal_post1960?.coefficients?.find((c) => c.term === "post1960");
+  const eraRate = (series, lbl) => {
+    const e = series?.eras?.find((x) => x.era === lbl);
+    return e && e.rate !== null ? pct(e.rate, 1) : "—";
+  };
   [
     {
       name: "Post-1975 collapse of formal dress",
-      val: f75 ? `OR = ${f75.odds_ratio.toFixed(3)} (${fmtP(f75.p_value)})` : "OR = 0.031 (p < 0.0001)",
-      sub: `${(regs.formal_post1975?.total_obs || 2372).toLocaleString()} pedestrians across ${regs.formal_post1975?.n_films || 201} films, controlling for parades, city size, region, and winter weather.`,
+      val: f75 ? `OR = ${f75.odds_ratio.toFixed(3)} (${fmtP(f75.p_value)})` : "OR = 0.053 (p < 0.0001)",
+      sub: `${(regs.formal_post1975?.total_obs || 3587).toLocaleString()} pedestrians across ${regs.formal_post1975?.n_films || 303} films, controlling for parades, city size, region, and winter weather.`,
     },
     {
       name: "Post-1975 surge in casual wear",
-      val: c75 ? `OR = ${c75.odds_ratio.toFixed(1)} (${fmtP(c75.p_value)})` : "OR = 59.3 (p < 0.0001)",
-      sub: "Casual attire (T-shirts, jeans, shorts, hoodies) jumped from 0% (1888–1919) and 9.0% (1955–1960) to 67.3% in 1976–1999.",
+      val: c75 ? `OR = ${c75.odds_ratio.toFixed(1)} (${fmtP(c75.p_value)})` : "OR = 32.1 (p < 0.0001)",
+      sub: `Casual attire (T-shirts, jeans, shorts, hoodies) jumped from 0% (1888–1919) and ${eraRate(cas.casual_all, "1955–1960")} (1955–1960) to ${eraRate(cas.casual_all, "1976–1999")} in 1976–1999 and ${eraRate(cas.casual_all, "2000–2009")} in 2000–2009.`,
     },
     {
       name: "Post-1960 transition window",
-      val: f60 ? `OR = ${f60.odds_ratio.toFixed(3)} (${fmtP(f60.p_value)})` : "OR = 0.069 (p < 0.0001)",
-      sub: "Formal dress fell gradually in 1961–1975 (43.6%) before dropping off a cliff in 1976–1999 (9.3%).",
+      val: f60 ? `OR = ${f60.odds_ratio.toFixed(3)} (${fmtP(f60.p_value)})` : "OR = 0.056 (p < 0.0001)",
+      sub: `Formal dress fell from ${eraRate(cas.formal_all, "1955–1960")} (1955–1960) to ${eraRate(cas.formal_all, "1961–1975")} in 1961–1975 before dropping to ${eraRate(cas.formal_all, "1976–1999")} in 1976–1999 and ${eraRate(cas.formal_all, "2000–2009")} in 2000–2009.`,
     },
   ].forEach((c) => {
     strip.appendChild(
@@ -1363,7 +1368,7 @@ function buildDetailTimelineSvg(insts) {
   const eras = [
     ["1888", 1888, 1903], ["1904", 1904, 1911], ["1912", 1912, 1919], ["1920", 1920, 1932],
     ["1933", 1933, 1945], ["1946", 1946, 1954], ["1955", 1955, 1960], ["1961", 1961, 1975],
-    ["1976", 1976, 1999], ["2000", 2000, 2011], ["2012", 2012, 2024],
+    ["1976", 1976, 1999], ["2000", 2000, 2009], ["2010", 2010, 2024],
   ];
   const counts = eras.map(([lbl, lo, hi]) => ({
     lbl, lo, hi, n: insts.filter((x) => x.y >= lo && x.y <= hi).length,
@@ -2686,14 +2691,14 @@ function renderCoverageChart() {
 
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Films with usable street footage by period" });
 
-    // Subtle shaded privacy pause across 2000-2019 bins
+    // Subtle shaded privacy pause across 2010-2019 bins
     const pStartIdx = bins.findIndex((b) => b.sparse_privacy_pause);
     const pEndIdx = bins.reduce((acc, b, i) => (b.sparse_privacy_pause ? i : acc), -1);
     if (pStartIdx >= 0 && pEndIdx >= pStartIdx) {
       const px1 = M.left + pStartIdx * step - 2;
       const px2 = M.left + (pEndIdx + 1) * step + 2;
       svg.appendChild(svgEl("rect", { x: px1, y: M.top - 4, width: px2 - px1, height: ih + 4, fill: "#cfc7b8", opacity: "0.28", rx: 2 }));
-      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "#7c766c", "font-family": "IBM Plex Mono, monospace", "font-size": 11 }, "2000–19"));
+      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "#7c766c", "font-family": "IBM Plex Mono, monospace", "font-size": 10.5 }, "2010–19"));
     }
 
     [0, 10, 20].forEach((v) => {
@@ -2760,7 +2765,7 @@ function methodTable(container, caption, headings, rows) {
 function renderMethodComparisons() {
   const s = DATA.summary;
   const bg = s.box_grounded, dress = s.casualization;
-  const pre = s.robustness.archival_pre2000;
+  const pre = s.robustness.archival_pre2010 || s.robustness.archival_pre2000;
   const estimates = document.getElementById("method-robustness-table");
   const odds = model => {
     const c = model.coefficients[1];
@@ -4144,11 +4149,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=18"),
-    fetch("data/boxes_corpus.json?v=18").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=18").catch(() => null),
-    fetch("data/signs_boxes.json?v=18").catch(() => null),
-    fetch("data/cameos.json?v=18").catch(() => null),
+    fetch("data/dataset.json?v=25"),
+    fetch("data/boxes_corpus.json?v=25").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=25").catch(() => null),
+    fetch("data/signs_boxes.json?v=25").catch(() => null),
+    fetch("data/cameos.json?v=25").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
