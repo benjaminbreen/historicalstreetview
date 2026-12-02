@@ -2,7 +2,7 @@
 
 **A 137-year visual history of everyday public life, built from 461 unscripted archival street films across 145 cities and 53 countries.**
 
-*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 930 figure-bearing frames (`4,136` individually verified pedestrians, plus `424` dense-crowd foreground heads and `478` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 930 figure-bearing frames (`4,136` individually verified pedestrians, plus `424` dense-crowd foreground heads and `579` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 
@@ -46,7 +46,7 @@ The corpus is **majority-international**, spanning **53 countries and 145 cities
 1. **Sampling:** Up to five evenly spaced 800px WebP frames were extracted per reel (`2,301` frames total), skipping black leader and intertitles. Each frame was screened for genuine unscripted outdoor street or public-crowd footage (`1,242` usable street frames across `355` reels).
 2. **Local Detection:** All `1,242` usable street frames were processed locally with `YOLO11m-pose` (foreground persons + head keypoints) and head-constrained `Grounding DINO-tiny` (hat candidates). `312` empty or distant frames with no resolved foreground figures were skipped; the remaining **`930` figure-bearing frames (`309` films)** yielded `4,276` person proposals.
 3. **Temporal `+1.0s` Pair Sheets:** For every figure-bearing frame, a companion frame was extracted `~1.0` second later from the source video so lingering vs. moving and paired vs. solo walking are judged from actual movement rather than a single still photograph.
-4. **Set-of-Mark Verification:** Numbered 2-panel sheets (`t` and `t+1.0s`) were verified in mixed-era batches to reject `140` non-person false positives (horses, carriages, statues, billboards, mannequins, shadows, reflections, duplicate splits), yielding **`4,136` verified individual pedestrians** (plus `424` dense-crowd foreground heads across `34` torso-occluded crowd scenes and `478` pixel-grounded street signs across `280` frames). Dense queues, parades, and streams where companionship cannot be verified are separated as `queue_or_ambiguous`.
+4. **Set-of-Mark Verification:** Numbered 2-panel sheets (`t` and `t+1.0s`) were verified in mixed-era batches to reject `140` non-person false positives (horses, carriages, statues, billboards, mannequins, shadows, reflections, duplicate splits), yielding **`4,136` verified individual pedestrians** (plus `424` dense-crowd foreground heads across `34` torso-occluded crowd scenes and `579` pixel-grounded street signs across `335` frames). Dense queues, parades, and streams where companionship cannot be verified are separated as `queue_or_ambiguous`.
 
 ### Model Benchmark & Blind Reliability Audits
 Before scaling across all `930` frames, four verification architectures were benchmarked against `82` gold boxes across `15` stratified frames:
@@ -82,13 +82,13 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 │   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 930 frames
 │   ├── dataset.csv           # Flat frame-level CSV (2,301 rows across 461 films)
 │   ├── dataset.json          # Complete corpus, era CIs, robustness checks, regressions, audits
-│   ├── signs_boxes.json      # 478 pixel-grounded verified street sign bounding boxes & transcriptions
+│   ├── signs_boxes.json      # 579 pixel-grounded verified street sign bounding boxes & transcriptions
 │   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (8,261 tags, 1-per-film deduplicated)
 └── media/
     ├── frames/               # 2,301 sampled WebP stills (800px wide)
     ├── frames_t1/            # 930 companion +1.0s WebP stills for the blink comparator
     ├── clips/                # 202 looping muted H.264 archival preview clips
-    ├── signs_v2/             # 478 cropped WebP street sign stills
+    ├── signs_v2/             # 579 cropped WebP street sign stills
     ├── wardrobe/             # 5,498 cropped body & head WebP specimen grabs for the Wardrobe Catalog
     └── og-card.png           # 1200×630 Open Graph / social preview card
 ```

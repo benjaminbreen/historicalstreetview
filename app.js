@@ -580,6 +580,7 @@ function closeMobileMenu() {
 
 function setView(viewName, pushHash = true) {
   closeMobileMenu();
+  if (viewName !== "compare" && typeof stopTimeMachineAuto === "function") stopTimeMachineAuto();
   if (!VIEWS.includes(viewName)) viewName = "findings";
   const enteringAbout = viewName === "about" && STATE.view !== "about";
   STATE.view = viewName;
@@ -1793,6 +1794,7 @@ function initWardrobeControls() {
   if (backBtn) backBtn.addEventListener("click", () => closeWardrobeItem(true));
   const detailSort = document.getElementById("w-detail-sort");
   if (detailSort) detailSort.addEventListener("change", renderWardrobeDetail);
+  initGarmentStudio();
   document.querySelectorAll("#w-detail-dedupe-controls .tab-link").forEach((btn) => {
     btn.addEventListener("click", () => {
       STATE.wardrobeDedupe = btn.dataset.dedupe;
@@ -2662,11 +2664,649 @@ function initComparator() {
   });
 
   document.getElementById("comp-sync-reset").addEventListener("click", () => {
-    document.querySelectorAll("#view-compare video").forEach((v) => {
+    document.querySelectorAll("#side-by-side-panel video").forEach((v) => {
       v.currentTime = 0;
       if (STATE.comparePlaying) v.play().catch(() => {});
     });
   });
+
+  initTimeMachine();
+}
+
+/* ==================== CITY TIME MACHINE ==================== */
+const TIME_MACHINE_CITIES = [
+  {
+    id: "london", name: "London", country: "United Kingdom",
+    stops: [
+      { id: "1889_london_hyde_park_fg", caption: "Hyde Park Corner — horse carriages and top hats on Friese-Greene's early celluloid." },
+      { id: "1890_london_trafalgar_donisthorpe", caption: "Trafalgar Square — Wordsworth Donisthorpe's 1890 Kinesigraph street test." },
+      { id: "1920_london_seeing", caption: "Post-WWI London — double-decker motor buses alongside bowlers and flat caps." },
+      { id: "1945_london_proud_city", caption: "1945 — postwar London sidewalks still dressed in overcoats, suits, and felt hats." },
+      { id: "1969_london_savile_row", caption: "January 1969 — bareheaded crowds gathering outside Apple Corps on Savile Row." },
+      { id: "2023_london_streets", caption: "2023 — contemporary London sidewalks in puffer jackets, trainers, and backpacks." },
+    ],
+  },
+  {
+    id: "nyc", name: "New York", country: "USA",
+    stops: [
+      { id: "1902_nyc_lower_broadway", caption: "Lower Broadway — wall-to-wall derbies, boaters, and horse-drawn drays." },
+      { id: "1919_nyc_77th_division_parade", caption: "Fifth Avenue, 1919 — homecoming crowds beneath the Victory Arch." },
+      { id: "1940_nyc_around_world", caption: "1940 — fedoras and tailored suits across mid-century Manhattan neighborhoods." },
+      { id: "1960_nyc_greenwich_village", caption: "1960 — Greenwich Village on the cusp of bareheaded street culture." },
+      { id: "1970_nyc_stonewall_march", caption: "June 1970 — T-shirts, open collars, and bare heads on Christopher Street." },
+      { id: "1993_nyc_hd_dvhs_1080p", caption: "1993 — early 1080p Sony HDVS footage of Midtown sneakers, hoodies, and denim." },
+      { id: "2023_nyc_brooklyn_streets", caption: "2023 — solo walkers, headphones, and casual streetwear in Brooklyn." },
+    ],
+  },
+  {
+    id: "paris", name: "Paris", country: "France",
+    stops: [
+      { id: "1898_paris_late1890s_tour", caption: "Late 1890s — Belle Époque boulevards of carriages, top hats, and long skirts." },
+      { id: "1919_paris_bd_italiens_kahn", caption: "1919 — Albert Kahn's Archive of the Planet along Boulevard des Italiens." },
+      { id: "1920_paris_boulevards", caption: "1920 — straw boaters, brisk café sidewalks, and early Parisian motor traffic." },
+      { id: "1944_paris_liberation_streets", caption: "August 1944 — jubilant, mostly bareheaded crowds during the Liberation of Paris." },
+      { id: "1987_paris_super8", caption: "1987 — Super 8 home-movie sidewalks in casual jackets and denim." },
+      { id: "2022_paris_streets", caption: "2022 — contemporary Parisian streets with backpacks, trainers, and smartphones." },
+    ],
+  },
+  {
+    id: "moscow", name: "Moscow", country: "Russia",
+    stops: [
+      { id: "1896_moscow_tverskaya_lumiere", caption: "Tverskaya Street, 1896 — Lumière camera capturing imperial Moscow's grand thoroughfare." },
+      { id: "1908_moscow_clad_in_snow", caption: "1908 — horse-drawn sledges and fur-hatted winter market crowds (Pathé)." },
+      { id: "1918_moscow_sukharevskaya", caption: "1918 — revolutionary-era Sukharevskaya Square in overcoats and caps." },
+      { id: "1947_moscow_city", caption: "1947 — postwar Moscow's 800th anniversary avenues and pedestrians." },
+      { id: "1985_moscow_visit_1985", caption: "1985 — late-Soviet street crowds in transitional 1980s everyday dress." },
+      { id: "2008_moscow_tverskaya_street", caption: "Tverskaya Street, 2008 — the exact same avenue 112 years after the Lumière brothers." },
+    ],
+  },
+  {
+    id: "tokyo", name: "Tokyo", country: "Japan",
+    stops: [
+      { id: "1928_tokyo_home_movie", caption: "1928 — kimonos walking beside Western suits and bowlers in interwar Tokyo." },
+      { id: "1940_japan_city_streets", caption: "1940 — brisk pre-war avenues blending traditional robes and tailored coats." },
+      { id: "1957_tokyo_votek", caption: "1957 — postwar reconstruction streets already largely bareheaded." },
+      { id: "1964_tokyo_streets", caption: "1964 — Olympic-year Tokyo modernizing at breakneck speed." },
+      { id: "1992_tokyo_everyday_hd", caption: "1992 — early high-definition street crossings in 1990s commuter fashion." },
+      { id: "2022_tokyo_shibuya_rush", caption: "2022 — Shibuya rush hour in contemporary casual wear and backpacks." },
+    ],
+  },
+  {
+    id: "sf", name: "San Francisco", country: "USA",
+    stops: [
+      { id: "1906_sf_market_street", caption: "April 1906 — Market Street days before the earthquake: cable cars, horses, and 100% hats." },
+      { id: "1915_sf_fillmore_street_parade", caption: "1915 — Fillmore Street during the Panama-Pacific Exposition year." },
+      { id: "1945_sf_vj_day_streets", caption: "August 1945 — V-J Day crowds filling downtown San Francisco." },
+      { id: "1973_sf_visit_8mm", caption: "1973 — 8mm street scenes of jeans, long hair, and casual California dress." },
+      { id: "1996_sf_farmers_market", caption: "1996 — UN Plaza Farmers' Market in tees, windbreakers, and canvas totes." },
+      { id: "2007_sf_pillow_fight_plaza", caption: "2007 — Justin Herman Plaza in hoodies, sneakers, and early digital cameras." },
+    ],
+  },
+  {
+    id: "amsterdam", name: "Amsterdam", country: "Netherlands",
+    stops: [
+      { id: "1913_amsterdam_suffrage", caption: "1913 — Edwardian canal-side avenues packed with bowlers, caps, and bonnets." },
+      { id: "1949_amsterdam_amstelveld_market", caption: "1949 — Amstelveld street market on Polygoon newsreel stock." },
+      { id: "1966_amsterdam_relletjes", caption: "1966 — bareheaded youth and bicycles transforming postwar Dutch streets." },
+      { id: "1975_amsterdam_700th_streets", caption: "1975 — Amsterdam's 700th anniversary in full 1970s casual attire." },
+      { id: "1998_amsterdam_visit", caption: "1998 — late-90s camcorder stroll past cyclists and canal cafés." },
+      { id: "2023_amsterdam_streets", caption: "2023 — contemporary Amsterdam sidewalks with zero formal hats." },
+    ],
+  },
+  {
+    id: "la", name: "Los Angeles", country: "USA",
+    stops: [
+      { id: "1898_la_spring_st", caption: "1898 — South Spring Street before the automobile: horse buggies and streetcars." },
+      { id: "1946_la_downtown_color", caption: "1946 — Kodachrome downtown Los Angeles in fedoras, suits, and postwar sedans." },
+      { id: "1952_la_sunset_blvd", caption: "1952 — Sunset Boulevard at the height of mid-century car culture." },
+      { id: "1972_la_broadway_downtown", caption: "1972 — Downtown Broadway bustling with bareheaded 1970s shoppers." },
+      { id: "1995_la_venice_beach_hv", caption: "1995 — Venice Beach boardwalk in T-shirts, shorts, and sunglasses." },
+    ],
+  },
+];
+
+const TM_STATE = {
+  mode: "timemachine",
+  cityId: "london",
+  stopIdx: 0,
+  showBoxes: false,
+  auto: false,
+  timer: null,
+  raf: null,
+  stepStart: 0,
+  stepMs: 5000,
+};
+
+function getActiveTmCity() {
+  const raw = TIME_MACHINE_CITIES.find((c) => c.id === TM_STATE.cityId) || TIME_MACHINE_CITIES[0];
+  return {
+    ...raw,
+    stops: raw.stops.filter((s) => FILM_MAP[s.id]).map((s) => ({ ...s, film: FILM_MAP[s.id] })),
+  };
+}
+
+function bestBoxFrameForFilm(film) {
+  const usable = film.frames.filter((fr) => fr.usable_outdoor_street);
+  if (!usable.length) return film.frames[0];
+  let best = usable[0];
+  let bestN = -1;
+  usable.forEach((fr) => {
+    const entry = BOX_MAP[fr.frame_id];
+    const n = entry ? entry.boxes.filter((b) => b.valid_person !== false).length : 0;
+    if (n > bestN) { bestN = n; best = fr; }
+  });
+  return best;
+}
+
+function stopTimeMachineAuto() {
+  TM_STATE.auto = false;
+  if (TM_STATE.timer) { clearTimeout(TM_STATE.timer); TM_STATE.timer = null; }
+  if (TM_STATE.raf) { cancelAnimationFrame(TM_STATE.raf); TM_STATE.raf = null; }
+  const btn = document.getElementById("tm-autoplay-btn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = "&#9654; Ride through time";
+  }
+  const bar = document.getElementById("tm-progress-bar");
+  if (bar) bar.style.width = "0%";
+}
+
+function startTimeMachineAuto() {
+  stopTimeMachineAuto();
+  TM_STATE.auto = true;
+  const btn = document.getElementById("tm-autoplay-btn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", "true");
+    btn.innerHTML = "&#9646;&#9646; Riding through time";
+  }
+  const bar = document.getElementById("tm-progress-bar");
+  const scheduleNext = () => {
+    if (!TM_STATE.auto) return;
+    TM_STATE.stepStart = performance.now();
+    const tick = (now) => {
+      if (!TM_STATE.auto) return;
+      const frac = Math.min(1, (now - TM_STATE.stepStart) / TM_STATE.stepMs);
+      if (bar) bar.style.width = `${(frac * 100).toFixed(1)}%`;
+      if (frac < 1) TM_STATE.raf = requestAnimationFrame(tick);
+    };
+    TM_STATE.raf = requestAnimationFrame(tick);
+    TM_STATE.timer = setTimeout(() => {
+      if (!TM_STATE.auto) return;
+      const city = getActiveTmCity();
+      TM_STATE.stopIdx = (TM_STATE.stopIdx + 1) % city.stops.length;
+      renderTimeMachine(true);
+      scheduleNext();
+    }, TM_STATE.stepMs);
+  };
+  scheduleNext();
+}
+
+function stepTimeMachine(delta) {
+  stopTimeMachineAuto();
+  const city = getActiveTmCity();
+  if (!city.stops.length) return;
+  TM_STATE.stopIdx = (TM_STATE.stopIdx + delta + city.stops.length) % city.stops.length;
+  renderTimeMachine(true);
+}
+
+function filmDressSplit(film) {
+  let formal = 0, casual = 0, tot = 0;
+  film.frames.forEach((fr) => {
+    const entry = BOX_MAP[fr.frame_id];
+    if (!entry) return;
+    entry.boxes.forEach((b) => {
+      if (b.valid_person === false) return;
+      if (["formal", "smart_casual", "casual", "traditional_or_work"].includes(b.formality)) {
+        tot += 1;
+        if (b.formality === "formal") formal += 1;
+        if (b.formality === "casual") casual += 1;
+      }
+    });
+  });
+  return { formal, casual, tot };
+}
+
+function renderTimeMachine(withFlash = false) {
+  const city = getActiveTmCity();
+  if (!city.stops.length) return;
+  if (TM_STATE.stopIdx >= city.stops.length) TM_STATE.stopIdx = 0;
+
+  const stop = city.stops[TM_STATE.stopIdx];
+  const film = stop.film;
+  const firstYear = city.stops[0].film.year;
+  const lastYear = city.stops[city.stops.length - 1].film.year;
+  const span = Math.max(1, lastYear - firstYear);
+  const deltaY = film.year - firstYear;
+
+  // Update city pills
+  document.querySelectorAll("#tm-city-strip .tm-city-pill").forEach((b) => {
+    const active = b.dataset.tmcity === city.id;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  // Header & year stamp
+  document.getElementById("tm-edge-code").textContent = `${city.name.toUpperCase()} · ${firstYear}–${lastYear} · ${span} YEARS`;
+  document.getElementById("tm-stop-pill").textContent = `Stop ${TM_STATE.stopIdx + 1} of ${city.stops.length}`;
+  document.getElementById("tm-year-big").textContent = String(film.year);
+  document.getElementById("tm-year-delta").textContent = deltaY === 0 ? "Opening reel" : `+${deltaY} years later`;
+
+  if (withFlash) {
+    const sh = document.getElementById("tm-shutter");
+    if (sh) {
+      sh.classList.add("flash");
+      requestAnimationFrame(() => setTimeout(() => sh.classList.remove("flash"), 70));
+    }
+  }
+
+  // Main media slot (video clip vs box-annotated still)
+  const slot = document.getElementById("tm-media-slot");
+  slot.innerHTML = "";
+  const bestFr = bestBoxFrameForFilm(film);
+  const boxEntry = BOX_MAP[bestFr.frame_id];
+  const hasBoxes = !!(boxEntry && boxEntry.boxes.some((b) => b.valid_person !== false));
+
+  const boxesBtn = document.getElementById("tm-boxes-btn");
+  boxesBtn.disabled = !hasBoxes;
+  boxesBtn.setAttribute("aria-pressed", TM_STATE.showBoxes && hasBoxes ? "true" : "false");
+  boxesBtn.textContent = hasBoxes ? (TM_STATE.showBoxes ? "Boxes: ON" : "Boxes") : "No boxes";
+
+  const inner = el("div", { class: "tm-media-inner" });
+  if (film.clip_rel && !(TM_STATE.showBoxes && hasBoxes)) {
+    const vid = el("video", { src: film.clip_rel, poster: bestFr.rel_path, muted: "", loop: "", playsinline: "", autoplay: "" });
+    vid.muted = true;
+    inner.appendChild(vid);
+    vid.play().catch(() => {});
+  } else {
+    const img = el("img", { src: bestFr.rel_path, alt: `${film.city}, ${film.year} — ${film.title}` });
+    inner.appendChild(img);
+    if (TM_STATE.showBoxes && hasBoxes) {
+      const svg = svgEl("svg", { viewBox: "0 0 1000 1000", preserveAspectRatio: "none" });
+      boxEntry.boxes.forEach((b) => {
+        if (b.valid_person === false) return;
+        const [x1, y1, x2, y2] = b.box;
+        svg.appendChild(svgEl("rect", {
+          x: x1 * 1000, y: y1 * 1000, width: (x2 - x1) * 1000, height: (y2 - y1) * 1000,
+          fill: "rgba(45,212,191,0.08)", stroke: "#2dd4bf", "stroke-width": 2.2, "vector-effect": "non-scaling-stroke",
+        }));
+        if (b.headwear === "hatted" && b.hat_box) {
+          const [hx1, hy1, hx2, hy2] = b.hat_box;
+          svg.appendChild(svgEl("rect", {
+            x: hx1 * 1000, y: hy1 * 1000, width: (hx2 - hx1) * 1000, height: (hy2 - hy1) * 1000,
+            fill: "none", stroke: "#e84892", "stroke-width": 2.4, "vector-effect": "non-scaling-stroke",
+          }));
+        }
+      });
+      inner.appendChild(svg);
+    }
+  }
+  slot.appendChild(inner);
+
+  // Proportional chronological scrubber
+  const track = document.getElementById("tm-track");
+  track.innerHTML = "";
+  const curPct = ((film.year - firstYear) / span) * 100;
+  track.appendChild(el("div", { class: "tm-track-rail" }));
+  track.appendChild(el("div", { class: "tm-track-fill", style: `width:${curPct.toFixed(1)}%` }));
+
+  // Avoid colliding year labels when stops are 1 year apart (e.g. London 1889 & 1890)
+  let prevLabelPct = -20;
+  city.stops.forEach((st, idx) => {
+    const p = ((st.film.year - firstYear) / span) * 100;
+    const hideLbl = idx > 0 && idx !== TM_STATE.stopIdx && (p - prevLabelPct < 7.5);
+    if (!hideLbl) prevLabelPct = p;
+    const node = el("button", {
+      type: "button",
+      class: `tm-node${idx === TM_STATE.stopIdx ? " active" : ""}`,
+      style: `left:${p.toFixed(2)}%`,
+      title: `${st.film.year} — ${st.film.title}`,
+      onClick: () => { stopTimeMachineAuto(); TM_STATE.stopIdx = idx; renderTimeMachine(true); },
+    }, [
+      el("span", { class: "tm-node-dot" }),
+      hideLbl ? null : el("span", { class: "tm-node-yr", text: String(st.film.year) }),
+    ]);
+    track.appendChild(node);
+  });
+
+  const axis = document.getElementById("tm-axis-labels");
+  axis.innerHTML = "";
+  axis.appendChild(el("span", { text: `${firstYear} (start)` }));
+  axis.appendChild(el("span", { text: `Proportional timeline · ${span} years` }));
+  axis.appendChild(el("span", { text: `${lastYear} (latest)` }));
+
+  // Telemetry strip
+  const tel = document.getElementById("tm-telemetry");
+  tel.innerHTML = "";
+  const hatD = film.counts.men_hatted + film.counts.men_bareheaded;
+  const hatVal = hatD ? pct(film.counts.men_hatted / hatD, 0) : "—";
+  const hatSub = hatD ? `${film.counts.men_hatted}/${hatD} coded men` : "too distant";
+
+  const dress = filmDressSplit(film);
+  const dressVal = dress.tot ? `${Math.round((dress.formal / dress.tot) * 100)}% formal` : "—";
+  const dressSub = dress.tot ? `${Math.round((dress.casual / dress.tot) * 100)}% casual (n=${dress.tot})` : "no boxed figures";
+
+  const autoD = film.counts.automobiles + film.counts.horse_vehicles;
+  const vehVal = autoD ? (film.counts.horse_vehicles > film.counts.automobiles ? `${film.counts.horse_vehicles} horse` : `${film.counts.automobiles} auto`) : (film.counts.streetcars ? `${film.counts.streetcars} tram` : "Pedestrian");
+  const vehSub = autoD ? `${pct(film.counts.automobiles / autoD, 0)} motorized` : "car-free / sidewalk";
+
+  const paceVal = film.asl_s ? `${film.asl_s}s` : "—";
+  const paceSub = film.box_valid_figures ? `${film.box_valid_figures} boxed people` : `${film.usable_frames} street frames`;
+
+  tel.appendChild(el("div", { class: "tm-tel-desc" }, [
+    el("h3", { text: `${film.year} · ${film.title}` }),
+    el("p", { text: stop.caption }),
+    el("button", { type: "button", class: "tm-inspect-link", text: "Open full reel in Inspector →", onClick: () => { stopTimeMachineAuto(); openInspector(film.film_id, bestFr.frame_num - 1); } }),
+  ]));
+  tel.appendChild(el("div", { class: "tm-tel-stats" }, [
+    el("div", { class: "tm-stat" }, [el("span", { class: "tm-stat-k", text: "Men's hats" }), el("span", { class: "tm-stat-v", text: hatVal }), el("span", { class: "tm-stat-sub", text: hatSub })]),
+    el("div", { class: "tm-stat" }, [el("span", { class: "tm-stat-k", text: "Street dress" }), el("span", { class: "tm-stat-v", text: dressVal }), el("span", { class: "tm-stat-sub", text: dressSub })]),
+    el("div", { class: "tm-stat" }, [el("span", { class: "tm-stat-k", text: "Road traffic" }), el("span", { class: "tm-stat-v", text: vehVal }), el("span", { class: "tm-stat-sub", text: vehSub })]),
+    el("div", { class: "tm-stat" }, [el("span", { class: "tm-stat-k", text: "Shot length" }), el("span", { class: "tm-stat-v", text: paceVal }), el("span", { class: "tm-stat-sub", text: paceSub })]),
+  ]));
+
+  // Contact-sheet filmstrip
+  const strip = document.getElementById("tm-filmstrip");
+  strip.innerHTML = "";
+  city.stops.forEach((st, idx) => {
+    const sf = st.film;
+    const sfr = bestBoxFrameForFilm(sf);
+    const hd = sf.counts.men_hatted + sf.counts.men_bareheaded;
+    const subBits = [];
+    if (hd) subBits.push(`${Math.round((sf.counts.men_hatted / hd) * 100)}% hats`);
+    if (sf.counts.horse_vehicles) subBits.push(`${sf.counts.horse_vehicles} horse`);
+    else if (sf.counts.automobiles) subBits.push(`${sf.counts.automobiles} auto`);
+    if (!subBits.length) subBits.push(`${sf.usable_frames} frames`);
+
+    strip.appendChild(el("button", {
+      type: "button",
+      class: `tm-card${idx === TM_STATE.stopIdx ? " active" : ""}`,
+      onClick: () => { stopTimeMachineAuto(); TM_STATE.stopIdx = idx; renderTimeMachine(true); },
+    }, [
+      el("div", { class: "tm-card-img" }, [
+        el("img", { src: sfr.rel_path, alt: `${sf.city} ${sf.year}`, loading: "lazy" }),
+        el("span", { class: "tm-card-yr", text: String(sf.year) }),
+        sf.clip_rel ? el("span", { class: "tm-card-clip", text: "LOOP" }) : null,
+      ]),
+      el("div", { class: "tm-card-body" }, [
+        el("span", { class: "tm-card-title", text: sf.title }),
+        el("span", { class: "tm-card-sub", text: subBits.join(" · ") }),
+      ]),
+    ]));
+  });
+}
+
+function setCompareMode(mode) {
+  TM_STATE.mode = mode;
+  if (mode !== "timemachine") stopTimeMachineAuto();
+  document.querySelectorAll("#compare-mode-tabs .tab-link").forEach((b) => {
+    b.classList.toggle("active", b.dataset.cmode === mode);
+  });
+  document.getElementById("time-machine-panel").hidden = mode !== "timemachine";
+  document.getElementById("side-by-side-panel").hidden = mode !== "sidebyside";
+  document.getElementById("comp-ab-transport").hidden = mode !== "sidebyside";
+}
+
+function initTimeMachine() {
+  const strip = document.getElementById("tm-city-strip");
+  if (!strip) return;
+  strip.innerHTML = "";
+  TIME_MACHINE_CITIES.forEach((raw) => {
+    const valid = raw.stops.filter((s) => FILM_MAP[s.id]);
+    if (valid.length < 2) return;
+    const lo = FILM_MAP[valid[0].id].year;
+    const hi = FILM_MAP[valid[valid.length - 1].id].year;
+    strip.appendChild(el("button", {
+      type: "button",
+      class: "tm-city-pill",
+      "data-tmcity": raw.id,
+      onClick: () => {
+        stopTimeMachineAuto();
+        TM_STATE.cityId = raw.id;
+        TM_STATE.stopIdx = 0;
+        renderTimeMachine(true);
+      },
+    }, [
+      raw.name,
+      el("span", { text: `${lo}–${hi}` }),
+    ]));
+  });
+
+  document.querySelectorAll("#compare-mode-tabs .tab-link").forEach((btn) => {
+    btn.addEventListener("click", () => setCompareMode(btn.dataset.cmode));
+  });
+
+  document.getElementById("tm-prev-btn")?.addEventListener("click", () => stepTimeMachine(-1));
+  document.getElementById("tm-next-btn")?.addEventListener("click", () => stepTimeMachine(1));
+  document.getElementById("tm-autoplay-btn")?.addEventListener("click", () => {
+    if (TM_STATE.auto) stopTimeMachineAuto();
+    else startTimeMachineAuto();
+  });
+  document.getElementById("tm-boxes-btn")?.addEventListener("click", () => {
+    stopTimeMachineAuto();
+    TM_STATE.showBoxes = !TM_STATE.showBoxes;
+    renderTimeMachine(false);
+  });
+  document.getElementById("tm-compare-ab-btn")?.addEventListener("click", () => {
+    const city = getActiveTmCity();
+    if (city.stops.length < 2) return;
+    const first = city.stops[0].film;
+    const cur = city.stops[TM_STATE.stopIdx === 0 ? city.stops.length - 1 : TM_STATE.stopIdx].film;
+    const selL = document.getElementById("select-comp-left");
+    const selR = document.getElementById("select-comp-right");
+    const ensureOpt = (sel, f) => {
+      if (![...sel.options].some((o) => o.value === f.film_id)) {
+        sel.appendChild(el("option", { value: f.film_id, text: `${f.year} · ${f.city} — ${f.title}` }));
+      }
+      sel.value = f.film_id;
+    };
+    ensureOpt(selL, first);
+    ensureOpt(selR, cur);
+    document.querySelectorAll("#compare-presets .preset-link").forEach((b) => b.classList.remove("active"));
+    renderComparePane("left", first.film_id);
+    renderComparePane("right", cur.film_id);
+    setCompareMode("sidebyside");
+  });
+
+  setCompareMode("timemachine");
+  renderTimeMachine(false);
+}
+
+/* ==================== INTERACTIVE GARMENT COMPARISON STUDIO ==================== */
+const GS_PALETTE = ["#175a55", "#a23628", "#9a6516", "#4b5563"];
+const GS_PRESETS = {
+  hats: ["bowler_or_derby", "fedora_or_trilby", "baseball_cap"],
+  casual: ["suit_jacket", "overcoat_or_trench", "t_shirt", "jeans_or_denim"],
+  carry: ["walking_cane", "briefcase_or_satchel", "backpack"],
+  skirts: ["long_skirt_or_dress", "short_skirt_or_dress", "shorts"],
+  women_head: ["wide_brim_or_bonnet", "headscarf_or_veil"],
+};
+const GS_STATE = { selected: [...GS_PRESETS.hats], eraTotals: null };
+
+function computeGarmentEraTotals() {
+  if (GS_STATE.eraTotals) return GS_STATE.eraTotals;
+  const eras = (DATA.summary?.casualization?.formal_all?.eras || DATA.summary?.hat_all?.eras || []).map((e) => ({
+    era: e.era, start: e.start, end: e.end, total: 0,
+  }));
+  Object.values(BOX_MAP).forEach((fr) => {
+    const validN = (fr.boxes || []).filter((b) => b.valid_person !== false).length;
+    const eb = eras.find((e) => fr.year >= e.start && fr.year <= e.end);
+    if (eb) eb.total += validN;
+  });
+  GS_STATE.eraTotals = eras;
+  return eras;
+}
+
+function renderGarmentStudio() {
+  if (!WARDROBE || !WARDROBE.items) return;
+  const chipsWrap = document.getElementById("gs-chips");
+  const chartWrap = document.getElementById("gs-chart-wrap");
+  const specWrap = document.getElementById("gs-specimen-row");
+  const sel = document.getElementById("gs-add-select");
+  if (!chipsWrap || !chartWrap || !specWrap) return;
+
+  const validKeys = GS_STATE.selected.filter((k) => WARDROBE_MAP[k]);
+  GS_STATE.selected = validKeys;
+
+  // Render chips
+  chipsWrap.innerHTML = "";
+  validKeys.forEach((k, idx) => {
+    const it = WARDROBE_MAP[k];
+    const col = GS_PALETTE[idx % GS_PALETTE.length];
+    chipsWrap.appendChild(el("span", { class: "gs-chip" }, [
+      el("span", { class: "gs-swatch", style: `background:${col}` }),
+      it.label,
+      validKeys.length > 1 ? el("button", {
+        type: "button", class: "gs-chip-x", "aria-label": `Remove ${it.label}`, text: "×",
+        onClick: () => {
+          GS_STATE.selected = GS_STATE.selected.filter((x) => x !== k);
+          document.querySelectorAll("#gs-presets .preset-link").forEach((b) => b.classList.remove("active"));
+          renderGarmentStudio();
+        },
+      }) : null,
+    ]));
+  });
+
+  if (sel) {
+    sel.disabled = validKeys.length >= 4;
+    sel.value = "";
+  }
+
+  // Compute per-era prevalence (% of verified pedestrians wearing/carrying item)
+  const eraTotals = computeGarmentEraTotals();
+  const seriesList = validKeys.map((k, idx) => {
+    const it = WARDROBE_MAP[k];
+    const color = GS_PALETTE[idx % GS_PALETTE.length];
+    const eras = eraTotals.map((et) => {
+      const sp = (it.sparkline || []).find((s) => s.start === et.start && s.end === et.end);
+      const cnt = sp ? sp.count : (it.instances || []).filter((x) => x.y >= et.start && x.y <= et.end).length;
+      return {
+        era: et.era, start: et.start, end: et.end,
+        rate: et.total > 0 ? cnt / et.total : null,
+        total_num: cnt, total_den: et.total,
+      };
+    });
+    const peak = eras.reduce((best, e) => (!best || (e.rate || 0) > (best.rate || 0) ? e : best), null);
+    return { key: k, item: it, color, eras, peak };
+  });
+
+  const maxRate = Math.max(0.12, ...seriesList.flatMap((s) => s.eras.map((e) => e.rate || 0)));
+  const yMax = Math.min(1.0, Math.ceil((maxRate * 1.18) * 20) / 20);
+
+  // Draw crisp SVG chart sharing our exact Historical Streetview geometry & 2010-2019 privacy pause
+  chartWrap.innerHTML = "";
+  const W = 820, H = 268;
+  const M = { top: 24, right: 24, bottom: 32, left: 46 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const xScale = (yr) => M.left + ((yr - 1888) / (2024 - 1888)) * iw;
+  const yScale = (v) => M.top + ih - (Math.min(yMax, Math.max(0, v)) / yMax) * ih;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of verified pedestrians wearing selected garments across 1888–2024" });
+
+  // Horizontal grid + y labels
+  const ticks = 4;
+  for (let i = 0; i <= ticks; i++) {
+    const val = (yMax * i) / ticks;
+    const y = yScale(val);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: i === 0 ? "#c8c1b4" : "#e6e1d7", "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", {
+      x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "#656057",
+      "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
+    }, `${Math.round(val * 100)}%`));
+  }
+
+  // Year axis ticks
+  [1890, 1910, 1930, 1950, 1970, 1990, 2010, 2024].forEach((yr) => {
+    const x = xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a4" }));
+    svg.appendChild(svgEl("text", {
+      x, y: M.top + ih + 17, "text-anchor": "middle", fill: "#656057",
+      "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
+    }, String(yr)));
+  });
+
+  drawPrivacyPauseBand(svg, xScale, M, ih);
+
+  // Draw curves using drawEraCurve (solid 1888–2009 + dashed 2010–2024!)
+  seriesList.forEach((s) => {
+    drawEraCurve(svg, s.eras, xScale, yScale, s.color, { showCI: false, showLabels: false });
+    // Add interactive hover targets on each era node
+    s.eras.forEach((e) => {
+      if (e.rate === null) return;
+      const mid = (e.start + e.end) / 2;
+      const cx = xScale(mid);
+      const cy = yScale(e.rate);
+      const hit = svgEl("circle", { cx, cy, r: 9, fill: "transparent", style: "cursor:pointer" });
+      hit.addEventListener("mouseenter", (evt) => {
+        showTooltip(evt, `${s.item.label} · ${e.era}`, [
+          `Share of verified pedestrians: ${(e.rate * 100).toFixed(1)}%`,
+          `Sightings: ${e.total_num} of ${e.total_den} boxed figures`,
+        ]);
+      });
+      hit.addEventListener("mouseleave", hideTooltip);
+      hit.addEventListener("click", () => openWardrobeItem(s.key, true));
+      svg.appendChild(hit);
+    });
+  });
+
+  // Subtle y-axis unit caption
+  svg.appendChild(svgEl("text", {
+    x: M.left + 4, y: M.top - 9, fill: "#656057",
+    "font-family": "IBM Plex Mono, monospace", "font-size": 9.8,
+  }, "% OF VERIFIED PEDESTRIANS IN EACH ERA"));
+
+  chartWrap.appendChild(svg);
+
+  // Specimen summary cards below chart (click to open full Wardrobe item gallery)
+  specWrap.innerHTML = "";
+  seriesList.forEach((s) => {
+    const it = s.item;
+    const peakTxt = s.peak && s.peak.rate !== null
+      ? `Peak: ${s.peak.era} (${(s.peak.rate * 100).toFixed(1)}%)`
+      : `Median year: ${it.year_median}`;
+    specWrap.appendChild(el("button", {
+      type: "button",
+      class: "gs-spec-card",
+      style: `--gs-col:${s.color}`,
+      onClick: () => openWardrobeItem(s.key, true),
+    }, [
+      el("img", { src: it.hero?.img || it.hero?.body || "", alt: it.label, loading: "lazy" }),
+      el("div", { class: "gs-spec-info" }, [
+        el("strong", { text: it.label }),
+        el("span", { text: peakTxt }),
+        el("span", { text: `${it.count} sightings · ${it.year_min}–${it.year_max} · View crops →` }),
+      ]),
+    ]));
+  });
+}
+
+function initGarmentStudio() {
+  if (!WARDROBE || !WARDROBE.items) return;
+  const sel = document.getElementById("gs-add-select");
+  if (sel) {
+    sel.innerHTML = `<option value="">+ Add garment (up to 4)...</option>`;
+    [...WARDROBE.items].sort((a, b) => a.label.localeCompare(b.label)).forEach((it) => {
+      sel.appendChild(el("option", { value: it.key, text: `${it.label} (${it.count})` }));
+    });
+    sel.addEventListener("change", () => {
+      const k = sel.value;
+      if (!k || GS_STATE.selected.includes(k) || GS_STATE.selected.length >= 4) { sel.value = ""; return; }
+      GS_STATE.selected.push(k);
+      document.querySelectorAll("#gs-presets .preset-link").forEach((b) => b.classList.remove("active"));
+      renderGarmentStudio();
+    });
+  }
+  document.querySelectorAll("#gs-presets .preset-link").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const keys = GS_PRESETS[btn.dataset.gpreset];
+      if (!keys) return;
+      document.querySelectorAll("#gs-presets .preset-link").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      GS_STATE.selected = [...keys];
+      renderGarmentStudio();
+    });
+  });
+  renderGarmentStudio();
 }
 
 /* ==================== METHOD & AUDIT ==================== */
@@ -4095,6 +4735,12 @@ function bindGlobalControls() {
     else if (e.key === "4") setView("compare");
     else if (e.key === "5") setView("method");
     else if (e.key === "6") setView("about");
+    else if (STATE.view === "compare" && TM_STATE.mode === "timemachine") {
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepTimeMachine(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepTimeMachine(1); }
+      else if (e.key === " ") { e.preventDefault(); document.getElementById("tm-autoplay-btn")?.click(); }
+      else if (e.key === "b" || e.key === "B") { document.getElementById("tm-boxes-btn")?.click(); }
+    }
     else if (e.key === " " && STATE.view === "compare") {
       e.preventDefault();
       document.getElementById("comp-play-both").click();
@@ -4204,11 +4850,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=26"),
-    fetch("data/boxes_corpus.json?v=26").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=26").catch(() => null),
-    fetch("data/signs_boxes.json?v=26").catch(() => null),
-    fetch("data/cameos.json?v=26").catch(() => null),
+    fetch("data/dataset.json?v=27"),
+    fetch("data/boxes_corpus.json?v=27").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=27").catch(() => null),
+    fetch("data/signs_boxes.json?v=27").catch(() => null),
+    fetch("data/cameos.json?v=27").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {

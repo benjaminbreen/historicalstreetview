@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=27" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -500,7 +500,7 @@
           <div class="tab-links wardrobe-cats" id="sign-cat-pills" role="tablist" aria-label="Sign categories"></div>
           <div class="filter-toolbar" style="margin-bottom:18px;">
             <div class="search-field">
-              <input type="search" id="sign-search" placeholder="Search 478 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
+              <input type="search" id="sign-search" placeholder="Search 579 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
             </div>
             <select id="sign-era-filter" aria-label="Filter signs by era">
               <option value="all">All eras (1895–2024)</option>
@@ -519,7 +519,7 @@
           <p class="micro-label" id="sign-wall-count" style="margin-bottom:14px;">Click any cropped sign to jump straight to that film still with its gold sign box highlighted</p>
           <div class="sign-gallery" id="sign-gallery"></div>
           <details class="method-drawer" style="margin-top:28px;">
-            <summary>Complete text index (<span id="sign-table-count">478</span> verified signs)</summary>
+            <summary>Complete text index (<span id="sign-table-count">579</span> verified signs)</summary>
             <div class="drawer-body">
               <div class="table-wrap">
                 <table class="ledger-table compact" id="signs-table">
@@ -551,6 +551,33 @@
               <p class="view-sub" id="wardrobe-meta">Loading 42 clothing &amp; object categories across 4,136 pedestrians (1888–2024)...</p>
             </div>
           </div>
+
+          <!-- Interactive Garment Comparison Studio -->
+          <section class="garment-studio" id="garment-studio" aria-label="Compare garments over time">
+            <div class="gs-head">
+              <div>
+                <span class="micro-label">Interactive timeline &middot; 1888–2024</span>
+                <h2 class="gs-title">When did every garment rise and vanish?</h2>
+              </div>
+              <div class="gs-presets" id="gs-presets">
+                <button type="button" class="preset-link active" data-gpreset="hats">Hat succession</button>
+                <button type="button" class="preset-link" data-gpreset="casual">Suits to T-shirts</button>
+                <button type="button" class="preset-link" data-gpreset="carry">Canes to backpacks</button>
+                <button type="button" class="preset-link" data-gpreset="skirts">Skirts &amp; shorts</button>
+                <button type="button" class="preset-link" data-gpreset="women_head">Bonnets &amp; headscarves</button>
+              </div>
+            </div>
+            <div class="gs-toolbar">
+              <div class="gs-chips" id="gs-chips"></div>
+              <div class="gs-add-wrap">
+                <select id="gs-add-select" aria-label="Add a garment to compare">
+                  <option value="">+ Add garment (up to 4)...</option>
+                </select>
+              </div>
+            </div>
+            <div class="gs-chart-wrap" id="gs-chart-wrap"></div>
+            <div class="gs-specimen-row" id="gs-specimen-row"></div>
+          </section>
 
           <div class="wardrobe-cat-pills" id="wardrobe-cat-pills" role="tablist" aria-label="Clothing category">
             <button type="button" class="tab-link active" data-wcat="all">All items</button>
@@ -635,53 +662,108 @@
         <div class="workbench-head">
           <div>
             <h1 class="view-title">Compare</h1>
-            <p class="view-sub">Pair any two reels with video loops to compare posture, headwear, and street traffic side by side.</p>
+            <p class="view-sub" id="compare-sub">Travel chronologically through a single city across a century of street footage, or pair any two reels side by side.</p>
           </div>
-          <div class="compare-transport">
-            <button type="button" class="btn-outline" id="comp-play-both">Pause both</button>
-            <button type="button" class="text-action" id="comp-sync-reset">Sync to 0:00</button>
-          </div>
-        </div>
-
-        <div class="preset-strip" id="compare-presets">
-          <button type="button" class="preset-link active" data-left="1889_london_hyde_park_fg" data-right="1969_london_savile_row">London 1889 / 1969</button>
-          <button type="button" class="preset-link" data-left="1902_nyc_lower_broadway" data-right="1993_nyc_hd_dvhs_1080p">New York 1902 / 1993</button>
-          <button type="button" class="preset-link" data-left="1898_paris_late1890s_tour" data-right="1987_paris_super8">Paris 1898 / 1987</button>
-          <button type="button" class="preset-link" data-left="1928_tokyo_home_movie" data-right="1999_tokyo_streets_1999">Tokyo 1928 / 1999</button>
-          <button type="button" class="preset-link" data-left="1913_amsterdam_suffrage" data-right="1998_amsterdam_visit">Amsterdam 1913 / 1998</button>
-          <button type="button" class="preset-link" data-left="1906_sf_market_street" data-right="1996_sf_farmers_market">San Francisco 1906 / 1996</button>
-        </div>
-
-        <div class="comparator-grid">
-          <div class="comp-col">
-            <div class="comp-select-wrap">
-              <span class="micro-label">Reel A</span>
-              <select id="select-comp-left" aria-label="Select earlier film"></select>
+          <div class="compare-mode-bar">
+            <div class="tab-links" id="compare-mode-tabs" role="tablist" aria-label="Compare mode">
+              <button type="button" class="tab-link active" data-cmode="timemachine">City Time Machine</button>
+              <button type="button" class="tab-link" data-cmode="sidebyside">Side-by-Side Reels</button>
             </div>
-            <div class="comp-stage" id="stage-comp-left"></div>
-            <div class="comp-caption" id="cap-comp-left"></div>
-          </div>
-          <div class="comp-col">
-            <div class="comp-select-wrap">
-              <span class="micro-label">Reel B</span>
-              <select id="select-comp-right" aria-label="Select later film"></select>
+            <div class="compare-transport" id="comp-ab-transport" hidden>
+              <button type="button" class="btn-outline" id="comp-play-both">Pause both</button>
+              <button type="button" class="text-action" id="comp-sync-reset">Sync to 0:00</button>
             </div>
-            <div class="comp-stage" id="stage-comp-right"></div>
-            <div class="comp-caption" id="cap-comp-right"></div>
           </div>
         </div>
 
-        <div class="comp-ledger-wrap">
-          <table class="ledger-table compact" id="comp-ledger">
-            <thead>
-              <tr>
-                <th>Metric</th>
-                <th id="comp-th-left">Reel A</th>
-                <th id="comp-th-right">Reel B</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+        <!-- MODE A: CITY TIME MACHINE -->
+        <div id="time-machine-panel">
+          <div class="tm-city-strip" id="tm-city-strip" role="tablist" aria-label="Select city"></div>
+
+          <div class="tm-theater">
+            <div class="tm-theater-head">
+              <div class="tm-theater-id">
+                <span class="tm-edge-code" id="tm-edge-code">LONDON &middot; 1889–2023 &middot; 134 YEARS</span>
+                <span class="tm-stop-pill" id="tm-stop-pill">Stop 1 of 6</span>
+              </div>
+              <div class="tm-theater-actions">
+                <button type="button" class="tm-btn tm-btn-accent" id="tm-autoplay-btn" aria-pressed="false">&#9654; Ride through time</button>
+                <button type="button" class="tm-btn" id="tm-boxes-btn" aria-pressed="false">Boxes</button>
+                <button type="button" class="tm-btn" id="tm-compare-ab-btn" title="Open earliest vs. current stop side-by-side">Compare A/B &rarr;</button>
+              </div>
+            </div>
+
+            <div class="tm-stage-wrap">
+              <button type="button" class="tm-arrow tm-arrow-prev" id="tm-prev-btn" aria-label="Previous era">&lsaquo;</button>
+              <div class="tm-aperture" id="tm-aperture">
+                <div class="tm-year-stamp">
+                  <span class="tm-year-big" id="tm-year-big">1889</span>
+                  <span class="tm-year-delta" id="tm-year-delta">Opening reel</span>
+                </div>
+                <div class="tm-media-slot" id="tm-media-slot"></div>
+                <div class="tm-shutter" id="tm-shutter" aria-hidden="true"></div>
+                <div class="tm-progress-track" aria-hidden="true"><div class="tm-progress-bar" id="tm-progress-bar"></div></div>
+              </div>
+              <button type="button" class="tm-arrow tm-arrow-next" id="tm-next-btn" aria-label="Next era">&rsaquo;</button>
+            </div>
+
+            <div class="tm-scrubber-wrap">
+              <div class="tm-track" id="tm-track"></div>
+              <div class="tm-axis-labels" id="tm-axis-labels"></div>
+            </div>
+
+            <div class="tm-telemetry" id="tm-telemetry"></div>
+          </div>
+
+          <div class="tm-strip-head">
+            <span class="micro-label" id="tm-strip-label">Chronological contact sheet &middot; click any stop to jump</span>
+            <span class="micro-label">Use &larr; / &rarr; arrow keys to step through decades</span>
+          </div>
+          <div class="tm-filmstrip" id="tm-filmstrip"></div>
+        </div>
+
+        <!-- MODE B: SIDE-BY-SIDE REELS -->
+        <div id="side-by-side-panel" hidden>
+          <div class="preset-strip" id="compare-presets">
+            <button type="button" class="preset-link active" data-left="1889_london_hyde_park_fg" data-right="1969_london_savile_row">London 1889 / 1969</button>
+            <button type="button" class="preset-link" data-left="1902_nyc_lower_broadway" data-right="1993_nyc_hd_dvhs_1080p">New York 1902 / 1993</button>
+            <button type="button" class="preset-link" data-left="1898_paris_late1890s_tour" data-right="1987_paris_super8">Paris 1898 / 1987</button>
+            <button type="button" class="preset-link" data-left="1928_tokyo_home_movie" data-right="1999_tokyo_streets_1999">Tokyo 1928 / 1999</button>
+            <button type="button" class="preset-link" data-left="1913_amsterdam_suffrage" data-right="1998_amsterdam_visit">Amsterdam 1913 / 1998</button>
+            <button type="button" class="preset-link" data-left="1906_sf_market_street" data-right="1996_sf_farmers_market">San Francisco 1906 / 1996</button>
+          </div>
+
+          <div class="comparator-grid">
+            <div class="comp-col">
+              <div class="comp-select-wrap">
+                <span class="micro-label">Reel A</span>
+                <select id="select-comp-left" aria-label="Select earlier film"></select>
+              </div>
+              <div class="comp-stage" id="stage-comp-left"></div>
+              <div class="comp-caption" id="cap-comp-left"></div>
+            </div>
+            <div class="comp-col">
+              <div class="comp-select-wrap">
+                <span class="micro-label">Reel B</span>
+                <select id="select-comp-right" aria-label="Select later film"></select>
+              </div>
+              <div class="comp-stage" id="stage-comp-right"></div>
+              <div class="comp-caption" id="cap-comp-right"></div>
+            </div>
+          </div>
+
+          <div class="comp-ledger-wrap">
+            <table class="ledger-table compact" id="comp-ledger">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th id="comp-th-left">Reel A</th>
+                  <th id="comp-th-right">Reel B</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -1060,6 +1142,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=26"></script>
+  <script type="module" src="app.js?v=27"></script>
 </body>
 </html>
