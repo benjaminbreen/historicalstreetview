@@ -4871,7 +4871,14 @@ function goToFinding(id, smooth) {
   if (!target) return;
   if (STATE.view !== "findings") setView("findings", false);
   history.replaceState(null, "", `#findings/${id}`);
-  requestAnimationFrame(() => target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }));
+  // On first load the browser restores its own scroll position and images are
+  // still arriving, so wait for the page to finish loading before scrolling.
+  if (document.readyState !== "complete") {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("load", () => setTimeout(() => target.scrollIntoView({ block: "start" }), 50), { once: true });
+    return;
+  }
+  setTimeout(() => target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }), 0);
 }
 
 async function copyFindingLink(id, btn) {
