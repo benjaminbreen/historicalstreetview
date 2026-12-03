@@ -117,6 +117,16 @@ python3 -m http.server 8081 --bind 127.0.0.1
 ```
 Then open `http://127.0.0.1:8081/`.
 
+### Keeping the Statistics in Step with the Data
+The findings prose and this README are written by hand, while `data/dataset.json` is rebuilt by the pipeline. After every rebuild, run:
+```bash
+python3 scripts/check_numbers.py
+```
+It compares each hand-typed statistic with the data and lists any that no longer match, or any sentence it can no longer find because it was rewritten. When you add or change a sentence that carries a number, add or update its claim in `scripts/check_numbers.py`. Numbers that `app.js` fills in at runtime are always current and need no claim. To run the check automatically before each commit that touches the data, page or README:
+```bash
+git config core.hooksPath .githooks
+```
+
 ### Deploy to Vercel
 Import this repository in Vercel with:
 - **Framework Preset:** `Other`

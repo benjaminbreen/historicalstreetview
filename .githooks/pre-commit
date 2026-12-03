@@ -1,0 +1,10 @@
+#!/bin/sh
+# Check hand-typed statistics against the data when the data, page or README change.
+# Turn on once per clone with:  git config core.hooksPath .githooks
+if git diff --cached --name-only | grep -qE '^(data/dataset\.json|data/wardrobe_catalog\.json|index\.html|README\.md|scripts/check_numbers\.py)$'; then
+  python3 scripts/check_numbers.py || {
+    echo ""
+    echo "Commit stopped: the statistics above no longer match data/dataset.json."
+    exit 1
+  }
+fi
