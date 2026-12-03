@@ -21,6 +21,17 @@ This is the most important gap, because the hat finding ("men took off their hat
 | Hats, U.S., 1955–1960 | 20%, interval 6–31%, 11 films, 51 men | Too few men |
 | Hats, international, 1955–1975 | 40%, intervals 21–69% and 12–71% | Wide intervals |
 
+**Progress (December 2026, wave 12):** 51 films were chosen from Internet Archive collections and 46 downloaded (the 5 Korean Daehan News reels refused access). Evenly spaced frames from these films gave only 33 usable frames, because most are newsreels and travelogues with few close street shots. Targeted frames (see the README) added 72 more. Coded men for hats now stand as follows:
+
+| Series | Before | After |
+|---|---|---|
+| U.S., 1946–1954 | 4 films, 77 men | 15 films, 157 men; 55%, interval 29–75% |
+| U.S., 1955–1960 | 11 films, 51 men | 17 films, 149 men; 43%, interval 21–53% |
+| International, 1955–1960 | 40%, interval 21–69% | 23 films, 349 men; 40%, interval 22–63% |
+| International, 1961–1975 | 40%, interval 12–71% | 23 films, 402 men; 33%, interval 11–56% |
+
+All four still miss the targets. The U.S. 1955–1960 rate rose from 20% to 43%, driven mainly by three films: a Salvation Army street meeting in San Francisco (1956, 25 of 39 men hatted), a Sacramento rally (1955, 17 of 29) and a Chicago railfan film (1956, 7 of 13). For the next round, look for films made to show ordinary sidewalks (home movies, city promotion films, shopping footage) rather than newsreels.
+
 **What to look for:** close or medium shots of ordinary sidewalks where men's heads are clearly visible. Avoid aerial shots, footage filmed from moving cars, and long shots of traffic. Most American footage from these years in the corpus is of those kinds, which is why it adds so few coded men.
 
 **Target:** about 12 more U.S. films for 1946–1954 and 10 for 1955–1960, adding roughly 200 coded men each, plus 10 more international films for each of 1955–1960 and 1961–1975.

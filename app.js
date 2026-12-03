@@ -282,8 +282,10 @@ function computeAxisDomain() {
   }
 }
 
-function getFilmSubsetMetric(film, pred, numFn, denFn, minDen = 5) {
-  const frs = film.frames.filter((fr) => fr.usable_outdoor_street && pred(fr, film));
+// withHatFrames adds the film's targeted hat-only frames (Wave 12 on); only hat measures use them.
+function getFilmSubsetMetric(film, pred, numFn, denFn, minDen = 5, withHatFrames = false) {
+  const base = withHatFrames ? film.frames.concat(film.hat_frames || []) : film.frames;
+  const frs = base.filter((fr) => fr.usable_outdoor_street && pred(fr, film));
   const num = frs.reduce((s, fr) => s + numFn(fr), 0);
   const den = frs.reduce((s, fr) => s + denFn(fr), 0);
   return { num, den, rate: den >= minDen ? num / den : null };
@@ -503,7 +505,7 @@ function intlHatCountries() {
   const set = new Set();
   DATA.films.forEach((film) => {
     if (film.region_group === "USA") return;
-    if (film.frames.some((fr) => fr.usable_outdoor_street && (fr.men_hatted || 0) + (fr.men_bareheaded || 0) > 0)) set.add(film.country);
+    if (film.frames.concat(film.hat_frames || []).some((fr) => fr.usable_outdoor_street && (fr.men_hatted || 0) + (fr.men_bareheaded || 0) > 0)) set.add(film.country);
   });
   return set.size;
 }
@@ -1481,7 +1483,7 @@ function renderHatChart(mode = "all") {
   const yearSeen = {};
 
   DATA.films.forEach((film) => {
-    const m = getFilmSubsetMetric(film, pred, numFn, denFn, minDen);
+    const m = getFilmSubsetMetric(film, pred, numFn, denFn, minDen, !isBoxed);
     if (m.rate === null) return;
     const k = yearSeen[film.year] || 0;
     yearSeen[film.year] = k + 1;
@@ -1527,7 +1529,13 @@ function renderHatChart(mode = "all") {
     : [{ c: "#175a55", t: "Smoothed era average + 95% confidence band" }, { c: "#787268", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true }], f);
 
   if (mode === "region") {
-    footnote.textContent = `U.S. streets dropped hats faster in the 1950s (${eraPct(DATA.summary.hat_usa, "1955–1960")} of men hatted in 1955–1960, against ${eraPct(DATA.summary.hat_intl, "1955–1960")} internationally). International streets held near that level through 1975 before falling to ${eraPct(DATA.summary.hat_intl, "1976–1999")} in 1976–1999.` + pauseNote;
+    const eraOf = (series, era) => series?.eras?.find((x) => x.era === era);
+    const us = eraOf(DATA.summary.hat_usa, "1955–1960"), intl = eraOf(DATA.summary.hat_intl, "1955–1960");
+    const overlap = us && intl && us.ci_lo <= intl.ci_hi && intl.ci_lo <= us.ci_hi;
+    const lead = overlap
+      ? `In 1955–1960 U.S. and international streets were about level (${eraPct(DATA.summary.hat_usa, "1955–1960")} of men hatted in the U.S., ${eraPct(DATA.summary.hat_intl, "1955–1960")} elsewhere; the confidence bands overlap).`
+      : `In 1955–1960 ${us.rate < intl.rate ? "U.S." : "international"} streets had dropped hats further (${eraPct(DATA.summary.hat_usa, "1955–1960")} of men hatted in the U.S., ${eraPct(DATA.summary.hat_intl, "1955–1960")} elsewhere).`;
+    footnote.textContent = `${lead} Outside the U.S., ${eraPct(DATA.summary.hat_intl, "1961–1975")} of men still wore hats in 1961–1975, falling to ${eraPct(DATA.summary.hat_intl, "1976–1999")} in 1976–1999.` + pauseNote;
   } else if (isBoxed && DATA.summary.box_grounded) {
     const boxHatReg = DATA.summary.box_grounded.regressions.hat_post1954;
     footnote.textContent = `Counted strictly inside individually verified pixel boxes (${boxHatReg.total_obs.toLocaleString()} adult men across ${boxHatReg.n_films} films). In 1955–1960, only ${eraPct(DATA.summary.box_grounded.hat_all, "1955–1960", 1)} wore hats.` + pauseNote;
@@ -5372,6 +5380,15 @@ async function init() {
   document.getElementById("hat-rho").textContent = String(DATA.summary.hat_all.trend.spearman_rho);
   const preJfkEra = DATA.summary.hat_all.eras.find((e) => e.era === "1955–1960");
   if (preJfkEra && preJfkEra.rate !== null) document.getElementById("hat-prejfk").textContent = pct(preJfkEra.rate, 1);
+  const noTargeted = DATA.summary.robustness?.hat_without_targeted;
+  if (noTargeted) {
+    const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setText("hat-targeted-n", String(DATA.totals.hat_frames_targeted ?? noTargeted.n_hat_frames));
+    setText("hat-no-targeted", eraPct(noTargeted.hat_all, "1955–1960", 1));
+    setText("hat-with-targeted", eraPct(DATA.summary.hat_all, "1955–1960", 1));
+    setText("hat-cross-with", String(DATA.summary.hat_crossover_year));
+    setText("hat-cross-without", String(noTargeted.hat_crossover_year));
+  }
   const hatBoxPost = DATA.summary.box_grounded?.regressions?.hat_post1954?.coefficients?.find((c) => c.term === "post1954");
   if (hatBoxPost) document.getElementById("hat-box-or").textContent = hatBoxPost.odds_ratio.toFixed(3);
   const casualTotal = DATA.summary.casualization?.formal_all?.eras?.reduce((acc, e) => acc + (e.total_den || 0), 0);

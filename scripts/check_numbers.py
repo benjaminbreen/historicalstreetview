@@ -134,7 +134,7 @@ CLAIMS = [
 
     # --- hats ---
     (IDX, r"more than 90% of men wore hats through 1932", lambda: era_range("hat_all", 1888, 1932)[0] > 90),
-    (IDX, r"by 1955–1960 roughly two in three men on city streets were already bareheaded", lambda: 60 <= 100 - era("hat_all", "1955–1960") <= 70),
+    (IDX, r"by 1955–1960 about three in five men on city streets were already bareheaded", lambda: 55 <= 100 - era("hat_all", "1955–1960") <= 65),
     (IDX, r"in 1955–1960, (\d+)% in 2000–2009 and (\d+)% in 2010–2024", [era("hat_all", "2000–2009"), era("hat_all", "2010–2024")]),
     (IDX, r"strictly inside ([\d,]+) individually boxed adult men yields the same curve \((\d+\.\d)% in 1955–1960", [BG["totals"]["men_hat_resolved"], era("box_grounded.hat_all", "1955–1960")]),
 
@@ -176,7 +176,7 @@ CLAIMS = [
     (RD, r"Lingering \(\+1\.0s pairs\) rose in the same 1933–1975 window \((\d+\.\d)%–(\d+\.\d)%, compared with (\d+\.\d)%–(\d+\.\d)% in 1888–1932\), remained elevated in 1976–1999 \((\d+\.\d)%\) and 2000–2009 \((\d+\.\d)%, plaza/event-heavy\), and fell steeply in 2010–2024 \((\d+\.\d)%\)",
      [*era_range("box_grounded.lingering_all", 1933, 1975), *era_range("box_grounded.lingering_all", 1888, 1932),
       era("box_grounded.lingering_all", "1976–1999"), era("box_grounded.lingering_all", "2000–2009"), era("box_grounded.lingering_all", "2010–2024")]),
-    (RD, r"The controlled estimate is borderline: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
+    (RD, r"The controlled estimate is modest but significant: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
      [coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["odds_ratio"], coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["p_value"],
       coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["odds_ratio"], coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["p_value"]]),
     (RD, r"\((\d+)% in 1888–1911, (\d+)% in 1912–1932\)\. The share fell to (\d+)% in 1933–1954 and about (\d+)% in 1955–1999, and none of the (\d+) children",
@@ -220,6 +220,13 @@ CLAIMS = [
     (RD, r"reject (\d+) non-person false positives", [T["box_rejected_fp"]]),
     (RD, r"yielding ([\d,]+) verified individual pedestrians", [T["box_valid_figures"]]),
     (RD, r"\((\d+\.\d)% usable-frame agreement; hat rate r = (0\.\d+)\)", [100 * D["audit"]["usable_frame_agreement"], D["audit"]["hat_rate"]["pearson_r"]]),
+    (RD, r"(\d+) of these frames were usable", [T["hat_frames_targeted"]]),
+    (RD, r"1955–1960 hat wearing is (\d+\.\d)% without and (\d+\.\d)% with them, and the crossover year is (\d{4}\.\d) without and (\d{4}\.\d) with",
+     [era("robustness.hat_without_targeted.hat_all", "1955–1960"), era("hat_all", "1955–1960"),
+      S["robustness"]["hat_without_targeted"]["hat_crossover_year"], S["hat_crossover_year"]]),
+    (RD, r"archival-only\*? filtering \((\d+) usable films", [sum(1 for f in D["films"] if f["year"] < 2010 and any(fr["usable_outdoor_street"] for fr in f["frames"]))]),
+    (RD, r"spanning (\d+) countries and (\d+) cities", [T["countries"], T["cities"]]),
+    (RD, r"built from (\d+) unscripted archival street films across (\d+) cities", [len(D["films"]), T["cities"]]),
 ]
 
 
