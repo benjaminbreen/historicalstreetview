@@ -1,4 +1,4 @@
-// Historical Streetview edition of the HistoryProblems watercolor atlas.
+// Sidewalk Archive edition of the HistoryProblems watercolor atlas.
 // The paper bounds and collision-aware label placement match its world plate.
 const bounds = { west: -180, east: 180, north: 84, south: -76 };
 const home = { lon: 0, lat: 10 };

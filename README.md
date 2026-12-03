@@ -1,8 +1,8 @@
-# Historical Streetview (1888–2024)
+# Sidewalk Archive: Street Life on Film (1888–2024)
 
 **A 137-year visual history of everyday public life, built from 500 unscripted archival street films across 146 cities and 53 countries.**
 
-*Historical Streetview* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 971 figure-bearing frames (`4,301` individually verified pedestrians, plus `424` dense-crowd foreground heads and `589` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Sidewalk Archive* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 971 figure-bearing frames (`4,301` individually verified pedestrians, plus `424` dense-crowd foreground heads and `589` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 

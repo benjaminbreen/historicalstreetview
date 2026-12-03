@@ -102,24 +102,40 @@ button, select, input { font-family: inherit; }
   height: 30px;
   flex: 0 0 30px;
   display: block;
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(20, 19, 17, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(20, 19, 17, 0.16);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .brand:hover .brand-logo {
-  transform: translateY(-0.5px) scale(1.03);
-  box-shadow: 0 3px 8px rgba(20, 19, 17, 0.18);
+  transform: translateY(-0.5px) scale(1.04);
+  box-shadow: 0 3px 8px rgba(20, 19, 17, 0.2);
 }
 
-.brand:hover .brand-logo .logo-rec {
-  animation: recPulse 1.1s ease-in-out infinite;
+/* The reel inside the manhole cover spins up and coasts to a stop on hover.
+   It has five-fold symmetry, so ending on a multiple of 72deg looks seamless. */
+.logo-reel {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes recPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+.brand:hover .logo-reel,
+.brand:focus-visible .logo-reel,
+.foot-mark:hover .logo-reel {
+  animation: reelSpin 1.8s cubic-bezier(0.25, 0.6, 0.2, 1);
 }
+
+@keyframes reelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(720deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .logo-reel,
+  .brand:focus-visible .logo-reel,
+  .foot-mark:hover .logo-reel { animation: none; }
+}
+
 
 .brand-name {
   font-family: var(--serif);
@@ -2117,7 +2133,7 @@ button, select, input { font-family: inherit; }
   width: 26px;
   height: 26px;
   flex-shrink: 0;
-  border-radius: 5px;
+  border-radius: 50%;
 }
 
 .foot-tagline {

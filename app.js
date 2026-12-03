@@ -738,7 +738,7 @@ function renderMasthead() {
   const archiveCount = DATA.films.length.toLocaleString();
   const usableCount = DATA.films.filter(film => film.usable_frames > 0).length.toLocaleString();
   document.querySelectorAll("[data-archive-total]").forEach(node => { node.textContent = archiveCount; });
-  document.title = `Historical Streetview (${span})`;
+  document.title = `Sidewalk Archive: Street Life on Film, ${span}`;
 
   const hFilms = document.getElementById("hero-films-count");
   const hCities = document.getElementById("hero-cities-count");
@@ -3213,7 +3213,7 @@ function renderGarmentStudio() {
   const maxRate = Math.max(0.12, ...seriesList.flatMap((s) => s.eras.map((e) => e.rate || 0)));
   const yMax = Math.min(1.0, Math.ceil((maxRate * 1.18) * 20) / 20);
 
-  // Draw crisp SVG chart sharing our exact Historical Streetview geometry & 2010-2019 privacy pause
+  // Draw crisp SVG chart sharing our exact Sidewalk Archive geometry & 2010-2019 privacy pause
   chartWrap.innerHTML = "";
   const W = 820, H = 268;
   const M = { top: 24, right: 24, bottom: 32, left: 46 };
@@ -3603,7 +3603,7 @@ function renderAudit() {
   }
 
   const citation = document.getElementById("citation-text");
-  citation.textContent = `Historical Streetview: Quantitative Visual History from Unscripted Archival Street Cinema (${stats.span}). Open dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
+  citation.textContent = `Sidewalk Archive: Quantitative Visual History from Unscripted Archival Street Cinema (${stats.span}). Open dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
   const copy = document.getElementById("copy-cite-btn");
   copy.onclick = async () => {
     try {
@@ -4945,5 +4945,5 @@ async function init() {
 }
 
 init().catch((err) => {
-  console.error("Failed to boot Historical Streetview:", err);
+  console.error("Failed to boot Sidewalk Archive:", err);
 });
