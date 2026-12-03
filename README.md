@@ -1,8 +1,8 @@
 # Sidewalk Archive: Street Life on Film (1888–2024)
 
-**A 137-year visual history of everyday public life, built from 500 unscripted archival street films across 146 cities and 53 countries.**
+**A 137-year visual history of everyday public life, built from 574 unscripted archival street films across 158 cities and 58 countries.**
 
-*Sidewalk Archive* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 971 figure-bearing frames (`4,301` individually verified pedestrians, plus `424` dense-crowd foreground heads and `589` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
+*Sidewalk Archive* is a zero-build static web application and open dataset that tracks how urban sidewalks changed between Louis Le Prince's October 1888 *Traffic Crossing Leeds Bridge* and 2024. Every chart, count, and regression links directly back to the underlying archival film frames—and for all 1,054 figure-bearing frames (`4,629` individually verified pedestrians, plus `424` dense-crowd foreground heads and `609` pixel-grounded street signs), readers can toggle clickable bounding boxes and blink-compare a second still taken `~1.0s` later to audit every judgment themselves.
 
 ---
 
@@ -40,7 +40,7 @@ Dated public-domain pioneer motion pictures, actuality views, newsreels, travelo
 - Internet Archive (Prelinger Archives, Ford Educational Weekly, EYE Filmmuseum, Global Lives Project, California Revealed, BAVC, Al Larvick Conservation Fund, City of Vancouver Archives, and international 8mm/Super 8/VHS/MiniDV reels)
 - UK National Archives & BFI public-domain views
 
-The corpus is **majority-international**, spanning **53 countries and 145 cities** (`43.4%` United States, `56.6%` international across Europe, East & South Asia, Latin America, the Middle East, North & Southern Africa, Canada, and Australia). Every 5-year archival window from `1895` through `2009` contains **7–21 usable street reels** (plus `4` pioneer reels in `1888–1894`). Collection has been intentionally paused on new smartphone-era footage (`2010–2024`) out of respect for contemporary living passersby; accordingly, all timeline charts draw a continuous solid archival spline across `1888–2009`, shade `2010–2019` as a sparse privacy pause, and connect `2010–2024` via a dashed reference bridge. Every headline finding is verified inside **Method & Data** under both **strict `1888–2009` archival-only** filtering (`342` usable films, zero `>= 2010` reels) and **equal-weight-per-film** averaging. Fiction films, animations, AI-colorized re-uploads, and staged single-subject vlogs (`2017_shenzhen_alley_walk`) are excluded (remaining visible in the Archive with `0` usable frames for transparency).
+The corpus is **majority-international**, spanning **58 countries and 158 cities** (`43.6%` United States, `56.4%` international across Europe, East & South Asia, Latin America, the Middle East, North & Southern Africa, Canada, and Australia). Every 5-year archival window from `1895` through `2009` contains **8–28 usable street reels** (plus `4` pioneer reels in `1888–1894`). Collection has been intentionally paused on new smartphone-era footage (`2010–2024`) out of respect for contemporary living passersby; accordingly, all timeline charts draw a continuous solid archival spline across `1888–2009`, shade `2010–2019` as a sparse privacy pause, and connect `2010–2024` via a dashed reference bridge. Every headline finding is verified inside **Method & Data** under both **strict `1888–2009` archival-only** filtering (`411` usable films, zero `>= 2010` reels) and **equal-weight-per-film** averaging. Fiction films, animations, AI-colorized re-uploads, and staged single-subject vlogs (`2017_shenzhen_alley_walk`) are excluded (remaining visible in the Archive with `0` usable frames for transparency).
 
 ### Frame Sampling & Pixel-Grounded `+1.0s` Pipeline
 1. **Sampling:** Up to five evenly spaced 800px WebP frames were extracted per reel (`2,301` frames total), skipping black leader and intertitles. Each frame was screened for genuine unscripted outdoor street or public-crowd footage (`1,242` usable street frames across `355` reels).
@@ -78,18 +78,18 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 ├── app.js                 # Zero-dependency vanilla JS charts, box overlays, blink comparator, citations
 ├── vercel.json            # Clean URLs and cache headers for Vercel
 ├── data/
-│   ├── boxes.csv             # Flat table of all 4,445 proposals / 4,301 verified pedestrian boxes
-│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 971 frames
-│   ├── dataset.csv           # Flat frame-level CSV (2,492 rows across 500 films)
+│   ├── boxes.csv             # Flat table of all 4,778 proposals / 4,629 verified pedestrian boxes
+│   ├── boxes_corpus.json     # Pixel-exact normalized coordinates + +1.0s, dress & crowd-head labels for 1,054 frames
+│   ├── dataset.csv           # Flat frame-level CSV (2,856 rows across 574 films)
 │   ├── dataset.json          # Complete corpus, era CIs, robustness checks, regressions, audits
-│   ├── signs_boxes.json      # 589 pixel-grounded verified street sign bounding boxes & transcriptions
-│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (8,538 tags, 1-per-film deduplicated)
+│   ├── signs_boxes.json      # 609 pixel-grounded verified street sign bounding boxes & transcriptions
+│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (9,143 tags, 1-per-film deduplicated)
 └── media/
-    ├── frames/               # 2,492 sampled WebP stills (800px wide)
-    ├── frames_t1/            # 971 companion +1.0s WebP stills for the blink comparator
-    ├── clips/                # 232 looping muted H.264 archival preview clips
-    ├── signs_v2/             # 589 cropped WebP street sign stills
-    ├── wardrobe/             # 5,695 cropped body & head WebP specimen grabs for the Wardrobe Catalog
+    ├── frames/               # 2,856 sampled WebP stills (800px wide)
+    ├── frames_t1/            # 1,054 companion +1.0s WebP stills for the blink comparator
+    ├── clips/                # 272 looping muted H.264 archival preview clips
+    ├── signs_v2/             # 609 cropped WebP street sign stills
+    ├── wardrobe/             # 6,134 cropped body & head WebP specimen grabs for the Wardrobe Catalog
     └── og-card.png           # 1200×630 Open Graph / social preview card
 ```
 

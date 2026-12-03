@@ -356,7 +356,7 @@ function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = t
 }
 
 function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
-  const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11 } = opts;
+  const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11, labelSize = 10.2 } = opts;
   const pts = [];
   eras.forEach((e) => {
     if (e.rate === null || e.rate === undefined) return;
@@ -454,7 +454,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
             "stroke-width": 3.8,
             "paint-order": "stroke",
             "font-family": "IBM Plex Mono, monospace",
-            "font-size": 10.2,
+            "font-size": labelSize,
             "font-weight": 500,
             "pointer-events": "none",
           },
@@ -463,6 +463,86 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
       );
     }
   });
+}
+
+/* ==================== RESPONSIVE CHART FRAME ====================
+   On phones the Findings charts are redrawn at the container's real width,
+   so text stays at a readable size instead of shrinking with a 924px drawing. */
+const COMPACT_CHART_QUERY = "(max-width: 760px)";
+const PAUSE_NOTE = " Shaded years: the 2010–19 collection pause.";
+const RESPONSIVE_CHARTS = new Map();
+let chartResizeObserver = null;
+
+function registerResponsiveChart(container, fullW, redraw) {
+  RESPONSIVE_CHARTS.set(container, { fullW, redraw });
+  if (!chartResizeObserver) {
+    chartResizeObserver = new ResizeObserver(() => requestAnimationFrame(() => {
+      const compact = matchMedia(COMPACT_CHART_QUERY).matches;
+      RESPONSIVE_CHARTS.forEach(({ fullW: fw, redraw: draw }, node) => {
+        if (!node.clientWidth) return;
+        const expected = compact ? Math.max(300, Math.round(node.clientWidth)) : fw;
+        const svg = node.querySelector(":scope > svg");
+        if (!svg || Math.abs(svg.viewBox.baseVal.width - expected) > 1) draw();
+      });
+    }));
+  }
+  chartResizeObserver.observe(container);
+}
+
+function chartFrame(container, { W: fullW, H: fullH, M: fullM, compactH = 300, yMax = 1 }, redraw) {
+  const compact = matchMedia(COMPACT_CHART_QUERY).matches;
+  const W = compact ? Math.max(300, Math.round(container.clientWidth || 340)) : fullW;
+  const H = compact ? compactH : fullH;
+  const M = compact ? { top: 30, right: 12, bottom: 30, left: 40 } : fullM;
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  registerResponsiveChart(container, fullW, redraw);
+  return {
+    compact, W, H, M, iw, ih,
+    xScale: (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw,
+    yScale: (r) => M.top + (1 - Math.min(1, Math.max(0, r / yMax))) * ih,
+    axisText: { fill: compact ? "#5b564e" : "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? 11.5 : 10 },
+    yearTicks: compact ? YEAR_TICKS.filter((_, i) => i % 3 === 0 || i === YEAR_TICKS.length - 1) : YEAR_TICKS,
+    labelSize: compact ? 11 : 10.2,
+    annotSize: compact ? 11 : 9.2,
+    dotScale: compact ? 0.72 : 1,
+  };
+}
+
+function drawPercentAxes(svg, f, { ticks = [0, 0.25, 0.5, 0.75, 1], dashMid = true } = {}) {
+  ticks.forEach((v) => {
+    const y = f.yScale(v);
+    const mid = dashMid && v === 0.5;
+    svg.appendChild(svgEl("line", { x1: f.M.left, x2: f.W - f.M.right, y1: y, y2: y, stroke: mid ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": mid ? "3 4" : "" }));
+    svg.appendChild(svgEl("text", { x: f.M.left - (f.compact ? 6 : 10), y: y + 3.5, "text-anchor": "end", ...f.axisText }, `${Math.round(v * 100)}%`));
+  });
+  f.yearTicks.forEach((yr) => {
+    const x = f.xScale(yr);
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: f.M.top + f.ih, y2: f.M.top + f.ih + 4, stroke: "#b8b1a3" }));
+    svg.appendChild(svgEl("text", { x, y: f.M.top + f.ih + 18, "text-anchor": "middle", ...f.axisText }, String(yr)));
+  });
+}
+
+// Desktop: a quiet legend inside the SVG. Phones: an HTML legend under the chart that wraps.
+function drawChartLegend(container, svg, items, f, { spacing = 5.6, gap = 26 } = {}) {
+  if (f.compact) {
+    const legend = el("div", { class: "motor-legend chart-legend" });
+    items.forEach((it) => {
+      const key = el("span", { class: "motor-legend-item", text: it.t });
+      key.style.setProperty("--series-color", it.c);
+      key.classList.toggle("is-dashed", !!it.dash);
+      key.classList.toggle("is-dot", !!it.dot);
+      legend.append(key);
+    });
+    container.append(legend);
+    return;
+  }
+  const legY = f.H - 8;
+  items.reduce((lx, it) => {
+    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    return lx + it.t.length * spacing + gap;
+  }, f.M.left);
 }
 
 function buildSpecimenBoxSvg(entry, mode = "hats") {
@@ -626,6 +706,14 @@ function setArchiveMode(mode, updateHash = true) {
 
 function syncFromHash() {
   const raw = window.location.hash.replace(/^#/, "");
+  if (raw.startsWith("findings/")) {
+    const id = decodeURIComponent(raw.slice(9));
+    if (document.getElementById(id)?.matches("#view-findings .finding-block")) {
+      if (STATE.inspectorFilmId) closeInspector(false);
+      goToFinding(id, false);
+      return;
+    }
+  }
   if (raw.startsWith("method-")) {
     const section = document.getElementById(raw);
     if (section?.matches("#view-method .method-reading > section")) {
@@ -806,15 +894,12 @@ function renderSocialChart(mode = "solo") {
   if (!container || !bg) return;
   container.innerHTML = "";
 
-  const W = 924;
-  const H = 330;
-  const M = { top: 26, right: 26, bottom: 48, left: 46 };
-  const iw = W - M.left - M.right;
-  const ih = H - M.top - M.bottom;
-  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
-  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+  const f = chartFrame(container, { W: 924, H: 330, M: { top: 26, right: 26, bottom: 48, left: 46 } }, () => renderSocialChart(mode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const pauseNote = compact ? PAUSE_NOTE : "";
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "130-year box-grounded street social life: solo walking, 1-second lingering, and children" });
+  container.appendChild(svg);
   const crosshair = attachCrosshair(svg, M, W, H, ih);
 
   // Mid-century social window shading (1933-1975) where solo dips AND lingering peaks
@@ -822,60 +907,35 @@ function renderSocialChart(mode = "solo") {
     const x1 = xScale(1933);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#175a55", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#175a55", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": 9.2 }, "Mid-century social window (1933–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "#175a55", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "1933–75" : "Mid-century social window (1933–1975)"));
   }
-  drawPrivacyPauseBand(svg, xScale, M, ih);
-
-  // Horizontal gridlines
-  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
-    const y = yScale(v);
-    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
-    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
-  });
-
-  // Year ticks
-  YEAR_TICKS.forEach((yr) => {
-    const x = xScale(yr);
-    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
-  });
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f);
 
   // Whyte / MIT PNAS 1980 baseline vertical dashed line
   const wX = xScale(1980);
   svg.appendChild(svgEl("line", { x1: wX, x2: wX, y1: M.top, y2: M.top + ih, stroke: "#a23628", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-  svg.appendChild(svgEl("text", { x: wX + 5, y: M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": 9.2 }, "Whyte (1980)"));
+  svg.appendChild(svgEl("text", { x: wX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "Whyte" : "Whyte (1980)"));
 
   if (mode === "everyday") {
-    drawEraCurve(svg, bg.solo_everyday.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10 });
-    drawEraCurve(svg, bg.lingering_everyday.eras, xScale, yScale, "#a23628", { offsetX: 3, dash: "5 3", labelDy: 14 });
-    const legY = H - 8;
-    [
+    drawEraCurve(svg, bg.solo_everyday.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10, labelSize: f.labelSize });
+    drawEraCurve(svg, bg.lingering_everyday.eras, xScale, yScale, "#a23628", { offsetX: 3, dash: "5 3", labelDy: 14, labelSize: f.labelSize });
+    drawChartLegend(container, svg, [
       { c: "#175a55", t: "Solo pedestrians (80% → 57–65% in 1933–75 → 66–80%)" },
-      { c: "#a23628", t: "Lingering at +1.0s (35–39% → 49–57% in 1933–99 → 28–42%)" },
-    ].reduce((lx, it) => {
-      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
-      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-      return lx + it.t.length * 5.6 + 24;
-    }, M.left);
-    container.appendChild(svg);
-    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Solo walking and lingering move as exact mirror images across 1933–1975.";
+      { c: "#a23628", t: "Lingering at +1.0s (35–39% → 49–57% in 1933–99 → 28–42%)", dash: true },
+    ], f, { gap: 24 });
+    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Solo walking and lingering move as exact mirror images across 1933–1975." + pauseNote;
     return;
   }
 
   if (mode === "children") {
-    drawEraCurve(svg, DATA.summary.children_unacc.eras, xScale, yScale, "#a23628", { offsetX: -3, dash: "5 3", labelDy: -9 });
-    drawEraCurve(svg, bg.children_share.eras, xScale, yScale, "#175a55", { offsetX: 3, labelDy: 14 });
-    const legY = H - 8;
-    [
-      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 68% → 0%)" },
+    drawEraCurve(svg, DATA.summary.children_unacc.eras, xScale, yScale, "#a23628", { offsetX: -3, dash: "5 3", labelDy: -9, labelSize: f.labelSize });
+    drawEraCurve(svg, bg.children_share.eras, xScale, yScale, "#175a55", { offsetX: 3, labelDy: 14, labelSize: f.labelSize });
+    drawChartLegend(container, svg, [
+      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 68% → 0%)", dash: true },
       { c: "#175a55", t: "Children's share of boxed pedestrians (11.2% → 0–2.4%)" },
-    ].reduce((lx, it) => {
-      svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.5, fill: it.c }));
-      svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-      return lx + it.t.length * 5.6 + 24;
-    }, M.left);
-    container.appendChild(svg);
-    footnote.textContent = "Across 2,331 age-verified boxes in 203 films, children fell from 11.2% (1888–1911) and 8.2%–10.0% (1912–1975) to 0.0%–2.4% after 1976. Inside large metropolises only, children fell fivefold (6.0% to 1.2%).";
+    ], f, { gap: 24 });
+    footnote.textContent = "Across 2,331 age-verified boxes in 203 films, children fell from 11.2% (1888–1911) and 8.2%–10.0% (1912–1975) to 0.0%–2.4% after 1976. Inside large metropolises only, children fell fivefold (6.0% to 1.2%)." + pauseNote;
     return;
   }
 
@@ -893,7 +953,7 @@ function renderSocialChart(mode = "solo") {
     const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.28;
     const cx = xScale(film.year + jitter);
     const cy = yScale(m.rate);
-    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.45));
+    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.45)) * f.dotScale;
     const fill = film.dominant_scene === "parade_or_event" ? "#a6a095" : mainColor;
 
     const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
@@ -918,23 +978,17 @@ function renderSocialChart(mode = "solo") {
   });
 
   const series = isSolo ? bg.solo_all : bg.lingering_all;
-  drawEraCurve(svg, series.eras, xScale, yScale, mainColor);
+  drawEraCurve(svg, series.eras, xScale, yScale, mainColor, { labelSize: f.labelSize });
 
-  const legY = H - 8;
-  [
+  drawChartLegend(container, svg, [
     { c: mainColor, t: "Smoothed era average + 95% confidence band" },
-    { c: "#a6a095", t: "Individual street films (click any dot to inspect)" },
-  ].reduce((lx, it) => {
-    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-    return lx + it.t.length * 5.6 + 26;
-  }, M.left);
+    { c: "#a6a095", t: compact ? "Individual films (tap a dot to inspect)" : "Individual street films (click any dot to inspect)", dot: true },
+  ], f);
 
-  container.appendChild(svg);
   if (isSolo) {
-    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film.";
+    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film." + pauseNote;
   } else {
-    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film.";
+    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film." + pauseNote;
   }
 }
 
@@ -1057,41 +1111,25 @@ function renderHatChart(mode = "all") {
   const footnote = document.getElementById("hat-footnote");
   container.innerHTML = "";
 
-  const W = 924;
-  const H = 326;
-  const M = { top: 24, right: 26, bottom: 48, left: 46 };
-  const iw = W - M.left - M.right;
-  const ih = H - M.top - M.bottom;
-  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
-  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+  const f = chartFrame(container, { W: 924, H: 326, M: { top: 24, right: 26, bottom: 48, left: 46 } }, () => renderHatChart(mode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const pauseNote = compact ? PAUSE_NOTE : "";
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Men wearing hats outdoors over time" });
+  container.appendChild(svg);
   const crosshair = attachCrosshair(svg, M, W, H, ih);
 
   // Subtle pre-JFK highlight band (1955–1961)
   const preX1 = xScale(1955);
   const preX2 = xScale(1961);
   svg.appendChild(svgEl("rect", { x: preX1, y: M.top, width: preX2 - preX1, height: ih, fill: "#a23628", opacity: "0.055" }));
-  drawPrivacyPauseBand(svg, xScale, M, ih);
-
-  // Minimal horizontal gridlines
-  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
-    const y = yScale(v);
-    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
-    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
-  });
-
-  // Year ticks
-  YEAR_TICKS.forEach((yr) => {
-    const x = xScale(yr);
-    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
-  });
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f);
 
   // JFK reference line
   const jfkX = xScale(1961);
   svg.appendChild(svgEl("line", { x1: jfkX, x2: jfkX, y1: M.top, y2: M.top + ih, stroke: "#a23628", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-  svg.appendChild(svgEl("text", { x: jfkX + 5, y: M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, "JFK (Jan 1961)"));
+  svg.appendChild(svgEl("text", { x: jfkX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9.5 }, compact ? "JFK, 1961" : "JFK (Jan 1961)"));
 
   const isBoxed = mode === "boxed";
   const pred = mode === "everyday"
@@ -1112,7 +1150,7 @@ function renderHatChart(mode = "all") {
     const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
     const cx = xScale(film.year + jitter);
     const cy = yScale(m.rate);
-    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.4));
+    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.4)) * f.dotScale;
     const fill = mode === "region"
       ? (film.region_group === "USA" ? "#175a55" : "#a23628")
       : (m.rate < 0.5 ? "#b53d2d" : "#787268");
@@ -1135,37 +1173,29 @@ function renderHatChart(mode = "all") {
     svg.appendChild(dot);
   });
 
+  const ls = f.labelSize;
   if (mode === "region") {
-    drawEraCurve(svg, DATA.summary.hat_usa.eras, xScale, yScale, "#175a55", { offsetX: -2, labelDy: -11 });
-    drawEraCurve(svg, DATA.summary.hat_intl.eras, xScale, yScale, "#b53d2d", { offsetX: 2, dash: "5 4", labelDy: 16 });
+    drawEraCurve(svg, DATA.summary.hat_usa.eras, xScale, yScale, "#175a55", { offsetX: -2, labelDy: -11, labelSize: ls });
+    drawEraCurve(svg, DATA.summary.hat_intl.eras, xScale, yScale, "#b53d2d", { offsetX: 2, dash: "5 4", labelDy: 16, labelSize: ls });
   } else if (isBoxed && DATA.summary.box_grounded) {
-    drawEraCurve(svg, DATA.summary.box_grounded.hat_all.eras, xScale, yScale, "#175a55");
+    drawEraCurve(svg, DATA.summary.box_grounded.hat_all.eras, xScale, yScale, "#175a55", { labelSize: ls });
   } else {
     const series = mode === "everyday" ? DATA.summary.hat_everyday : DATA.summary.hat_all;
-    drawEraCurve(svg, series.eras, xScale, yScale, "#175a55");
+    drawEraCurve(svg, series.eras, xScale, yScale, "#175a55", { labelSize: ls });
   }
 
-  // Quiet inline legend
-  const legY = H - 8;
-  const legItems = mode === "region"
-    ? [{ c: "#175a55", t: "United States" }, { c: "#b53d2d", t: `International (${Math.max(1, (DATA.totals.countries || 38) - 1)} countries)` }]
-    : [{ c: "#175a55", t: "Smoothed era average + 95% confidence band" }, { c: "#787268", t: "Individual films (click any dot to inspect)" }];
-  legItems.reduce((lx, it) => {
-    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-    return lx + it.t.length * 5.6 + 26;
-  }, M.left);
-
-  container.appendChild(svg);
+  drawChartLegend(container, svg, mode === "region"
+    ? [{ c: "#175a55", t: "United States" }, { c: "#b53d2d", t: `International (${Math.max(1, (DATA.totals.countries || 38) - 1)} countries)`, dash: true }]
+    : [{ c: "#175a55", t: "Smoothed era average + 95% confidence band" }, { c: "#787268", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true }], f);
 
   if (mode === "region") {
-    footnote.textContent = "U.S. streets dropped hats earlier in the 1930s–40s, while European streets held onto formal hats slightly longer before plunging below 30% in 1955–1960.";
+    footnote.textContent = "U.S. streets dropped hats earlier in the 1930s–40s, while European streets held onto formal hats slightly longer before plunging below 30% in 1955–1960." + pauseNote;
   } else if (isBoxed && DATA.summary.box_grounded) {
-    footnote.textContent = "Counted strictly inside individually verified pixel boxes (1,439 adult men across 190 films). In 1955–1960, only 23.7% wore hats.";
+    footnote.textContent = "Counted strictly inside individually verified pixel boxes (1,439 adult men across 190 films). In 1955–1960, only 23.7% wore hats." + pauseNote;
   } else if (mode === "everyday") {
-    footnote.textContent = "Everyday non-parade streets only, excluding military parades and civic ceremonies.";
+    footnote.textContent = "Everyday non-parade streets only, excluding military parades and civic ceremonies." + pauseNote;
   } else {
-    footnote.textContent = "Share of adult men wearing outdoor hats or caps across 1888–2024. The shaded band marks 1955–1961, just before JFK's inauguration.";
+    footnote.textContent = "Share of adult men wearing outdoor hats or caps across 1888–2024. The shaded band marks 1955–1961, just before JFK's inauguration." + pauseNote;
   }
 }
 
@@ -1220,15 +1250,12 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
   if (!container || !cas) return;
   container.innerHTML = "";
 
-  const W = 924;
-  const H = 330;
-  const M = { top: 26, right: 26, bottom: 48, left: 46 };
-  const iw = W - M.left - M.right;
-  const ih = H - M.top - M.bottom;
-  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
-  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+  const f = chartFrame(container, { W: 924, H: 330, M: { top: 26, right: 26, bottom: 48, left: 46 } }, () => renderCasualizationChart(mode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const ls = f.labelSize;
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "The Great Casualization: formal vs. casual dress, hat styles, and carried objects (1888–2024)" });
+  container.appendChild(svg);
   attachCrosshair(svg, M, W, H, ih);
 
   // Subtle shaded lag band: 1955–1975 (hats gone, formal dress holding until 1970s)
@@ -1236,23 +1263,11 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     const x1 = xScale(1955);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "#a23628", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: M.top + 12, "text-anchor": "middle", fill: "#a23628", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": 9 }, "20-yr lag (1955–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "#a23628", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9 }, compact ? "20-yr lag" : "20-yr lag (1955–1975)"));
   }
-  drawPrivacyPauseBand(svg, xScale, M, ih);
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f);
 
-  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
-    const y = yScale(v);
-    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0.5 ? "#cfc9bc" : "#ebe7de", "stroke-dasharray": v === 0.5 ? "3 4" : "" }));
-    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
-  });
-
-  YEAR_TICKS.forEach((yr) => {
-    const x = xScale(yr);
-    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
-  });
-
-  const legY = H - 8;
   let legItems = [];
 
   if (mode === "formal-vs-casual") {
@@ -1260,37 +1275,37 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     if (DATA.summary.box_grounded?.hat_all) {
       drawEraCurve(svg, DATA.summary.box_grounded.hat_all.eras, xScale, yScale, "#8c867c", { showCI: false, showLabels: false, dash: "4 4" });
     }
-    drawEraCurve(svg, cas.formal_all.eras, xScale, yScale, "#175a55", { labelDy: -10 });
-    drawEraCurve(svg, cas.casual_all.eras, xScale, yScale, "#a23628", { labelDy: 15 });
+    drawEraCurve(svg, cas.formal_all.eras, xScale, yScale, "#175a55", { labelDy: -10, labelSize: ls });
+    drawEraCurve(svg, cas.casual_all.eras, xScale, yScale, "#a23628", { labelDy: 15, labelSize: ls });
     legItems = [
       { c: "#175a55", t: "Formal street dress (suits, coats, dresses)" },
       { c: "#a23628", t: "Casual wear (T-shirts, jeans, shorts)" },
-      { c: "#8c867c", t: "Men's hats (dashed reference)" },
+      { c: "#8c867c", t: "Men's hats (dashed reference)", dash: true },
     ];
     footnote.textContent = "Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at 61.5% before plunging to 9.3% after 1975 as casual wear jumped from 9% to 67%.";
   } else if (mode === "gender") {
-    drawEraCurve(svg, cas.formal_men.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10 });
-    drawEraCurve(svg, cas.formal_women.eras, xScale, yScale, "#9a6a1c", { offsetX: 3, dash: "5 3", labelDy: 15 });
+    drawEraCurve(svg, cas.formal_men.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10, labelSize: ls });
+    drawEraCurve(svg, cas.formal_women.eras, xScale, yScale, "#9a6a1c", { offsetX: 3, dash: "5 3", labelDy: 15, labelSize: ls });
     legItems = [
       { c: "#175a55", t: "Men in formal dress (suits, overcoats, ties)" },
-      { c: "#9a6a1c", t: "Women in formal dress (tailored dresses, coats, suits)" },
+      { c: "#9a6a1c", t: "Women in formal dress (tailored dresses, coats, suits)", dash: true },
     ];
     footnote.textContent = "Formal street dress fell steeply for both men and women after 1975, dropping below 10% across late-20th-century sidewalks.";
   } else if (mode === "hat-types") {
-    drawEraCurve(svg, cas.hat_bowler.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -9 });
-    drawEraCurve(svg, cas.hat_fedora.eras, xScale, yScale, "#9a6a1c", { showCI: false, labelDy: -9 });
-    drawEraCurve(svg, cas.hat_flatcap.eras, xScale, yScale, "#68635b", { showCI: false, dash: "4 3", labelDy: 14 });
-    drawEraCurve(svg, cas.hat_baseball.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -9 });
+    drawEraCurve(svg, cas.hat_bowler.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -9, labelSize: ls });
+    drawEraCurve(svg, cas.hat_fedora.eras, xScale, yScale, "#9a6a1c", { showCI: false, labelDy: -9, labelSize: ls });
+    drawEraCurve(svg, cas.hat_flatcap.eras, xScale, yScale, "#68635b", { showCI: false, dash: "4 3", labelDy: 14, labelSize: ls });
+    drawEraCurve(svg, cas.hat_baseball.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -9, labelSize: ls });
     legItems = [
       { c: "#175a55", t: "Bowlers, top hats & boaters" },
       { c: "#9a6a1c", t: "Fedoras & trilbies" },
-      { c: "#68635b", t: "Flat caps" },
+      { c: "#68635b", t: "Flat caps", dash: true },
       { c: "#a23628", t: "Baseball caps & beanies" },
     ];
     footnote.textContent = "Share of hatted pedestrians by hat silhouette: rigid Edwardian bowlers, boaters, and top hats gave way to fedoras by mid-century, and then to baseball caps and beanies after 1975.";
   } else {
-    drawEraCurve(svg, cas.carry_classic.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -10 });
-    drawEraCurve(svg, cas.carry_backpack.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: 14 });
+    drawEraCurve(svg, cas.carry_classic.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -10, labelSize: ls });
+    drawEraCurve(svg, cas.carry_backpack.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: 14, labelSize: ls });
     legItems = [
       { c: "#175a55", t: "Walking canes, umbrellas & briefcases" },
       { c: "#a23628", t: "Backpacks & rucksacks" },
@@ -1298,13 +1313,8 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     footnote.textContent = "Share of all verified pedestrians visibly carrying classic street accessories (canes, umbrellas, briefcases) versus backpacks.";
   }
 
-  legItems.reduce((lx, it) => {
-    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.3, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-    return lx + it.t.length * 5.65 + 24;
-  }, M.left);
-
-  container.appendChild(svg);
+  drawChartLegend(container, svg, legItems, f, { spacing: 5.65, gap: 24 });
+  if (compact) footnote.textContent += PAUSE_NOTE;
 }
 
 function renderCasualizationControls() {
@@ -1605,7 +1615,7 @@ function renderWardrobeCatalog() {
 
   const totTags = rows.reduce((s, r) => s + r.count, 0);
   if (meta) {
-    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} tagged pedestrian crops (1888–2024) — hover any card to flip through examples, click to inspect all`;
+    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} garment and accessory tags (1888–2024) — hover any card to flip through examples, click to inspect all`;
   }
 
   grid.innerHTML = "";
@@ -1826,29 +1836,15 @@ function renderGazeChart(mode = "all") {
   const footnote = document.getElementById("gaze-footnote");
   container.innerHTML = "";
 
-  const W = 924;
-  const H = 316;
-  const M = { top: 22, right: 26, bottom: 48, left: 46 };
-  const iw = W - M.left - M.right;
-  const ih = H - M.top - M.bottom;
-  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
-  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r))) * ih;
+  const f = chartFrame(container, { W: 924, H: 316, M: { top: 22, right: 26, bottom: 48, left: 46 } }, () => renderGazeChart(mode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const ls = f.labelSize;
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Direct camera gaze over time" });
+  container.appendChild(svg);
   const crosshair = attachCrosshair(svg, M, W, H, ih);
-  drawPrivacyPauseBand(svg, xScale, M, ih);
-
-  [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
-    const y = yScale(v);
-    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
-    svg.appendChild(svgEl("text", { x: M.left - 10, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, `${Math.round(v * 100)}%`));
-  });
-
-  YEAR_TICKS.forEach((yr) => {
-    const x = xScale(yr);
-    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "#b8b1a3" }));
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 10 }, String(yr)));
-  });
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f, { dashMid: false });
 
   const pred = mode === "stationary" ? (fr) => fr.camera_setup === "stationary_eye" : () => true;
   const numFn = mode === "ack" ? (fr) => fr.acknowledgment_gestures : (fr) => fr.direct_camera_gaze;
@@ -1862,7 +1858,7 @@ function renderGazeChart(mode = "all") {
     const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
     const cx = xScale(film.year + jitter);
     const cy = yScale(m.rate);
-    const r = Math.min(6, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.38));
+    const r = Math.min(6, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.38)) * f.dotScale;
     const fill = film.city_tier === "regional" ? "#b53d2d" : "#175a55";
 
     const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
@@ -1884,24 +1880,16 @@ function renderGazeChart(mode = "all") {
   });
 
   if (mode === "tier") {
-    drawEraCurve(svg, DATA.summary.gaze_regional.eras, xScale, yScale, "#b53d2d", { offsetX: -2, labelDy: -11 });
-    drawEraCurve(svg, DATA.summary.gaze_metropolis.eras, xScale, yScale, "#175a55", { offsetX: 2, dash: "5 4", labelDy: 16 });
+    drawEraCurve(svg, DATA.summary.gaze_regional.eras, xScale, yScale, "#b53d2d", { offsetX: -2, labelDy: -11, labelSize: ls });
+    drawEraCurve(svg, DATA.summary.gaze_metropolis.eras, xScale, yScale, "#175a55", { offsetX: 2, dash: "5 4", labelDy: 16, labelSize: ls });
   } else {
     const s = mode === "stationary" ? DATA.summary.gaze_stationary : mode === "ack" ? DATA.summary.ack_all : DATA.summary.gaze_all;
-    drawEraCurve(svg, s.eras, xScale, yScale, mode === "ack" ? "#9a6a1c" : "#b53d2d");
+    drawEraCurve(svg, s.eras, xScale, yScale, mode === "ack" ? "#9a6a1c" : "#b53d2d", { labelSize: ls });
   }
 
-  const legY = H - 8;
-  const legItems = mode === "tier"
-    ? [{ c: "#b53d2d", t: "Regional towns" }, { c: "#175a55", t: "Big cities" }]
-    : [{ c: mode === "ack" ? "#9a6a1c" : "#b53d2d", t: "Smoothed era average + 95% confidence band" }, { c: "#175a55", t: "Big-city film" }, { c: "#b53d2d", t: "Regional town film" }];
-  legItems.reduce((lx, it) => {
-    svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "#68635b", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
-    return lx + it.t.length * 5.7 + 26;
-  }, M.left);
-
-  container.appendChild(svg);
+  drawChartLegend(container, svg, mode === "tier"
+    ? [{ c: "#b53d2d", t: "Regional towns" }, { c: "#175a55", t: "Big cities", dash: true }]
+    : [{ c: mode === "ack" ? "#9a6a1c" : "#b53d2d", t: "Smoothed era average + 95% confidence band" }, { c: "#175a55", t: "Big-city film", dot: true }, { c: "#b53d2d", t: "Regional town film", dot: true }], f, { spacing: 5.7 });
 
   if (mode === "stationary") {
     footnote.textContent = "Stationary tripod-level cameras only, excluding moving vehicles and elevated views.";
@@ -1912,6 +1900,7 @@ function renderGazeChart(mode = "all") {
   } else {
     footnote.textContent = "Share of foreground passersby looking directly into the camera lens. Each dot is one film.";
   }
+  if (compact) footnote.textContent += PAUSE_NOTE;
 }
 
 function renderDistanceControl() {
@@ -2150,42 +2139,69 @@ function initMotorChart() {
   new ResizeObserver(() => requestAnimationFrame(redrawAtCurrentWidth)).observe(container);
 }
 
-function renderFemaleAndAslCharts() {
-  // Women's share
-  const femC = document.getElementById("female-chart");
-  femC.innerHTML = "";
-  const W = 446;
-  const H = 250;
-  const M = { top: 18, right: 16, bottom: 34, left: 40 };
-  const iw = W - M.left - M.right;
-  const ih = H - M.top - M.bottom;
-  const xScale = (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw;
-  const yScale = (r) => M.top + (1 - Math.min(1, Math.max(0, r / 0.8))) * ih;
+// Fills the women's-share figures in the prose from the data, so the text
+// stays right when new films are added.
+function fillWomenFigures() {
+  const set = (id, text) => { const node = document.getElementById(id); if (node && text) node.textContent = text; };
+  const pc = (r) => `${Math.round(r * 100)}%`;
+  const range = (eras) => {
+    const rates = eras.filter((e) => e && e.rate !== null && e.rate !== undefined).map((e) => Math.round(e.rate * 100));
+    if (!rates.length) return "";
+    const lo = Math.min(...rates), hi = Math.max(...rates);
+    return lo === hi ? `${lo}%` : `${lo}%–${hi}%`;
+  };
+  const box = DATA.summary.box_grounded?.female_share?.eras || [];
+  const byStart = (eras, a, b) => eras.filter((e) => e.start >= a && e.start <= b);
+  if (box.length) {
+    set("fem-box-total", box.reduce((n, e) => n + (e.total_den || 0), 0).toLocaleString());
+    set("fem-box-early", range(byStart(box, 1888, 1932)));
+    set("fem-box-mid", range(byStart(box, 1933, 1999)));
+    const e2000 = box.find((e) => e.start === 2000);
+    const e2010 = box.find((e) => e.start === 2010);
+    if (e2000) { set("fem-box-2000", pc(e2000.rate)); set("fem-lead-2000", pc(e2000.rate)); }
+    if (e2010) { set("fem-box-2010", pc(e2010.rate)); set("fem-lead-2010", pc(e2010.rate)); }
+  }
+  const all = DATA.summary.female_all.eras;
+  set("fem-all-early", range(byStart(all, 1888, 1932)));
+  set("fem-all-mid", range(byStart(all, 1933, 1999)));
+  set("fem-all-late", range(byStart(all, 2000, 2030)));
+}
 
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Women share of pedestrians" });
-  drawPrivacyPauseBand(svg, xScale, M, ih, true);
-  [0, 0.25, 0.5, 0.75].forEach((v) => {
-    const y = yScale(v);
-    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
-    svg.appendChild(svgEl("text", { x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${Math.round(v * 100)}%`));
-  });
-  YEAR_TICKS.filter((_, i) => i % 2 === 0 || i === YEAR_TICKS.length - 1).forEach((yr) => {
-    const x = xScale(yr);
-    svg.appendChild(svgEl("text", { x, y: M.top + ih + 18, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, String(yr)));
-  });
+function renderWomenChart() {
+  const container = document.getElementById("female-chart");
+  const footnote = document.getElementById("female-footnote");
+  if (!container) return;
+  container.innerHTML = "";
 
+  const f = chartFrame(container, { W: 924, H: 316, M: { top: 22, right: 26, bottom: 48, left: 46 }, yMax: 0.8 }, renderWomenChart);
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Women's share of adults on the street over time" });
+  container.appendChild(svg);
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f, { ticks: [0, 0.25, 0.5, 0.75], dashMid: true });
+
+  const yearSeen = {};
   DATA.films.forEach((film) => {
     if (film.metrics.female_share === null) return;
-    const cx = xScale(film.year);
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+    const cx = xScale(film.year + jitter);
     const cy = yScale(film.metrics.female_share);
-    const dot = svgEl("circle", { cx, cy, r: 2.8, fill: "#9a6a1c", "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
+    const total = film.counts.men_visible + film.counts.women_visible;
+    const r = Math.min(6, Math.max(2.6, 2.2 + Math.sqrt(total) * 0.38)) * f.dotScale;
+    const dot = svgEl("circle", { cx, cy, r, fill: "#9a6a1c", "fill-opacity": "0.26", stroke: "none", style: "cursor:pointer" });
     dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
       dot.setAttribute("stroke", "#141311");
-      dot.setAttribute("stroke-width", "1.3");
+      dot.setAttribute("stroke-width", "1.4");
       dot.setAttribute("fill-opacity", "0.95");
-      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}`, `Women: ${film.counts.women_visible}/${film.counts.men_visible + film.counts.women_visible} (${pct(film.metrics.female_share, 0)})`]);
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}, ${film.country}`, `Women: ${film.counts.women_visible}/${total} (${pct(film.metrics.female_share, 0)})`]);
     });
     dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
       dot.setAttribute("stroke", "none");
       dot.setAttribute("fill-opacity", "0.26");
       hideTooltip();
@@ -2193,46 +2209,73 @@ function renderFemaleAndAslCharts() {
     dot.addEventListener("click", () => openInspector(film.film_id));
     svg.appendChild(dot);
   });
-  drawEraCurve(svg, DATA.summary.box_grounded ? DATA.summary.box_grounded.female_share.eras : DATA.summary.female_all.eras, xScale, yScale, "#9a6a1c", { showCI: true, showLabels: true, labelDy: -10 });
-  femC.appendChild(svg);
 
-  // Editing pace (ASL)
-  const aslC = document.getElementById("asl-chart");
-  aslC.innerHTML = "";
-  const svgA = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Median average shot length by era" });
-  const eras = DATA.summary.asl.eras;
-  const maxAsl = Math.max(58, ...eras.map((e) => e.median_asl || 0));
-  const yAsl = (s) => M.top + (1 - Math.min(1, s / maxAsl)) * ih;
+  const series = DATA.summary.box_grounded ? DATA.summary.box_grounded.female_share : DATA.summary.female_all;
+  drawEraCurve(svg, series.eras, xScale, yScale, "#9a6a1c", { labelDy: -11, labelSize: f.labelSize });
+  drawChartLegend(container, svg, [
+    { c: "#9a6a1c", t: "Era average among box-verified adults + 95% confidence band" },
+    { c: "#c9a670", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films, all identifiable adults (click any dot to inspect)", dot: true },
+  ], f);
+  if (footnote) {
+    footnote.textContent = "Women as a share of adults whose sex could be identified. The line uses individually boxed adults; each dot is one film's full-frame count." + (compact ? PAUSE_NOTE : "");
+  }
+}
 
-  [0, 15, 30, 45].forEach((s) => {
-    const y = yAsl(s);
-    svgA.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: "#ebe7de" }));
-    svgA.appendChild(svgEl("text", { x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5 }, `${s}s`));
+// Median shot length by era, drawn on the Method page. Recent walking-tour videos
+// mostly run without a cut, so their bar is drawn past a break in the axis.
+function renderAslChart() {
+  const container = document.getElementById("asl-chart");
+  if (!container) return;
+  container.innerHTML = "";
+  const compact = matchMedia(COMPACT_CHART_QUERY).matches;
+  const fullW = 680;
+  const W = compact ? Math.max(300, Math.round(container.clientWidth || 340)) : fullW;
+  registerResponsiveChart(container, fullW, renderAslChart);
+  const H = compact ? 250 : 260;
+  const M = compact ? { top: 30, right: 8, bottom: 34, left: 36 } : { top: 30, right: 16, bottom: 40, left: 44 };
+  const iw = W - M.left - M.right;
+  const ih = H - M.top - M.bottom;
+  const axisMax = 45;
+  const breakTop = M.top + 10;
+  const y = (sec) => M.top + (1 - Math.min(1, sec / axisMax)) * (ih - 10) + 10;
+  const fs = compact ? 11 : 10;
+  const mono = { "font-family": "IBM Plex Mono, monospace" };
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Median shot length by era" });
+  container.appendChild(svg);
+
+  [0, 15, 30, 45].forEach((sec) => {
+    const yy = y(sec);
+    svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: yy, y2: yy, stroke: "#ebe7de" }));
+    svg.appendChild(svgEl("text", { x: M.left - 6, y: yy + 3.5, "text-anchor": "end", fill: compact ? "#5b564e" : "#8c867c", "font-size": fs, ...mono }, `${sec}s`));
   });
 
-  const barStep = iw / eras.length;
-  const barW = Math.max(12, barStep * 0.48);
+  const eras = DATA.summary.asl.eras;
+  const step = iw / eras.length;
+  const barW = Math.max(10, step * 0.52);
   eras.forEach((e, i) => {
     if (e.median_asl === null) return;
-    const cx = M.left + (i + 0.5) * barStep;
-    const topY = yAsl(e.median_asl);
-    const bh = M.top + ih - topY;
-    const fill = i < 2 ? "#b53d2d" : "#5a554c";
-    const rect = svgEl("rect", { x: cx - barW / 2, y: topY, width: barW, height: bh, rx: 2, fill, opacity: "0.78", style: "cursor:pointer" });
+    const cx = M.left + (i + 0.5) * step;
+    const capped = e.median_asl > axisMax;
+    const top = capped ? breakTop : y(e.median_asl);
+    const rect = svgEl("rect", { x: cx - barW / 2, y: top, width: barW, height: M.top + ih - top, rx: 2, fill: capped ? "#a9a397" : "#5a554c", opacity: "0.85", style: "cursor:default" });
     rect.addEventListener("mouseenter", (evt) => {
       rect.setAttribute("opacity", "1");
-      showTooltip(evt, `Era ${e.era}`, [`Median shot: ${e.median_asl}s`, `Mean: ${e.mean_asl}s across ${e.n_films} films`]);
+      showTooltip(evt, e.era, [`Median shot: ${e.median_asl}s`, `Mean: ${e.mean_asl}s across ${e.n_films} films`]);
     });
-    rect.addEventListener("mouseleave", () => {
-      rect.setAttribute("opacity", "0.78");
-      hideTooltip();
-    });
-    svgA.appendChild(rect);
-    svgA.appendChild(svgEl("text", { x: cx, y: topY - 5, "text-anchor": "middle", fill: "#44403a", "font-family": "IBM Plex Mono, monospace", "font-size": 8.8 }, `${Math.round(e.median_asl)}s`));
-    const shortEra = e.era.split("–")[0].replace(/19|18|20/, "'");
-    svgA.appendChild(svgEl("text", { x: cx, y: M.top + ih + 16, "text-anchor": "middle", fill: "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5 }, shortEra));
+    rect.addEventListener("mouseleave", () => { rect.setAttribute("opacity", "0.85"); hideTooltip(); });
+    svg.appendChild(rect);
+    if (capped) {
+      // Zig-zag break across the bar to show it runs off the scale
+      const by = y(axisMax) - 2;
+      const half = barW / 2 + 2;
+      svg.appendChild(svgEl("path", { d: `M${cx - half} ${by + 3} L${cx - half / 3} ${by - 2} L${cx + half / 3} ${by + 3} L${cx + half} ${by - 2}`, stroke: "#faf9f6", "stroke-width": 3, fill: "none" }));
+    }
+    svg.appendChild(svgEl("text", { x: cx, y: top - 6, "text-anchor": "middle", fill: "#44403a", "font-size": compact ? 10 : 9.5, ...mono }, capped ? `${Math.round(e.median_asl)}s+` : `${Math.round(e.median_asl)}s`));
+    const label = compact ? `'${String(e.start).slice(2)}` : String(e.start);
+    svg.appendChild(svgEl("text", { x: cx, y: M.top + ih + 16, "text-anchor": "middle", fill: compact ? "#5b564e" : "#8c867c", "font-size": compact ? 10 : 9.5, ...mono }, label));
   });
-  aslC.appendChild(svgA);
+  svg.appendChild(svgEl("text", { x: M.left, y: H - 4, fill: "#8c867c", "font-size": compact ? 9.5 : 9, ...mono }, "Era start year · median shot length per film"));
 }
 
 /* ==================== ARCHIVE WORKBENCH ==================== */
@@ -2681,6 +2724,7 @@ const TIME_MACHINE_CITIES = [
       { id: "1889_london_hyde_park_fg", caption: "Hyde Park Corner — horse carriages and top hats on Friese-Greene's early celluloid." },
       { id: "1890_london_trafalgar_donisthorpe", caption: "Trafalgar Square — Wordsworth Donisthorpe's 1890 Kinesigraph street test." },
       { id: "1920_london_seeing", caption: "Post-WWI London — double-decker motor buses alongside bowlers and flat caps." },
+      { id: "1943_london_ww2_plate", caption: "1943 — wartime London process plate catching uniformed bands and civilian crowds outside Buckingham Palace." },
       { id: "1945_london_proud_city", caption: "1945 — postwar London sidewalks still dressed in overcoats, suits, and felt hats." },
       { id: "1967_london_summer_streets", caption: "Summer 1967 — Swinging London sidewalks: miniskirts, bare heads, and Coca-Cola signage." },
       { id: "1969_london_savile_row", caption: "January 1969 — bareheaded crowds gathering outside Apple Corps on Savile Row." },
@@ -2692,7 +2736,8 @@ const TIME_MACHINE_CITIES = [
     stops: [
       { id: "1902_nyc_lower_broadway", caption: "Lower Broadway — wall-to-wall derbies, boaters, and horse-drawn drays." },
       { id: "1919_nyc_77th_division_parade", caption: "Fifth Avenue, 1919 — homecoming crowds beneath the Victory Arch." },
-      { id: "1939_nyc_the_city_part2", caption: "1939 — Ralph Steiner's The City (Prelinger): bustling Midtown sidewalks and fedoras." },
+      { id: "1927_nyc_lindbergh_crowd", caption: "June 1927 — Roaring Twenties City Hall plaza crowds welcoming Charles Lindbergh home." },
+      { id: "1939_nyc_the_city_p2", caption: "1939 — Ralph Steiner & Willard Van Dyke's The City: dense Midtown commuters, push-carts, and fedoras." },
       { id: "1940_nyc_around_world", caption: "1940 — fedoras and tailored suits across mid-century Manhattan neighborhoods." },
       { id: "1957_nyc_city_of_magic", caption: "1957 — Prelinger's City of Magic capturing late-1950s New York street culture." },
       { id: "1960_nyc_greenwich_village", caption: "1960 — Greenwich Village on the cusp of bareheaded street culture." },
@@ -2709,9 +2754,56 @@ const TIME_MACHINE_CITIES = [
       { id: "1920_paris_boulevards", caption: "1920 — straw boaters, brisk café sidewalks, and early Parisian motor traffic." },
       { id: "1944_paris_liberation_streets", caption: "August 1944 — jubilant, mostly bareheaded crowds during the Liberation of Paris." },
       { id: "1950_paris_europe_window", caption: "1950 — Prelinger travelogue catching postwar Parisian sidewalk cafés under striped umbrellas." },
+      { id: "1958_paris_iicadom_1er", caption: "1958 — candid 8mm amateur footage of Paris's 1st arrondissement at the late-1950s hat crossover." },
       { id: "1961_paris_ketcham_europe", caption: "1961 — candid Kodachrome home-movie street corners, motorbikes, and bareheaded passersby." },
       { id: "1987_paris_super8", caption: "1987 — Super 8 home-movie sidewalks in casual jackets and denim." },
       { id: "2022_paris_streets", caption: "2022 — contemporary Parisian streets with backpacks, trainers, and smartphones." },
+    ],
+  },
+  {
+    id: "amsterdam", name: "Amsterdam", country: "Netherlands",
+    stops: [
+      { id: "1913_amsterdam_suffrage", caption: "1913 — Edwardian canal-side avenues packed with bowlers, caps, and bonnets." },
+      { id: "1927_amsterdam_rijbewijs", caption: "1927 — Polygoon Dutch street traffic test catching interwar cyclists, autos, and flat caps." },
+      { id: "1929_amsterdam_regen_ivens", caption: "1929 — Joris Ivens's Regen (Rain): wet Amsterdam cobblestones, umbrellas, and overcoats." },
+      { id: "1948_amsterdam_verkeersles", caption: "1948 — postwar Amsterdam cyclists and pedestrians receiving street-safety lessons (Open Beelden)." },
+      { id: "1949_amsterdam_amstelveld_market", caption: "1949 — Amstelveld open-air street market on Polygoon newsreel stock." },
+      { id: "1957_amsterdam_tram", caption: "1957 — cyclists, pedestrians, sedans, and trams sharing late-1950s Amsterdam avenues." },
+      { id: "1959_amsterdam_family", caption: "1959 — early archival color view of an Amsterdam outdoor textile market ('SIENWOLFF. TEXTIEL')." },
+      { id: "1966_amsterdam_relletjes", caption: "1966 — bareheaded youth and bicycles transforming postwar Dutch streets." },
+      { id: "1975_amsterdam_700th_streets", caption: "1975 — Amsterdam's 700th anniversary in full 1970s casual attire." },
+      { id: "1998_amsterdam_visit", caption: "1998 — late-90s camcorder stroll past cyclists and canal cafés." },
+      { id: "2023_amsterdam_streets", caption: "2023 — contemporary Amsterdam sidewalks with zero formal hats." },
+    ],
+  },
+  {
+    id: "tokyo", name: "Tokyo", country: "Japan",
+    stops: [
+      { id: "1900_tokyo_cairo_armat", caption: "1900 — Thomas Armat actuality capturing Meiji-era Japanese street crowds in kimonos and traditional dress." },
+      { id: "1928_tokyo_home_movie", caption: "1928 — kimonos walking beside Western suits and bowlers in interwar Tokyo." },
+      { id: "1930_japan_upenn", caption: "1930 — UPenn Museum 16mm travelogue catching everyday Japanese street lanes and festival crowds." },
+      { id: "1940_japan_city_streets", caption: "1940 — brisk pre-war avenues blending traditional robes and tailored coats." },
+      { id: "1946_tokyo_japan_today", caption: "1946 — postwar Tokyo street markets and reconstruction avenues one year after WWII." },
+      { id: "1957_tokyo_votek", caption: "1957 — Kodachrome home movie of postwar Tokyo streets already largely bareheaded." },
+      { id: "1964_tokyo_streets", caption: "1964 — Olympic-year Tokyo modernizing at breakneck speed." },
+      { id: "1992_tokyo_everyday_hd", caption: "1992 — early high-definition street crossings in 1990s commuter fashion." },
+      { id: "2022_tokyo_shibuya_rush", caption: "2022 — Shibuya rush hour in contemporary casual wear and backpacks." },
+    ],
+  },
+  {
+    id: "sf", name: "San Francisco", country: "USA",
+    stops: [
+      { id: "1906_sf_market_street", caption: "April 1906 — Market Street days before the earthquake: cable cars, horses, and 100% hats." },
+      { id: "1914_sf_kearny_street", caption: "1914 — Kearny Street on the Barbary Coast: theater signs ('SEE MOTION PICTURES') and bowler hats." },
+      { id: "1915_sf_fillmore_street_parade", caption: "1915 — Fillmore Street during the Panama-Pacific Exposition year." },
+      { id: "1939_sf_ggie_koda", caption: "1939 — vivid early Kodachrome promenades at the Golden Gate International Exposition." },
+      { id: "1944_sf_la_process_plate", caption: "1944 — moving-camera process plate rolling past Chinatown storefronts at Grant Ave & Washington St." },
+      { id: "1945_sf_vj_day_streets", caption: "August 1945 — V-J Day crowds filling downtown San Francisco." },
+      { id: "1960_sf_mood_of_sf", caption: "ca. 1960 — Prelinger's Mood of San Francisco: hilltop streets, flower stalls, and Muni buses." },
+      { id: "1967_sf_antiwar_march_hm", caption: "1967 — 8mm Prelinger home movie of anti-war marchers near Golden Gate Park." },
+      { id: "1973_sf_visit_8mm", caption: "1973 — 8mm street scenes of jeans, long hair, and casual California dress." },
+      { id: "1996_sf_farmers_market", caption: "1996 — UN Plaza Farmers' Market in tees, windbreakers, and canvas totes." },
+      { id: "2007_sf_pillow_fight_plaza", caption: "2007 — Justin Herman Plaza in hoodies, sneakers, and early digital cameras." },
     ],
   },
   {
@@ -2739,56 +2831,32 @@ const TIME_MACHINE_CITIES = [
     ],
   },
   {
-    id: "tokyo", name: "Tokyo", country: "Japan",
-    stops: [
-      { id: "1928_tokyo_home_movie", caption: "1928 — kimonos walking beside Western suits and bowlers in interwar Tokyo." },
-      { id: "1940_japan_city_streets", caption: "1940 — brisk pre-war avenues blending traditional robes and tailored coats." },
-      { id: "1957_tokyo_votek", caption: "1957 — postwar reconstruction streets already largely bareheaded." },
-      { id: "1964_tokyo_streets", caption: "1964 — Olympic-year Tokyo modernizing at breakneck speed." },
-      { id: "1992_tokyo_everyday_hd", caption: "1992 — early high-definition street crossings in 1990s commuter fashion." },
-      { id: "2022_tokyo_shibuya_rush", caption: "2022 — Shibuya rush hour in contemporary casual wear and backpacks." },
-    ],
-  },
-  {
-    id: "sf", name: "San Francisco", country: "USA",
-    stops: [
-      { id: "1906_sf_market_street", caption: "April 1906 — Market Street days before the earthquake: cable cars, horses, and 100% hats." },
-      { id: "1915_sf_fillmore_street_parade", caption: "1915 — Fillmore Street during the Panama-Pacific Exposition year." },
-      { id: "1945_sf_vj_day_streets", caption: "August 1945 — V-J Day crowds filling downtown San Francisco." },
-      { id: "1960_sf_mood_of_sf", caption: "ca. 1960 — Prelinger's Mood of San Francisco: hilltop streets, flower stalls, and Muni buses." },
-      { id: "1967_sf_antiwar_march_hm", caption: "1967 — 8mm Prelinger home movie of anti-war marchers near Golden Gate Park." },
-      { id: "1973_sf_visit_8mm", caption: "1973 — 8mm street scenes of jeans, long hair, and casual California dress." },
-      { id: "1996_sf_farmers_market", caption: "1996 — UN Plaza Farmers' Market in tees, windbreakers, and canvas totes." },
-      { id: "2007_sf_pillow_fight_plaza", caption: "2007 — Justin Herman Plaza in hoodies, sneakers, and early digital cameras." },
-    ],
-  },
-  {
-    id: "amsterdam", name: "Amsterdam", country: "Netherlands",
-    stops: [
-      { id: "1913_amsterdam_suffrage", caption: "1913 — Edwardian canal-side avenues packed with bowlers, caps, and bonnets." },
-      { id: "1949_amsterdam_amstelveld_market", caption: "1949 — Amstelveld street market on Polygoon newsreel stock." },
-      { id: "1966_amsterdam_relletjes", caption: "1966 — bareheaded youth and bicycles transforming postwar Dutch streets." },
-      { id: "1975_amsterdam_700th_streets", caption: "1975 — Amsterdam's 700th anniversary in full 1970s casual attire." },
-      { id: "1998_amsterdam_visit", caption: "1998 — late-90s camcorder stroll past cyclists and canal cafés." },
-      { id: "2023_amsterdam_streets", caption: "2023 — contemporary Amsterdam sidewalks with zero formal hats." },
-    ],
-  },
-  {
     id: "la", name: "Los Angeles", country: "USA",
     stops: [
       { id: "1898_la_spring_st", caption: "1898 — South Spring Street before the automobile: horse buggies and streetcars." },
       { id: "1933_la_griffith_park_demo", caption: "1933 — Depression-era relief workers gathering in Griffith Park (Prelinger)." },
+      { id: "1945_la_socal_color", caption: "1945 — early Kodachrome street market scenes along Olvera Street in Los Angeles." },
       { id: "1946_la_downtown_color", caption: "1946 — Kodachrome downtown Los Angeles in fedoras, suits, and postwar sedans." },
       { id: "1952_la_sunset_blvd", caption: "1952 — Sunset Boulevard at the height of mid-century car culture." },
       { id: "1972_la_broadway_downtown", caption: "1972 — Downtown Broadway bustling with bareheaded 1970s shoppers." },
       { id: "1995_la_venice_beach_hv", caption: "1995 — Venice Beach boardwalk in T-shirts, shorts, and sunglasses." },
     ],
   },
+  {
+    id: "berlin", name: "Berlin", country: "Germany",
+    stops: [
+      { id: "1961_berlin_east_west_life", caption: "1961 — everyday street life across divided East and West Berlin (USIA)." },
+      { id: "1961_berlin_wall_aug", caption: "August 1961 — crowds and uniformed guards gathering as the Berlin Wall goes up." },
+      { id: "1984_berlin_hubbard", caption: "1984 — Jim Hubbard's Super 8 street portraits of 1980s West Berlin sidewalks." },
+      { id: "1988_germany_half_city", caption: "1988 — late Cold War street scenes in Halbstadt (Half City)." },
+      { id: "1989_east_berlin_oct7", caption: "October 1989 — East Berlin street crowds one month before the Wall falls." },
+    ],
+  },
 ];
 
 const TM_STATE = {
   mode: "timemachine",
-  cityId: "london",
+  cityId: "nyc",
   stopIdx: 0,
   showBoxes: false,
   auto: false,
@@ -4771,6 +4839,54 @@ function bindGlobalControls() {
   window.addEventListener("hashchange", syncFromHash);
 }
 
+/* ==================== FINDINGS CONTENTS & LINKS ==================== */
+// Builds the numbered list of findings from the page's own headings, numbers
+// each finding, and gives each one a link that opens the page at that finding.
+function initFindingsContents() {
+  const nav = document.getElementById("findings-contents");
+  const blocks = [...document.querySelectorAll("#view-findings .finding-block")];
+  if (!nav || !blocks.length) return;
+  nav.innerHTML = "";
+  const list = el("ol", { class: "findings-contents-list" });
+  blocks.forEach((block, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    const h2 = block.querySelector("h2");
+    if (!h2) return;
+    list.append(el("li", {}, [
+      el("a", { href: `#findings/${block.id}`, onClick: (e) => { e.preventDefault(); goToFinding(block.id, true); } }, [
+        el("span", { class: "fc-num", text: num }),
+        el("span", { class: "fc-title", text: h2.textContent }),
+      ]),
+    ]));
+    h2.before(el("div", { class: "finding-kicker" }, [
+      el("span", { class: "finding-num", text: num }),
+      el("button", { type: "button", class: "finding-link-btn", "aria-label": `Copy a link to finding ${num}`, text: "Copy link", onClick: (e) => copyFindingLink(block.id, e.currentTarget) }),
+    ]));
+  });
+  nav.append(el("span", { class: "micro-label", text: `${blocks.length} findings` }), list);
+}
+
+function goToFinding(id, smooth) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (STATE.view !== "findings") setView("findings", false);
+  history.replaceState(null, "", `#findings/${id}`);
+  requestAnimationFrame(() => target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }));
+}
+
+async function copyFindingLink(id, btn) {
+  const url = `${location.origin}${location.pathname}#findings/${id}`;
+  history.replaceState(null, "", `#findings/${id}`);
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = "Link copied";
+  } catch {
+    btn.textContent = "Link is in the address bar";
+  }
+  clearTimeout(btn._resetTimer);
+  btn._resetTimer = setTimeout(() => { btn.textContent = "Copy link"; }, 2000);
+}
+
 /* ==================== REUSABLE MARGINALIA & FOOTNOTE SYSTEM ==================== */
 function buildCitationNodes(c, num, isFootnote = false) {
   const parts = [];
@@ -4871,11 +4987,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=28"),
-    fetch("data/boxes_corpus.json?v=28").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=28").catch(() => null),
-    fetch("data/signs_boxes.json?v=28").catch(() => null),
-    fetch("data/cameos.json?v=28").catch(() => null),
+    fetch("data/dataset.json?v=29"),
+    fetch("data/boxes_corpus.json?v=29").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=29").catch(() => null),
+    fetch("data/signs_boxes.json?v=29").catch(() => null),
+    fetch("data/cameos.json?v=29").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
@@ -4886,7 +5002,10 @@ async function init() {
     WARDROBE = await wardResp.json();
     (WARDROBE.items || []).forEach((it) => { WARDROBE_MAP[it.key] = it; });
     const navWC = document.getElementById("nav-wardrobe-count");
-    if (navWC) navWC.textContent = String(WARDROBE.n_catalog_items || WARDROBE.items.length);
+    const nCats = String(WARDROBE.n_catalog_items || WARDROBE.items.length);
+    if (navWC) navWC.textContent = nCats;
+    const kickerWC = document.getElementById("interlude-cat-count");
+    if (kickerWC) kickerWC.textContent = nCats;
   }
   if (signsResp && signsResp.ok) {
     SIGNS_DATA = await signsResp.json();
@@ -4914,6 +5033,7 @@ async function init() {
   document.getElementById("motor-cross").textContent = String(Math.round(DATA.summary.motor_crossover_year));
   document.getElementById("motor-rho").textContent = String(DATA.summary.motor_all.trend.spearman_rho);
   document.getElementById("fem-rho").textContent = String(DATA.summary.female_all.trend.spearman_rho);
+  fillWomenFigures();
   document.getElementById("asl-rho").textContent = String(DATA.summary.asl.trend.spearman_rho);
 
   renderMasthead();
@@ -4928,7 +5048,11 @@ async function init() {
   renderGazeChart("all");
   renderDistanceControl();
   initMotorChart();
-  renderFemaleAndAslCharts();
+  renderWomenChart();
+  renderAslChart();
+  initFindingsContents();
+  const stripHint = document.getElementById("strip-hint");
+  if (stripHint && matchMedia("(hover: none)").matches) stripHint.textContent = "Eight eras · tap a reel to open it";
 
   populateEraFilter();
   renderArchive();

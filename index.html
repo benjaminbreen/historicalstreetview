@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sidewalk Archive: Street Life on Film, 1888–2024</title>
-  <meta name="description" content="137 years of everyday city life across 500 unscripted street films, 146 cities, and 4,301 box-verified pedestrians—with every chart linked directly to the underlying frames." />
+  <meta name="description" content="137 years of everyday city life across 574 unscripted street films, 158 cities, and 4,629 box-verified pedestrians—with every chart linked directly to the underlying frames." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sidewalk Archive" />
   <meta property="og:title" content="Sidewalk Archive: Street Life on Film, 1888–2024" />
-  <meta property="og:description" content="How has ordinary life in cities changed since the earliest surviving motion pictures? 500 archival street films, 146 cities across 53 countries, and 4,301 box-verified pedestrians." />
+  <meta property="og:description" content="How has ordinary life in cities changed since the earliest surviving motion pictures? 574 archival street films, 158 cities across 58 countries, and 4,629 box-verified pedestrians." />
   <meta property="og:image" content="media/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sidewalk Archive: Street Life on Film, 1888–2024" />
-  <meta name="twitter:description" content="137 years of everyday city life across 500 unscripted street films, 146 cities, and 4,301 box-verified pedestrians." />
+  <meta name="twitter:description" content="137 years of everyday city life across 574 unscripted street films, 158 cities, and 4,629 box-verified pedestrians." />
   <meta name="twitter:image" content="media/og-card.png" />
   <link rel="icon" href="favicon.svg?v=14" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=32" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -64,13 +64,13 @@
             </button>
           </div>
           <p class="masthead-lead" id="hero-lead">
-            How has ordinary life in cities changed since the earliest surviving motion pictures? This archive of “historical streetviews” holds <a class="lead-link" href="#archive" data-goto="archive" data-archive-mode="grid"><span data-archive-total>500</span> films</a> made between <span id="hero-start-year">1888</span> and <span id="hero-end-year">2024</span>. Of those, <span id="hero-films-count">377</span> contain usable street footage from <a class="lead-link" href="#archive/map" data-goto="archive" data-archive-mode="map"><span id="hero-cities-count">146</span> cities</a>. It is the result of a professional historian using AI agents to visually analyze public domain recordings, tracking trends across time such as <a class="lead-link" href="#hats" data-scroll="hats">hat-wearing</a>, <a class="lead-link" href="#casualization" data-scroll="casualization">formal vs casual clothing</a>, <a class="lead-link" href="#wardrobe" data-goto="wardrobe">clothing styles</a>, and <a class="lead-link" href="#vehicles" data-scroll="vehicles">the transition from horses to automobiles</a>.
+            How has ordinary life in cities changed since the earliest surviving motion pictures? This archive of “historical streetviews” holds <a class="lead-link" href="#archive" data-goto="archive" data-archive-mode="grid"><span data-archive-total>574</span> films</a> made between <span id="hero-start-year">1888</span> and <span id="hero-end-year">2024</span>. Of those, <span id="hero-films-count">424</span> contain usable street footage from <a class="lead-link" href="#archive/map" data-goto="archive" data-archive-mode="map"><span id="hero-cities-count">158</span> cities</a>. The findings below trace changes such as <a class="lead-link" href="#hats" data-scroll="hats">hat-wearing</a>, <a class="lead-link" href="#casualization" data-scroll="casualization">formal vs casual clothing</a>, <a class="lead-link" href="#wardrobe" data-goto="wardrobe">clothing styles</a>, and <a class="lead-link" href="#vehicles" data-scroll="vehicles">the transition from horses to automobiles</a>.
           </p>
         </header>
 
         <section class="strip-band" aria-label="Selected archival reels">
           <div class="band-head">
-            <span class="micro-label">Eight eras &middot; hover to play</span>
+            <span class="micro-label" id="strip-hint">Eight eras &middot; hover to play</span>
             <div class="band-actions">
               <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle</button>
               <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
@@ -79,6 +79,8 @@
           <div class="filmstrip" id="hero-filmstrip"></div>
           <div class="colophon-strip" id="stat-strip" aria-label="Corpus summary"></div>
         </section>
+
+        <nav class="findings-contents" id="findings-contents" aria-label="Findings"></nav>
 
         <!-- Lead Finding: 130-Year Extension of MIT PNAS (2025) Street Social Life -->
         <article class="finding-block" id="finding-social">
@@ -123,7 +125,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body" id="social-method-body">
               <p>
-                Every foreground pedestrian in 971 usable street frames (329 films; 4,301 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
+                Every foreground pedestrian in 1,054 usable street frames (372 films; 4,629 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
               </p>
               <dl class="drawer-stats" id="social-method-stats"></dl>
             </div>
@@ -179,7 +181,7 @@
             <div class="finding-prose">
               <h2>Hats left in the 1950s; formal dress lasted twenty years longer</h2>
               <p class="finding-copy">
-                Did street clothing become casual all at once? Coding all 4,301 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, nearly six in ten pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse near 12% as casual clothing surged past two-thirds of passersby.
+                Did street clothing become casual all at once? Coding all 4,629 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, well over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse near 12% as casual clothing surged past two-thirds of passersby.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -202,7 +204,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Every valid pedestrian box across 971 frames (4,301 figures; 3,720 with resolved clothing formality, 581 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 8,538 visual tags across 42 cataloged item types.
+                Every valid pedestrian box across 1,054 frames (4,629 figures; 3,980 with resolved clothing formality, 649 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 9,143 visual tags across 42 cataloged item types.
               </p>
               <dl class="drawer-stats" id="casual-method-stats"></dl>
             </div>
@@ -215,7 +217,7 @@
         <div class="shell shell-wide">
           <div class="interlude-head">
             <div>
-              <span class="interlude-kicker">Wardrobe light table &middot; 41 garment &amp; object categories</span>
+              <span class="interlude-kicker">Wardrobe light table &middot; <span id="interlude-cat-count">42</span> garment &amp; object categories</span>
               <h2>A century of street dress, cropped from the frame</h2>
               <p class="interlude-sub">Hover any plate to flip through twelve distinct films; click to open its full timeline and specimen wall.</p>
             </div>
@@ -318,39 +320,31 @@
           </details>
         </article>
 
-        <!-- Finding: Crowds & Pace -->
-        <article class="finding-block" id="crowds">
+        <!-- Finding: Women on the street -->
+        <article class="finding-block" id="women">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Women on the sidewalk and the quickening cut</h2>
+              <h2>Women went from one in five pedestrians to nearly half</h2>
               <p class="finding-copy">
-                Early street cinema recorded an overwhelmingly male public sphere: women made up fewer than one in five identifiable pedestrians before 1932, rising to nearly half on 21st-century sidewalks. Over the same span, <a class="cite-link" data-cite="cutting-2011" href="https://doi.org/10.1068/i0441aap" target="_blank" rel="noopener">street filmmaking itself sped up</a>, shifting from unbroken 30-to-50-second camera rolls to 9-to-14-second shots after World War II.
+                Early street cinema recorded a mostly male public. Before 1933, women made up about one in five of the adults the camera caught on the street. Their share rose slowly through the middle of the century, to between a quarter and 30%, then climbed to <span id="fem-lead-2000">38%</span> in the 2000s and <span id="fem-lead-2010">46%</span> in recent footage.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
           </div>
-          <div class="two-col">
-            <div class="figure-block">
-              <div class="figure-bar">
-                <span class="figure-title">Women's share of adults on street</span>
-                <span class="micro-label">Box-verified &amp; full corpus</span>
-              </div>
-              <div class="chart-stage" id="female-chart"></div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <span class="figure-title">Women's share of adults on the street</span>
+              <span class="micro-label">Each dot is one film</span>
             </div>
-            <div class="figure-block">
-              <div class="figure-bar">
-                <span class="figure-title">Typical shot length (seconds)</span>
-                <span class="micro-label">Median per era</span>
-              </div>
-              <div class="chart-stage" id="asl-chart"></div>
-            </div>
+            <div class="chart-stage" id="female-chart"></div>
+            <p class="figure-note" id="female-footnote"></p>
           </div>
 
           <details class="method-drawer">
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                In the full frame corpus, women's share of identifiable adults rose from 11%–21% before 1920 to 22%–30% across mid- and late-century reels and 44%–52% after 2000 (Spearman &rho; = <span id="fem-rho">0.327</span>, p &lt; 0.0001); among 2,144 individually boxed adults, women rose from 20%–22% (1888–1932) to 48%–49% (2000–2024). Automated <code>ffmpeg</code> scene-cut detection (threshold 0.34, minimum 1.2s gap) shows median shot length tightening from 20–50s in early cinema to 9–14s in 1933–1975 before rising again in unedited handheld reels after 1976 (full-span &rho; = <span id="asl-rho">-0.069</span>).
+                Among <span id="fem-box-total">3,270</span> individually boxed adults, women's share was <span id="fem-box-early">20%–21%</span> in 1888–1932, <span id="fem-box-mid">27%–29%</span> in 1933–1999, <span id="fem-box-2000">38%</span> in 2000–2009 and <span id="fem-box-2010">46%</span> in 2010–2024. In the full frame corpus, it was <span id="fem-all-early">13%–26%</span> before 1933, <span id="fem-all-mid">21%–34%</span> across mid- and late-century reels and <span id="fem-all-late">35%–46%</span> after 2000 (Spearman &rho; = <span id="fem-rho">0.327</span>, p &lt; 0.0001). How the films were shot also changed over this period; see <a href="#method-editing">How the filmmaking changed</a> on the Method page.
               </p>
             </div>
           </details>
@@ -365,7 +359,7 @@
           <span>Continue into the archive</span>
           <div class="end-cta-actions">
             <button type="button" class="text-action" data-goto="wardrobe">Wardrobe Catalog &rarr;</button>
-            <button type="button" class="text-action" data-goto="archive">All <span data-archive-total>500</span> reels &rarr;</button>
+            <button type="button" class="text-action" data-goto="archive">All <span data-archive-total>574</span> reels &rarr;</button>
             <button type="button" class="text-action" data-goto="compare">Compare reels &rarr;</button>
           </div>
         </div>
@@ -483,7 +477,7 @@
           <div class="tab-links wardrobe-cats" id="sign-cat-pills" role="tablist" aria-label="Sign categories"></div>
           <div class="filter-toolbar" style="margin-bottom:18px;">
             <div class="search-field">
-              <input type="search" id="sign-search" placeholder="Search 589 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
+              <input type="search" id="sign-search" placeholder="Search 609 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
             </div>
             <select id="sign-era-filter" aria-label="Filter signs by era">
               <option value="all">All eras (1895–2024)</option>
@@ -502,7 +496,7 @@
           <p class="micro-label" id="sign-wall-count" style="margin-bottom:14px;">Click any cropped sign to jump straight to that film still with its gold sign box highlighted</p>
           <div class="sign-gallery" id="sign-gallery"></div>
           <details class="method-drawer" style="margin-top:28px;">
-            <summary>Complete text index (<span id="sign-table-count">589</span> verified signs)</summary>
+            <summary>Complete text index (<span id="sign-table-count">609</span> verified signs)</summary>
             <div class="drawer-body">
               <div class="table-wrap">
                 <table class="ledger-table compact" id="signs-table">
@@ -531,7 +525,7 @@
           <div class="workbench-head">
             <div>
               <h1 class="view-title">Wardrobe Catalog</h1>
-              <p class="view-sub" id="wardrobe-meta">Loading 42 clothing &amp; object categories across 4,301 pedestrians (1888–2024)...</p>
+              <p class="view-sub" id="wardrobe-meta">Loading 42 clothing &amp; object categories across 4,629 pedestrians (1888–2024)...</p>
             </div>
           </div>
 
@@ -765,6 +759,7 @@
             <a href="#method-counts">Counting a street scene</a>
             <a href="#method-checks">Checking the labels</a>
             <a href="#method-periods">Comparing periods</a>
+            <a href="#method-editing">How the filmmaking changed</a>
             <a href="#method-files">Data &amp; citation</a>
             <a href="#method-human-audit">Human audit</a>
           </nav>
@@ -847,6 +842,16 @@
               <p id="method-null-tests"></p>
             </section>
 
+            <section id="method-editing">
+              <h2>How the filmmaking changed</h2>
+              <p>The way the films were shot changed too, and that affects what a single film can show. A scene-cut detector (<code>ffmpeg</code>, threshold 0.34, minimum gap 1.2 seconds) measured how long each shot lasted. The earliest street views are single takes that run as long as the reel: the median shot lasted about 21 seconds in 1888–1903 and about half a minute in 1904–1911. Edited newsreels and travel films cut far more often, with median shots of 10 to 14 seconds between 1933 and 1975. Home movies and handheld reels pushed the median back up to about 17 seconds after 1976.</p>
+              <p>Most recent walking-tour videos contain no cut at all in the section that was measured, so their median is recorded at the 150-second ceiling and drawn past a break in the scale. A single take shows one street changing over time, while an edited newsreel can jump between places within seconds. Film scholars have traced the same speeding-up in Hollywood features (<a href="https://doi.org/10.1068/i0441aap" target="_blank" rel="noopener">Cutting et al., 2011</a>). Across all films with a measurement, there is no steady trend (Spearman &rho; = <span id="asl-rho">-0.05</span>).</p>
+              <figure class="method-chart">
+                <div class="chart-stage" id="asl-chart"></div>
+                <figcaption>Median shot length per era. The 2010–2024 bar runs past the top of the scale.</figcaption>
+              </figure>
+            </section>
+
             <section id="method-files">
               <h2>Data &amp; citation</h2>
               <p>For a spreadsheet, start with the frames. To follow a single pedestrian across the files, match the frame ID and box ID.</p>
@@ -920,7 +925,7 @@
             <p class="cameos-kicker">Curator's cabinet &middot; Non-statistical addendum</p>
             <h1 class="view-title">Notable Cameos</h1>
             <p class="view-sub cameos-intro">
-              Rare archival moving-image discoveries of writers, thinkers, and public figures—kept strictly <strong>outside</strong> the 500-film quantitative street dataset so celebrity visits never skew everyday sidewalk baselines, yet paired directly against our corpus statistics for the exact year each frame was shot.
+              Rare archival moving-image discoveries of writers, thinkers, and public figures—kept strictly <strong>outside</strong> the 574-film quantitative street dataset so celebrity visits never skew everyday sidewalk baselines, yet paired directly against our corpus statistics for the exact year each frame was shot.
             </p>
           </div>
           <div class="cameos-fairuse-note">
@@ -1108,6 +1113,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=30"></script>
+  <script type="module" src="app.js?v=31"></script>
 </body>
 </html>
