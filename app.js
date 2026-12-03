@@ -21,6 +21,14 @@ const CITATIONS = {
     url: "https://archive.org/details/sociallifeofsmal0000whyt",
     linkLabel: "Archive",
   },
+  "hillman-1990": {
+    authors: "Mayer Hillman, John Adams and John Whitelegg,",
+    title: "",
+    work: "One False Move: A Study of Children's Independent Mobility",
+    pub: "(London: Policy Studies Institute, 1990).",
+    url: null,
+    linkLabel: null,
+  },
   "steinberg-2004": {
     authors: "Neil Steinberg,",
     title: "",
@@ -140,7 +148,7 @@ const HAT_SPECIMENS = [
   {
     film_id: "1960_brussels_demo",
     frame_idx: 0,
-    stat: "0/9 men hatted · Pre-JFK",
+    stat: "0/9 boxed men hatted",
     cls: "accent-red",
     cap: "July 1960: six months before Kennedy's inauguration, every foreground man is bareheaded.",
   },
@@ -440,7 +448,17 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
       })
     );
     if (showLabels) {
-      const ly = y + labelDy < 20 ? y + 17 : y + labelDy;
+      let ly = y + labelDy < 20 ? y + 17 : y + labelDy;
+      // Keep labels off the x-axis tick labels
+      const floorY = yScale(0);
+      if (ly > floorY - 3) ly = y - 9;
+      // Skip a label that would overlap one already drawn (by any series)
+      const text = `${Math.round(e.rate * 100)}%`;
+      const bw = text.length * labelSize * 0.62;
+      const box = { x1: x - bw / 2 - 2, x2: x + bw / 2 + 2, y1: ly - labelSize, y2: ly + 2 };
+      svg.__labelBoxes = svg.__labelBoxes || [];
+      if (svg.__labelBoxes.some((b) => box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1)) return;
+      svg.__labelBoxes.push(box);
       svg.appendChild(
         svgEl(
           "text",
@@ -458,11 +476,22 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
             "font-weight": 500,
             "pointer-events": "none",
           },
-          `${Math.round(e.rate * 100)}%`
+          text
         )
       );
     }
   });
+}
+
+// Legend text built from the plotted eras: first era → 1933–75 range → last era
+function eraArc(eras) {
+  const p = (r) => Math.round(r * 100);
+  const mid = eras.filter((e) => e.start >= 1933 && e.end <= 1975).map((e) => p(e.rate));
+  const lo = Math.min(...mid);
+  const hi = Math.max(...mid);
+  const first = eras[0];
+  const last = eras[eras.length - 1];
+  return `${p(first.rate)}% → ${lo === hi ? lo : `${lo}–${hi}`}% in 1933–75 → ${p(last.rate)}% in ${last.start}–${String(last.end).slice(2)}`;
 }
 
 /* ==================== RESPONSIVE CHART FRAME ====================
@@ -584,6 +613,8 @@ function buildSpecimenBoxSvg(entry, mode = "hats") {
   boxes.forEach((b) => {
     const [bx1, by1, bx2, by2] = [b.box[0] * W, b.box[1] * H, b.box[2] * W, b.box[3] * H];
     if (mode === "hats") {
+      // The hat counts cover adult men only, so only men are marked
+      if (b.sex_age && b.sex_age !== "man") return;
       // Subtle figure outline + crisp pink hat / dashed bareheaded head box
       svg.appendChild(svgEl("rect", {
         x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
@@ -898,7 +929,8 @@ function renderSocialChart(mode = "solo") {
   const { W, H, M, ih, xScale, yScale, compact } = f;
   const pauseNote = compact ? PAUSE_NOTE : "";
 
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "130-year box-grounded street social life: solo walking, 1-second lingering, and children" });
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Street social life since 1888: walking alone and lingering" });
+  const whyteNote = " The dashed red line marks 1980, the year of William H. Whyte's New York street study.";
   container.appendChild(svg);
   const crosshair = attachCrosshair(svg, M, W, H, ih);
 
@@ -915,27 +947,16 @@ function renderSocialChart(mode = "solo") {
   // Whyte / MIT PNAS 1980 baseline vertical dashed line
   const wX = xScale(1980);
   svg.appendChild(svgEl("line", { x1: wX, x2: wX, y1: M.top, y2: M.top + ih, stroke: "#a23628", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-  svg.appendChild(svgEl("text", { x: wX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "Whyte" : "Whyte (1980)"));
+  svg.appendChild(svgEl("text", { x: wX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "#a23628", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "Whyte 1980" : "Whyte (1980)"));
 
   if (mode === "everyday") {
     drawEraCurve(svg, bg.solo_everyday.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10, labelSize: f.labelSize });
     drawEraCurve(svg, bg.lingering_everyday.eras, xScale, yScale, "#a23628", { offsetX: 3, dash: "5 3", labelDy: 14, labelSize: f.labelSize });
     drawChartLegend(container, svg, [
-      { c: "#175a55", t: "Solo pedestrians (80% → 57–65% in 1933–75 → 66–80%)" },
-      { c: "#a23628", t: "Lingering at +1.0s (35–39% → 49–57% in 1933–99 → 28–42%)", dash: true },
+      { c: "#175a55", t: `Solo pedestrians (${eraArc(bg.solo_everyday.eras)})` },
+      { c: "#a23628", t: `Lingering at +1.0s (${eraArc(bg.lingering_everyday.eras)})`, dash: true },
     ], f, { gap: 24 });
-    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Solo walking and lingering move as exact mirror images across 1933–1975." + pauseNote;
-    return;
-  }
-
-  if (mode === "children") {
-    drawEraCurve(svg, DATA.summary.children_unacc.eras, xScale, yScale, "#a23628", { offsetX: -3, dash: "5 3", labelDy: -9, labelSize: f.labelSize });
-    drawEraCurve(svg, bg.children_share.eras, xScale, yScale, "#175a55", { offsetX: 3, labelDy: 14, labelSize: f.labelSize });
-    drawChartLegend(container, svg, [
-      { c: "#a23628", t: "Share of children unaccompanied (frame corpus: 68% → 0%)", dash: true },
-      { c: "#175a55", t: "Children's share of boxed pedestrians (11.2% → 0–2.4%)" },
-    ], f, { gap: 24 });
-    footnote.textContent = "Across 2,331 age-verified boxes in 203 films, children fell from 11.2% (1888–1911) and 8.2%–10.0% (1912–1975) to 0.0%–2.4% after 1976. Inside large metropolises only, children fell fivefold (6.0% to 1.2%)." + pauseNote;
+    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Compared with the decades before, solo walking dips and lingering rises across 1933–1975." + whyteNote + pauseNote;
     return;
   }
 
@@ -986,9 +1007,9 @@ function renderSocialChart(mode = "solo") {
   ], f);
 
   if (isSolo) {
-    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film." + pauseNote;
+    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film." + whyteNote + pauseNote;
   } else {
-    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film." + pauseNote;
+    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film." + whyteNote + pauseNote;
   }
 }
 
@@ -1074,7 +1095,6 @@ function renderSocialControls() {
   strip.innerHTML = "";
   const soloReg = regs.solo_1933_1975_trough;
   const lingReg = regs.lingering_1933_1975_peak;
-  const childReg = regs.children_post1975;
   const soloPeak = soloReg?.coefficients?.find((c) => c.term === "midcentury_peak");
   const lingPeak = lingReg?.coefficients?.find((c) => c.term === "midcentury_peak");
   const lingParade = lingReg?.coefficients?.find((c) => c.term === "parade");
@@ -1091,12 +1111,140 @@ function renderSocialControls() {
       val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 2.01 (p = 0.0119)",
       sub: `${(lingReg?.total_obs || 2250).toLocaleString()} temporal-pair boxes across ${lingReg?.n_films || 200} films; unaffected by parades (p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.55"}) or handheld cameras (p = ${lingHandheld ? lingHandheld.p_value.toFixed(2) : "0.80"}).`,
     },
-    {
-      name: "Children on city streets",
-      val: "11.2% → 1.7%",
-      sub: `${(childReg?.total_obs || 2331).toLocaleString()} age-verified boxes; inside big metropolises alone, children fell fivefold (6.0% in 1888–1975 to 1.2% after 1976).`,
-    },
   ].forEach((c) => {
+    strip.appendChild(
+      el("div", { class: "drawer-stat-item" }, [
+        el("dt", { text: c.name }),
+        el("dd", {}, [c.val, el("span", { class: "drawer-stat-sub", text: c.sub })]),
+      ])
+    );
+  });
+}
+
+/* ==================== FINDING: CHILDREN ON THE STREET ==================== */
+function childEraStats(eras, from, to) {
+  return eras
+    .filter((e) => e.start >= from && e.end <= to)
+    .reduce((acc, e) => ({ num: acc.num + e.total_num, den: acc.den + e.total_den, films: acc.films + e.n_films }), { num: 0, den: 0, films: 0 });
+}
+
+function childShareByTier(tier, from, to) {
+  let num = 0;
+  let den = 0;
+  DATA.films.forEach((film) => {
+    if (film.year < from || film.year > to || (tier && film.city_tier !== tier)) return;
+    film.frames.forEach((fr) => {
+      if (!fr.usable_outdoor_street) return;
+      num += fr.box_children || 0;
+      den += (fr.box_men || 0) + (fr.box_women || 0) + (fr.box_children || 0);
+    });
+  });
+  return den ? num / den : null;
+}
+
+function renderChildrenChart(mode = "unaccompanied") {
+  const container = document.getElementById("children-chart");
+  const footnote = document.getElementById("children-footnote");
+  const unacc = DATA.summary.children_unacc;
+  const share = DATA.summary.box_grounded?.children_share;
+  if (!container || !unacc || !share) return;
+  container.innerHTML = "";
+
+  const isUnacc = mode === "unaccompanied";
+  const yMax = isUnacc ? 1 : 0.5;
+  const f = chartFrame(container, { W: 924, H: 330, M: { top: 26, right: 26, bottom: 48, left: 46 }, yMax }, () => renderChildrenChart(mode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": isUnacc ? "Share of children on the street without an adult, 1888–2024" : "Children as a share of pedestrians, 1888–2024" });
+  container.appendChild(svg);
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+
+  drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
+  drawPercentAxes(svg, f, isUnacc ? {} : { ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], dashMid: false });
+
+  const color = isUnacc ? "#a23628" : "#175a55";
+  const numFn = isUnacc ? (fr) => fr.children_unaccompanied || 0 : (fr) => fr.box_children || 0;
+  const denFn = isUnacc
+    ? (fr) => (fr.children_unaccompanied || 0) + (fr.children_accompanied || 0)
+    : (fr) => (fr.box_men || 0) + (fr.box_women || 0) + (fr.box_children || 0);
+  const minDen = isUnacc ? 3 : 5;
+  const yearSeen = {};
+
+  DATA.films.forEach((film) => {
+    const m = getFilmSubsetMetric(film, () => true, numFn, denFn, minDen);
+    if (m.rate === null) return;
+    const k = yearSeen[film.year] || 0;
+    yearSeen[film.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.28;
+    const cx = xScale(film.year + jitter);
+    const cy = yScale(m.rate);
+    const r = Math.min(6.2, Math.max(2.6, 2.2 + Math.sqrt(m.den) * 0.45)) * f.dotScale;
+    const dot = svgEl("circle", { cx, cy, r, fill: "#a6a095", "fill-opacity": "0.38", stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311");
+      dot.setAttribute("stroke-width", "1.4");
+      dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [
+        `${film.city}, ${film.country}`,
+        isUnacc ? `Children without an adult: ${m.num}/${m.den} (${pct(m.rate, 0)})` : `Children among pedestrians: ${m.num}/${m.den} (${pct(m.rate, 0)})`,
+      ]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none");
+      dot.setAttribute("fill-opacity", "0.38");
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id));
+    svg.appendChild(dot);
+  });
+
+  const series = isUnacc ? unacc : share;
+  drawEraCurve(svg, series.eras, xScale, yScale, color, { labelSize: f.labelSize });
+
+  drawChartLegend(container, svg, [
+    { c: color, t: isUnacc ? "Era average, children without an adult (95% band)" : "Era average, children's share of pedestrians (95% band)" },
+    { c: "#a6a095", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true },
+  ], f);
+
+  const openNote = " Open circles and dashed lines mark 2010–24 films, which follow the 2010–19 collection pause (shaded).";
+  if (isUnacc) {
+    const all = childEraStats(unacc.eras, 1888, 2024);
+    const late = childEraStats(unacc.eras, 1955, 2024);
+    const modern = childEraStats(unacc.eras, 2000, 2024);
+    footnote.textContent = `Share of children seen on the street with no adult visibly with them, from frame-level counts of ${all.den.toLocaleString()} children. Each dot is one film with at least ${minDen} children. Samples after 1955 are small: ${late.den.toLocaleString()} children in all, and ${modern.den} after 2000.` + openNote;
+  } else {
+    const all = childEraStats(share.eras, 1888, 2024);
+    const pre = childShareByTier("metropolis", 1888, 1975);
+    const post = childShareByTier("metropolis", 1976, 2024);
+    footnote.textContent = `Children as a share of ${all.den.toLocaleString()} individually boxed pedestrians. Each dot is one film with at least ${minDen} boxed figures; films above 50% sit on the top edge. In large cities alone, the share was ${pct(pre, 1)} before 1976 and ${pct(post, 1)} after.` + openNote;
+  }
+}
+
+function renderChildrenControls() {
+  const strip = document.getElementById("children-method-stats");
+  const unacc = DATA.summary.children_unacc;
+  const reg = DATA.summary.box_grounded?.regressions?.children_post1975;
+  if (!strip || !unacc) return;
+  strip.innerHTML = "";
+  const t = unacc.trend;
+  const post = reg?.coefficients?.find((c) => c.term === "post1975");
+  const metro = reg?.coefficients?.find((c) => c.term === "metropolis");
+  const items = [
+    {
+      name: "Trend in children without an adult",
+      val: `Spearman ρ = ${t.spearman_rho.toFixed(2)} (p = ${t.spearman_p.toFixed(4)})`,
+      sub: `Film-level rates across ${t.n_films} films with enough children to measure.`,
+    },
+  ];
+  if (post && metro) {
+    items.push({
+      name: "Children among pedestrians after 1975",
+      val: `OR = ${post.odds_ratio.toFixed(2)} (p = ${post.p_value.toFixed(2)})`,
+      sub: `${reg.total_obs.toLocaleString()} boxed pedestrians in ${reg.n_films} films, controlling for parades, handheld cameras, city size and region. Once city size is controlled for, the post-1975 drop is not statistically significant. City size itself matters a great deal: children were much rarer in large cities (OR = ${metro.odds_ratio.toFixed(2)}, ${fmtP(metro.p_value)}).`,
+    });
+  }
+  items.forEach((c) => {
     strip.appendChild(
       el("div", { class: "drawer-stat-item" }, [
         el("dt", { text: c.name }),
@@ -4657,6 +4805,7 @@ function bindGlobalControls() {
   // Chart mode switchers
   [
     ["#social-mode-controls", renderSocialChart],
+    ["#children-mode-controls", renderChildrenChart],
     ["#hat-mode-controls", renderHatChart],
     ["#casual-mode-controls", renderCasualizationChart],
     ["#gaze-mode-controls", renderGazeChart],
@@ -4665,6 +4814,7 @@ function bindGlobalControls() {
       btn.addEventListener("click", () => {
         document.querySelectorAll(`${sel} .tab-link`).forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+        btn.scrollIntoView({ block: "nearest", inline: "nearest" });
         fn(btn.dataset.mode);
       });
     });
@@ -5047,6 +5197,8 @@ async function init() {
   renderSocialChart("solo");
   renderSocialSpecimens();
   renderSocialControls();
+  renderChildrenChart("unaccompanied");
+  renderChildrenControls();
   renderHatChart("all");
   renderHatSpecimens();
   renderCasualizationChart("formal-vs-casual");

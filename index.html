@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f6" />
   <title>Sidewalk Archive: Street Life on Film, 1888–2024</title>
   <meta name="description" content="137 years of everyday city life across 574 unscripted street films, 158 cities, and 4,629 box-verified pedestrians—with every chart linked directly to the underlying frames." />
   <meta property="og:type" content="website" />
@@ -20,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="stylesheet" href="style.css?v=33" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -91,7 +92,7 @@
                 In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
               </p>
               <p class="finding-copy">
-                Stretching those same measures back to 1888 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger roughly twice as much as in early cinema, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 21st century.
+                Stretching those same measures back to 1888 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger about half again as often as in early cinema, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 2010s.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -101,10 +102,8 @@
               <div class="tab-links" id="social-mode-controls" role="tablist" aria-label="Street social life series">
                 <button type="button" class="tab-link active" data-mode="solo">Walking alone</button>
                 <button type="button" class="tab-link" data-mode="lingering">Stopping to linger</button>
-                <button type="button" class="tab-link" data-mode="everyday">Everyday streets (both)</button>
-                <button type="button" class="tab-link" data-mode="children">Children</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
               </div>
-              <span class="micro-label">Select any film</span>
             </div>
             <div class="chart-stage" id="social-chart"></div>
             <p class="figure-note" id="social-footnote"></p>
@@ -132,6 +131,42 @@
           </details>
         </article>
 
+        <!-- Finding: Children alone on the street -->
+        <article class="finding-block" id="children">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Children stopped going out alone after the 1950s</h2>
+              <p class="finding-copy">
+                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films from 1912 to 1954, about half the children seen on city streets had no adult with them. That share fell to 16% in 1955–1975 and 11% in 1976–1999. None of the 10 children seen in films made after 2000 was alone.
+              </p>
+              <p class="finding-copy">
+                Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 8%–10% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 6.8% before 1976 to 2.2% afterwards.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="children-mode-controls" role="tablist" aria-label="Children series">
+                <button type="button" class="tab-link active" data-mode="unaccompanied">Without an adult</button>
+                <button type="button" class="tab-link" data-mode="share">Share of pedestrians</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="children-chart"></div>
+            <p class="figure-note" id="children-footnote"></p>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Whether a child is alone comes from frame-level counts: for each usable street frame, children were counted as accompanied if an adult was visibly with them and unaccompanied otherwise. A child walking with other children counts as unaccompanied. These counts are not tied to individual boxes, and the samples after 1955 are small, so the confidence bands are wide. The share of children among pedestrians uses individually boxed figures only.
+              </p>
+              <dl class="drawer-stats" id="children-method-stats"></dl>
+            </div>
+          </details>
+        </article>
+
         <!-- Finding: Headwear -->
         <article class="finding-block" id="hats">
           <div class="finding-header">
@@ -151,7 +186,6 @@
                 <button type="button" class="tab-link" data-mode="region">U.S. vs. International</button>
                 <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
               </div>
-              <span class="micro-label">Select any film</span>
             </div>
             <div class="chart-stage" id="hat-chart"></div>
             <p class="figure-note" id="hat-footnote"></p>
@@ -159,7 +193,7 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">Selected stills &middot; hat (pink) vs. bareheaded</span>
+              <span class="micro-label">Selected stills &middot; men only: pink = hat, dashed = bareheaded</span>
               <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
             </div>
             <div class="specimen-row" id="hat-compare"></div>
@@ -1113,6 +1147,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=34"></script>
+  <script type="module" src="app.js?v=37"></script>
 </body>
 </html>

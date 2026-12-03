@@ -801,7 +801,7 @@ button, select, input { font-family: inherit; }
 
 .figure-note {
   font-size: 0.78rem;
-  color: var(--ink-3);
+  color: #6b655b;
   margin: 12px 0 0;
   max-width: 740px;
   line-height: 1.5;
@@ -918,7 +918,7 @@ button, select, input { font-family: inherit; }
 
 .specimen-cap {
   font-size: 0.78rem;
-  color: var(--ink-3);
+  color: #6b655b;
   line-height: 1.46;
   margin: 0;
 }
@@ -3175,6 +3175,20 @@ button, select, input { font-family: inherit; }
   .two-col,
   .comparator-grid,
   .sign-gallery { grid-template-columns: minmax(0, 1fr); }
+  /* Chart tabs: one row of pills that scrolls sideways instead of wrapping */
+  .figure-bar .tab-links {
+    flex-wrap: nowrap; gap: 8px; width: calc(100% + 18px); margin-right: -18px; padding: 2px 18px 2px 0;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .figure-bar .tab-links::-webkit-scrollbar { display: none; }
+  .figure-bar .tab-link {
+    flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 14px;
+    border: 1px solid var(--hairline-strong); border-radius: 999px;
+    font-size: .85rem; color: var(--ink-2); background: var(--paper);
+  }
+  .figure-bar .tab-link.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .figure-bar .tab-link.active::after { display: none; }
+  .figure-note, .specimen-cap { color: var(--ink-2); font-size: .82rem; }
   .wardrobe-grid,
   .wardrobe-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
   .w-specimen-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
