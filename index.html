@@ -137,7 +137,7 @@
             <div class="finding-prose">
               <h2>Children stopped going out alone after the 1950s</h2>
               <p class="finding-copy">
-                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films from 1912 to 1954, about half the children seen on city streets had no adult with them. That share fell to 16% in 1955–1975 and 11% in 1976–1999. None of the 10 children seen in films made after 2000 was alone.
+                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films of everyday streets made before 1933, about seven in ten children seen had no adult with them. The share fell to 58% in 1933–1954 and to about 28% in 1955–1999. None of the 10 children seen in films made after 2000 was alone. (Parades are left out of these figures, since organised school processions dominate them.)
               </p>
               <p class="finding-copy">
                 Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 8%–10% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 6.8% before 1976 to 2.2% afterwards.
@@ -149,11 +149,20 @@
             <div class="figure-bar">
               <div class="tab-links" id="children-mode-controls" role="tablist" aria-label="Children series">
                 <button type="button" class="tab-link active" data-mode="unaccompanied">Without an adult</button>
+                <button type="button" class="tab-link" data-mode="unaccompanied-all">Including parades</button>
                 <button type="button" class="tab-link" data-mode="share">Share of pedestrians</button>
               </div>
             </div>
             <div class="chart-stage" id="children-chart"></div>
             <p class="figure-note" id="children-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">Selected stills &middot; children boxed in pink</span>
+              <button type="button" class="text-action" id="children-spec-box-btn">Hide boxes</button>
+            </div>
+            <div class="specimen-row" id="children-specimens"></div>
           </div>
 
           <details class="method-drawer">
@@ -173,7 +182,7 @@
             <div class="finding-prose">
               <h2>Men took off their hats before 1961</h2>
               <p class="finding-copy">
-                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 roughly three in four men on city streets were already bareheaded.
+                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 roughly two in three men on city streets were already bareheaded.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -203,7 +212,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Across <span id="hat-men-total">4,946</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.76</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">26.6%</strong> in 1955–1960 and 7%–11% after 2000. Re-counting strictly inside 1,830 individually boxed adult men yields the same curve (23.7% in 1955–1960, &rho; = -0.753, controlled post-1954 OR = 0.053, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
+                Across <span id="hat-men-total">6,635</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.785</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">36.6%</strong> in 1955–1960, 25% in 2000–2009 and 7% in 2010–2024. Re-counting strictly inside 2,387 individually boxed adult men yields the same curve (29.9% in 1955–1960, controlled post-1954 OR = <span id="hat-box-or">0.053</span>, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
               </p>
             </div>
           </details>
@@ -215,7 +224,7 @@
             <div class="finding-prose">
               <h2>Hats left in the 1950s; formal dress lasted twenty years longer</h2>
               <p class="finding-copy">
-                Did street clothing become casual all at once? Coding all 4,629 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, well over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse near 12% as casual clothing surged past two-thirds of passersby.
+                Did street clothing become casual all at once? Coding all 4,629 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, just over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse to about 12% as casual clothing rose to about two-thirds of passersby.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -228,7 +237,7 @@
                 <button type="button" class="tab-link" data-mode="hat-types">Hat styles</button>
                 <button type="button" class="tab-link" data-mode="carried">Carried objects</button>
               </div>
-              <span class="micro-label">3,315 pedestrians</span>
+              <span class="micro-label" id="casual-ped-total">3,980 pedestrians</span>
             </div>
             <div class="chart-stage" id="casual-chart"></div>
             <p class="figure-note" id="casual-footnote"></p>
@@ -268,7 +277,7 @@
             <div class="finding-prose">
               <h2>When pedestrians stopped staring into the lens</h2>
               <p class="finding-copy">
-                In cinema's first decade (what film historian <span class="cite-anchor" data-cite="gunning-1986">Tom Gunning</span> called the "cinema of attractions"), a hand-cranked camera on a sidewalk drew crowds of <a class="cite-link" data-cite="toulmin-2006" href="https://archive.org/details/electricedwardia0000toul_h7u1" target="_blank" rel="noopener">curious onlookers</a>: roughly two in five foreground passersby looked straight into the lens, and one in seven waved or tipped their hats. By the 1920s, urban pedestrians had learned to ignore the camera, settling near one in ten ever since.
+                In cinema's first decade (what film historian <span class="cite-anchor" data-cite="gunning-1986">Tom Gunning</span> called the "cinema of attractions"), a hand-cranked camera on a sidewalk drew crowds of <a class="cite-link" data-cite="toulmin-2006" href="https://archive.org/details/electricedwardia0000toul_h7u1" target="_blank" rel="noopener">curious onlookers</a>: more than a third of foreground passersby looked straight into the lens, and one in ten waved or tipped their hats. By the 1930s, urban pedestrians had learned to ignore the camera, settling near one in ten ever since.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -291,8 +300,9 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Across <span id="gaze-faces-total">2,178</span> resolved foreground faces (1888–2024), direct lens gaze fell from <strong id="gaze-e1">36.8%</strong> in 1888–1903 to <strong id="gaze-e4">20.8%</strong> in 1920–1932 and stayed between 9% and 14% through 2024 (Spearman &rho; = <span id="gaze-rho">-0.344</span>, p = 0.0003). Overt waves and hat-tips dropped from 11.4% to near zero after 1932.
+                Across <span id="gaze-faces-total">3,356</span> resolved foreground faces (1888–2024), direct lens gaze fell from <strong id="gaze-e1">37.3%</strong> in 1888–1903 to <strong id="gaze-e4">19.2%</strong> in 1920–1932 and stayed between 4% and 12% from 1933 through 2024 (Spearman &rho; = <span id="gaze-rho">-0.378</span>, p &lt; 0.0001). Overt waves and hat-tips dropped from 10.0% to near zero after 1932.
               </p>
+              <p class="micro-label">By camera distance, films from 1933 to 2024</p>
               <dl class="drawer-stats" id="distance-strip"></dl>
             </div>
           </details>
@@ -304,7 +314,7 @@
             <div class="finding-prose">
               <h2>Horses, streetcars, and automobiles</h2>
               <p class="finding-copy">
-                In the earliest street films, nearly eight in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1917</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had effectively vanished from urban traffic, followed closely by the decline of the streetcar.
+                In the earliest street films, nearly eight in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1917</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had effectively vanished from urban traffic. Streetcars disappeared from the footage at the same time, in the 1930s.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -348,7 +358,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Across 2,014 coded road and rail vehicles (1888–2024), horse-drawn traffic fell from 78.1% (1888–1903) to 1.0% (1946–1954) and 0% after 1960. Automobile share crossed 50% of road vehicles in 1917 (Spearman &rho; = <span id="motor-rho">0.69</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
+                Across <span id="motor-veh-total">2,165</span> coded road and rail vehicles (1888–2024), horse-drawn traffic fell from 78.1% (1888–1903) to 0.9% (1946–1954) and 0% after 1960. Automobile share crossed 50% of road vehicles in 1917 (Spearman &rho; = <span id="motor-rho">0.654</span>, p &lt; 0.0001), tracking historical Federal Highway Administration U.S. motor-vehicle registrations.
               </p>
             </div>
           </details>
@@ -378,7 +388,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Among <span id="fem-box-total">3,270</span> individually boxed adults, women's share was <span id="fem-box-early">20%–21%</span> in 1888–1932, <span id="fem-box-mid">27%–29%</span> in 1933–1999, <span id="fem-box-2000">38%</span> in 2000–2009 and <span id="fem-box-2010">46%</span> in 2010–2024. In the full frame corpus, it was <span id="fem-all-early">13%–26%</span> before 1933, <span id="fem-all-mid">21%–34%</span> across mid- and late-century reels and <span id="fem-all-late">35%–46%</span> after 2000 (Spearman &rho; = <span id="fem-rho">0.327</span>, p &lt; 0.0001). How the films were shot also changed over this period; see <a href="#method-editing">How the filmmaking changed</a> on the Method page.
+                Among <span id="fem-box-total">3,525</span> individually boxed adults, women's share was <span id="fem-box-early">19%–20%</span> in 1888–1932, <span id="fem-box-mid">25%–29%</span> in 1933–1999, <span id="fem-box-2000">38%</span> in 2000–2009 and <span id="fem-box-2010">46%</span> in 2010–2024. In the full frame corpus, it was <span id="fem-all-early">13%–26%</span> before 1933, <span id="fem-all-mid">23%–34%</span> across mid- and late-century reels and <span id="fem-all-late">35%–46%</span> after 2000 (Spearman &rho; = <span id="fem-rho">0.327</span>, p &lt; 0.0001). How the films were shot also changed over this period; see <a href="#method-editing">How the filmmaking changed</a> on the Method page.
               </p>
             </div>
           </details>
@@ -438,7 +448,7 @@
           </select>
           <select id="filter-preset" aria-label="Filter by subset">
             <option value="all">All films</option>
-            <option value="has-boxes">With verified figure boxes (207)</option>
+            <option value="has-boxes" id="has-boxes-option">With verified figure boxes (372)</option>
             <option value="usable">Usable street footage</option>
             <option value="has-clip">With video preview</option>
             <option value="bareheaded">Mostly bareheaded (&lt;50%)</option>
@@ -1147,6 +1157,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=37"></script>
+  <script type="module" src="app.js?v=41"></script>
 </body>
 </html>

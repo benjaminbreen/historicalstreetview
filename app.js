@@ -161,6 +161,13 @@ const HAT_SPECIMENS = [
   },
 ];
 
+const CHILD_SPECIMENS = [
+  { film_id: "1902_wigan_living", frame_idx: 1, cls: "accent-red", cap: "Boys move through a crowded Wigan street with no adult minding them." },
+  { film_id: "1947_amsterdam_traffic_brigade", frame_idx: 3, cls: "accent-red", cap: "Amsterdam schoolchildren line up beside a boy on traffic duty; no adult is with them." },
+  { film_id: "1970_montreal_super8_streets", frame_idx: 4, cls: "accent-teal", cap: "Children on a Montreal sidewalk walk with a woman in a nun's habit." },
+  { film_id: "2006_sao_paulo_streets_glp", frame_idx: 4, cls: "accent-teal", cap: "At a São Paulo street market, a baby rides in a stroller pushed by an adult." },
+];
+
 const VIEWS = ["findings", "archive", "wardrobe", "compare", "method", "cameos", "about"];
 
 let DATA = null;
@@ -364,7 +371,7 @@ function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = t
 }
 
 function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
-  const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11, labelSize = 10.2 } = opts;
+  const { dash = null, offsetX = 0, showCI = true, showLabels = true, labelDy = -11, labelSize = 10.2, peakLabelsOnly = false } = opts;
   const pts = [];
   eras.forEach((e) => {
     if (e.rate === null || e.rate === undefined) return;
@@ -434,8 +441,10 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
     }
   }
 
+  // With many series on a small screen, label only each line's peak and latest value
+  const peakIdx = pts.reduce((best, p, i) => (p.e.rate > pts[best].e.rate ? i : best), 0);
   // Clean circular era nodes (filled for 1888–2009 archival, open-ring for 2010–2024 reference)
-  pts.forEach(({ x, y, e, isModern }) => {
+  pts.forEach(({ x, y, e, isModern }, idx) => {
     svg.appendChild(
       svgEl("circle", {
         cx: x,
@@ -447,7 +456,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
         "pointer-events": "none",
       })
     );
-    if (showLabels) {
+    if (showLabels && (!peakLabelsOnly || idx === peakIdx || idx === pts.length - 1)) {
       let ly = y + labelDy < 20 ? y + 17 : y + labelDy;
       // Keep labels off the x-axis tick labels
       const floorY = yScale(0);
@@ -481,6 +490,22 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
       );
     }
   });
+}
+
+// An era's rate as a whole percent (or with decimals), for footnotes
+function eraPct(series, era, digits = 0) {
+  const e = series?.eras?.find((x) => x.era === era);
+  return e && e.rate !== null && e.rate !== undefined ? pct(e.rate, digits) : "—";
+}
+
+// Countries outside the U.S. with at least one coded man (the hat region chart)
+function intlHatCountries() {
+  const set = new Set();
+  DATA.films.forEach((film) => {
+    if (film.region_group === "USA") return;
+    if (film.frames.some((fr) => fr.usable_outdoor_street && (fr.men_hatted || 0) + (fr.men_bareheaded || 0) > 0)) set.add(film.country);
+  });
+  return set.size;
 }
 
 // Legend text built from the plotted eras: first era → 1933–75 range → last era
@@ -635,6 +660,15 @@ function buildSpecimenBoxSvg(entry, mode = "hats") {
       return;
     }
 
+    if (mode === "children") {
+      const isChild = b.sex_age === "child";
+      svg.appendChild(svgEl("rect", {
+        x: bx1, y: by1, width: Math.max(4, bx2 - bx1), height: Math.max(4, by2 - by1),
+        fill: isChild ? "#f472b6" : "none", "fill-opacity": isChild ? "0.14" : "0",
+        stroke: isChild ? "#f472b6" : "#e7e5e4", "stroke-width": isChild ? 3 : 1.4, opacity: isChild ? "1" : "0.45",
+      }));
+      return;
+    }
     let stroke = "#c084fc";
     let dash = "";
     if (mode === "social") {
@@ -873,7 +907,7 @@ function renderMasthead() {
   const items = [
     { val: usableCount, label: "films with usable street footage" },
     { val: String(t.cities), label: `cities in ${t.countries} countries` },
-    { val: (t.box_valid_figures || 3802).toLocaleString(), label: "pedestrians" },
+    { val: (t.box_valid_figures || 4629).toLocaleString(), label: "pedestrians" },
     { val: span, label: "span" },
   ];
   items.forEach((it) => {
@@ -1103,13 +1137,13 @@ function renderSocialControls() {
   [
     {
       name: "1933–1975 solo-walking dip",
-      val: soloPeak ? `OR = ${soloPeak.odds_ratio.toFixed(2)} (p = ${soloPeak.p_value.toFixed(4)})` : "OR = 0.40 (p = 0.0062)",
-      sub: `${(soloReg?.total_obs || 1236).toLocaleString()} non-ambiguous boxes across ${soloReg?.n_films || 177} films, controlling for parades, camera type, city size, region, and winter coats.`,
+      val: soloPeak ? `OR = ${soloPeak.odds_ratio.toFixed(2)} (p = ${soloPeak.p_value.toFixed(4)})` : "OR = 0.61 (p = 0.0266)",
+      sub: `${(soloReg?.total_obs || 1989).toLocaleString()} non-ambiguous boxes across ${soloReg?.n_films || 314} films, controlling for parades, camera type, city size, region, and winter coats.`,
     },
     {
       name: "1933–1975 lingering peak (+1.0s)",
-      val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 2.01 (p = 0.0119)",
-      sub: `${(lingReg?.total_obs || 2250).toLocaleString()} temporal-pair boxes across ${lingReg?.n_films || 200} films; unaffected by parades (p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.55"}) or handheld cameras (p = ${lingHandheld ? lingHandheld.p_value.toFixed(2) : "0.80"}).`,
+      val: lingPeak ? `OR = ${lingPeak.odds_ratio.toFixed(2)} (p = ${lingPeak.p_value.toFixed(4)})` : "OR = 1.43 (p = 0.0605)",
+      sub: `${(lingReg?.total_obs || 3808).toLocaleString()} temporal-pair boxes across ${lingReg?.n_films || 353} films; not explained by parades (OR = ${lingParade ? lingParade.odds_ratio.toFixed(2) : "1.47"}, p = ${lingParade ? lingParade.p_value.toFixed(2) : "0.06"}) or handheld cameras (p = ${lingHandheld ? lingHandheld.p_value.toFixed(2) : "0.40"}).`,
     },
   ].forEach((c) => {
     strip.appendChild(
@@ -1142,6 +1176,104 @@ function childShareByTier(tier, from, to) {
   return den ? num / den : null;
 }
 
+// Children without an adult on everyday streets: parade and event films are left
+// out, since organised processions of schoolchildren dominate them and a blind
+// hand check found the frame coding least reliable at parades.
+const isParadeFilm = (film) => film.dominant_scene === "parade_or_event";
+const childUnaccNum = (fr) => fr.children_unaccompanied || 0;
+const childUnaccDen = (fr) => (fr.children_unaccompanied || 0) + (fr.children_accompanied || 0);
+
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rankArray(vals) {
+  const idx = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  const ranks = new Array(vals.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i;
+    while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    for (let k = i; k <= j; k++) ranks[idx[k][1]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return ranks;
+}
+
+function pearson(x, y) {
+  const n = x.length;
+  const mx = x.reduce((a, b) => a + b, 0) / n;
+  const my = y.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) {
+    sxy += (x[i] - mx) * (y[i] - my);
+    sxx += (x[i] - mx) ** 2;
+    syy += (y[i] - my) ** 2;
+  }
+  return sxy / Math.sqrt(sxx * syy);
+}
+
+// Spearman rho with a two-sided permutation p-value (seeded, so it is stable)
+function spearmanPermutation(xs, ys, reps = 4000) {
+  const rx = rankArray(xs);
+  const ry = rankArray(ys);
+  const rho = pearson(rx, ry);
+  const rand = seededRandom(1888);
+  const perm = ry.slice();
+  let extreme = 0;
+  for (let r = 0; r < reps; r++) {
+    for (let i = perm.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [perm[i], perm[j]] = [perm[j], perm[i]];
+    }
+    if (Math.abs(pearson(rx, perm)) >= Math.abs(rho) - 1e-12) extreme++;
+  }
+  return { rho, p: (extreme + 1) / (reps + 1), n: xs.length };
+}
+
+let CHILD_EVERYDAY_CACHE = null;
+function everydayChildUnacc() {
+  if (CHILD_EVERYDAY_CACHE) return CHILD_EVERYDAY_CACHE;
+  const films = DATA.films.filter((film) => !isParadeFilm(film)).map((film) => {
+    const m = getFilmSubsetMetric(film, () => true, childUnaccNum, childUnaccDen, 0);
+    return { year: film.year, num: m.num, den: m.den };
+  }).filter((x) => x.den > 0);
+  const rand = seededRandom(1955);
+  const eras = DATA.summary.children_unacc.eras.map((e) => {
+    const pool = films.filter((x) => x.year >= e.start && x.year <= e.end);
+    const num = pool.reduce((a, x) => a + x.num, 0);
+    const den = pool.reduce((a, x) => a + x.den, 0);
+    if (!den) return { era: e.era, start: e.start, end: e.end, rate: null, n_films: 0, total_num: 0, total_den: 0 };
+    // Film-cluster bootstrap for the 95% band
+    const boots = [];
+    for (let r = 0; r < 1000; r++) {
+      let bn = 0, bd = 0;
+      for (let i = 0; i < pool.length; i++) {
+        const pick = pool[Math.floor(rand() * pool.length)];
+        bn += pick.num;
+        bd += pick.den;
+      }
+      if (bd) boots.push(bn / bd);
+    }
+    boots.sort((a, b) => a - b);
+    return {
+      era: e.era, start: e.start, end: e.end, rate: num / den,
+      ci_lo: boots[Math.floor(boots.length * 0.025)], ci_hi: boots[Math.floor(boots.length * 0.975) - 1],
+      n_films: pool.length, total_num: num, total_den: den,
+    };
+  });
+  const measured = films.filter((x) => x.den >= 3);
+  const trend = spearmanPermutation(measured.map((x) => x.year), measured.map((x) => x.num / x.den));
+  CHILD_EVERYDAY_CACHE = { eras, trend };
+  return CHILD_EVERYDAY_CACHE;
+}
+
 function renderChildrenChart(mode = "unaccompanied") {
   const container = document.getElementById("children-chart");
   const footnote = document.getElementById("children-footnote");
@@ -1150,7 +1282,8 @@ function renderChildrenChart(mode = "unaccompanied") {
   if (!container || !unacc || !share) return;
   container.innerHTML = "";
 
-  const isUnacc = mode === "unaccompanied";
+  const isUnacc = mode === "unaccompanied" || mode === "unaccompanied-all";
+  const everydayOnly = mode === "unaccompanied";
   const yMax = isUnacc ? 1 : 0.5;
   const f = chartFrame(container, { W: 924, H: 330, M: { top: 26, right: 26, bottom: 48, left: 46 }, yMax }, () => renderChildrenChart(mode));
   const { W, H, M, ih, xScale, yScale, compact } = f;
@@ -1170,6 +1303,7 @@ function renderChildrenChart(mode = "unaccompanied") {
   const yearSeen = {};
 
   DATA.films.forEach((film) => {
+    if (everydayOnly && isParadeFilm(film)) return;
     const m = getFilmSubsetMetric(film, () => true, numFn, denFn, minDen);
     if (m.rate === null) return;
     const k = yearSeen[film.year] || 0;
@@ -1199,7 +1333,7 @@ function renderChildrenChart(mode = "unaccompanied") {
     svg.appendChild(dot);
   });
 
-  const series = isUnacc ? unacc : share;
+  const series = everydayOnly ? everydayChildUnacc() : isUnacc ? unacc : share;
   drawEraCurve(svg, series.eras, xScale, yScale, color, { labelSize: f.labelSize });
 
   drawChartLegend(container, svg, [
@@ -1209,16 +1343,66 @@ function renderChildrenChart(mode = "unaccompanied") {
 
   const openNote = " Open circles and dashed lines mark 2010–24 films, which follow the 2010–19 collection pause (shaded).";
   if (isUnacc) {
-    const all = childEraStats(unacc.eras, 1888, 2024);
-    const late = childEraStats(unacc.eras, 1955, 2024);
-    const modern = childEraStats(unacc.eras, 2000, 2024);
-    footnote.textContent = `Share of children seen on the street with no adult visibly with them, from frame-level counts of ${all.den.toLocaleString()} children. Each dot is one film with at least ${minDen} children. Samples after 1955 are small: ${late.den.toLocaleString()} children in all, and ${modern.den} after 2000.` + openNote;
+    const all = childEraStats(series.eras, 1888, 2024);
+    const late = childEraStats(series.eras, 1955, 2024);
+    const modern = childEraStats(series.eras, 2000, 2024);
+    const scope = everydayOnly
+      ? "Everyday streets only: parade and event films are left out, because organised processions of schoolchildren dominate them and the coding was least reliable there. "
+      : "All films, including parades and events. The low 1888–1911 value comes mostly from one school procession in Blackburn (about 55 children walking with teachers). ";
+    footnote.textContent = scope + `Share of children seen with no adult visibly with them, from frame-level counts of ${all.den.toLocaleString()} children. Each dot is one film with at least ${minDen} children. Samples after 1955 are small: ${late.den.toLocaleString()} children in all, and ${modern.den} after 2000.` + openNote;
   } else {
     const all = childEraStats(share.eras, 1888, 2024);
     const pre = childShareByTier("metropolis", 1888, 1975);
     const post = childShareByTier("metropolis", 1976, 2024);
     footnote.textContent = `Children as a share of ${all.den.toLocaleString()} individually boxed pedestrians. Each dot is one film with at least ${minDen} boxed figures; films above 50% sit on the top edge. In large cities alone, the share was ${pct(pre, 1)} before 1976 and ${pct(post, 1)} after.` + openNote;
   }
+}
+
+function renderChildSpecimens() {
+  const row = document.getElementById("children-specimens");
+  if (!row) return;
+  row.innerHTML = "";
+  const boxBtn = document.getElementById("children-spec-box-btn");
+  if (boxBtn) {
+    boxBtn.textContent = STATE.childSpecBoxes === false ? "Show boxes" : "Hide boxes";
+    boxBtn.onclick = () => {
+      STATE.childSpecBoxes = STATE.childSpecBoxes === false;
+      renderChildSpecimens();
+    };
+  }
+  CHILD_SPECIMENS.forEach((sp) => {
+    const film = FILM_MAP[sp.film_id];
+    if (!film) return;
+    const fr = film.frames[sp.frame_idx] || film.frames[0];
+    const entry = BOX_MAP[fr.frame_id];
+    const alone = fr.children_unaccompanied || 0;
+    const withAdult = fr.children_accompanied || 0;
+    const total = alone + withAdult;
+    const stat = withAdult === 0 ? `${total} children, none with an adult`
+      : alone === 0 ? `${total} children, all with an adult`
+      : `${alone} of ${total} children alone`;
+    const boxSvg = STATE.childSpecBoxes !== false && entry ? buildSpecimenBoxSvg(entry, "children") : null;
+    const mediaWrap = el("div", { class: "specimen-media", style: `aspect-ratio:${fr.width || 800}/${fr.height || 600}` }, [
+      el("img", { src: fr.rel_path, alt: `${film.city} (${film.year})`, loading: "lazy" }),
+      boxSvg,
+    ]);
+    row.appendChild(
+      el("div", {
+        class: "specimen",
+        onClick: () => {
+          STATE.overlays = { figures: true, hats: false, social: false, motion: false, signs: false };
+          openInspector(film.film_id, sp.frame_idx);
+        },
+      }, [
+        el("div", { class: "specimen-frame" }, [mediaWrap]),
+        el("div", { class: "specimen-head" }, [
+          el("span", { class: "specimen-place", text: `${film.city}, ${film.year}` }),
+          el("span", { class: `specimen-stat ${sp.cls}`, text: stat }),
+        ]),
+        el("p", { class: "specimen-cap", text: sp.cap }),
+      ])
+    );
+  });
 }
 
 function renderChildrenControls() {
@@ -1228,13 +1412,19 @@ function renderChildrenControls() {
   if (!strip || !unacc) return;
   strip.innerHTML = "";
   const t = unacc.trend;
+  const ev = everydayChildUnacc().trend;
   const post = reg?.coefficients?.find((c) => c.term === "post1975");
   const metro = reg?.coefficients?.find((c) => c.term === "metropolis");
   const items = [
     {
-      name: "Trend in children without an adult",
-      val: `Spearman ρ = ${t.spearman_rho.toFixed(2)} (p = ${t.spearman_p.toFixed(4)})`,
-      sub: `Film-level rates across ${t.n_films} films with enough children to measure.`,
+      name: "Trend in children without an adult, everyday streets",
+      val: `Spearman ρ = ${ev.rho.toFixed(2)} (permutation p = ${ev.p.toFixed(3)})`,
+      sub: `Film-level rates across ${ev.n} non-parade films with at least 3 children. Including parade films: ρ = ${t.spearman_rho.toFixed(2)} (p = ${t.spearman_p.toFixed(4)}, ${t.n_films} films).`,
+    },
+    {
+      name: "Blind hand check of the coding",
+      val: "27 of 34 frames agree",
+      sub: "A reviewer who did not see the coded values judged 37 sampled frames (34 had children). In 6 of the 7 disagreements the coding said a child was with an adult where the reviewer saw no adult, usually children at the front of parade crowds. This is why the main series leaves parades out.",
     },
   ];
   if (post && metro) {
@@ -1333,13 +1523,14 @@ function renderHatChart(mode = "all") {
   }
 
   drawChartLegend(container, svg, mode === "region"
-    ? [{ c: "#175a55", t: "United States" }, { c: "#b53d2d", t: `International (${Math.max(1, (DATA.totals.countries || 38) - 1)} countries)`, dash: true }]
+    ? [{ c: "#175a55", t: "United States" }, { c: "#b53d2d", t: `International (${intlHatCountries()} countries)`, dash: true }]
     : [{ c: "#175a55", t: "Smoothed era average + 95% confidence band" }, { c: "#787268", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true }], f);
 
   if (mode === "region") {
-    footnote.textContent = "U.S. streets dropped hats earlier in the 1930s–40s, while European streets held onto formal hats slightly longer before plunging below 30% in 1955–1960." + pauseNote;
+    footnote.textContent = `U.S. streets dropped hats faster in the 1950s (${eraPct(DATA.summary.hat_usa, "1955–1960")} of men hatted in 1955–1960, against ${eraPct(DATA.summary.hat_intl, "1955–1960")} internationally). International streets held near that level through 1975 before falling to ${eraPct(DATA.summary.hat_intl, "1976–1999")} in 1976–1999.` + pauseNote;
   } else if (isBoxed && DATA.summary.box_grounded) {
-    footnote.textContent = "Counted strictly inside individually verified pixel boxes (1,439 adult men across 190 films). In 1955–1960, only 23.7% wore hats." + pauseNote;
+    const boxHatReg = DATA.summary.box_grounded.regressions.hat_post1954;
+    footnote.textContent = `Counted strictly inside individually verified pixel boxes (${boxHatReg.total_obs.toLocaleString()} adult men across ${boxHatReg.n_films} films). In 1955–1960, only ${eraPct(DATA.summary.box_grounded.hat_all, "1955–1960", 1)} wore hats.` + pauseNote;
   } else if (mode === "everyday") {
     footnote.textContent = "Everyday non-parade streets only, excluding military parades and civic ceremonies." + pauseNote;
   } else {
@@ -1430,7 +1621,7 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
       { c: "#a23628", t: "Casual wear (T-shirts, jeans, shorts)" },
       { c: "#8c867c", t: "Men's hats (dashed reference)", dash: true },
     ];
-    footnote.textContent = "Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at 61.5% before plunging to 9.3% after 1975 as casual wear jumped from 9% to 67%.";
+    footnote.textContent = `Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at ${eraPct(cas.formal_all, "1955–1960")} before plunging to ${eraPct(cas.formal_all, "1976–1999")} in 1976–1999 and under 3% after 2000, as casual wear rose from ${eraPct(cas.casual_all, "1955–1960")} to about two-thirds.`;
   } else if (mode === "gender") {
     drawEraCurve(svg, cas.formal_men.eras, xScale, yScale, "#175a55", { offsetX: -3, labelDy: -10, labelSize: ls });
     drawEraCurve(svg, cas.formal_women.eras, xScale, yScale, "#9a6a1c", { offsetX: 3, dash: "5 3", labelDy: 15, labelSize: ls });
@@ -1438,19 +1629,19 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
       { c: "#175a55", t: "Men in formal dress (suits, overcoats, ties)" },
       { c: "#9a6a1c", t: "Women in formal dress (tailored dresses, coats, suits)", dash: true },
     ];
-    footnote.textContent = "Formal street dress fell steeply for both men and women after 1975, dropping below 10% across late-20th-century sidewalks.";
+    footnote.textContent = `Formal dress fell steeply for both sexes from the 1960s. Women fell first, to ${eraPct(cas.formal_women, "1955–1975")} in 1955–1975; by 1976–1999 the share was ${eraPct(cas.formal_men, "1976–1999")} for men and ${eraPct(cas.formal_women, "1976–1999")} for women, and under 6% for both after 2000.`;
   } else if (mode === "hat-types") {
-    drawEraCurve(svg, cas.hat_bowler.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -9, labelSize: ls });
-    drawEraCurve(svg, cas.hat_fedora.eras, xScale, yScale, "#9a6a1c", { showCI: false, labelDy: -9, labelSize: ls });
-    drawEraCurve(svg, cas.hat_flatcap.eras, xScale, yScale, "#68635b", { showCI: false, dash: "4 3", labelDy: 14, labelSize: ls });
-    drawEraCurve(svg, cas.hat_baseball.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -9, labelSize: ls });
+    drawEraCurve(svg, cas.hat_bowler.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -9, labelSize: ls, peakLabelsOnly: compact });
+    drawEraCurve(svg, cas.hat_fedora.eras, xScale, yScale, "#9a6a1c", { showCI: false, labelDy: -9, labelSize: ls, peakLabelsOnly: compact });
+    drawEraCurve(svg, cas.hat_flatcap.eras, xScale, yScale, "#68635b", { showCI: false, dash: "4 3", labelDy: 14, labelSize: ls, peakLabelsOnly: compact });
+    drawEraCurve(svg, cas.hat_baseball.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: -9, labelSize: ls, peakLabelsOnly: compact });
     legItems = [
       { c: "#175a55", t: "Bowlers, top hats & boaters" },
       { c: "#9a6a1c", t: "Fedoras & trilbies" },
       { c: "#68635b", t: "Flat caps", dash: true },
       { c: "#a23628", t: "Baseball caps & beanies" },
     ];
-    footnote.textContent = "Share of hatted pedestrians by hat silhouette: rigid Edwardian bowlers, boaters, and top hats gave way to fedoras by mid-century, and then to baseball caps and beanies after 1975.";
+    footnote.textContent = "Share of pedestrians wearing each hat style: rigid Edwardian bowlers, boaters, and top hats gave way to fedoras by mid-century, and then to baseball caps and beanies after 1975.";
   } else {
     drawEraCurve(svg, cas.carry_classic.eras, xScale, yScale, "#175a55", { showCI: false, labelDy: -10, labelSize: ls });
     drawEraCurve(svg, cas.carry_backpack.eras, xScale, yScale, "#a23628", { showCI: false, labelDy: 14, labelSize: ls });
@@ -1481,17 +1672,17 @@ function renderCasualizationControls() {
   [
     {
       name: "Post-1975 collapse of formal dress",
-      val: f75 ? `OR = ${f75.odds_ratio.toFixed(3)} (${fmtP(f75.p_value)})` : "OR = 0.053 (p < 0.0001)",
-      sub: `${(regs.formal_post1975?.total_obs || 3587).toLocaleString()} pedestrians across ${regs.formal_post1975?.n_films || 303} films, controlling for parades, city size, region, and winter weather.`,
+      val: f75 ? `OR = ${f75.odds_ratio.toFixed(3)} (${fmtP(f75.p_value)})` : "OR = 0.060 (p < 0.0001)",
+      sub: `${(regs.formal_post1975?.total_obs || 3980).toLocaleString()} pedestrians across ${regs.formal_post1975?.n_films || 362} films, controlling for parades, city size, region, and winter weather.`,
     },
     {
       name: "Post-1975 surge in casual wear",
-      val: c75 ? `OR = ${c75.odds_ratio.toFixed(1)} (${fmtP(c75.p_value)})` : "OR = 32.1 (p < 0.0001)",
+      val: c75 ? `OR = ${c75.odds_ratio.toFixed(1)} (${fmtP(c75.p_value)})` : "OR = 31.8 (p < 0.0001)",
       sub: `Casual attire (T-shirts, jeans, shorts, hoodies) jumped from 0% (1888–1919) and ${eraRate(cas.casual_all, "1955–1960")} (1955–1960) to ${eraRate(cas.casual_all, "1976–1999")} in 1976–1999 and ${eraRate(cas.casual_all, "2000–2009")} in 2000–2009.`,
     },
     {
       name: "Post-1960 transition window",
-      val: f60 ? `OR = ${f60.odds_ratio.toFixed(3)} (${fmtP(f60.p_value)})` : "OR = 0.056 (p < 0.0001)",
+      val: f60 ? `OR = ${f60.odds_ratio.toFixed(3)} (${fmtP(f60.p_value)})` : "OR = 0.062 (p < 0.0001)",
       sub: `Formal dress fell from ${eraRate(cas.formal_all, "1955–1960")} (1955–1960) to ${eraRate(cas.formal_all, "1961–1975")} in 1961–1975 before dropping to ${eraRate(cas.formal_all, "1976–1999")} in 1976–1999 and ${eraRate(cas.formal_all, "2000–2009")} in 2000–2009.`,
     },
   ].forEach((c) => {
@@ -2042,7 +2233,7 @@ function renderGazeChart(mode = "all") {
   if (mode === "stationary") {
     footnote.textContent = "Stationary tripod-level cameras only, excluding moving vehicles and elevated views.";
   } else if (mode === "tier") {
-    footnote.textContent = "Small-town viewers stared into the early lens far more often (63% in 1896–1903) than big-city pedestrians (21%).";
+    footnote.textContent = `Small-town viewers stared into the early lens far more often (${eraPct(DATA.summary.gaze_regional, "1888–1903")} in 1888–1903) than big-city pedestrians (${eraPct(DATA.summary.gaze_metropolis, "1888–1903")}).`;
   } else if (mode === "ack") {
     footnote.textContent = "Overt waves, hat-tips, and smiles directed straight at the camera operator.";
   } else {
@@ -2057,7 +2248,7 @@ function renderDistanceControl() {
   strip.innerHTML = "";
   const d = DATA.summary.gaze_by_distance || {};
   [
-    { key: "close", name: "Close lens (<5m), 1933–2024", sub: "Handheld proximity still draws glances" },
+    { key: "close", name: "Close lens (<5m)", sub: "Handheld proximity still draws glances" },
     { key: "medium", name: "Medium distance (5–15m)", sub: "Full-figure street shots mostly ignored" },
     { key: "distant", name: "Distant vantage (>15m)", sub: "Zero direct glances across wide avenues" },
   ].forEach((c) => {
@@ -2164,7 +2355,7 @@ function renderMotorChart(mode = "three") {
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Urban transit modes over time" });
   const crosshair = attachCrosshair(svg, M, W, H, ih);
   drawPrivacyPauseBand(svg, xScale, M, ih, false, !compact);
-  const sparseNote = compact ? " The shaded years (2000–19) have limited footage." : "";
+  const sparseNote = compact ? PAUSE_NOTE : "";
   const axisText = { fill: compact ? "#5b564e" : "#8c867c", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? 12 : 10 };
   const yearTicks = compact ? YEAR_TICKS.filter((_, i) => i % 3 === 0 || i === YEAR_TICKS.length - 1) : YEAR_TICKS;
   container.append(svg);
@@ -5181,6 +5372,13 @@ async function init() {
   document.getElementById("hat-rho").textContent = String(DATA.summary.hat_all.trend.spearman_rho);
   const preJfkEra = DATA.summary.hat_all.eras.find((e) => e.era === "1955–1960");
   if (preJfkEra && preJfkEra.rate !== null) document.getElementById("hat-prejfk").textContent = pct(preJfkEra.rate, 1);
+  const hatBoxPost = DATA.summary.box_grounded?.regressions?.hat_post1954?.coefficients?.find((c) => c.term === "post1954");
+  if (hatBoxPost) document.getElementById("hat-box-or").textContent = hatBoxPost.odds_ratio.toFixed(3);
+  const casualTotal = DATA.summary.casualization?.formal_all?.eras?.reduce((acc, e) => acc + (e.total_den || 0), 0);
+  if (casualTotal) document.getElementById("casual-ped-total").textContent = `${casualTotal.toLocaleString()} pedestrians`;
+  document.getElementById("motor-veh-total").textContent = (DATA.totals.automobiles + DATA.totals.horse_vehicles + DATA.totals.streetcars).toLocaleString();
+  const boxOpt = document.getElementById("has-boxes-option");
+  if (boxOpt) boxOpt.textContent = `With verified figure boxes (${DATA.totals.box_films})`;
 
   document.getElementById("gaze-faces-total").textContent = DATA.totals.visible_faces.toLocaleString();
   document.getElementById("gaze-rho").textContent = String(DATA.summary.gaze_all.trend.spearman_rho);
@@ -5199,6 +5397,7 @@ async function init() {
   renderSocialControls();
   renderChildrenChart("unaccompanied");
   renderChildrenControls();
+  renderChildSpecimens();
   renderHatChart("all");
   renderHatSpecimens();
   renderCasualizationChart("formal-vs-casual");
