@@ -1,0 +1,23 @@
+{
+ "frames": [
+  "1896_moscow_tverskaya_lumiere_f3",
+  "1900_sf_chinatown_f2",
+  "1896_saigon_lumiere_f1",
+  "1902_wigan_living_f3",
+  "1919_paris_bd_italiens_kahn_f1",
+  "1920_paris_boulevards_f1",
+  "1929_amsterdam_regen_ivens_f3",
+  "1927_amsterdam_rijbewijs_f2"
+ ],
+ "answers": {
+  "Q1": "right: all sidewalk",
+  "Q2": "box 3 roadway; 1 and 2 probably sidewalk, unclear",
+  "Q3": "right",
+  "Q4": "right",
+  "Q5": "1 and 2 sidewalk; 3 and 4 roadway",
+  "Q6": "right",
+  "Q7": "right",
+  "Q8": "right"
+ },
+ "checked_by": "user, 2026-12-03"
+}

@@ -1,0 +1,808 @@
+{
+ "N01": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "cut-off rider on a bicycle with wheel visible at left"
+   },
+   {
+    "id": 2,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "woman riding a bicycle on an open unpaved road"
+   },
+   {
+    "id": 3,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "woman riding a bicycle, wheel visible below her"
+   },
+   {
+    "id": 4,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "distant figure astride a bicycle in the open roadway"
+   },
+   {
+    "id": 5,
+    "location": "on_vehicle",
+    "confidence": "low",
+    "reason": "small distant figure apparently riding a bicycle on the road"
+   }
+  ],
+  "seconds": 3.2,
+  "input_tokens": 1923,
+  "output_tokens": 524
+ },
+ "N02": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the flat quay/landing stage edge with no vehicle lanes visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing on the wooden gangway at the boat landing, no traffic lane in frame"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "partly hidden behind the gangway railing, on the landing structure rather than any street"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the quay surface at the water's edge, no curb or vehicle lane"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "group standing on the quay near the boat, no vehicle traffic visible"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the landing area beside the boat deck, no street or vehicle lane"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet at the lower right on the quay surface, no vehicle lanes visible"
+   }
+  ],
+  "seconds": 4.5,
+  "input_tokens": 1929,
+  "output_tokens": 830
+ },
+ "N03": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "crowded street among vehicles, no clear curb visible at feet"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in the crowd on the street, feet hidden by others"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "in the crowd beside the vehicle, no visible curb separating from the lane"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing in the mixed crowd in the street next to the carriage"
+   },
+   {
+    "id": 5,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "face sits at the level of the open carriage body, appears to be a passenger"
+   },
+   {
+    "id": 6,
+    "location": "on_vehicle",
+    "confidence": "low",
+    "reason": "upper body near the vehicle edge, likely a passenger rather than on foot"
+   }
+  ],
+  "seconds": 4.9,
+  "input_tokens": 1926,
+  "output_tokens": 890
+ },
+ "N04": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "standing on a wooden pier or quay with a steamboat behind, no vehicle lanes visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "walking on the planked pier surface, no traffic or curb"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the open pier deck, no street or curb visible"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "on the open pier surface near the boat, no vehicle lane"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "partly hidden figure on the pier deck, no traffic present"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on the pier planks, no vehicle lanes or curb"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the open pier surface, no road or curb in frame"
+   },
+   {
+    "id": 8,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "on the pier deck near the ship building, no vehicle lane"
+   }
+  ],
+  "seconds": 3.2,
+  "input_tokens": 1932,
+  "output_tokens": 551
+ },
+ "N05": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet at about y=530 on the cobbled open ground below the kerb-like line; no separate footway is clear"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet at the edge of the line on the same cobbled open area; no raised pavement is clearly under them"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet in the foreground cobbled open area in front of the curb-like line, with no raised step visible"
+   }
+  ],
+  "seconds": 7.0,
+  "input_tokens": 1946,
+  "output_tokens": 1091
+ },
+ "N06": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "close-up, feet cut off, no curb or vehicle lane visible"
+   },
+   {
+    "id": 2,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "head and shoulders only, feet and ground not visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "head and shoulders only, feet and ground not visible"
+   }
+  ],
+  "seconds": 2.4,
+  "input_tokens": 1917,
+  "output_tokens": 333
+ },
+ "N07": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet above dark curb line, on raised pavement before building facade"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing on raised pavement above curb line, not in street below"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet on pavement in front of building, above curb edge"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet on raised footway at building base, above dark edge line"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing on pavement by railing, above curb line"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "on raised pavement at building corner, feet above curb line"
+   }
+  ],
+  "seconds": 4.5,
+  "input_tokens": 1926,
+  "output_tokens": 733
+ },
+ "N08": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "cut off at left edge, feet barely visible, no curb or vehicle lane shown"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "walking in front of theatre facade, no vehicle lane or curb visible"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "in front of theatre frontage, no traffic or curb visible"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "in front of building entrance, no traffic or curb visible"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "standing by theatre poster wall, no vehicle lane visible"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "walking along building frontage, no vehicle lane visible"
+   },
+   {
+    "id": 8,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "walking along building frontage, feet on flat pavement with no vehicle lane"
+   },
+   {
+    "id": 9,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "at right edge by building, no vehicle lane visible"
+   }
+  ],
+  "seconds": 5.2,
+  "input_tokens": 1708,
+  "output_tokens": 1051
+ },
+ "N09": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "dense crowd in a market square with stalls and awnings; no vehicle lanes or curb visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowded open market space with no traffic or curb visible; feet hidden by crowd"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowded open market space with no traffic or curb visible; feet hidden by crowd"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowded open market space with no traffic or curb visible; feet hidden by crowd"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "in dense crowd near stalls; feet cut off, no vehicle lane visible"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "in dense crowd near stalls; feet cut off, no vehicle lane visible"
+   }
+  ],
+  "seconds": 3.1,
+  "input_tokens": 1955,
+  "output_tokens": 634
+ },
+ "N10": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "snow-covered open ground with no vehicle lanes or curb visible; feet cut off at frame bottom"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "snow-covered open ground with no vehicle lanes or curb visible; feet cut off at frame bottom"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open snowy ground with no traffic or curb visible; feet cut off by frame edge"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing on snowy open ground with no vehicle lane or curb nearby"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "close to camera on snow with no visible vehicle lane; feet cut off"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on snowy open ground in background with no vehicle lanes or curb visible"
+   }
+  ],
+  "seconds": 4.1,
+  "input_tokens": 1587,
+  "output_tokens": 699
+ },
+ "N11": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "garden path with shrubs and no vehicle lanes visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on the garden path, no traffic or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "on the path in front of the archway, no vehicle lanes"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "feet hidden by shrubs, but the setting is a garden path with no traffic"
+   },
+   {
+    "id": 5,
+    "location": "off_street",
+    "confidence": "low",
+    "reason": "standing within the archway or doorway area, feet obscured by shrubs"
+   },
+   {
+    "id": 6,
+    "location": "off_street",
+    "confidence": "low",
+    "reason": "within the dark archway or doorway, feet not visible"
+   },
+   {
+    "id": 7,
+    "location": "off_street",
+    "confidence": "low",
+    "reason": "at the archway or doorway, feet cut off by shrubs"
+   }
+  ],
+  "seconds": 3.8,
+  "input_tokens": 1705,
+  "output_tokens": 732
+ },
+ "N12": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "open dirt/gravel ground with no vehicle lanes, curb, or traffic visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on open gravel expanse with no road markings or vehicles"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on open unpaved ground with no curb or traffic lane"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on open gravel path beside grass, no vehicle lane or curb"
+   }
+  ],
+  "seconds": 2.7,
+  "input_tokens": 1920,
+  "output_tokens": 446
+ },
+ "N13": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "close crowd on sloped brick surface, feet cut off, no vehicle lanes or curb visible"
+   },
+   {
+    "id": 2,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "feet hidden by crowd on sloped brick surface, no traffic or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "partly hidden legs at bottom of crowd, surface is sloped brick with no street layout visible"
+   },
+   {
+    "id": 4,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "feet not visible, crowd on sloped brick surface, no vehicles or curb in frame"
+   },
+   {
+    "id": 5,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "small figure in crowd, feet not visible, no street layout shown"
+   },
+   {
+    "id": 6,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "small figure in crowd, feet not visible, no street layout shown"
+   },
+   {
+    "id": 7,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "small figure in crowd, feet not visible, no street layout shown"
+   },
+   {
+    "id": 8,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "small figure in crowd, feet not visible, no street layout shown"
+   }
+  ],
+  "seconds": 4.6,
+  "input_tokens": 1593,
+  "output_tokens": 861
+ },
+ "N14": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "on_vehicle",
+    "confidence": "low",
+    "reason": "upper body behind a white panel that may be a cart or boat; feet cut off"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "person on the wooden footbridge planks behind the railing; no vehicle lanes visible"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "standing on the bridge planks beside the railing; no traffic lanes in frame"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "figure on the bridge walkway, feet hidden by child and railing; no vehicle surface"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "child standing on the wooden bridge planks"
+   }
+  ],
+  "seconds": 4.6,
+  "input_tokens": 1923,
+  "output_tokens": 818
+ },
+ "N15": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "feet hidden behind fence and car; ground level not clear"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing beside parked car on the open ground in front of the fence, no curb visible"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet on the open paved area in front of the fence, no raised curb visible"
+   },
+   {
+    "id": 4,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "partly hidden behind other people, feet not visible"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at frame bottom, on same open ground as neighbouring figures"
+   }
+  ],
+  "seconds": 5.8,
+  "input_tokens": 1923,
+  "output_tokens": 1002
+ },
+ "N16": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "off_street",
+    "confidence": "low",
+    "reason": "partly hidden in shop doorway, feet at the entrance threshold above the sidewalk"
+   },
+   {
+    "id": 2,
+    "location": "off_street",
+    "confidence": "medium",
+    "reason": "standing inside the shop doorway at the threshold, well back from the curb and street"
+   },
+   {
+    "id": 3,
+    "location": "off_street",
+    "confidence": "medium",
+    "reason": "standing in the shop entrance at the threshold, not on the street or curb"
+   }
+  ],
+  "seconds": 4.0,
+  "input_tokens": 1917,
+  "output_tokens": 591
+ },
+ "N17": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "crossing",
+    "confidence": "low",
+    "reason": "standing beyond the white line markings at the far edge of the open paved area, likely a marked crossing or carriageway"
+   },
+   {
+    "id": 2,
+    "location": "crossing",
+    "confidence": "low",
+    "reason": "walking on the striped road-marking zone in the mid-distance, feet at the white lines"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "walking on the flat paving directly in front of the stopped bus with no curb or step between them and the vehicle"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing on the same flat surface beside the bus door, no curb visible"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing next to the bus on the open paving with no raised kerb separating them from the vehicle"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "boarding or alighting beside the bus on level paving with no visible curb"
+   },
+   {
+    "id": 7,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing beside the bus door on flat paving level with the vehicle lane"
+   },
+   {
+    "id": 8,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "at the bus door edge, feet on the same flat surface with no curb visible"
+   }
+  ],
+  "seconds": 6.8,
+  "input_tokens": 1932,
+  "output_tokens": 1273
+ },
+ "N18": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "partly cut off at left edge; paved plaza-like ground with caf\u00e9 terrace and no vehicle lanes visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet near bottom edge on paved open area; no traffic or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "walking on flat paved terrace area; no vehicle lane or curb in frame"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on flat paved ground near caf\u00e9 terrace; no vehicle lane visible"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "seated at caf\u00e9 table on terrace; feet not visible and no street layout shown"
+   }
+  ],
+  "seconds": 4.6,
+  "input_tokens": 1865,
+  "output_tokens": 864
+ },
+ "N19": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "child stands on hexagonal paved plaza with no vehicle lanes or curb visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "woman's feet on hex-paved plaza beside curved planter, no traffic lane present"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet on the same hex-paved plaza surface at right edge, no vehicles in frame"
+   }
+  ],
+  "seconds": 2.5,
+  "input_tokens": 1859,
+  "output_tokens": 351
+ },
+ "N20": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "Head and torso only behind a table of electronics; feet hidden and no vehicle lane visible"
+   },
+   {
+    "id": 2,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "Close-up from behind a table; feet cut off and ground not visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "Waist-up behind a display counter; feet hidden and no street surface shown"
+   },
+   {
+    "id": 4,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "Upper body only behind merchandise; no feet or ground visible"
+   },
+   {
+    "id": 5,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "Partial figure at the right edge of the frame; no ground visible"
+   }
+  ],
+  "seconds": 3.8,
+  "input_tokens": 1865,
+  "output_tokens": 669
+ }
+}

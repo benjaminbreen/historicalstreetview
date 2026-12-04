@@ -1,0 +1,1094 @@
+{
+ "T01": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "bent over on open snow-covered street, no curb visible between person and street surface"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet hidden, standing on snowy open street with no clear raised footway"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing on snowy open street surface, no curb separating from carriageway"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "fallen onto snowy street beside a bicycle, on open road surface"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "figure in snow in open street, no curb or step visible"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "running or stooping on snowy open street surface with no curb"
+   }
+  ],
+  "seconds": 4.0,
+  "input_tokens": 1926,
+  "output_tokens": 644
+ },
+ "T02": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing on open cobbled street beside the tram lane, no curb visible"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at bottom, in the street near the tram tracks"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "in the street directly in front of the tram, no curb between him and vehicles"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "walking in the open street among tram traffic, feet on cobbles"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at bottom edge, appears to be on the open street surface"
+   }
+  ],
+  "seconds": 3.6,
+  "input_tokens": 1923,
+  "output_tokens": 568
+ },
+ "T03": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "wooden pier planks with river and no vehicle lanes visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "standing on wooden pier deck, no road or curb"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "feet on wooden pier boards, no traffic"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "walking on pier planks near the water, no vehicles"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet partly hidden in crowd on pier boards"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet partly hidden in crowd on pier boards"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "standing on wooden promenade deck beside railing, no vehicle lane"
+   }
+  ],
+  "seconds": 3.1,
+  "input_tokens": 1929,
+  "output_tokens": 474
+ },
+ "T04": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "standing at the edge of the left streetcar's platform, feet near its lower body"
+   },
+   {
+    "id": 2,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding on the open platform of the streetcar"
+   },
+   {
+    "id": 3,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "standing on the streetcar's boarding step"
+   },
+   {
+    "id": 4,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding on the streetcar's open platform"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing in the street beside the streetcar with no curb between them and the tracks"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at the right edge, apparently on the street surface near the tracks"
+   }
+  ],
+  "seconds": 3.8,
+  "input_tokens": 1926,
+  "output_tokens": 675
+ },
+ "T05": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "high",
+    "reason": "feet on the open light paving well in front of the curb line, in the vehicle lane"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet at the curb edge, apparently below the kerb line on the street surface"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet below the curb line in front of the shopfronts, on the street surface"
+   }
+  ],
+  "seconds": 3.6,
+  "input_tokens": 1917,
+  "output_tokens": 526
+ },
+ "T06": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing in the street beside a carriage wheel with no curb visible between him and the vehicle lane"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at the bottom among carriages in the open street, no clear curb shown"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off near carriages in the open street, no clear curb visible"
+   },
+   {
+    "id": 4,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "appears to be on or beside the open platform of the Cortlandt streetcar"
+   }
+  ],
+  "seconds": 4.2,
+  "input_tokens": 1920,
+  "output_tokens": 652
+ },
+ "T07": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "seated in wicker chair on caf\u00e9 terrace, which counts as raised pavement"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in background open street area beyond terrace, feet hidden, near parked car"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "seated at caf\u00e9 table on terrace pavement"
+   }
+  ],
+  "seconds": 3.1,
+  "input_tokens": 1917,
+  "output_tokens": 485
+ },
+ "T08": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing against building base on paved pavement by stone pillar, no vehicle lane visible"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet at building base on the same paved strip, no traffic visible"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "stands by building wall on pavement, feet near bottom edge, no road visible"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "feet cut off at bottom edge beside stone block, likely on pavement"
+   }
+  ],
+  "seconds": 2.8,
+  "input_tokens": 1949,
+  "output_tokens": 449
+ },
+ "T09": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "walks on the open paved street surface with no visible curb between him and the carriageway"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "large figure in the open street, feet on the same paved surface as the other walkers"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "walking in the open street among other pedestrians, no raised footway visible"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "standing at the shop front on the raised strip in front of the buildings"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "cut off at the bottom, standing against the shop front, likely on the raised pavement"
+   }
+  ],
+  "seconds": 3.0,
+  "input_tokens": 1923,
+  "output_tokens": 537
+ },
+ "T10": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "standing on building steps at the entrance doorway"
+   },
+   {
+    "id": 2,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "descending stone steps of the building"
+   },
+   {
+    "id": 3,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "walking down the building's stone staircase"
+   },
+   {
+    "id": 4,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "standing on the steps in front of the building entrance"
+   },
+   {
+    "id": 5,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "on the stone staircase, feet on steps"
+   },
+   {
+    "id": 6,
+    "location": "off_street",
+    "confidence": "high",
+    "reason": "on the stone staircase, feet on steps"
+   }
+  ],
+  "seconds": 1.7,
+  "input_tokens": 1926,
+  "output_tokens": 270
+ },
+ "T11": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Feet at the base of the storefront strip in front of the theatre; no vehicle lanes visible, so likely on the footway"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Walking along the storefront pavement in front of the theatre, no traffic lane visible"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Feet on the pavement before the building facade; no vehicle lane or curb visible in frame"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Standing against the storefront area, feet on the pavement, no street traffic visible"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Walking on the pavement in front of the theatre facade, no vehicle lane visible"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "Partly occluded figure in the same pavement group, feet near the building base"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "Partly occluded figure, feet on the pavement in front of the storefront"
+   },
+   {
+    "id": 8,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "Walking along the pavement by the building corner, no vehicle lane visible"
+   }
+  ],
+  "seconds": 4.7,
+  "input_tokens": 1874,
+  "output_tokens": 814
+ },
+ "T12": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "man's feet on the cobbled street, no curb visible between him and the vehicle lane"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "woman's feet on the same cobbled street surface, no raised footway visible"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off in crowd, standing on the cobbled street surface"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in the crowd on the street surface, no curb evident"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in a crowd on the cobbled street, no curb or step visible"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing among the crowd on the street surface, feet near bottom of frame"
+   },
+   {
+    "id": 7,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in the crowd on the cobbled street, no raised pavement visible"
+   },
+   {
+    "id": 8,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing in the crowd at the edge of the street, no curb visible"
+   }
+  ],
+  "seconds": 4.0,
+  "input_tokens": 1932,
+  "output_tokens": 706
+ },
+ "T13": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "high",
+    "reason": "tight close-up of upper body in embroidered coat, no ground or feet visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "dark-dressed figure cut off at frame bottom, feet and surface barely visible"
+   },
+   {
+    "id": 4,
+    "location": "unclear",
+    "confidence": "high",
+    "reason": "waist-up view with hands only, no ground or street layout visible"
+   }
+  ],
+  "seconds": 2.2,
+  "input_tokens": 1917,
+  "output_tokens": 337
+ },
+ "T14": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "standing on the open carriageway near the white lane marking, with no curb between them and vehicle lanes"
+   },
+   {
+    "id": 2,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding a bicycle down the middle of the street"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet on the street surface among parked cars and traffic, no curb or raised step visible"
+   }
+  ],
+  "seconds": 2.5,
+  "input_tokens": 1946,
+  "output_tokens": 397
+ },
+ "T15": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "crouched among rubble at the base of a building, no curb or raised footway visible"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "walking across open rubble-cleared street, no curb or footway separation visible"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "walking on cleared open ground in street, no curb visible"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "walking in open cleared street area with no raised pavement visible"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "walking in open cleared street area with no raised pavement visible"
+   }
+  ],
+  "seconds": 3.1,
+  "input_tokens": 1923,
+  "output_tokens": 557
+ },
+ "T16": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "walking on light paved surface with no visible curb between him and the open street area"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "distant figure on same flat surface with no curb or raised footway visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "feet cut off at bottom edge, so surface under him cannot be confirmed"
+   }
+  ],
+  "seconds": 4.1,
+  "input_tokens": 1387,
+  "output_tokens": 628
+ },
+ "T17": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "shirtless man standing on open paved lot with court lines, no vehicles or curb"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "man standing on open paved recreation ground with no traffic lanes"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "feet cut off at bottom edge, but standing on same open paved area with no vehicle lanes"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "man in white shirt on open paved lot with no curb or traffic"
+   }
+  ],
+  "seconds": 2.8,
+  "input_tokens": 1920,
+  "output_tokens": 506
+ },
+ "T18": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "feet cut off at frame bottom; no curb or vehicle lane visible around him"
+   },
+   {
+    "id": 2,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "close-up with feet below frame; ground surface not visible"
+   },
+   {
+    "id": 3,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "legs cut off at bottom edge; cannot see whether he is on a raised footway or the street"
+   }
+  ],
+  "seconds": 2.7,
+  "input_tokens": 1917,
+  "output_tokens": 378
+ },
+ "T19": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "feet cut off at frame bottom; wide paved plaza with a car in the middle distance, and a probable kerb line in the foreground"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet cut off at bottom edge; appears on the foreground paved strip beside the distant vehicle lane, with a kerb-like line visible"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet cut off at bottom edge; standing on the foreground pavement, separated from the car lane in the middle distance"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "feet cut off at bottom edge; on the foreground paved area near the kerb line, away from the traffic lane"
+   }
+  ],
+  "seconds": 4.2,
+  "input_tokens": 1696,
+  "output_tokens": 786
+ },
+ "T20": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "walking on a wide pale paved expanse with no vehicle lanes or curb visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing with a child on the same pale paved surface, no traffic or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing on the light paving near the building wall, no vehicle lane visible"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "bending over on the pale paving by the wall, no vehicle lane visible"
+   }
+  ],
+  "seconds": 3.9,
+  "input_tokens": 1891,
+  "output_tokens": 685
+ },
+ "T21": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "feet near shop front edge beside parked car; curb not clearly visible"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing at shop front on pavement in front of storefront"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "bending at shop front, feet on pavement by storefront"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing by shop pillar on raised pavement near storefront"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing in front of shop window on pavement"
+   }
+  ],
+  "seconds": 4.3,
+  "input_tokens": 1584,
+  "output_tokens": 672
+ },
+ "T22": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "high",
+    "reason": "standing on the cable car turntable surface beside the tracks, with no curb between him and the vehicle"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "high",
+    "reason": "standing on the street surface right beside the cable car, on the vehicle lane"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "high",
+    "reason": "standing in the street next to the cable car on the paved turntable area"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "high",
+    "reason": "standing on the street surface in front of the cable car, no raised pavement visible"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet cut off at the right edge, but the surface appears to be the same paved street area"
+   }
+  ],
+  "seconds": 3.6,
+  "input_tokens": 1778,
+  "output_tokens": 605
+ },
+ "T23": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing beside the bus stop and flower stall on a raised pavement area, feet cut off at bottom edge"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing in front of the market stall under the shelter, appears on pavement not vehicle lane"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "small figure in front of stall, feet cut off, on same pavement as stall"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "person by the stall edge, feet not visible, no vehicle lane evident beside them"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "partly hidden figure near shop front, feet not visible"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "person by the shop front and stall, feet not visible"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "man at right edge near shop front, feet cut off, appears on pavement"
+   }
+  ],
+  "seconds": 4.6,
+  "input_tokens": 1705,
+  "output_tokens": 752
+ },
+ "T24": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "cut off at left edge, feet and ground not visible"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "seated musician on a chair in a plaza-like setting with no vehicle lanes or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing man in a garden-like space with no traffic; feet cut off by frame"
+   },
+   {
+    "id": 4,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "only head and shoulders visible, no ground in frame"
+   },
+   {
+    "id": 5,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "seated woman, upper body only, no ground visible"
+   },
+   {
+    "id": 6,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "head and shoulders only, no ground visible"
+   },
+   {
+    "id": 7,
+    "location": "unclear",
+    "confidence": "low",
+    "reason": "upper body only, no ground visible"
+   },
+   {
+    "id": 8,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "man in a crowd with no vehicle lanes or curb visible; feet not shown"
+   },
+   {
+    "id": 9,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "standing woman at right edge in a crowd with no traffic visible"
+   }
+  ],
+  "seconds": 4.2,
+  "input_tokens": 1935,
+  "output_tokens": 834
+ },
+ "T25": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "man at left edge beside a parked car on the street; feet cut off, so the street-level position is uncertain"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "seated at the caf\u00e9 terrace in front of the building wall, away from any vehicle lane"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "standing further back near the parked car on the street; feet hidden, so the surface is inferred from position"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing woman at the base of the building wall, on the raised terrace area rather than the car lane"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "seated on a caf\u00e9 chair on the terrace in front of the building"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "seated on a caf\u00e9 chair on the terrace in front of the building"
+   },
+   {
+    "id": 8,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "standing near the building wall behind the seated diners, on the terrace area"
+   }
+  ],
+  "seconds": 5.5,
+  "input_tokens": 1784,
+  "output_tokens": 999
+ },
+ "T26": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "night wet surface near traffic lanes, no clear curb visible between feet and bus lane"
+   },
+   {
+    "id": 2,
+    "location": "crossing",
+    "confidence": "medium",
+    "reason": "feet appear on the striped crosswalk markings at lower right"
+   },
+   {
+    "id": 3,
+    "location": "crossing",
+    "confidence": "low",
+    "reason": "at the right edge near the crosswalk stripes, feet mostly cut off"
+   }
+  ],
+  "seconds": 3.9,
+  "input_tokens": 1917,
+  "output_tokens": 588
+ },
+ "T27": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "close-up, feet cut off; paved walkway with no vehicle lane visible"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walking on paved footway beside building colonnade, no traffic lane visible"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walking on paved footway with no vehicle lane visible"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walking on paved footway with no vehicle lane visible"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walking on paved footway next to building columns, no vehicle lane visible"
+   }
+  ],
+  "seconds": 3.6,
+  "input_tokens": 1865,
+  "output_tokens": 713
+ },
+ "T28": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "market aisle with no vehicle lanes visible; feet hidden behind flower stall"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on open paved market path with no traffic or curb visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "standing on market paving among stalls; no vehicle lane in frame"
+   }
+  ],
+  "seconds": 2.8,
+  "input_tokens": 1917,
+  "output_tokens": 429
+ },
+ "T29": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "person riding a bicycle on the paved path"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "walking on a paved promenade or bike path with no vehicle lanes visible"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "walking on the same paved promenade or bike path, no vehicle traffic"
+   },
+   {
+    "id": 4,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding a bicycle on the path"
+   },
+   {
+    "id": 5,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding a bicycle on the path"
+   }
+  ],
+  "seconds": 3.2,
+  "input_tokens": 1923,
+  "output_tokens": 525
+ },
+ "T30": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "feet near the lower left on open ground with no clear curb separating from the vehicle lane"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "feet on the open surface in front of parked cars, no curb visible between her and the vehicle lane"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "walking on the open surface in front of parked cars with no raised pavement visible"
+   },
+   {
+    "id": 4,
+    "location": "crossing",
+    "confidence": "low",
+    "reason": "feet cut off at bottom, standing near white crosswalk-like stripes beside the vehicle lane"
+   }
+  ],
+  "seconds": 4.2,
+  "input_tokens": 1920,
+  "output_tokens": 622
+ }
+}

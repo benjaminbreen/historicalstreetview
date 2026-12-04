@@ -77,6 +77,14 @@ const CITATIONS = {
     url: "https://press.jhu.edu/books/title/10427/horse-city",
     linkLabel: "JHU Press",
   },
+  "norton-2008": {
+    authors: "Peter D. Norton,",
+    title: "",
+    work: "Fighting Traffic: The Dawn of the Motor Age in the American City",
+    pub: "(Cambridge, MA: MIT Press, 2008).",
+    url: "https://mitpress.mit.edu/9780262516129/fighting-traffic/",
+    linkLabel: "MIT Press",
+  },
   "fhwa-mv200": {
     authors: "Federal Highway Administration,",
     title: "Table MV-200: State Motor-Vehicle Registrations, 1900–1995,",
@@ -2512,6 +2520,137 @@ function fillWomenFigures() {
   set("fem-all-early", range(byStart(all, 1888, 1932)));
   set("fem-all-mid", range(byStart(all, 1933, 1999)));
   set("fem-all-late", range(byStart(all, 2000, 2030)));
+}
+
+// Fills the roadway finding's method notes from DATA.summary.roadway.
+function fillRoadwayFigures() {
+  const R = DATA.summary.roadway;
+  if (!R) return;
+  const set = (id, text) => { const node = document.getElementById(id); if (node && text) node.textContent = text; };
+  const pc = (r) => `${Math.round(r * 100)}%`;
+  const p = (v) => (v < 0.001 ? "p < 0.001" : `p = ${(Math.round(v * 1000 + 1e-6) / 1000).toFixed(3)}`);
+  const or = (x) => x.odds_ratio.toFixed(2);
+  set("road-coded", R.n_people_coded.toLocaleString());
+  if (R.n_workers_excluded !== undefined) set("road-workers", R.n_workers_excluded.toLocaleString());
+  if (R.n_vehicle_excluded !== undefined) set("road-vehicle", R.n_vehicle_excluded.toLocaleString());
+  const e = (name) => R.all.eras.find((x) => x.era === name);
+  if (e("1888–1911")) set("road-e1", pc(e("1888–1911").rate));
+  if (e("1912–1932")) set("road-e2", pc(e("1912–1932").rate));
+  const reg = R.regression_1888_1932;
+  set("road-or", or(reg.controlled));
+  set("road-or-ci", `95% CI ${reg.controlled.or_ci_lo.toFixed(2)}–${reg.controlled.or_ci_hi.toFixed(2)}`);
+  set("road-or-p", p(reg.controlled.p_value));
+  set("road-or-us", `OR ${or(reg.us_only)}, ${p(reg.us_only.p_value)}`);
+  set("road-or-eu", `OR ${or(reg.europe_only)}, ${p(reg.europe_only.p_value)}`);
+  set("road-or-row", `OR ${or(reg.elsewhere_only)}, ${p(reg.elsewhere_only.p_value)}`);
+  set("road-or-row-late", `OR ${or(reg.elsewhere_after_1932)}, ${p(reg.elsewhere_after_1932.p_value)}`);
+  set("road-audit-frames", String(R.audit.frames));
+  set("road-audit-e1", pc(R.audit.eras["1888–1911"].agreement));
+  set("road-audit-e2", pc(R.audit.eras["1912–1932"].agreement));
+}
+
+const ROADWAY_REGIONS = {
+  usa: { label: "United States", color: "#2f5d8a", dot: "#9db4cc" },
+  europe: { label: "Europe", color: "#5f6b3a", dot: "#a9b08a" },
+  elsewhere: { label: "Rest of the world", color: "#b0662a", dot: "#dbb08a" },
+};
+let roadwayMode = "all";
+
+function renderRoadwayChart(mode = roadwayMode) {
+  roadwayMode = mode;
+  const container = document.getElementById("roadway-chart");
+  const footnote = document.getElementById("roadway-footnote");
+  const R = DATA.summary.roadway;
+  if (!container || !R) return;
+  container.innerHTML = "";
+  const f = chartFrame(container, { W: 924, H: 316, M: { top: 22, right: 26, bottom: 48, left: 46 }, yMax: 1 }, () => renderRoadwayChart(roadwayMode));
+  const { W, H, M, ih, xScale, yScale, compact } = f;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of pedestrians in the roadway on everyday streets, 1888–1975" });
+  container.appendChild(svg);
+  const crosshair = attachCrosshair(svg, M, W, H, ih);
+  drawPercentAxes(svg, f, { ticks: [0, 0.25, 0.5, 0.75, 1], dashMid: true });
+
+  const single = mode !== "compare";
+  const allColor = "#5f6b3a";
+  const pts = R.film_points.filter((pt) => mode === "all" || mode === "compare" || pt.region === mode);
+  const yearSeen = {};
+  pts.forEach((pt) => {
+    const film = FILM_MAP[pt.film_id];
+    if (!film || pt.total < 1) return;
+    const k = yearSeen[pt.year] || 0;
+    yearSeen[pt.year] = k + 1;
+    const jitter = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.22;
+    const cx = xScale(pt.year + jitter);
+    const cy = yScale(pt.road / pt.total);
+    // Area grows with the number of people placed, so one- and two-person dots stay small.
+    const r = Math.min(10, 1.4 + Math.sqrt(pt.total) * 1.15) * f.dotScale;
+    const fill = mode === "all" ? allColor : ROADWAY_REGIONS[pt.region].color;
+    const base = mode === "compare" ? "0.18" : "0.26";
+    const dot = svgEl("circle", { cx, cy, r, fill, "fill-opacity": base, stroke: "none", style: "cursor:pointer" });
+    dot.addEventListener("mouseenter", (evt) => {
+      crosshair.moveTo(cx);
+      dot.setAttribute("stroke", "#141311"); dot.setAttribute("stroke-width", "1.4"); dot.setAttribute("fill-opacity", "0.95");
+      showTooltip(evt, `${film.title} (${film.year})`, [`${film.city}, ${film.country}`, `In roadway: ${pt.road} of ${pt.total} ${pt.total === 1 ? "person" : "people"} (${pct(pt.road / pt.total, 0)})`, "Click to open the frame with the most people placed"]);
+    });
+    dot.addEventListener("mouseleave", () => {
+      crosshair.hide();
+      dot.setAttribute("stroke", "none"); dot.setAttribute("fill-opacity", base);
+      hideTooltip();
+    });
+    dot.addEventListener("click", () => openInspector(film.film_id, pt.frame_idx ?? null));
+    svg.appendChild(dot);
+  });
+
+  const tap = compact ? "tap a dot to inspect" : "click any dot to inspect";
+  if (single) {
+    const color = mode === "all" ? allColor : ROADWAY_REGIONS[mode].color;
+    const dotColor = mode === "all" ? "#a9b08a" : ROADWAY_REGIONS[mode].dot;
+    drawEraCurve(svg, R[mode].eras, xScale, yScale, color, { labelDy: -11, labelSize: f.labelSize });
+    drawChartLegend(container, svg, [
+      { c: color, t: "Period average + 95% confidence band (films resampled)" },
+      { c: dotColor, t: `Individual films, sized by people placed (${tap})`, dot: true },
+    ], f);
+  } else {
+    Object.entries(ROADWAY_REGIONS).forEach(([key, reg]) => {
+      drawEraCurve(svg, R[key].eras, xScale, yScale, reg.color, { showCI: false, showLabels: false });
+    });
+    drawChartLegend(container, svg, Object.values(ROADWAY_REGIONS).map((reg) => ({ c: reg.color, t: reg.label })), f);
+  }
+
+  if (footnote) {
+    const reg = R.regression_1888_1932;
+    const fp = (v) => (v < 0.001 ? "p < 0.001" : `p = ${(Math.round(v * 1000 + 1e-6) / 1000).toFixed(3)}`);
+    const orTxt = (x) => `odds ratio ${x.odds_ratio.toFixed(2)}, ${fp(x.p_value)}`;
+    const nFilms = (key) => R[key].eras.reduce((n, e) => n + e.n_films, 0);
+    const notes = {
+      all: "People in the roadway or at a crossing, as a share of everyone in the roadway or on the sidewalk, on everyday streets. Locations coded by Claude Haiku 5.5 and checked blind against a historian's labels.",
+      compare: "Period averages for each region, without confidence bands. Switch to a single region to see its bands and films.",
+      usa: `${nFilms("usa")} American films. 1912–1932 against 1888–1911: ${orTxt(reg.us_only)}.`,
+      europe: `${nFilms("europe")} European films, Russia included. 1912–1932 against 1888–1911: ${orTxt(reg.europe_only)}.`,
+      elsewhere: `${nFilms("elsewhere")} films from Asia, the Middle East, Africa, Latin America, Canada and Australia. 1912–1932 against 1888–1911: ${orTxt(reg.elsewhere_only)}; 1933–1975 against 1888–1932: ${orTxt(reg.elsewhere_after_1932)}.`,
+    };
+    footnote.textContent = notes[mode] + " Films after 1975 are left out because too few people in them could be placed.";
+  }
+}
+
+function initRoadwayChart() {
+  const picker = document.getElementById("roadway-mode");
+  const tabs = document.querySelectorAll("#roadway-mode-controls .tab-link");
+  if (!picker || !DATA.summary.roadway) return;
+  function chooseMode(mode) {
+    picker.value = mode;
+    tabs.forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.mode === mode);
+      tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode));
+    });
+    renderRoadwayChart(mode);
+  }
+  tabs.forEach((tab) => {
+    picker.add(new Option(tab.textContent, tab.dataset.mode));
+    tab.addEventListener("click", () => chooseMode(tab.dataset.mode));
+  });
+  picker.addEventListener("change", () => chooseMode(picker.value));
+  chooseMode("all");
 }
 
 function renderWomenChart() {
@@ -5406,6 +5545,7 @@ async function init() {
   document.getElementById("motor-rho").textContent = String(DATA.summary.motor_all.trend.spearman_rho);
   document.getElementById("fem-rho").textContent = String(DATA.summary.female_all.trend.spearman_rho);
   fillWomenFigures();
+  fillRoadwayFigures();
   document.getElementById("asl-rho").textContent = String(DATA.summary.asl.trend.spearman_rho);
 
   renderMasthead();
@@ -5423,6 +5563,7 @@ async function init() {
   renderGazeChart("all");
   renderDistanceControl();
   initMotorChart();
+  initRoadwayChart();
   renderWomenChart();
   renderAslChart();
   initFindingsContents();

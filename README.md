@@ -8,27 +8,30 @@
 
 ## Key Findings
 
-1. **Mid-century streets (1933–1975) were unusually social.**
+1. **Automobiles overtook horses around 1917.**
+   Across `2,188` road and rail vehicles, horse-drawn traffic fell from **78.1%** (`1888–1903`) to **0.9%** (`1946–1954`) and **0%** after 1960 (crossover **~1916.8** in both full and `1888–2009` archival-only samples; the latest working horse cart in the corpus appears in 1957 Beijing), tracking historical U.S. Federal Highway Administration motor-vehicle registrations (Table MV-200).
+
+2. **Pedestrians left the roadway in the 1910s and 1920s.**
+   Claude Haiku 5.5 placed each boxed pedestrian in the roadway, on the sidewalk or elsewhere, in two independent passes. On everyday streets, about four in five people placed in the roadway or on the sidewalk were in the roadway before 1912, and about half in 1912–1932 (film-clustered logistic regression controlling for city size, camera position and U.S. vs. elsewhere: OR = 0.24, `p = 0.009`). A second two-pass question gave each person a role; people at fixed work in the street (road crews, police on point duty, men unloading a van) and people pulling or pushing a vehicle (rickshaws, handcarts) are left out. The drop is sharpest in American films (OR = 0.10, `p = 0.052`) and smaller in European films (OR = 0.34, `p = 0.097`); neither region alone reaches `p < 0.05`. Films from the rest of the world show little change before 1932 and a sharp drop afterwards (1933–1975 against 1888–1932: OR = 0.11, `p = 0.004`). Peter Norton places the American change in the 1920s. A blind check of 20 frames agreed with the model 76% of the time before 1912 and 90% after, with the model placing somewhat more people in the roadway in both periods. Method and model tests: `pilot/roadway/README.md`.
+
+3. **Pedestrians learned to ignore the camera by the 1930s.**
+   Across `3,500` foreground faces, direct camera gaze dropped from **37.3%** in `1888–1903` to **19.2%** in `1920–1932` and **4%–12%** from 1933 onward (`Spearman ρ = -0.368, p < 0.0001`; strict `1888–2009` archival-only `ρ = -0.407, p < 0.0001`). Overt waving and hat-tipping toward the operator fell from **10.0%** to near zero after 1932.
+
+4. **Mid-century streets (1933–1975) were unusually social.**
    A July 2025 MIT *PNAS* study (Salazar-Miranda et al.) compared William H. Whyte's 1980 New York street films to 2010 footage and found that lingering halved and group encounters fell while solo walking held near two-thirds. Extending those same measures back to 1888 across `4,751` box-verified pedestrians (`+1.0s` temporal pairs, with dense queues and crowds separated as `queue_or_ambiguous`) shows that 1980 sat on the trailing edge of a mid-century peak:
    - **Solo walking** dipped to **51.3%–63.5%** in `1933–1975`, compared with **74.8%–80.0%** in `1888–1932`, **53.2%** in `1976–1999`, **59.3%** in `2000–2009`, and **76.7%** in `2010–2024` (controlled film-clustered logistic regression `1933–1975` OR = 0.56, `p = 0.009`; strict `1888–2009` archival-only OR = 0.58, `p = 0.012`).
    - **Lingering (`+1.0s` pairs)** rose in the same `1933–1975` window (**50.7%–57.8%**, compared with **34.4%–37.7%** in `1888–1932`), remained elevated in `1976–1999` (**51.1%**) and `2000–2009` (**74.4%**, plaza/event-heavy), and fell steeply in `2010–2024` (**27.9%**). The controlled estimate is modest but significant: OR = 1.53, `p = 0.023` (archival-only OR = 1.52, `p = 0.028`).
 
-2. **Children stopped going out alone after the 1950s.**
-   On everyday streets (parade and event films left out), about seven in ten children seen in films made before 1933 had no adult with them (**71%** in `1888–1911`, **73%** in `1912–1932`). The share fell to **61%** in `1933–1954` and about **32%** in `1955–1999`, and none of the 10 children seen in films after 2000 was alone (frame-level counts of `397` children; Spearman ρ = -0.37, permutation `p = 0.03` across `34` films). Parades are left out because organised school processions dominate them, and a blind hand check of 37 frames found the coding least reliable there (27 of 34 frames agreed; 6 of the 7 disagreements were children the coding placed with an adult). Samples after 1955 are small. Children also became rarer overall: **16%** of boxed pedestrians in `1888–1911`, **8%–11%** in `1912–1975`, **7%** in `1976–1999` and about **2%** after 2000. Within large cities alone the share fell from **6.6%** before 1976 to **2.2%** after; once city size is controlled for, the post-1975 drop is not statistically significant (OR = 0.60, `p = 0.13`).
-
-3. **Men took off their hats before 1961 on four continents.**
+5. **Men took off their hats before 1961 on four continents.**
    Contrary to popular lore blaming John F. Kennedy's bareheaded January 1961 inauguration, outdoor male headwear stayed near **91%–99%** through 1932 before collapsing in the 1950s: in `1955–1960` only **40.6%** of all coded men wore hats (`6,969` men coded across `310` films; Spearman ρ = -0.782, `p < 0.0001`; logistic crossover **~1957.3**, strict `1888–2009` archival-only **~1957.1**). Counting only `2,436` individually boxed men gives **28.7%** in `1955–1960` (post-1954 controlled OR = 0.055).
 
-4. **The Great Casualization lagged twenty years behind the hat collapse.**
+6. **Fewer children went out alone after the 1950s.**
+   On everyday streets (parade and event films left out), about seven in ten children seen in films made before 1933 had no adult with them (**71%** in `1888–1911`, **73%** in `1912–1932`). The share fell to **61%** in `1933–1954` and about **32%** in `1955–1999`, and none of the 10 children seen in films after 2000 was alone (frame-level counts of `397` children; Spearman ρ = -0.37, permutation `p = 0.03` across `34` films). Parades are left out because organised school processions dominate them, and a blind hand check of 37 frames found the coding least reliable there (27 of 34 frames agreed; 6 of the 7 disagreements were children the coding placed with an adult). Samples after 1955 are small. Children also became rarer overall: **16%** of boxed pedestrians in `1888–1911`, **8%–11%** in `1912–1975`, **7%** in `1976–1999` and about **2%** after 2000. Within large cities alone the share fell from **6.6%** before 1976 to **2.2%** after; once city size is controlled for, the post-1975 drop is not statistically significant (OR = 0.60, `p = 0.13`).
+
+7. **The Great Casualization lagged twenty years behind the hat collapse.**
    Coding `4,751` verified pedestrians (`4,066` with resolved dress formality across `378` films; `9,280` garment, headwear, and accessory tags across **42 cataloged item types**) shows a two-stage break: in `1955–1960`, pedestrians still wore formal street dress (**`54.3%`** suits, coats, and formal dresses vs. **`7.3%`** casual wear). Only after the late 1960s and 1970s did formal street attire collapse to **`11.7%`** (`1976–1999`), **`2.8%`** (`2000–2009`), and **`1.3%`** (`2010–2024`; controlled post-1975 `OR = 0.061, p < 0.0001`; strict `1888–2009` archival-only `OR = 0.069`), while casual wear (T-shirts, blue jeans, shorts, hoodies) rose from `0%` (`1888–1919`) to **`65.6%`** (`1976–1999`), **`65.4%`** (`2000–2009`), and **`67.4%`** (`2010–2024`; controlled `OR = 27.1, p < 0.0001`; strict archival-only `OR = 29.1`). Every item—from **110 Bowler Hats** and **25 Top Hats** to **425 T-Shirts** and **154 Blue Jeans**—is browsable in the site's interactive **Wardrobe Catalog**.
 
-5. **Pedestrians learned to ignore the camera by the 1930s.**
-   Across `3,500` foreground faces, direct camera gaze dropped from **37.3%** in `1888–1903` to **19.2%** in `1920–1932` and **4%–12%** from 1933 onward (`Spearman ρ = -0.368, p < 0.0001`; strict `1888–2009` archival-only `ρ = -0.407, p < 0.0001`). Overt waving and hat-tipping toward the operator fell from **10.0%** to near zero after 1932.
-
-6. **Automobiles overtook horses around 1917.**
-   Across `2,188` road and rail vehicles, horse-drawn traffic fell from **78.1%** (`1888–1903`) to **0.9%** (`1946–1954`) and **0%** after 1960 (crossover **~1916.8** in both full and `1888–2009` archival-only samples; the latest working horse cart in the corpus appears in 1957 Beijing), tracking historical U.S. Federal Highway Administration motor-vehicle registrations (Table MV-200).
-
-7. **Women on camera rose toward parity as 20th-century editing sped up.**
+8. **Women on camera rose toward parity as 20th-century editing sped up.**
    Women's share of boxed adults on camera rose from **~19%–20%** (`1888–1932`) to **~26%–30%** (`1933–1999`), **38%** (`2000–2009`) and **46%** (`2010–2024`). Over the same period, automated scene-cut detection shows median shot length tightening from **21–33 seconds** in early single-take views to **10–14 seconds** across `1933–1975` before rising again in unedited handheld and walking-tour reels after 1976.
 
 ---
@@ -86,7 +89,9 @@ A separate **40-film (`200`-frame)** film-level blind audit covers the frame-wid
 │   ├── dataset.csv           # Flat frame-level CSV (3,081 rows across 620 films)
 │   ├── dataset.json          # Complete corpus, era CIs, robustness checks, regressions, audits
 │   ├── signs_boxes.json      # 609 pixel-grounded verified street sign bounding boxes & transcriptions
-│   └── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (9,143 tags, 1-per-film deduplicated)
+│   ├── wardrobe_catalog.json # Ranked 42-item clothing & accessory index (9,143 tags, 1-per-film deduplicated)
+│   ├── roadway_labels.json   # Where each boxed pedestrian stands (roadway, sidewalk, etc.) their role (on foot, at work, moving a vehicle) and what they carry, two model passes each
+│   └── roadway_audit.json    # Blind human labels for 74 pedestrians in 20 frames, 1888–1932
 └── media/
     ├── frames/               # 2,856 sampled WebP stills (800px wide)
     ├── frames_t1/            # 1,054 companion +1.0s WebP stills for the blink comparator
@@ -123,7 +128,7 @@ The findings prose and this README are written by hand, while `data/dataset.json
 ```bash
 python3 scripts/check_numbers.py
 ```
-It compares each hand-typed statistic with the data and lists any that no longer match, or any sentence it can no longer find because it was rewritten. When you add or change a sentence that carries a number, add or update its claim in `scripts/check_numbers.py`. Numbers that `app.js` fills in at runtime are always current and need no claim. To run the check automatically before each commit that touches the data, page or README:
+If the rebuild replaced `summary.roadway`, first restore it with `python3 scripts/roadway_summary.py` (needs pandas and statsmodels). `check_numbers.py` compares each hand-typed statistic with the data and lists any that no longer match, or any sentence it can no longer find because it was rewritten. When you add or change a sentence that carries a number, add or update its claim in `scripts/check_numbers.py`. Numbers that `app.js` fills in at runtime are always current and need no claim. To run the check automatically before each commit that touches the data, page or README:
 ```bash
 git config core.hooksPath .githooks
 ```
@@ -144,6 +149,7 @@ Import this repository in Vercel with:
 - Steinberg, N. (2004). *Hatless Jack: The President, the Fedora, and the Death of the Hat*. New York: Plume.
 - Gunning, T. (1986). "The Cinema of Attraction: Early Film, Its Spectator and the Avant-Garde." *Wide Angle* 8(3–4), 63–70.
 - Toulmin, V. (2006). *Electric Edwardians: The Films of Mitchell and Kenyon*. London: British Film Institute.
+- Norton, P. D. (2008). *Fighting Traffic: The Dawn of the Motor Age in the American City*. Cambridge, MA: MIT Press.
 - McShane, C., & Tarr, J. A. (2007). *The Horse in the City: Living Machines in the Nineteenth Century*. Baltimore: Johns Hopkins University Press.
 - U.S. Federal Highway Administration. *Highway Statistics Summary to 1995*, Table MV-200: State Motor-Vehicle Registrations, 1900–1995.
 - Cutting, J. E., Brunick, K. L., DeLong, J. E., Iricinschi, C., & Candan, A. (2011). "Quicker, faster, darker: Changes in Hollywood film over 75 years." *i-Perception* 2(6), 569–576. https://doi.org/10.1068/i0441aap

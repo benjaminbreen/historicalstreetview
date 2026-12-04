@@ -1,0 +1,650 @@
+{
+ "T01": {
+  "1": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "T02": {
+  "1": {
+   "location": "roadway",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "T03": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "7": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "T04": {
+  "1": {
+   "location": "on_vehicle",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "roadway",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "roadway",
+   "confidence": "l"
+  }
+ },
+ "T05": {
+  "1": {
+   "location": "crossing",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "crossing",
+   "confidence": "l"
+  }
+ },
+ "T06": {
+  "1": {
+   "location": "on_vehicle",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "roadway",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "roadway",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "on_vehicle",
+   "confidence": "l"
+  }
+ },
+ "T07": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "T08": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "T09": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  }
+ },
+ "T10": {
+  "1": {
+   "location": "off_street",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "off_street",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "off_street",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "off_street",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "off_street",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "off_street",
+   "confidence": "h"
+  }
+ },
+ "T11": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "7": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "8": {
+   "location": "sidewalk",
+   "confidence": "h"
+  }
+ },
+ "T12": {
+  "1": {
+   "location": "roadway",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "7": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "8": {
+   "location": "sidewalk",
+   "confidence": "l"
+  }
+ },
+ "T13": {
+  "1": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "T14": {
+  "1": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "roadway",
+   "confidence": "m"
+  }
+ },
+ "T15": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "T16": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "h"
+  }
+ },
+ "T17": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "T18": {
+  "1": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "T19": {
+  "1": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "l"
+  }
+ },
+ "T20": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  }
+ },
+ "T21": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "h"
+  }
+ },
+ "T22": {
+  "1": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "roadway",
+   "confidence": "l"
+  },
+  "5": {
+   "location": "roadway",
+   "confidence": "l"
+  }
+ },
+ "T23": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "7": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "T24": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "7": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "8": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "9": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "T25": {
+  "1": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "6": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "7": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "8": {
+   "location": "unclear",
+   "confidence": "l"
+  }
+ },
+ "T26": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "T27": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "h"
+  }
+ },
+ "T28": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "T29": {
+  "1": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  }
+ },
+ "T30": {
+  "1": {
+   "location": "crossing",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "crossing",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ }
+}

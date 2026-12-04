@@ -83,239 +83,11 @@
 
         <nav class="findings-contents" id="findings-contents" aria-label="Findings"></nav>
 
-        <!-- Lead Finding: 130-Year Extension of MIT PNAS (2025) Street Social Life -->
-        <article class="finding-block" id="finding-social">
-          <div class="finding-header">
-            <div class="finding-prose">
-              <h2>Mid-century streets were unusually social</h2>
-              <p class="finding-copy">
-                In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
-              </p>
-              <p class="finding-copy">
-                Stretching those same measures back to 1888 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger about half again as often as in early cinema, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 2010s.
-              </p>
-            </div>
-            <aside class="margin-notes" aria-label="References"></aside>
-          </div>
-          <div class="figure-block">
-            <div class="figure-bar">
-              <div class="tab-links" id="social-mode-controls" role="tablist" aria-label="Street social life series">
-                <button type="button" class="tab-link active" data-mode="solo">Walking alone</button>
-                <button type="button" class="tab-link" data-mode="lingering">Stopping to linger</button>
-                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
-              </div>
-            </div>
-            <div class="chart-stage" id="social-chart"></div>
-            <p class="figure-note" id="social-footnote"></p>
-          </div>
-
-          <div class="specimen-band">
-            <div class="band-head">
-              <span class="micro-label">Selected stills &middot; click to inspect or blink +1.0s</span>
-              <div class="band-actions">
-                <button type="button" class="text-action" id="social-spec-mode-btn">Color by: Social</button>
-                <button type="button" class="text-action" id="social-spec-box-btn">Hide boxes</button>
-              </div>
-            </div>
-            <div class="specimen-triptych" id="social-specimens"></div>
-          </div>
-
-          <details class="method-drawer">
-            <summary>Method &amp; statistical notes</summary>
-            <div class="drawer-body" id="social-method-body">
-              <p>
-                Every foreground pedestrian in 1,081 usable street frames (391 films; 4,751 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
-              </p>
-              <dl class="drawer-stats" id="social-method-stats"></dl>
-            </div>
-          </details>
-        </article>
-
-        <!-- Finding: Children alone on the street -->
-        <article class="finding-block" id="children">
-          <div class="finding-header">
-            <div class="finding-prose">
-              <h2>Children stopped going out alone after the 1950s</h2>
-              <p class="finding-copy">
-                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films of everyday streets made before 1933, about seven in ten children seen had no adult with them. The share fell to 61% in 1933–1954 and to about 32% in 1955–1999. None of the 10 children seen in films made after 2000 was alone. (Parades are left out of these figures, since organised school processions dominate them.)
-              </p>
-              <p class="finding-copy">
-                Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 8%–11% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 6.6% before 1976 to 2.2% afterwards.
-              </p>
-            </div>
-            <aside class="margin-notes" aria-label="References"></aside>
-          </div>
-          <div class="figure-block">
-            <div class="figure-bar">
-              <div class="tab-links" id="children-mode-controls" role="tablist" aria-label="Children series">
-                <button type="button" class="tab-link active" data-mode="unaccompanied">Without an adult</button>
-                <button type="button" class="tab-link" data-mode="unaccompanied-all">Including parades</button>
-                <button type="button" class="tab-link" data-mode="share">Share of pedestrians</button>
-              </div>
-            </div>
-            <div class="chart-stage" id="children-chart"></div>
-            <p class="figure-note" id="children-footnote"></p>
-          </div>
-
-          <div class="specimen-band">
-            <div class="band-head">
-              <span class="micro-label">Selected stills &middot; children boxed in pink</span>
-              <button type="button" class="text-action" id="children-spec-box-btn">Hide boxes</button>
-            </div>
-            <div class="specimen-row" id="children-specimens"></div>
-          </div>
-
-          <details class="method-drawer">
-            <summary>Method &amp; statistical notes</summary>
-            <div class="drawer-body">
-              <p>
-                Whether a child is alone comes from frame-level counts: for each usable street frame, children were counted as accompanied if an adult was visibly with them and unaccompanied otherwise. A child walking with other children counts as unaccompanied. These counts are not tied to individual boxes, and the samples after 1955 are small, so the confidence bands are wide. The share of children among pedestrians uses individually boxed figures only.
-              </p>
-              <dl class="drawer-stats" id="children-method-stats"></dl>
-            </div>
-          </details>
-        </article>
-
-        <!-- Finding: Headwear -->
-        <article class="finding-block" id="hats">
-          <div class="finding-header">
-            <div class="finding-prose">
-              <h2>Men took off their hats before 1961</h2>
-              <p class="finding-copy">
-                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 about three in five men on city streets were already bareheaded.
-              </p>
-            </div>
-            <aside class="margin-notes" aria-label="References"></aside>
-          </div>
-          <div class="figure-block">
-            <div class="figure-bar">
-              <div class="tab-links" id="hat-mode-controls" role="tablist" aria-label="Headwear series">
-                <button type="button" class="tab-link active" data-mode="all">All streets</button>
-                <button type="button" class="tab-link" data-mode="boxed">Box-verified</button>
-                <button type="button" class="tab-link" data-mode="region">U.S. vs. International</button>
-                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
-              </div>
-            </div>
-            <div class="chart-stage" id="hat-chart"></div>
-            <p class="figure-note" id="hat-footnote"></p>
-          </div>
-
-          <div class="specimen-band">
-            <div class="band-head">
-              <span class="micro-label">Selected stills &middot; men only: pink = hat, dashed = bareheaded</span>
-              <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
-            </div>
-            <div class="specimen-row" id="hat-compare"></div>
-          </div>
-
-          <details class="method-drawer">
-            <summary>Method &amp; statistical notes</summary>
-            <div class="drawer-body">
-              <p>
-                Across <span id="hat-men-total">6,635</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.785</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">36.6%</strong> in 1955–1960, 25% in 2000–2009 and 7% in 2010–2024. Re-counting strictly inside 2,436 individually boxed adult men yields the same curve (28.7% in 1955–1960, controlled post-1954 OR = <span id="hat-box-or">0.053</span>, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
-              </p>
-              <p>
-                Evenly spaced sampling often misses the moments when people walk close to the camera. For 42 films added in December 2026, mostly from 1946–1975, a person detector scanned each film and picked up to five extra moments with large figures in shot (<span id="hat-targeted-n">72</span> usable frames). These extra frames count toward the hat series only. Without them, hat wearing in 1955–1960 is <span id="hat-no-targeted">36.0%</span> instead of <span id="hat-with-targeted">40.6%</span>, and the year when hatted and bareheaded men were equal moves from <span id="hat-cross-with">1957.3</span> to <span id="hat-cross-without">1957.5</span>. In a test on 12 older films coded both ways by the same coder, the extra frames did not push hat rates in either direction.
-              </p>
-            </div>
-          </details>
-        </article>
-
-        <!-- Finding: The Great Casualization -->
-        <article class="finding-block" id="casualization">
-          <div class="finding-header">
-            <div class="finding-prose">
-              <h2>Hats left in the 1950s; formal dress lasted twenty years longer</h2>
-              <p class="finding-copy">
-                Did street clothing become casual all at once? Coding all 4,751 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, just over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse to about 12% as casual clothing rose to about two-thirds of passersby.
-              </p>
-            </div>
-            <aside class="margin-notes" aria-label="References"></aside>
-          </div>
-          <div class="figure-block">
-            <div class="figure-bar">
-              <div class="tab-links" id="casual-mode-controls" role="tablist" aria-label="Dress casualization series">
-                <button type="button" class="tab-link active" data-mode="formal-vs-casual">Formal vs. Casual</button>
-                <button type="button" class="tab-link" data-mode="gender">Men vs. Women</button>
-                <button type="button" class="tab-link" data-mode="hat-types">Hat styles</button>
-                <button type="button" class="tab-link" data-mode="carried">Carried objects</button>
-              </div>
-              <span class="micro-label" id="casual-ped-total">3,980 pedestrians</span>
-            </div>
-            <div class="chart-stage" id="casual-chart"></div>
-            <p class="figure-note" id="casual-footnote"></p>
-          </div>
-
-          <details class="method-drawer">
-            <summary>Method &amp; statistical notes</summary>
-            <div class="drawer-body">
-              <p>
-                Every valid pedestrian box across 1,081 frames (4,751 figures; 4,066 with resolved clothing formality, 685 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 9,280 visual tags across 42 cataloged item types.
-              </p>
-              <dl class="drawer-stats" id="casual-method-stats"></dl>
-            </div>
-          </details>
-        </article>
-      </div>
-
-      <!-- Full-bleed Darkroom Interlude: Wardrobe Light Table -->
-      <section class="darkroom-interlude" aria-label="Wardrobe Catalog light table">
-        <div class="shell shell-wide">
-          <div class="interlude-head">
-            <div>
-              <span class="interlude-kicker">Wardrobe light table &middot; <span id="interlude-cat-count">42</span> garment &amp; object categories</span>
-              <h2>A century of street dress, cropped from the frame</h2>
-              <p class="interlude-sub">Hover any plate to flip through twelve distinct films; click to open its full timeline and specimen wall.</p>
-            </div>
-            <button type="button" class="text-action interlude-cta" data-goto="wardrobe">Open full Wardrobe Catalog &rarr;</button>
-          </div>
-          <div class="wardrobe-preview-grid" id="wardrobe-preview"></div>
-        </div>
-      </section>
-
-      <div class="shell">
-        <!-- Finding: Gaze -->
-        <article class="finding-block" id="gaze">
-          <div class="finding-header">
-            <div class="finding-prose">
-              <h2>When pedestrians stopped staring into the lens</h2>
-              <p class="finding-copy">
-                In cinema's first decade (what film historian <span class="cite-anchor" data-cite="gunning-1986">Tom Gunning</span> called the "cinema of attractions"), a hand-cranked camera on a sidewalk drew crowds of <a class="cite-link" data-cite="toulmin-2006" href="https://archive.org/details/electricedwardia0000toul_h7u1" target="_blank" rel="noopener">curious onlookers</a>: more than a third of foreground passersby looked straight into the lens, and one in ten waved or tipped their hats. By the 1930s, urban pedestrians had learned to ignore the camera, settling near one in ten ever since.
-              </p>
-            </div>
-            <aside class="margin-notes" aria-label="References"></aside>
-          </div>
-          <div class="figure-block">
-            <div class="figure-bar">
-              <div class="tab-links" id="gaze-mode-controls" role="tablist" aria-label="Camera gaze series">
-                <button type="button" class="tab-link active" data-mode="all">All films</button>
-                <button type="button" class="tab-link" data-mode="stationary">Stationary camera</button>
-                <button type="button" class="tab-link" data-mode="tier">Big cities vs. towns</button>
-                <button type="button" class="tab-link" data-mode="ack">Waving &amp; gestures</button>
-              </div>
-              <span class="micro-label">Shaded band: 95% confidence interval</span>
-            </div>
-            <div class="chart-stage" id="gaze-chart"></div>
-            <p class="figure-note" id="gaze-footnote"></p>
-          </div>
-
-          <details class="method-drawer">
-            <summary>Method &amp; statistical notes</summary>
-            <div class="drawer-body">
-              <p>
-                Across <span id="gaze-faces-total">3,356</span> resolved foreground faces (1888–2024), direct lens gaze fell from <strong id="gaze-e1">37.3%</strong> in 1888–1903 to <strong id="gaze-e4">19.2%</strong> in 1920–1932 and stayed between 4% and 12% from 1933 through 2024 (Spearman &rho; = <span id="gaze-rho">-0.378</span>, p &lt; 0.0001). Overt waves and hat-tips dropped from 10.0% to near zero after 1932.
-              </p>
-              <p class="micro-label">By camera distance, films from 1933 to 2024</p>
-              <dl class="drawer-stats" id="distance-strip"></dl>
-            </div>
-          </details>
-        </article>
-
         <!-- Finding: Transit -->
         <article class="finding-block" id="vehicles">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Horses, streetcars, and automobiles</h2>
+              <h2>Cars overtook horses around 1917</h2>
               <p class="finding-copy">
                 In the earliest street films, nearly eight in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1917</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had effectively vanished from urban traffic. Streetcars disappeared from the footage at the same time, in the 1930s.
               </p>
@@ -367,11 +139,308 @@
           </details>
         </article>
 
+        <!-- Finding: Pedestrians and the roadway -->
+        <article class="finding-block" id="roadway">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Pedestrians left the roadway in the 1910s and 1920s</h2>
+              <p class="finding-copy">
+                In films made before 1912, about four in five people on an ordinary street were walking or standing in the roadway itself, among the carts, carriages and streetcars. In films from 1912 to 1932, about half were, and the share stayed near that level through the middle of the century.
+              </p>
+              <p class="finding-copy">
+                Peter Norton has argued that Americans <a class="cite-link" data-cite="norton-2008" href="https://mitpress.mit.edu/9780262516129/fighting-traffic/" target="_blank" rel="noopener">lost their claim to the street in the 1920s</a>, when motoring interests recast walking in the road as jaywalking. The films show the change most sharply in American cities. European films move the same way, less steeply, while in films from Asia, the Middle East and Latin America the change comes after 1932.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="roadway-mode-controls" role="group" aria-label="Chart view">
+                <button type="button" class="tab-link active" data-mode="all">All films</button>
+                <button type="button" class="tab-link" data-mode="compare">Compare regions</button>
+                <button type="button" class="tab-link" data-mode="usa">United States</button>
+                <button type="button" class="tab-link" data-mode="europe">Europe</button>
+                <button type="button" class="tab-link" data-mode="elsewhere">Rest of the world</button>
+              </div>
+              <label class="motor-picker" for="roadway-mode">Chart view
+                <select id="roadway-mode"></select>
+              </label>
+            </div>
+            <div class="chart-stage" id="roadway-chart"></div>
+            <p class="figure-note" id="roadway-footnote"></p>
+          </div>
+
+          <div class="diptych">
+            <h3 class="diptych-meta">West Bromwich, 1902 · Amsterdam, 1929</h3>
+            <div class="diptych-grid">
+              <figure class="diptych-fig">
+                <button type="button" class="diptych-frame" data-open-film="1902_west_bromwich" data-open-frame="1" aria-label="Inspect the West Bromwich street, 1902">
+                  <img src="media/frames/1902_west_bromwich_f2.webp" alt="Pedestrians walking in the middle of a street in West Bromwich, 1902" loading="lazy" />
+                </button>
+                <figcaption>West Bromwich, 1902: people walk down the middle of the street.
+                  <button type="button" class="text-action" data-open-film="1902_west_bromwich" data-open-frame="1">Inspect reel &rarr;</button>
+                </figcaption>
+              </figure>
+              <figure class="diptych-fig">
+                <button type="button" class="diptych-frame" data-open-film="1929_amsterdam_regen_ivens" data-open-frame="2" aria-label="Inspect the Amsterdam street in Joris Ivens's Regen, 1929">
+                  <img src="media/frames/1929_amsterdam_regen_ivens_f3.webp" alt="Pedestrians keeping to the pavement in Amsterdam, 1929" loading="lazy" />
+                </button>
+                <figcaption>Amsterdam, 1929, in Joris Ivens's <i>Regen</i>: pedestrians keep to the pavement.
+                  <button type="button" class="text-action" data-open-film="1929_amsterdam_regen_ivens" data-open-frame="2">Inspect reel &rarr;</button>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Claude Haiku 5.5 placed each of the <span id="road-coded">4,751</span> boxed pedestrians in the roadway, at a crossing, on the sidewalk, in a pedestrian area, on a vehicle, or as unclear, working from frames with each person numbered. It ran twice, independently; the two passes agreed on <span id="road-pass-agree">88%</span> of people, and anyone they disagreed on is counted as unclear. The instructions were tested against 258 hand-labelled people in 50 frames before the full run, and Claude Haiku 5.5 was chosen over GPT-6 Luna, which placed more people in the roadway wrongly. A second question, also asked twice, gave each person's role. People at fixed work in the street (road crews, police on point duty, men unloading a van, vendors at a stall) and people pulling or pushing a vehicle (rickshaws, handcarts, barrows) are left out when both passes agree: <span id="road-workers">9</span> and <span id="road-vehicle">13</span> people on everyday streets. Uniformed people who are only walking, porters carrying loads and people pushing prams count as on foot.
+              </p>
+              <p>
+                The chart uses everyday streets only and counts people in the roadway or at a crossing as a share of everyone in the roadway or on the sidewalk: <span id="road-e1">83%</span> in 1888–1911 and <span id="road-e2">51%</span> in 1912–1932. In a film-clustered logistic regression controlling for city size, camera position and whether a film is American, the odds of being in the roadway after 1911 were <span id="road-or">0.24</span> times those before (<span id="road-or-ci">95% CI 0.08–0.68</span>, <span id="road-or-p">p = 0.008</span>). The drop is sharpest in American films (<span id="road-or-us">OR 0.10, p = 0.052</span>) and smaller in European films (<span id="road-or-eu">OR 0.34, p = 0.097</span>); each region alone has too few people for its own test to reach p &lt; 0.05. Films from the rest of the world show little change before 1932 (<span id="road-or-row">OR 0.51, p = 0.597</span>) and a sharp drop afterwards, comparing 1933–1975 with 1888–1932 (<span id="road-or-row-late">OR 0.11, p = 0.004</span>).
+              </p>
+              <p>
+                In a blind check of <span id="road-audit-frames">20</span> frames from 1888–1932, Benjamin Breen agreed with the model on whether a person was in the roadway for <span id="road-audit-e1">76%</span> of people before 1912 and <span id="road-audit-e2">90%</span> after. The model put somewhat more people in the roadway than he did in both periods, by a similar margin, so the level of both periods is a little high but the change between them stands. Films after 1975 are left out: too few people in recent everyday-street films could be placed.
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Gaze -->
+        <article class="finding-block" id="gaze">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Pedestrians stopped looking at the camera by the 1930s</h2>
+              <p class="finding-copy">
+                In cinema's first decade (what film historian <span class="cite-anchor" data-cite="gunning-1986">Tom Gunning</span> called the "cinema of attractions"), a hand-cranked camera on a sidewalk drew crowds of <a class="cite-link" data-cite="toulmin-2006" href="https://archive.org/details/electricedwardia0000toul_h7u1" target="_blank" rel="noopener">curious onlookers</a>: more than a third of foreground passersby looked straight into the lens, and one in ten waved or tipped their hats. By the 1930s, urban pedestrians had learned to ignore the camera, settling near one in ten ever since.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="gaze-mode-controls" role="tablist" aria-label="Camera gaze series">
+                <button type="button" class="tab-link active" data-mode="all">All films</button>
+                <button type="button" class="tab-link" data-mode="stationary">Stationary camera</button>
+                <button type="button" class="tab-link" data-mode="tier">Big cities vs. towns</button>
+                <button type="button" class="tab-link" data-mode="ack">Waving &amp; gestures</button>
+              </div>
+              <span class="micro-label">Shaded band: 95% confidence interval</span>
+            </div>
+            <div class="chart-stage" id="gaze-chart"></div>
+            <p class="figure-note" id="gaze-footnote"></p>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Across <span id="gaze-faces-total">3,356</span> resolved foreground faces (1888–2024), direct lens gaze fell from <strong id="gaze-e1">37.3%</strong> in 1888–1903 to <strong id="gaze-e4">19.2%</strong> in 1920–1932 and stayed between 4% and 12% from 1933 through 2024 (Spearman &rho; = <span id="gaze-rho">-0.378</span>, p &lt; 0.0001). Overt waves and hat-tips dropped from 10.0% to near zero after 1932.
+              </p>
+              <p class="micro-label">By camera distance, films from 1933 to 2024</p>
+              <dl class="drawer-stats" id="distance-strip"></dl>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Mid-century street social life (extends MIT PNAS 2025) -->
+        <article class="finding-block" id="finding-social">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Mid-century streets were unusually social</h2>
+              <p class="finding-copy">
+                In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
+              </p>
+              <p class="finding-copy">
+                Stretching those same measures back to 1888 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger about half again as often as in early cinema, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 2010s.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="social-mode-controls" role="tablist" aria-label="Street social life series">
+                <button type="button" class="tab-link active" data-mode="solo">Walking alone</button>
+                <button type="button" class="tab-link" data-mode="lingering">Stopping to linger</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="social-chart"></div>
+            <p class="figure-note" id="social-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">Selected stills &middot; click to inspect or blink +1.0s</span>
+              <div class="band-actions">
+                <button type="button" class="text-action" id="social-spec-mode-btn">Color by: Social</button>
+                <button type="button" class="text-action" id="social-spec-box-btn">Hide boxes</button>
+              </div>
+            </div>
+            <div class="specimen-triptych" id="social-specimens"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body" id="social-method-body">
+              <p>
+                Every foreground pedestrian in 1,081 usable street frames (391 films; 4,751 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
+              </p>
+              <dl class="drawer-stats" id="social-method-stats"></dl>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Headwear -->
+        <article class="finding-block" id="hats">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Men took off their hats before 1961</h2>
+              <p class="finding-copy">
+                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 about three in five men on city streets were already bareheaded.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="hat-mode-controls" role="tablist" aria-label="Headwear series">
+                <button type="button" class="tab-link active" data-mode="all">All streets</button>
+                <button type="button" class="tab-link" data-mode="boxed">Box-verified</button>
+                <button type="button" class="tab-link" data-mode="region">U.S. vs. International</button>
+                <button type="button" class="tab-link" data-mode="everyday">Everyday streets</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="hat-chart"></div>
+            <p class="figure-note" id="hat-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">Selected stills &middot; men only: pink = hat, dashed = bareheaded</span>
+              <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
+            </div>
+            <div class="specimen-row" id="hat-compare"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Across <span id="hat-men-total">6,635</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.785</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">36.6%</strong> in 1955–1960, 25% in 2000–2009 and 7% in 2010–2024. Re-counting strictly inside 2,436 individually boxed adult men yields the same curve (28.7% in 1955–1960, controlled post-1954 OR = <span id="hat-box-or">0.053</span>, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
+              </p>
+              <p>
+                Evenly spaced sampling often misses the moments when people walk close to the camera. For 42 films added in December 2026, mostly from 1946–1975, a person detector scanned each film and picked up to five extra moments with large figures in shot (<span id="hat-targeted-n">72</span> usable frames). These extra frames count toward the hat series only. Without them, hat wearing in 1955–1960 is <span id="hat-no-targeted">36.0%</span> instead of <span id="hat-with-targeted">40.6%</span>, and the year when hatted and bareheaded men were equal moves from <span id="hat-cross-with">1957.3</span> to <span id="hat-cross-without">1957.5</span>. In a test on 12 older films coded both ways by the same coder, the extra frames did not push hat rates in either direction.
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: Children alone on the street -->
+        <article class="finding-block" id="children">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Fewer children went out alone after the 1950s</h2>
+              <p class="finding-copy">
+                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films of everyday streets made before 1933, about seven in ten children seen had no adult with them. The share fell to 61% in 1933–1954 and to about 32% in 1955–1999. None of the 10 children seen in films made after 2000 was alone. (Parades are left out of these figures, since organised school processions dominate them.)
+              </p>
+              <p class="finding-copy">
+                Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 8%–11% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 6.6% before 1976 to 2.2% afterwards.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="children-mode-controls" role="tablist" aria-label="Children series">
+                <button type="button" class="tab-link active" data-mode="unaccompanied">Without an adult</button>
+                <button type="button" class="tab-link" data-mode="unaccompanied-all">Including parades</button>
+                <button type="button" class="tab-link" data-mode="share">Share of pedestrians</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="children-chart"></div>
+            <p class="figure-note" id="children-footnote"></p>
+          </div>
+
+          <div class="specimen-band">
+            <div class="band-head">
+              <span class="micro-label">Selected stills &middot; children boxed in pink</span>
+              <button type="button" class="text-action" id="children-spec-box-btn">Hide boxes</button>
+            </div>
+            <div class="specimen-row" id="children-specimens"></div>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Whether a child is alone comes from frame-level counts: for each usable street frame, children were counted as accompanied if an adult was visibly with them and unaccompanied otherwise. A child walking with other children counts as unaccompanied. These counts are not tied to individual boxes, and the samples after 1955 are small, so the confidence bands are wide. The share of children among pedestrians uses individually boxed figures only.
+              </p>
+              <dl class="drawer-stats" id="children-method-stats"></dl>
+            </div>
+          </details>
+        </article>
+
+        <!-- Finding: The Great Casualization -->
+        <article class="finding-block" id="casualization">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Suits and dresses lasted twenty years longer than hats</h2>
+              <p class="finding-copy">
+                Did street clothing become casual all at once? Coding all 4,751 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, just over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse to about 12% as casual clothing rose to about two-thirds of passersby.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="figure-bar">
+              <div class="tab-links" id="casual-mode-controls" role="tablist" aria-label="Dress casualization series">
+                <button type="button" class="tab-link active" data-mode="formal-vs-casual">Formal vs. Casual</button>
+                <button type="button" class="tab-link" data-mode="gender">Men vs. Women</button>
+                <button type="button" class="tab-link" data-mode="hat-types">Hat styles</button>
+                <button type="button" class="tab-link" data-mode="carried">Carried objects</button>
+              </div>
+              <span class="micro-label" id="casual-ped-total">3,980 pedestrians</span>
+            </div>
+            <div class="chart-stage" id="casual-chart"></div>
+            <p class="figure-note" id="casual-footnote"></p>
+          </div>
+
+          <details class="method-drawer">
+            <summary>Method &amp; statistical notes</summary>
+            <div class="drawer-body">
+              <p>
+                Every valid pedestrian box across 1,081 frames (4,751 figures; 4,066 with resolved clothing formality, 685 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 9,280 visual tags across 42 cataloged item types.
+              </p>
+              <dl class="drawer-stats" id="casual-method-stats"></dl>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- Full-bleed Darkroom Interlude: Wardrobe Light Table -->
+      <section class="darkroom-interlude" aria-label="Wardrobe Catalog light table">
+        <div class="shell shell-wide">
+          <div class="interlude-head">
+            <div>
+              <span class="interlude-kicker">Wardrobe light table &middot; <span id="interlude-cat-count">42</span> garment &amp; object categories</span>
+              <h2>A century of street dress, cropped from the frame</h2>
+              <p class="interlude-sub">Hover any plate to flip through twelve distinct films; click to open its full timeline and specimen wall.</p>
+            </div>
+            <button type="button" class="text-action interlude-cta" data-goto="wardrobe">Open full Wardrobe Catalog &rarr;</button>
+          </div>
+          <div class="wardrobe-preview-grid" id="wardrobe-preview"></div>
+        </div>
+      </section>
+
+      <div class="shell">
         <!-- Finding: Women on the street -->
         <article class="finding-block" id="women">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Women went from one in five pedestrians to nearly half</h2>
+              <h2>Women went from one in five people filmed to nearly half</h2>
               <p class="finding-copy">
                 Early street cinema recorded a mostly male public. Before 1933, women made up about one in five of the adults the camera caught on the street. Their share rose slowly through the middle of the century, to between a quarter and 30%, then climbed to <span id="fem-lead-2000">38%</span> in the 2000s and <span id="fem-lead-2010">46%</span> in recent footage.
               </p>

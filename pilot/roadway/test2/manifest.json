@@ -1,0 +1,413 @@
+[
+ {
+  "test_id": "N01",
+  "frame_id": "1896_london_hyde_park_paul_f1",
+  "film_id": "1896_london_hyde_park_paul",
+  "year": 1896,
+  "city": "London",
+  "country": "UK",
+  "era": "1888-1912",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N01.jpg"
+ },
+ {
+  "test_id": "N02",
+  "frame_id": "1895_lyon_congres_photo_f3",
+  "film_id": "1895_lyon_congres_photo",
+  "year": 1895,
+  "city": "Lyon",
+  "country": "France",
+  "era": "1888-1912",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "transit_or_bridge",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N02.jpg"
+ },
+ {
+  "test_id": "N03",
+  "frame_id": "1897_chicago_madison_f5",
+  "film_id": "1897_chicago_madison",
+  "year": 1897,
+  "city": "Chicago",
+  "country": "USA",
+  "era": "1888-1912",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N03.jpg"
+ },
+ {
+  "test_id": "N04",
+  "frame_id": "1906_nyc_ellis_island_f4",
+  "film_id": "1906_nyc_ellis_island",
+  "year": 1906,
+  "city": "New York",
+  "country": "USA",
+  "era": "1888-1912",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N04.jpg"
+ },
+ {
+  "test_id": "N05",
+  "frame_id": "1920_vienna_albert_kahn_f3",
+  "film_id": "1920_vienna_albert_kahn",
+  "year": 1920,
+  "city": "Vienna",
+  "country": "Austria",
+  "era": "1913-1932",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N05.jpg"
+ },
+ {
+  "test_id": "N06",
+  "frame_id": "1931_oslo_stockholm_levy_f3",
+  "film_id": "1931_oslo_stockholm_levy",
+  "year": 1931,
+  "city": "Oslo",
+  "country": "Norway",
+  "era": "1913-1932",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "plaza_or_park",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N06.jpg"
+ },
+ {
+  "test_id": "N07",
+  "frame_id": "1923_berkeley_fire_streets_f4",
+  "film_id": "1923_berkeley_fire_streets",
+  "year": 1923,
+  "city": "Berkeley",
+  "country": "USA",
+  "era": "1913-1932",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N07.jpg"
+ },
+ {
+  "test_id": "N08",
+  "frame_id": "1914_sf_kearny_street_f4",
+  "film_id": "1914_sf_kearny_street",
+  "year": 1914,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1913-1932",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N08.jpg"
+ },
+ {
+  "test_id": "N09",
+  "frame_id": "1949_amsterdam_amstelveld_market_f1",
+  "film_id": "1949_amsterdam_amstelveld_market",
+  "year": 1949,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "era": "1933-1955",
+  "region": "EU",
+  "camera": "elevated",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N09.jpg"
+ },
+ {
+  "test_id": "N10",
+  "frame_id": "1945_copenhagen_bpr1415_f1",
+  "film_id": "1945_copenhagen_bpr1415",
+  "year": 1945,
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "era": "1933-1955",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N10.jpg"
+ },
+ {
+  "test_id": "N11",
+  "frame_id": "1953_trenton_miracle_delaware_f4",
+  "film_id": "1953_trenton_miracle_delaware",
+  "year": 1953,
+  "city": "Trenton",
+  "country": "USA",
+  "era": "1933-1955",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N11.jpg"
+ },
+ {
+  "test_id": "N12",
+  "frame_id": "1945_nyc_vj_day_f4",
+  "film_id": "1945_nyc_vj_day",
+  "year": 1945,
+  "city": "New York",
+  "country": "USA",
+  "era": "1933-1955",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N12.jpg"
+ },
+ {
+  "test_id": "N13",
+  "frame_id": "1968_moscow_leisure_f5",
+  "film_id": "1968_moscow_leisure",
+  "year": 1968,
+  "city": "Moscow",
+  "country": "USSR",
+  "era": "1956-1975",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N13.jpg"
+ },
+ {
+  "test_id": "N14",
+  "frame_id": "1958_zaandam_nl_f5",
+  "film_id": "1958_zaandam_nl",
+  "year": 1958,
+  "city": "Zaandam",
+  "country": "Netherlands",
+  "era": "1956-1975",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N14.jpg"
+ },
+ {
+  "test_id": "N15",
+  "frame_id": "1964_long_island_f5",
+  "film_id": "1964_long_island",
+  "year": 1964,
+  "city": "Long Island, NY",
+  "country": "USA",
+  "era": "1956-1975",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N15.jpg"
+ },
+ {
+  "test_id": "N16",
+  "frame_id": "1966_us_vacation_raw_f2",
+  "film_id": "1966_us_vacation_raw",
+  "year": 1966,
+  "city": "US Towns",
+  "country": "USA",
+  "era": "1956-1975",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N16.jpg"
+ },
+ {
+  "test_id": "N17",
+  "frame_id": "1998_amsterdam_visit_f1",
+  "film_id": "1998_amsterdam_visit",
+  "year": 1998,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "era": "1976-2009",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N17.jpg"
+ },
+ {
+  "test_id": "N18",
+  "frame_id": "2004_madrid_streets_4_f3",
+  "film_id": "2004_madrid_streets_4",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "era": "1976-2009",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "plaza_or_market",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N18.jpg"
+ },
+ {
+  "test_id": "N19",
+  "frame_id": "1990_santa_barbara_walk_f4",
+  "film_id": "1990_santa_barbara_walk",
+  "year": 1990,
+  "city": "Santa Barbara",
+  "country": "USA",
+  "era": "1976-2009",
+  "region": "US",
+  "camera": "handheld_walking",
+  "scene": "plaza_or_park",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N19.jpg"
+ },
+ {
+  "test_id": "N20",
+  "frame_id": "1978_chicago_maxwell_st_f5",
+  "film_id": "1978_chicago_maxwell_st",
+  "year": 1978,
+  "city": "Chicago",
+  "country": "USA",
+  "era": "1976-2009",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/test2/sheets/N20.jpg"
+ }
+]

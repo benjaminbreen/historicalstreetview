@@ -1,0 +1,7 @@
+ANTHROPIC_API_KEY is set and takes precedence over the SDK's profile / federation auto-discovery; unset ANTHROPIC_API_KEY to use the auto-discovered credential.
+100 of 515
+200 of 515
+300 of 515
+400 of 515
+500 of 515
+515 frames saved, 0 errors this pass, in 779764 out 233822, cost $0.195

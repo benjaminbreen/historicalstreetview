@@ -1,0 +1,599 @@
+[
+ {
+  "test_id": "T01",
+  "frame_id": "1896_lyon_snowball_lumiere_f2",
+  "film_id": "1896_lyon_snowball_lumiere",
+  "year": 1896,
+  "city": "Lyon",
+  "country": "France",
+  "era": "1888-1912",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/sheets/T01.jpg"
+ },
+ {
+  "test_id": "T02",
+  "frame_id": "1902_glasgow_trams_mk_f3",
+  "film_id": "1902_glasgow_trams_mk",
+  "year": 1902,
+  "city": "Glasgow",
+  "country": "UK",
+  "era": "1888-1912",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/sheets/T02.jpg"
+ },
+ {
+  "test_id": "T03",
+  "frame_id": "1896_cologne_bridge_f4",
+  "film_id": "1896_cologne_bridge",
+  "year": 1896,
+  "city": "Cologne",
+  "country": "Germany",
+  "era": "1888-1912",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/sheets/T03.jpg"
+ },
+ {
+  "test_id": "T04",
+  "frame_id": "1903_nyc_union_square_f5",
+  "film_id": "1903_nyc_union_square",
+  "year": 1903,
+  "city": "New York",
+  "country": "USA",
+  "era": "1888-1912",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/sheets/T04.jpg"
+ },
+ {
+  "test_id": "T05",
+  "frame_id": "1912_sf_chinatown_f5",
+  "film_id": "1912_sf_chinatown",
+  "year": 1912,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1888-1912",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T05.jpg"
+ },
+ {
+  "test_id": "T06",
+  "frame_id": "1902_nyc_lower_broadway_f5",
+  "film_id": "1902_nyc_lower_broadway",
+  "year": 1902,
+  "city": "New York",
+  "country": "USA",
+  "era": "1888-1912",
+  "region": "US",
+  "camera": "elevated",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T06.jpg"
+ },
+ {
+  "test_id": "T07",
+  "frame_id": "1930_nice_france_f3",
+  "film_id": "1930_nice_france",
+  "year": 1930,
+  "city": "Nice",
+  "country": "France",
+  "era": "1913-1932",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T07.jpg"
+ },
+ {
+  "test_id": "T08",
+  "frame_id": "1920_paris_rue_lobeau_kahn_f5",
+  "film_id": "1920_paris_rue_lobeau_kahn",
+  "year": 1920,
+  "city": "Paris",
+  "country": "France",
+  "era": "1913-1932",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T08.jpg"
+ },
+ {
+  "test_id": "T09",
+  "frame_id": "1924_venice_pazzetti_f5",
+  "film_id": "1924_venice_pazzetti",
+  "year": 1924,
+  "city": "Venice",
+  "country": "Italy",
+  "era": "1913-1932",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T09.jpg"
+ },
+ {
+  "test_id": "T10",
+  "frame_id": "1927_martinez_ca_f3",
+  "film_id": "1927_martinez_ca",
+  "year": 1927,
+  "city": "Martinez, CA",
+  "country": "USA",
+  "era": "1913-1932",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/sheets/T10.jpg"
+ },
+ {
+  "test_id": "T11",
+  "frame_id": "1914_sf_barbary_coast_f3",
+  "film_id": "1914_sf_barbary_coast",
+  "year": 1914,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1913-1932",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/sheets/T11.jpg"
+ },
+ {
+  "test_id": "T12",
+  "frame_id": "1926_newark_sightseeing_f2",
+  "film_id": "1926_newark_sightseeing",
+  "year": 1926,
+  "city": "Newark",
+  "country": "USA",
+  "era": "1913-1932",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/sheets/T12.jpg"
+ },
+ {
+  "test_id": "T13",
+  "frame_id": "1938_budapest_streets_f3",
+  "film_id": "1938_budapest_streets",
+  "year": 1938,
+  "city": "Budapest",
+  "country": "Hungary",
+  "era": "1933-1955",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T13.jpg"
+ },
+ {
+  "test_id": "T14",
+  "frame_id": "1947_amsterdam_traffic_brigade_f1",
+  "film_id": "1947_amsterdam_traffic_brigade",
+  "year": 1947,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "era": "1933-1955",
+  "region": "EU",
+  "camera": "elevated",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T14.jpg"
+ },
+ {
+  "test_id": "T15",
+  "frame_id": "1945_london_proud_city_f1",
+  "film_id": "1945_london_proud_city",
+  "year": 1945,
+  "city": "London",
+  "country": "United Kingdom",
+  "era": "1933-1955",
+  "region": "EU",
+  "camera": "elevated_high",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T15.jpg"
+ },
+ {
+  "test_id": "T16",
+  "frame_id": "1934_sf_general_strike_p2_f2",
+  "film_id": "1934_sf_general_strike_p2",
+  "year": 1934,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1933-1955",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T16.jpg"
+ },
+ {
+  "test_id": "T17",
+  "frame_id": "1939_nyc_worlds_fair_medicus_f2",
+  "film_id": "1939_nyc_worlds_fair_medicus",
+  "year": 1939,
+  "city": "New York",
+  "country": "USA",
+  "era": "1933-1955",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "plaza_or_park",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T17.jpg"
+ },
+ {
+  "test_id": "T18",
+  "frame_id": "1940_nyc_around_world_f2",
+  "film_id": "1940_nyc_around_world",
+  "year": 1940,
+  "city": "New York",
+  "country": "USA",
+  "era": "1933-1955",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T18.jpg"
+ },
+ {
+  "test_id": "T19",
+  "frame_id": "1957_rotterdam_centrum_f2",
+  "film_id": "1957_rotterdam_centrum",
+  "year": 1957,
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "era": "1956-1975",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T19.jpg"
+ },
+ {
+  "test_id": "T20",
+  "frame_id": "1958_paris_iicadom_1er_f4",
+  "film_id": "1958_paris_iicadom_1er",
+  "year": 1958,
+  "city": "Paris",
+  "country": "France",
+  "era": "1956-1975",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T20.jpg"
+ },
+ {
+  "test_id": "T21",
+  "frame_id": "1960_heidelberg_film_f1",
+  "film_id": "1960_heidelberg_film",
+  "year": 1960,
+  "city": "Heidelberg",
+  "country": "Germany",
+  "era": "1956-1975",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T21.jpg"
+ },
+ {
+  "test_id": "T22",
+  "frame_id": "1973_sf_visit_8mm_f3",
+  "film_id": "1973_sf_visit_8mm",
+  "year": 1973,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1956-1975",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T22.jpg"
+ },
+ {
+  "test_id": "T23",
+  "frame_id": "1960_sf_mood_of_sf_f4",
+  "film_id": "1960_sf_mood_of_sf",
+  "year": 1960,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1956-1975",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/sheets/T23.jpg"
+ },
+ {
+  "test_id": "T24",
+  "frame_id": "1968_nyc_lincoln_center_f5",
+  "film_id": "1968_nyc_lincoln_center",
+  "year": 1968,
+  "city": "New York",
+  "country": "USA",
+  "era": "1956-1975",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "sheet": "pilot/roadway/sheets/T24.jpg"
+ },
+ {
+  "test_id": "T25",
+  "frame_id": "1977_seville_bachillera_daily_f2",
+  "film_id": "1977_seville_bachillera_daily",
+  "year": 1977,
+  "city": "Seville",
+  "country": "Spain",
+  "era": "1976-2009",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/sheets/T25.jpg"
+ },
+ {
+  "test_id": "T26",
+  "frame_id": "2007_moscow_semyonovskaya_sq_f4",
+  "film_id": "2007_moscow_semyonovskaya_sq",
+  "year": 2007,
+  "city": "Moscow",
+  "country": "Russia",
+  "era": "1976-2009",
+  "region": "EU",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T26.jpg"
+ },
+ {
+  "test_id": "T27",
+  "frame_id": "2004_madrid_streets_1_f4",
+  "film_id": "2004_madrid_streets_1",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "era": "1976-2009",
+  "region": "EU",
+  "camera": "handheld_walking",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T27.jpg"
+ },
+ {
+  "test_id": "T28",
+  "frame_id": "1996_sf_farmers_market_f2",
+  "film_id": "1996_sf_farmers_market",
+  "year": 1996,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1976-2009",
+  "region": "US",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/sheets/T28.jpg"
+ },
+ {
+  "test_id": "T29",
+  "frame_id": "1995_la_venice_beach_hv_f1",
+  "film_id": "1995_la_venice_beach_hv",
+  "year": 1995,
+  "city": "Los Angeles",
+  "country": "USA",
+  "era": "1976-2009",
+  "region": "US",
+  "camera": "elevated",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/sheets/T29.jpg"
+ },
+ {
+  "test_id": "T30",
+  "frame_id": "1982_sf_street_vending_f3",
+  "film_id": "1982_sf_street_vending",
+  "year": 1982,
+  "city": "San Francisco",
+  "country": "USA",
+  "era": "1976-2009",
+  "region": "US",
+  "camera": "panning",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/sheets/T30.jpg"
+ }
+]

@@ -132,6 +132,19 @@ CLAIMS = [
     (IDX, r"their share fell from (\d+\.\d)% before 1976 to (\d+\.\d)% afterwards",
      [child_share_tier("metropolis", 1888, 1975), child_share_tier("metropolis", 1976, 2024)]),
 
+    # --- roadway ---
+    (IDX, r"before 1912, about four in five people on an ordinary street were walking or standing in the roadway",
+     lambda: 75 <= era("roadway.all", "1888–1911") <= 85),
+    (IDX, r"In films from 1912 to 1932, about half were, and the share stayed near that level through the middle of the century",
+     lambda: 45 <= era("roadway.all", "1912–1932") <= 55 and all(40 <= e["rate"] * 100 <= 65 for e in eras_between("roadway.all", 1933, 1975))),
+    (IDX, r"tested against (\d+) hand-labelled people in (\d+) frames", [258, 50]),
+    (IDX, r"The model put somewhat more people in the roadway than he did in both periods, by a similar margin",
+     lambda: all(0 < v["model_share"] - v["human_share"] < 0.25 for v in S["roadway"]["audit"]["eras"].values())
+     and abs((lambda a: a["1888–1911"]["model_share"] - a["1888–1911"]["human_share"] - a["1912–1932"]["model_share"] + a["1912–1932"]["human_share"])(S["roadway"]["audit"]["eras"])) < 0.08),
+    (IDX, r"The films show the change most sharply in American cities. European films move the same way, less steeply, while in films from Asia, the Middle East and Latin America the change comes after 1932",
+     lambda: (lambda g: g["us_only"]["odds_ratio"] < g["europe_only"]["odds_ratio"] < 1 and g["elsewhere_after_1932"]["p_value"] < 0.05
+              and g["elsewhere_after_1932"]["odds_ratio"] < g["elsewhere_only"]["odds_ratio"])(S["roadway"]["regression_1888_1932"])),
+
     # --- hats ---
     (IDX, r"more than 90% of men wore hats through 1932", lambda: era_range("hat_all", 1888, 1932)[0] > 90),
     (IDX, r"by 1955–1960 about three in five men on city streets were already bareheaded", lambda: 55 <= 100 - era("hat_all", "1955–1960") <= 65),

@@ -1,0 +1,209 @@
+{
+"T01": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"},
+{"id": 2, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"},
+{"id": 3, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"},
+{"id": 4, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"},
+{"id": 5, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"},
+{"id": 6, "location": "unclear", "confidence": "low", "reason": "snow covers ground, curb not visible"}
+]},
+"T02": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "edge of frame, ground unclear"},
+{"id": 2, "location": "roadway", "confidence": "medium", "reason": "among tram in street"},
+{"id": 4, "location": "roadway", "confidence": "medium", "reason": "in street beside tram"},
+{"id": 5, "location": "sidewalk", "confidence": "low", "reason": "at shopfront edge"},
+{"id": 6, "location": "sidewalk", "confidence": "low", "reason": "at shopfront edge"}
+]},
+"T03": {"boxes": [
+{"id": 1, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 2, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 3, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 4, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 5, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 6, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"},
+{"id": 7, "location": "pedestrian_area", "confidence": "high", "reason": "wooden pier or bridge footway"}
+]},
+"T04": {"boxes": [
+{"id": 1, "location": "on_vehicle", "confidence": "high", "reason": "on tram platform"},
+{"id": 2, "location": "on_vehicle", "confidence": "high", "reason": "riding on tram platform"},
+{"id": 3, "location": "on_vehicle", "confidence": "high", "reason": "standing on tram step"},
+{"id": 4, "location": "on_vehicle", "confidence": "high", "reason": "riding on tram"},
+{"id": 5, "location": "on_vehicle", "confidence": "medium", "reason": "boarding tram at side"},
+{"id": 6, "location": "roadway", "confidence": "low", "reason": "at street edge near tram"}
+]},
+"T05": {"boxes": [
+{"id": 1, "location": "roadway", "confidence": "medium", "reason": "feet on street past the curb line"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "at curb in front of shops"},
+{"id": 3, "location": "roadway", "confidence": "low", "reason": "feet below curb line"}
+]},
+"T06": {"boxes": [
+{"id": 1, "location": "on_vehicle", "confidence": "low", "reason": "beside cart with wheel"},
+{"id": 2, "location": "roadway", "confidence": "low", "reason": "in street among horses and carriages"},
+{"id": 3, "location": "roadway", "confidence": "low", "reason": "in street among horses and carriages"},
+{"id": 4, "location": "on_vehicle", "confidence": "high", "reason": "on Cortlandt streetcar platform"}
+]},
+"T07": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "high", "reason": "seated at café terrace"},
+{"id": 2, "location": "roadway", "confidence": "low", "reason": "standing beyond terrace fence in street"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "seated at café terrace"}
+]},
+"T08": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "dark frame, ground not visible"},
+{"id": 2, "location": "unclear", "confidence": "low", "reason": "dark frame, ground not visible"},
+{"id": 3, "location": "unclear", "confidence": "low", "reason": "dark frame, ground not visible"},
+{"id": 4, "location": "unclear", "confidence": "low", "reason": "dark frame, ground not visible"}
+]},
+"T09": {"boxes": [
+{"id": 1, "location": "roadway", "confidence": "medium", "reason": "walking on street surface"},
+{"id": 2, "location": "sidewalk", "confidence": "low", "reason": "walking along shopfront side"},
+{"id": 3, "location": "sidewalk", "confidence": "low", "reason": "walking along shopfront side"},
+{"id": 4, "location": "sidewalk", "confidence": "medium", "reason": "standing in front of shop"},
+{"id": 5, "location": "sidewalk", "confidence": "medium", "reason": "standing in front of shop"}
+]},
+"T10": {"boxes": [
+{"id": 1, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"},
+{"id": 2, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"},
+{"id": 3, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"},
+{"id": 4, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"},
+{"id": 5, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"},
+{"id": 6, "location": "off_street", "confidence": "high", "reason": "on building entrance steps"}
+]},
+"T11": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 4, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 5, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 6, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 7, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"},
+{"id": 8, "location": "sidewalk", "confidence": "medium", "reason": "walking along storefronts"}
+]},
+"T12": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 2, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 3, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 4, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 5, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 6, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 7, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"},
+{"id": 8, "location": "sidewalk", "confidence": "low", "reason": "crowd at kerb edge, street ground hard to read"}
+]},
+"T13": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "medium", "reason": "close-up, no ground visible"},
+{"id": 3, "location": "unclear", "confidence": "medium", "reason": "close-up, no ground visible"},
+{"id": 4, "location": "unclear", "confidence": "medium", "reason": "close-up, no ground visible"}
+]},
+"T14": {"boxes": [
+{"id": 1, "location": "roadway", "confidence": "medium", "reason": "walking in street lane"},
+{"id": 2, "location": "on_vehicle", "confidence": "high", "reason": "riding bicycle in street"},
+{"id": 3, "location": "roadway", "confidence": "medium", "reason": "standing in street lane"}
+]},
+"T15": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "rubble-strewn ground, no curb visible"},
+{"id": 2, "location": "unclear", "confidence": "low", "reason": "rubble-strewn ground, no curb visible"},
+{"id": 3, "location": "unclear", "confidence": "low", "reason": "rubble-strewn ground, no curb visible"},
+{"id": 4, "location": "unclear", "confidence": "low", "reason": "rubble-strewn ground, no curb visible"},
+{"id": 5, "location": "unclear", "confidence": "low", "reason": "rubble-strewn ground, no curb visible"}
+]},
+"T16": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "medium", "reason": "walking on pavement beside shopfronts"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "walking on pavement beside shopfronts"},
+{"id": 3, "location": "sidewalk", "confidence": "low", "reason": "close-up on pavement"}
+]},
+"T17": {"boxes": [
+{"id": 1, "location": "pedestrian_area", "confidence": "medium", "reason": "paved park or beach play area"},
+{"id": 2, "location": "pedestrian_area", "confidence": "medium", "reason": "paved park or beach play area"},
+{"id": 3, "location": "pedestrian_area", "confidence": "medium", "reason": "paved park or beach play area"},
+{"id": 4, "location": "pedestrian_area", "confidence": "medium", "reason": "paved park or beach play area"}
+]},
+"T18": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "medium", "reason": "tight framing, feet out of frame"},
+{"id": 2, "location": "unclear", "confidence": "medium", "reason": "tight framing, feet out of frame"},
+{"id": 3, "location": "unclear", "confidence": "medium", "reason": "tight framing, feet out of frame"}
+]},
+"T19": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "feet cut off at frame bottom"},
+{"id": 2, "location": "unclear", "confidence": "low", "reason": "feet cut off at frame bottom"},
+{"id": 3, "location": "unclear", "confidence": "low", "reason": "feet cut off at frame bottom"},
+{"id": 4, "location": "unclear", "confidence": "low", "reason": "feet cut off at frame bottom"}
+]},
+"T20": {"boxes": [
+{"id": 1, "location": "pedestrian_area", "confidence": "low", "reason": "pale paved path beside grass and arch"},
+{"id": 2, "location": "pedestrian_area", "confidence": "low", "reason": "pale paved path beside grass and arch"},
+{"id": 3, "location": "pedestrian_area", "confidence": "low", "reason": "pale paved path beside grass and arch"},
+{"id": 4, "location": "pedestrian_area", "confidence": "low", "reason": "pale paved path beside grass and arch"}
+]},
+"T21": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "medium", "reason": "standing at shopfront"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "standing at shopfront"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "standing at shopfront"},
+{"id": 4, "location": "sidewalk", "confidence": "medium", "reason": "standing at shopfront"},
+{"id": 5, "location": "sidewalk", "confidence": "medium", "reason": "standing at shopfront"}
+]},
+"T22": {"boxes": [
+{"id": 1, "location": "crossing", "confidence": "medium", "reason": "standing on paved turntable at intersection"},
+{"id": 2, "location": "on_vehicle", "confidence": "low", "reason": "beside or on cable car"},
+{"id": 3, "location": "on_vehicle", "confidence": "low", "reason": "beside or on cable car"},
+{"id": 4, "location": "crossing", "confidence": "medium", "reason": "standing on paved turntable at intersection"},
+{"id": 5, "location": "sidewalk", "confidence": "low", "reason": "at edge of paved area"}
+]},
+"T23": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 4, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 5, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 6, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"},
+{"id": 7, "location": "sidewalk", "confidence": "medium", "reason": "on pavement at bus stop and stall"}
+]},
+"T24": {"boxes": [
+{"id": 1, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 2, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 3, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 4, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 5, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 6, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 7, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 8, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"},
+{"id": 9, "location": "pedestrian_area", "confidence": "medium", "reason": "park or garden seating area"}
+]},
+"T25": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "medium", "reason": "seated at café terrace"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "seated at café terrace"},
+{"id": 4, "location": "sidewalk", "confidence": "low", "reason": "standing at building front"},
+{"id": 5, "location": "sidewalk", "confidence": "low", "reason": "standing at building front"},
+{"id": 6, "location": "sidewalk", "confidence": "medium", "reason": "seated at café terrace"},
+{"id": 7, "location": "sidewalk", "confidence": "medium", "reason": "seated at café terrace"},
+{"id": 8, "location": "sidewalk", "confidence": "medium", "reason": "standing at building front"}
+]},
+"T26": {"boxes": [
+{"id": 1, "location": "sidewalk", "confidence": "low", "reason": "at kerb beside bus stop"},
+{"id": 2, "location": "crossing", "confidence": "low", "reason": "at crossing edge, wet road"},
+{"id": 3, "location": "crossing", "confidence": "low", "reason": "at crossing edge, wet road"}
+]},
+"T27": {"boxes": [
+{"id": 1, "location": "unclear", "confidence": "low", "reason": "close-up, no ground visible"},
+{"id": 2, "location": "sidewalk", "confidence": "medium", "reason": "walking on paved footway by building"},
+{"id": 3, "location": "sidewalk", "confidence": "medium", "reason": "walking on paved footway by building"},
+{"id": 4, "location": "sidewalk", "confidence": "medium", "reason": "walking on paved footway by building"},
+{"id": 5, "location": "sidewalk", "confidence": "medium", "reason": "walking on paved footway by building"}
+]},
+"T28": {"boxes": [
+{"id": 1, "location": "pedestrian_area", "confidence": "medium", "reason": "market among stalls, no traffic"},
+{"id": 2, "location": "pedestrian_area", "confidence": "medium", "reason": "market among stalls, no traffic"},
+{"id": 3, "location": "pedestrian_area", "confidence": "medium", "reason": "market among stalls, no traffic"}
+]},
+"T29": {"boxes": [
+{"id": 1, "location": "on_vehicle", "confidence": "high", "reason": "riding bicycle"},
+{"id": 2, "location": "pedestrian_area", "confidence": "medium", "reason": "walking on promenade or bike path"},
+{"id": 3, "location": "pedestrian_area", "confidence": "medium", "reason": "walking on promenade or bike path"},
+{"id": 4, "location": "on_vehicle", "confidence": "high", "reason": "riding bicycle"},
+{"id": 5, "location": "on_vehicle", "confidence": "high", "reason": "riding bicycle"}
+]},
+"T30": {"boxes": [
+{"id": 1, "location": "crossing", "confidence": "low", "reason": "on street near crosswalk lines"},
+{"id": 2, "location": "crossing", "confidence": "low", "reason": "on street near crosswalk lines"},
+{"id": 3, "location": "crossing", "confidence": "medium", "reason": "crossing street on painted crosswalk"},
+{"id": 4, "location": "crossing", "confidence": "medium", "reason": "crossing street on painted crosswalk"}
+]}
+}

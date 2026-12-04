@@ -1,0 +1,504 @@
+{
+ "N01": {
+  "1": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "on_vehicle",
+   "confidence": "h"
+  }
+ },
+ "N02": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "off_street",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "off_street",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "off_street",
+   "confidence": "l"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "7": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  }
+ },
+ "N03": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "N04": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "7": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "8": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "N05": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "roadway"
+  }
+ },
+ "N06": {
+  "1": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ },
+ "N07": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "m"
+  }
+ },
+ "N08": {
+  "1": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "7": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "8": {
+   "location": "sidewalk",
+   "confidence": "h"
+  },
+  "9": {
+   "location": "sidewalk",
+   "confidence": "h"
+  }
+ },
+ "N09": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  }
+ },
+ "N10": {
+  "1": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "roadway"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "l"
+  },
+  "6": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "roadway"
+  }
+ },
+ "N11": {
+  "1": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "7": {
+   "location": "off_street",
+   "confidence": "m"
+  }
+ },
+ "N12": {
+  "1": {
+   "location": "no_curb_street",
+   "confidence": "l"
+  },
+  "2": {
+   "location": "no_curb_street",
+   "confidence": "l"
+  },
+  "3": {
+   "location": "no_curb_street",
+   "confidence": "l"
+  },
+  "4": {
+   "location": "no_curb_street",
+   "confidence": "l"
+  }
+ },
+ "N13": {
+  "1": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "6": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "7": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "8": {
+   "location": "off_street",
+   "confidence": "m"
+  }
+ },
+ "N14": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "6": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "N15": {
+  "1": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "h",
+   "draft": "sidewalk"
+  }
+ },
+ "N16": {
+  "1": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "off_street",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "off_street",
+   "confidence": "m"
+  }
+ },
+ "N17": {
+  "1": {
+   "location": "crossing",
+   "confidence": "h",
+   "draft": "roadway"
+  },
+  "2": {
+   "location": "crossing",
+   "confidence": "h",
+   "draft": "roadway"
+  },
+  "3": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "4": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "5": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "6": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "7": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  },
+  "8": {
+   "location": "sidewalk",
+   "confidence": "h",
+   "draft": "sidewalk"
+  }
+ },
+ "N18": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "pedestrian_area",
+   "confidence": "m"
+  }
+ },
+ "N19": {
+  "1": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "2": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  },
+  "3": {
+   "location": "pedestrian_area",
+   "confidence": "h"
+  }
+ },
+ "N20": {
+  "1": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "2": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "3": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "4": {
+   "location": "unclear",
+   "confidence": "m"
+  },
+  "5": {
+   "location": "unclear",
+   "confidence": "m"
+  }
+ }
+}
