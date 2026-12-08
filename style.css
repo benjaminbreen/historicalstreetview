@@ -1155,6 +1155,23 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
   cursor: pointer;
 }
 
+/* A short clip of the same shot plays over the still on hover (see initContextClips) */
+.diptych-frame { position: relative; }
+
+.diptych-frame video {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.diptych-frame.is-playing video { opacity: 1; }
+
+
 .diptych-fig img {
   width: 100%;
   aspect-ratio: 4 / 3;

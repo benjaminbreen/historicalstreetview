@@ -5406,6 +5406,71 @@ function bindGlobalControls() {
 /* ==================== FINDINGS CONTENTS & LINKS ==================== */
 // Builds the numbered list of findings from the page's own headings, numbers
 // each finding, and gives each one a link that opens the page at that finding.
+/* Paired stills on the findings page: play a few seconds of the same shot over
+   the still. Each clip begins on the still itself, so the picture appears to
+   start moving; it then loops through what came after and before.
+   With a mouse this happens on hover or keyboard focus. On touch screens it
+   happens while the still is well inside the viewport, unless the visitor has
+   asked for reduced motion or data saving. Clips come from
+   scripts/build_context_clips.py. */
+function initContextClips() {
+  const frames = document.querySelectorAll(".diptych-frame[data-clip]");
+  if (!frames.length) return;
+  const noHover = matchMedia("(hover: none)").matches;
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+
+  const videoFor = (frame) => {
+    let v = frame.querySelector("video");
+    if (v) return v;
+    v = el("video", { src: frame.dataset.clip, muted: "", loop: "", playsinline: "", preload: "auto", "aria-hidden": "true", tabindex: "-1" });
+    v.muted = true;
+    /* Reveal the clip only once it is actually moving, so the still never flashes to black. */
+    v.addEventListener("playing", () => { if (frame.dataset.clipActive) frame.classList.add("is-playing"); });
+    frame.appendChild(v);
+    return v;
+  };
+  const start = (frame) => {
+    if (frame.dataset.clipActive) return;
+    frame.dataset.clipActive = "1";
+    const v = videoFor(frame);
+    try { v.currentTime = 0; } catch (e) {}
+    v.play().catch(() => {});
+  };
+  const stop = (frame) => {
+    delete frame.dataset.clipActive;
+    frame.classList.remove("is-playing");
+    const v = frame.querySelector("video");
+    if (v) setTimeout(() => { if (!frame.dataset.clipActive) v.pause(); }, 320);
+  };
+
+  if (noHover) {
+    if (quiet || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.intersectionRatio >= 0.7 ? start(e.target) : stop(e.target)));
+    }, { threshold: [0, 0.7] });
+    frames.forEach((frame) => io.observe(frame));
+    return;
+  }
+
+  frames.forEach((frame) => {
+    frame.addEventListener("mouseenter", () => start(frame));
+    frame.addEventListener("mouseleave", () => stop(frame));
+    frame.addEventListener("focus", () => start(frame));
+    frame.addEventListener("blur", () => stop(frame));
+  });
+  /* Fetch each clip shortly before its still scrolls into view, so hover responds at once. */
+  if (!quiet && "IntersectionObserver" in window) {
+    const warm = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        videoFor(e.target);
+        warm.unobserve(e.target);
+      });
+    }, { rootMargin: "400px" });
+    frames.forEach((frame) => warm.observe(frame));
+  }
+}
+
 function initFindingsContents() {
   const nav = document.getElementById("findings-contents");
   const blocks = [...document.querySelectorAll("#view-findings .finding-block")];
@@ -5661,6 +5726,7 @@ async function init() {
   renderWomenChart();
   renderAslChart();
   initFindingsContents();
+  initContextClips();
 
   populateEraFilter();
   renderArchive();

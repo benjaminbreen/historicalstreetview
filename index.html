@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=36" />
+  <link rel="stylesheet" href="style.css?v=37" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -147,7 +147,7 @@
             <h3 class="diptych-meta">San Francisco, 1917</h3>
             <div class="diptych-grid">
               <figure class="diptych-fig">
-                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="0" aria-label="Inspect the delivery trucks at 0:23">
+                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="0" data-clip="media/context/1917_sf_bakery_trucks_f1.mp4" aria-label="Inspect the delivery trucks at 0:23">
                   <img src="media/frames/1917_sf_bakery_trucks_f1.webp" alt="Motorized Langendorf Royal Bread delivery trucks in 1917 San Francisco" loading="lazy" />
                 </button>
                 <figcaption>The same bakery used both trucks and horse-drawn wagons. Its delivery trucks appear at 0:23.
@@ -155,7 +155,7 @@
                 </figcaption>
               </figure>
               <figure class="diptych-fig">
-                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="4" aria-label="Inspect the horse-drawn wagons at 2:38">
+                <button type="button" class="diptych-frame" data-open-film="1917_sf_bakery_trucks" data-open-frame="4" data-clip="media/context/1917_sf_bakery_trucks_f5.mp4" aria-label="Inspect the horse-drawn wagons at 2:38">
                   <img src="media/frames/1917_sf_bakery_trucks_f5.webp" alt="Horse-drawn Langendorf Royal Bread wagons in 1917 San Francisco" loading="lazy" />
                 </button>
                 <figcaption>At 2:38, the horse-drawn wagons carry the same Langendorf lettering.</figcaption>
@@ -208,7 +208,7 @@
             <h3 class="diptych-meta">West Bromwich, 1902 · Amsterdam, 1929</h3>
             <div class="diptych-grid">
               <figure class="diptych-fig">
-                <button type="button" class="diptych-frame" data-open-film="1902_west_bromwich" data-open-frame="1" aria-label="Inspect the West Bromwich street, 1902">
+                <button type="button" class="diptych-frame" data-open-film="1902_west_bromwich" data-open-frame="1" data-clip="media/context/1902_west_bromwich_f2.mp4" aria-label="Inspect the West Bromwich street, 1902">
                   <img src="media/frames/1902_west_bromwich_f2.webp" alt="Pedestrians walking in the middle of a street in West Bromwich, 1902" loading="lazy" />
                 </button>
                 <figcaption>West Bromwich, 1902: people walk down the middle of the street.
@@ -216,7 +216,7 @@
                 </figcaption>
               </figure>
               <figure class="diptych-fig">
-                <button type="button" class="diptych-frame" data-open-film="1929_amsterdam_regen_ivens" data-open-frame="2" aria-label="Inspect the Amsterdam street in Joris Ivens's Regen, 1929">
+                <button type="button" class="diptych-frame" data-open-film="1929_amsterdam_regen_ivens" data-open-frame="2" data-clip="media/context/1929_amsterdam_regen_ivens_f3.mp4" aria-label="Inspect the Amsterdam street in Joris Ivens's Regen, 1929">
                   <img src="media/frames/1929_amsterdam_regen_ivens_f3.webp" alt="Pedestrians keeping to the pavement in Amsterdam, 1929" loading="lazy" />
                 </button>
                 <figcaption>Amsterdam, 1929, in Joris Ivens's <i>Regen</i>: pedestrians keep to the pavement.
@@ -1278,7 +1278,7 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=47"></script>
+  <script type="module" src="app.js?v=48"></script>
   <script>
     /* Looks panel for trying other typography. Open the page with ?looks to turn it on. */
     (function () {
