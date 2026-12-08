@@ -1,5 +1,6 @@
 import { createAboutPage } from "./about/about.js";
 import { createWorkPage, drawPortraitTimeline } from "./work/work.js";
+import { createColorPage, drawPalette } from "./color/color.js";
 import { createFilmAtlas } from "./maps/film-atlas.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -177,13 +178,15 @@ const CHILD_SPECIMENS = [
   { film_id: "2006_sao_paulo_streets_glp", frame_idx: 4, cls: "accent-teal", cap: "At a São Paulo street market, a baby rides in a stroller pushed by an adult." },
 ];
 
-const VIEWS = ["findings", "archive", "signs", "work", "wardrobe", "compare", "method", "cameos", "about"];
+const VIEWS = ["findings", "archive", "signs", "work", "color", "wardrobe", "compare", "method", "cameos", "about"];
 
 let DATA = null;
 let archiveAtlas;
 let aboutPage;
 let workPage;
 let OCC = null;
+let colorPage;
+let COLORS = null;
 let aboutSourceLink;
 let WARDROBE = null;
 let WARDROBE_MAP = {};
@@ -782,7 +785,13 @@ function attachCrosshair(svg, M, W, H, ih) {
 }
 
 /* ==================== NAVIGATION & HASH ROUTING ==================== */
+function closeStudiesMenu() {
+  const btn = document.getElementById("nav-studies-btn");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
 function closeMobileMenu() {
+  closeStudiesMenu();
   const toggle = document.getElementById("mobile-menu");
   if (toggle.getAttribute("aria-expanded") === "false") return;
   const nav = document.getElementById("primary-nav");
@@ -809,6 +818,7 @@ function setView(viewName, pushHash = true) {
   });
 
   if (viewName === "work" && OCC) workPage ||= createWorkPage(document.getElementById("view-work"), OCC, WORK_API);
+  if (viewName === "color" && COLORS) colorPage ||= createColorPage(document.getElementById("view-color"), COLORS, WORK_API);
   if (enteringAbout) {
     aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: SIGNS_DATA.about_items || SIGNS_DATA.items }, openAboutFrame);
     aboutPage.refresh();
@@ -4463,6 +4473,22 @@ const WORK_API = {
   },
 };
 
+function renderColorFinding() {
+  const block = document.getElementById("street-color");
+  if (!block || !COLORS) { block?.remove(); return; }
+  const pct = (v) => `${Math.round(v * 100)}%`;
+  const vals = { "colour-films": String(COLORS.colour_films), people: COLORS.people.toLocaleString(),
+    early: pct(COLORS.tests.all.early), late: pct(COLORS.tests.all.late) };
+  block.querySelectorAll("[data-ch]").forEach((n) => { n.textContent = vals[n.dataset.ch] ?? n.textContent; });
+  const stage = document.getElementById("home-color-palette");
+  const draw = () => drawPalette(stage, COLORS, WORK_API, { compact: true });
+  if (!("IntersectionObserver" in window)) { draw(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); draw(); }
+  }, { rootMargin: "600px" });
+  io.observe(stage);
+}
+
 function renderStreetWorkFinding() {
   const block = document.getElementById("street-work");
   if (!block || !OCC) { block?.remove(); return; }
@@ -5231,6 +5257,32 @@ function bindGlobalControls() {
     if (!header.contains(event.target)) closeMobileMenu();
   });
   matchMedia("(max-width: 760px)").addEventListener("change", closeMobileMenu);
+  // Studies dropdown
+  const studiesBtn = document.getElementById("nav-studies-btn");
+  const studies = document.getElementById("nav-studies");
+  studiesBtn.addEventListener("click", () => {
+    studiesBtn.setAttribute("aria-expanded", String(studiesBtn.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (event) => { if (!studies.contains(event.target)) closeStudiesMenu(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && studiesBtn.getAttribute("aria-expanded") === "true") {
+      closeStudiesMenu();
+      studiesBtn.focus({ preventScroll: true });
+    }
+  });
+  studies.addEventListener("focusout", (event) => { if (!studies.contains(event.relatedTarget)) closeStudiesMenu(); });
+  // Collapse the tabs into the Menu dropdown whenever they do not fit on one line
+  const inner = header.querySelector(".header-inner");
+  const fitNav = () => {
+    const was = header.classList.contains("is-collapsed");
+    header.classList.remove("is-collapsed");
+    const over = inner.scrollWidth > inner.clientWidth + 1;
+    header.classList.toggle("is-collapsed", over);
+    if (was && !over) closeMobileMenu();
+  };
+  new ResizeObserver(fitNav).observe(inner);
+  document.fonts?.ready.then(fitNav);
+  fitNav();
   // Top view tabs
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
@@ -5684,13 +5736,14 @@ function initCitations() {
 
 /* ==================== BOOT ==================== */
 async function init() {
-  const [resp, boxResp, wardResp, signsResp, cameosResp, occResp] = await Promise.all([
+  const [resp, boxResp, wardResp, signsResp, cameosResp, occResp, colResp] = await Promise.all([
     fetch("data/dataset.json?v=33"),
     fetch("data/boxes_corpus.json?v=32").catch(() => null),
     fetch("data/wardrobe_catalog.json?v=32").catch(() => null),
     fetch("data/signs_boxes.json?v=33").catch(() => null),
     fetch("data/cameos.json?v=31").catch(() => null),
     fetch("data/occupations.json?v=1").catch(() => null),
+    fetch("data/colors.json?v=1").catch(() => null),
   ]);
   DATA = await resp.json();
   // Dense frames (wave 14 dense pass) join the film's frames for viewing; frame-level measures skip them
@@ -5716,6 +5769,7 @@ async function init() {
     CAMEOS = await cameosResp.json();
   }
   if (occResp && occResp.ok) OCC = await occResp.json();
+  if (colResp && colResp.ok) COLORS = await colResp.json();
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();
 
@@ -5772,6 +5826,7 @@ async function init() {
   initMotorChart();
   initRoadwayChart();
   renderStreetWorkFinding();
+  renderColorFinding();
   renderWomenChart();
   renderAslChart();
   initFindingsContents();

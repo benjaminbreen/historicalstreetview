@@ -350,6 +350,127 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
   background: var(--ink);
 }
 
+/* Studies: a dropdown of the topic pages */
+.nav-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.nav-group-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.nav-group-btn:hover,
+.nav-group-btn[aria-expanded="true"] { color: var(--ink); }
+
+.nav-group-chev { transition: transform 0.15s ease; }
+.nav-group-btn[aria-expanded="true"] .nav-group-chev { transform: rotate(180deg); }
+
+.nav-group:has(.nav-tab.active) .nav-group-btn { color: var(--ink); }
+.nav-group:has(.nav-tab.active) .nav-group-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.nav-group-menu {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 45;
+  display: none;
+  min-width: 190px;
+  padding: 6px 0;
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 8px 22px var(--shadow-strong, #0003);
+}
+
+.nav-group-btn[aria-expanded="true"] + .nav-group-menu { display: grid; }
+
+.nav-group-menu .nav-tab {
+  height: auto;
+  min-height: 36px;
+  padding: 0 14px;
+  justify-content: space-between;
+}
+
+.nav-group-menu .nav-tab:hover { background: var(--paper-subtle); }
+.nav-group-menu .nav-tab.active { color: var(--teal); }
+.nav-group-menu .nav-tab.active::after { display: none; }
+
+/* Inside the Menu dropdown (narrow screens): list the topic pages under a small label */
+.site-header.is-collapsed .nav-group { display: block; height: auto; }
+.site-header.is-collapsed .nav-group-btn {
+  height: auto; min-height: 30px; pointer-events: none;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3);
+}
+.site-header.is-collapsed .nav-group-btn::after,
+.site-header.is-collapsed .nav-group-chev { display: none; }
+.site-header.is-collapsed .nav-group-menu {
+  position: static; display: grid; min-width: 0; padding: 0 0 4px 12px;
+  background: none; border: 0; box-shadow: none;
+}
+.site-header.is-collapsed .nav-group-menu .nav-tab { padding: 0; justify-content: flex-start; }
+.site-header.is-collapsed .nav-group-menu .nav-tab:hover { background: none; }
+
+@media (max-width: 760px) {
+  .nav-group { display: block; height: auto; }
+  .nav-group-btn {
+    height: auto; min-height: 32px; pointer-events: none;
+    font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3);
+  }
+  .nav-group-btn::after, .nav-group-chev { display: none !important; }
+  .nav-group-menu {
+    position: static; display: grid; min-width: 0; padding: 0 0 4px 12px;
+    background: none; border: 0; box-shadow: none;
+  }
+  .nav-group-menu .nav-tab { padding: 0; justify-content: flex-start; }
+}
+
+/* Mid widths: tighter tabs, no counts. Narrower still, fitNav() in app.js
+   collapses the tabs into the Menu dropdown whenever they no longer fit. */
+@media (max-width: 1320px) {
+  .primary-nav { gap: 16px; }
+  .header-right { gap: 14px; }
+  .primary-nav .nav-count { display: none; }
+}
+
+.site-header.is-collapsed #mobile-menu { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 12px; margin-left: auto; }
+.site-header.is-collapsed #mobile-menu[aria-expanded="false"] + .header-right { display: none; }
+.site-header.is-collapsed .header-inner { position: relative; }
+.site-header.is-collapsed .header-right {
+  position: absolute; top: 100%; right: 0; height: auto;
+  width: min(16rem, 100%); max-height: calc(100dvh - 54px); overflow-y: auto;
+  display: block; padding: 6px 16px 10px; background: var(--paper);
+  border: 1px solid var(--hairline-strong); box-shadow: 0 6px 18px #241e141a;
+}
+.site-header.is-collapsed .primary-nav { display: grid; height: auto; gap: 0; }
+.site-header.is-collapsed .primary-nav .nav-tab { min-height: 40px; font-size: 0.95rem; }
+.site-header.is-collapsed .primary-nav .nav-tab.active { color: var(--teal); font-weight: 650; }
+.site-header.is-collapsed .primary-nav .nav-tab.active::after { display: none; }
+.site-header.is-collapsed .header-donate { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; }
+
 .nav-count {
   font-family: var(--mono);
   font-size: 0.756rem;

@@ -55,10 +55,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..800;1,400..700&family=Overpass+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=40" />
+  <link rel="stylesheet" href="style.css?v=42" />
   <link rel="stylesheet" href="maps/film-atlas.css?v=2" />
   <link rel="stylesheet" href="about/about.css?v=2" />
   <link rel="stylesheet" href="work/work.css?v=2" />
+  <link rel="stylesheet" href="color/color.css?v=2" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -74,9 +75,15 @@
         <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
           <button type="button" class="nav-tab active" data-view="findings">Findings</button>
           <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count" data-archive-total></span></button>
-          <button type="button" class="nav-tab" data-view="signs">Signs <span class="nav-count" id="nav-signs-count"></span></button>
-          <button type="button" class="nav-tab" data-view="work">Street Work</button>
-          <button type="button" class="nav-tab" data-view="wardrobe">Wardrobe <span class="nav-count" id="nav-wardrobe-count">42</span></button>
+          <div class="nav-group" id="nav-studies">
+            <button type="button" class="nav-group-btn" id="nav-studies-btn" aria-expanded="false" aria-controls="nav-studies-menu">Studies <svg class="nav-group-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="nav-group-menu" id="nav-studies-menu">
+              <button type="button" class="nav-tab" data-view="signs">Signs <span class="nav-count" id="nav-signs-count"></span></button>
+              <button type="button" class="nav-tab" data-view="work">Street Work</button>
+              <button type="button" class="nav-tab" data-view="color">Color</button>
+              <button type="button" class="nav-tab" data-view="wardrobe">Wardrobe <span class="nav-count" id="nav-wardrobe-count">42</span></button>
+            </div>
+          </div>
           <button type="button" class="nav-tab" data-view="compare">Compare</button>
           <button type="button" class="nav-tab" data-view="method">Method &amp; Data</button>
           <button type="button" class="nav-tab" data-view="about">About</button>
@@ -249,18 +256,35 @@
         <article class="finding-block" id="street-work">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Porters and carriers left the street after 1960</h2>
+              <h2>Fewer porters and carriers after 1960</h2>
               <p class="finding-copy">
-                Early street films are full of people at work. Claude models went through all <span data-wh="people">6,624</span> boxed people and found <span data-wh="working">439</span> working, from hawkers and newsboys to rickshaw pullers and police. On ordinary streets, people carrying or hauling goods made up <span data-wh="carry-before">24</span> in every 1,000 people filmed before 1960 and <span data-wh="carry-after">2.8</span> after, a fall that also holds within the same cities. Sellers, police and drivers did not decline.
+                Claude models went through all <span data-wh="people">6,624</span> boxed people and found <span data-wh="working">439</span> at work. On ordinary streets, people carrying or hauling goods were <span data-wh="carry-before">24</span> in every 1,000 people filmed before 1960 and <span data-wh="carry-after">2.8</span> after. The fall holds within the same cities. Sellers, police and drivers did not decline.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
           </div>
           <div class="figure-block">
             <div class="work-timeline" id="home-work-timeline"></div>
-            <p class="figure-note">One portrait for every carrier (above the line) and seller (below) found in the archive, placed by the year of the film; shaded years are after 1960. Click a portrait to open its frame.</p>
+            <p class="figure-note">One portrait per carrier (above the line) and seller (below), by year of the film; shaded years are after 1960. Click a portrait to open its frame.</p>
           </div>
-          <a class="work-home-link" href="#work" data-goto="work">Every worker in the archive, seven kinds of street work and how they were counted <span aria-hidden="true">→</span></a>
+          <a class="work-home-link" href="#work" data-goto="work">All workers, by kind of work, and the method <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="finding-block" id="street-color">
+          <div class="finding-header">
+            <div class="finding-prose">
+              <h2>Colored clothing became more common after 1960</h2>
+              <p class="finding-copy">
+                In the archive's <span data-ch="colour-films">200</span> color films, the share of people in clearly colored clothing rose from <span data-ch="early">8%</span> in 1935–59 to <span data-ch="late">20%</span> from 1980 on. Each film was corrected against its own streets and buildings before measuring, but film stock still shapes these colors: stocks and video formats changed over the same years as clothing, and the correction only partly separates the two.
+              </p>
+            </div>
+            <aside class="margin-notes" aria-label="References"></aside>
+          </div>
+          <div class="figure-block">
+            <div class="color-palette" id="home-color-palette"></div>
+            <p class="figure-note">One swatch per person (<span data-ch="people">1,944</span>), upper-body clothing after correction; people counted as clearly colored come after the line in each row. The colors partly reflect each film's stock.</p>
+          </div>
+          <a class="work-home-link" href="#color" data-goto="color">Color in the archive, the film-stock correction and its limits <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="finding-block" id="gaze">
@@ -703,30 +727,30 @@
       <div class="shell shell-wide work-page">
         <header class="work-hero">
           <p class="work-kicker">Street work, 1888–2024</p>
-          <h1 class="work-title" id="work-title">Porters left the street after 1960. Hawkers stayed.</h1>
+          <h1 class="work-title" id="work-title">People at work in street films</h1>
           <p class="work-lead">
-            Street films are full of people at work: hawkers with trays, newsboys, porters bent under loads, police on point duty. To count them, Claude models looked at each of the <span data-w="people">6,624</span> people boxed in <span data-w="films">479</span> films, picked out the <span data-w="working">439</span> who were working, and named their trade. On ordinary streets, people carrying or hauling goods made up <span data-w="carry-before">24</span> in every 1,000 people filmed before 1960, about one in <span data-w="carry-one-in-before">43</span>. After 1960 the figure was <span data-w="carry-after">2.8</span>, about one in <span data-w="carry-one-in-after">360</span>. Sellers, police and drivers show no such fall.
+            Claude models looked at each of the <span data-w="people">6,624</span> people boxed in <span data-w="films">479</span> films, found <span data-w="working">439</span> at work and named their trade. On ordinary streets, people carrying or hauling goods were <span data-w="carry-before">24</span> in every 1,000 people filmed before 1960 and <span data-w="carry-after">2.8</span> after. The numbers of sellers, police and drivers changed little.
           </p>
         </header>
 
         <figure class="work-figure work-figure-wide">
           <div class="work-timeline" id="work-timeline"></div>
-          <figcaption class="figure-note">One portrait for every carrier and seller the models found, placed by the year of the film. Carriers and haulers sit above the line, sellers below; the shaded years are after 1960. Hover for the trade and place, click to open the frame.</figcaption>
+          <figcaption class="figure-note">One portrait per carrier (above the line) and seller (below), by year of the film. Shaded: after 1960. Hover for details; click to open the frame.</figcaption>
         </figure>
 
         <section class="work-section" id="work-change">
-          <h2>Only carrying fell</h2>
+          <h2>Change by kind of work</h2>
           <div class="work-columns">
             <p>
-              The chart below sorts every worker into seven kinds of street work and compares the years before and after 1960 on ordinary streets, leaving out parades, ceremonies, festivals and protests. After 1960, carrying and hauling fell by <span data-w="carry-ratio">88%</span> (95% interval <span data-w="carry-ci">72–98%</span>, <span data-w="carry-p">p &lt; 0.001</span>). For the other six kinds of work, the change is within what chance would produce. Selling went from <span data-w="sell-before">26</span> to <span data-w="sell-after">22</span> per 1,000 (<span data-w="sell-p">p = 0.60</span>).
+              On ordinary streets (leaving out parades, ceremonies, festivals and protests), carrying and hauling fell by <span data-w="carry-ratio">88%</span> after 1960 (95% interval <span data-w="carry-ci">72–98%</span>, <span data-w="carry-p">p &lt; 0.001</span>). The other six kinds of work changed by amounts within chance. Selling went from <span data-w="sell-before">26</span> to <span data-w="sell-after">22</span> per 1,000 (<span data-w="sell-p">p = 0.60</span>).
             </p>
             <p>
-              The fall is not only a matter of which cities were filmed when. In the <span data-w="same-n">27</span> cities filmed on ordinary days both before and after 1960, carrying went from <span data-w="same-before">16</span> to <span data-w="same-after">1.1</span> per 1,000 (<span data-w="same-p">p = 0.02</span>). Most of the carriers were filmed outside the United States: <span data-w="intl-before">30</span> per 1,000 before 1960 and <span data-w="intl-after">4.3</span> after. American films showed few even early on (<span data-w="us-before">4.2</span> per 1,000 before 1960, none after).
+              The fall also holds within the <span data-w="same-n">27</span> cities filmed on ordinary days in both periods: <span data-w="same-before">16</span> to <span data-w="same-after">1.1</span> per 1,000 (<span data-w="same-p">p = 0.02</span>). Most carriers were filmed outside the United States (<span data-w="intl-before">30</span> per 1,000 before 1960, <span data-w="intl-after">4.3</span> after). American films showed few before 1960 (<span data-w="us-before">4.2</span> per 1,000) and none after.
             </p>
           </div>
           <figure class="work-figure">
             <div class="work-dumbbell" id="work-dumbbell"></div>
-            <figcaption class="figure-note">Workers per 1,000 boxed people on ordinary streets. Right-hand column: the change from 1888–1959 to 1960–2024, with a 95% interval from resampling whole films and a p-value from shuffling the period label between films (10,000 shuffles). Only the heavier line, carrying, changes by more than chance would explain (p &lt; 0.05).</figcaption>
+            <figcaption class="figure-note">Workers per 1,000 people on ordinary streets. Right: change after 1960, with a 95% interval from resampling films and a p-value from shuffling the period label between films. Only carrying changes by more than chance (p &lt; 0.05).</figcaption>
           </figure>
           <figure class="work-figure">
             <div class="figure-bar">
@@ -736,15 +760,15 @@
               </div>
             </div>
             <div class="chart-stage" id="work-era-chart"></div>
-            <figcaption class="figure-note">Per 1,000 boxed people on ordinary streets in each period, with 95% bands from resampling films. Hover a point for its counts.</figcaption>
+            <figcaption class="figure-note">Per 1,000 people on ordinary streets in each period, with 95% bands from resampling films.</figcaption>
           </figure>
         </section>
 
         <section class="work-section work-pair" id="work-order">
           <div>
-            <h2>Police came with the crowds</h2>
+            <h2>Police</h2>
             <p>
-              On ordinary streets, <span data-w="police-ord">7.2</span> in every 1,000 people filmed were police or traffic officers. At parades, ceremonies, festivals and protests the figure was <span data-w="police-ev">17</span>. Many of the archive's police appear because a camera went where a crowd was gathering, and so did they.
+              Police and traffic officers were <span data-w="police-ord">7.2</span> in every 1,000 people on ordinary streets and <span data-w="police-ev">17</span> at parades, ceremonies, festivals and protests. Many of the archive's police appear in films of crowds at events.
             </p>
           </div>
           <div class="work-bignums" aria-label="Police per 1,000 people filmed">
@@ -754,9 +778,9 @@
         </section>
 
         <section class="work-section" id="work-who">
-          <h2>Mostly men, and few children</h2>
+          <h2>Women and children</h2>
           <p class="work-narrow">
-            Of the workers whose sex could be told, <span data-w="women-share">13%</span> were women (<span data-w="women">46</span> people), far below women's share of the street as a whole. Most were selling, at stalls, from baskets or at café tables. Children at work were rarer still: <span data-w="kids">13</span> in all, <span data-w="kids-before">12</span> of them before 1960. They include London newsboys in 1890, a boy pulling a rickshaw in Nara in 1925 and three school safety patrol boys holding back traffic in a 1948 American film.
+            Women were <span data-w="women-share">13%</span> of the workers whose sex could be told (<span data-w="women">46</span> people), mostly selling. There were <span data-w="kids">13</span> working children, <span data-w="kids-before">12</span> of them before 1960, including London newsboys in 1890, a boy pulling a rickshaw in Nara in 1925 and three school safety patrol boys in a 1948 American film.
           </p>
           <div class="micro-label work-strip-label">Women at work (medium and high confidence)</div>
           <div class="work-strip" id="work-women"></div>
@@ -764,7 +788,7 @@
 
         <section class="work-section" id="work-everyone">
           <div class="work-wall-bar">
-            <h2>Everyone at work</h2>
+            <h2>All workers</h2>
             <span class="micro-label" id="work-wall-count"></span>
           </div>
           <div class="work-chips" id="work-wall-chips" role="group" aria-label="Filter by kind of work"></div>
@@ -773,7 +797,7 @@
         </section>
 
         <section class="work-section work-method" id="work-method">
-          <h2>How the workers were found</h2>
+          <h2>Method</h2>
           <ol class="work-steps">
             <li><span class="work-step-n"><span data-w="people">6,624</span></span><span class="work-step-t"><strong>Screen.</strong> Claude Haiku looked at every boxed person in their frame and marked anyone who might be working. Everyone the earlier labels had marked as working, pulling a vehicle or carrying a load was added, whatever the screen said.</span></li>
             <li><span class="work-step-n"><span data-w="coded">867</span></span><span class="work-step-t"><strong>Code.</strong> For each flagged person, Claude Sonnet looked at a close-up beside the whole frame, decided whether they were working and, if so, named the trade from a fixed list of 18 (with “other” and “unclear” for the rest). Every trade but soldiering is mapped to a major group of HISCO, the standard scheme for historical occupations.</span></li>
@@ -784,7 +808,116 @@
               <strong>Checks.</strong> Claude Haiku coded the same <span data-w="agree-n">842</span> people independently; the two models agreed on whether a person was working <span data-w="agree-working">83%</span> of the time and on the exact trade <span data-w="agree-exact">72%</span> of the time. The site's author then coded <span data-w="check-n">39</span> of Sonnet's people blind, choosing a trade before seeing the model's answer. They agreed on the exact trade for <span data-w="check-exact">30 of 39</span> and on working or not for <span data-w="check-working">33 of 39</span>. Of the people Sonnet called working, the author agreed for <span data-w="check-mw">30 of 36</span>; the misses were bystanders given a job. All <span data-w="check-no">8 of 8</span> people the screen had passed over were indeed not working.
             </p>
             <p>
-              <strong>Limits.</strong> Because the coder over-calls work, the rates here are probably about a sixth too high; the fall in carrying is far larger than that. Rates count workers as a share of everyone boxed, so a film that lingers on a market raises its period's figure; the intervals resample whole films to allow for this. A trade is only counted when it can be seen: a driver inside a closed car or a shopkeeper behind glass is invisible to this method, which is one reason the driving figures are low after 1960.
+              <strong>Limits.</strong> The coder over-calls work, so the rates are probably about a sixth too high; the fall in carrying is much larger than that. A film that lingers on a market raises its period's rate; the intervals resample whole films to allow for this. Only visible work counts: a driver in a closed car or a shopkeeper behind glass is missed, which is one reason driving is low after 1960.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-color" data-view-panel="color" aria-labelledby="color-title" hidden>
+      <div class="shell shell-wide work-page">
+        <header class="work-hero">
+          <p class="work-kicker">Clothing color, 1935–2024</p>
+          <h1 class="work-title" id="color-title">Clothing color in the color films</h1>
+          <p class="work-lead">
+            <span data-c="colour-films">200</span> of the archive's films are in color. In them, <span data-c="people">1,944</span> people are large enough to measure the color of their clothes. Before 1960, about <span data-c="early">8%</span> wore clearly colored clothing; from 1980 on, about <span data-c="late">20%</span>. These figures depend heavily on the film itself. Each stock and video format records color differently, and old prints fade. Each film was corrected against its own background, but the correction is partial, so what follows shows film stock as well as clothing.
+          </p>
+        </header>
+
+        <figure class="work-figure work-figure-wide">
+          <div class="figure-bar">
+            <div class="tab-links" id="color-palette-mode" role="group" aria-label="Swatch colors">
+              <button type="button" class="tab-link active" data-mode="corrected" aria-pressed="true">Corrected</button>
+              <button type="button" class="tab-link" data-mode="raw" aria-pressed="false">As filmed</button>
+            </div>
+          </div>
+          <div class="color-palette" id="color-palette"></div>
+          <figcaption class="figure-note">One swatch per person: the median color of their upper-body clothing, after correction. In each row, neutrals come first, then muted colors, then (after the line) the people counted as clearly colored. “As filmed” shows the same people before correction. A film that ran blue or purple still makes its people look blue or purple. Hover a swatch for the person; click to open the frame.</figcaption>
+        </figure>
+
+        <section class="work-section" id="color-rise">
+          <h2>Share of people in colored clothing</h2>
+          <div class="work-columns">
+            <p>
+              A person counts as wearing colored clothing when their clothes are well above the colorfulness of the street around them in the same film (<span data-c="T">1.61</span> times the 75th percentile of the background). Measuring against the film's own background cancels part of the effect of fading. On this measure the share rose <span data-c="ratio">2.6</span>-fold from 1935–59 to 1980–2024 (95% interval <span data-c="ratio-ci">1.7–4.6</span>, <span data-c="p">p = 0.003</span>). On ordinary streets alone it went from <span data-c="ord-early">7%</span> to <span data-c="ord-late">21%</span>.
+            </p>
+            <p>
+              The measure does not remove differences between stocks. Kodachrome, Ektachrome, Eastmancolor and video each render color in their own way, and the archive moves from one to the next over the same years that clothing changed. So the rise is partly a change in film. Without any correction it would look <span data-c="raw-ratio">5</span>-fold. Women were in colored clothing more often than men: <span data-c="women-late">26%</span> against <span data-c="men-late">17%</span> from 1980 on.
+            </p>
+          </div>
+          <figure class="work-figure">
+            <div class="figure-bar">
+              <div class="tab-links" id="color-share-tabs" role="group" aria-label="Chart view">
+                <button type="button" class="tab-link active" data-mode="all">Corrected and as filmed</button>
+                <button type="button" class="tab-link" data-mode="sex">Women and men</button>
+              </div>
+            </div>
+            <div class="chart-stage" id="color-share"></div>
+            <figcaption class="figure-note">Share of measurable people in clearly colored clothing per period, with 95% bands from resampling films. p-values come from shuffling the period label between films. The 1950s rest on 77 people in 19 films.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section" id="color-correct">
+          <h2>Film stock correction</h2>
+          <p class="work-narrow">
+            Color prints fade unevenly. Eastmancolor prints from the 1950s to the 1970s lose their cyan dye and turn pink; some reversal stocks drift blue; aged prints go yellow. Each film was corrected once, using only its background (pavement, buildings, sky), never the people. The correction balances the three color channels and removes the remaining cast. The typical cast fell from <span data-c="cast-raw">6.1</span> to <span data-c="cast-bal">2.7</span> CIELAB units. It does not restore faded saturation, and it cannot separate a stock's own character from the real colors of a street.
+          </p>
+          <figure class="work-figure">
+            <div class="color-compare-wrap">
+              <div id="color-compare"></div>
+              <div class="color-thumbs" id="color-thumbs" role="group" aria-label="Choose a film"></div>
+            </div>
+            <figcaption class="figure-note"><span id="color-compare-caption"></span> Drag across the frame to compare. Six of the films with the strongest casts.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section" id="color-test">
+          <h2>Fading test</h2>
+          <p class="work-narrow">
+            Modern digital films were faded in three ways, then corrected and measured. The correction recovered the color name for <span data-c="fade-name-c-lo">72%</span>–<span data-c="fade-name-c-hi">80%</span> of people, against <span data-c="fade-name-lo">20%</span>–<span data-c="fade-name-hi">37%</span> without it. Saturation lost to fading did not come back, so a fixed colorfulness cut-off undercounted colored clothing. Measuring against the film's own background recovered the true share, with at least <span data-c="fade-agree">95%</span> of people classed the same. The test covers fading only, not differences between stocks.
+          </p>
+          <figure class="work-figure">
+            <div class="color-fade" id="color-fade"></div>
+            <figcaption class="figure-note">Share of people in clearly colored clothing in unfaded digital films from 2005 on, and the share measured after each simulated fade and correction.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section" id="color-example-section">
+          <h2>A film the method gets wrong</h2>
+          <p class="work-narrow">
+            Jim Hubbard's 1988 Super 8 footage of Lower Manhattan and the ACT UP demonstration on Wall Street mixes black-and-white, color and tinted stock. In the middle frame the whole image is red-orange, and all three people in it are counted as wearing clearly colored clothing. The color comes from the film, not their clothes. The correction cannot fix this, because it is set once for the whole film and the film's other frames are nearly black and white. It also goes wrong the other way: in those frames it turns dark gray clothes green, so they are named green though not counted as colored. Errors of this kind affect the color names most.
+          </p>
+          <figure class="work-figure">
+            <div class="color-example" id="color-example" data-film="1988_nyc_wall_street_hubbard" data-frames="1988_nyc_wall_street_hubbard_f1,1988_nyc_wall_street_hubbard_f2,1988_nyc_wall_street_hubbard_f3"></div>
+            <figcaption class="figure-note">Three frames from <em>Wall Street &amp; Lower Manhattan</em> (Jim Hubbard, 1988). Under each, every measured person's upper-body color as filmed and after correction, with the color name given. Click a frame to open it.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section" id="color-names-section">
+          <h2>Color names</h2>
+          <p class="work-narrow">
+            Each person was also given one of eleven basic color names, from rules fixed in advance. This is the measure most affected by film stock, because hue is what old film and video reproduce least faithfully. Black is the most common name in every period. The purple of the 1980s and 1990s is probably the cast of video and film from those years rather than purple clothes.
+          </p>
+          <figure class="work-figure">
+            <div class="color-names" id="color-names"></div>
+            <figcaption class="figure-note">Share of measurable people by the color name of their upper-body clothing, after correction.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section work-method" id="color-method">
+          <h2>Method</h2>
+          <ol class="work-steps">
+            <li><span class="work-step-n"><span data-c="colour-films">200</span></span><span class="work-step-t"><strong>Color films.</strong> Tinted and toned black-and-white film has a single hue; a film counts as color when its colors vary independently of brightness. Borderline films were checked by eye on contact sheets.</span></li>
+            <li><span class="work-step-n"><span data-c="people">1,944</span></span><span class="work-step-t"><strong>Clothing.</strong> A pose model marked each person's shoulders and hips. The torso between them, shrunk inward to leave out arms, skin and background, gives the color. People under 12% of the frame height were left out.</span></li>
+            <li><span class="work-step-n"><span data-c="films">189</span></span><span class="work-step-t"><strong>Correction and measure.</strong> Each film's correction was set from its background and applied to its people. Colorfulness was measured against the same background, with the cut-off set on unfaded digital films from 2005 on.</span></li>
+          </ol>
+          <div class="work-columns">
+            <p>
+              <strong>Checks.</strong> The fading test above and the before-and-after frames. The rise holds when each film counts once and on ordinary streets alone.
+            </p>
+            <p>
+              <strong>Limits.</strong> Film stocks and video formats changed over the same decades as clothing, and the correction only partly separates them. Much early color film was shot by travelers looking for colorful scenes. Sun, shade and night light change colors too. The 1930s–50s rest on few films. Lower-body clothing was measured but is not used here.
             </p>
           </div>
         </section>
@@ -1314,6 +1447,7 @@
           <li><a href="#archive" data-goto="archive">Archive</a></li>
           <li><a href="#signs" data-goto="signs">Signs</a></li>
           <li><a href="#work" data-goto="work">Street Work</a></li>
+          <li><a href="#color" data-goto="color">Color</a></li>
           <li><a href="#wardrobe" data-goto="wardrobe">Wardrobe Catalog</a></li>
           <li><a href="#compare" data-goto="compare">Compare</a></li>
           <li><a href="#method" data-goto="method">Method &amp; Data</a></li>
@@ -1425,6 +1559,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=51"></script>
+  <script type="module" src="app.js?v=54"></script>
 </body>
 </html>
