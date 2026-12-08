@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=36" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -96,12 +96,6 @@
         <header class="masthead">
           <div class="masthead-title-row">
             <h1 id="hero-title">Sidewalk Archive</h1>
-            <button type="button" class="random-street-btn" id="random-street-btn" aria-label="Random street" aria-keyshortcuts="R" title="Open a random street (R)">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2 5h2.5l6.5 6H14M11.5 8.5L14 11l-2.5 2.5M2 11h2.5l2-1.8M9.5 6.8L11 5h3M11.5 2.5L14 5l-2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span class="random-btn-label">Random street</span>
-            </button>
           </div>
           <p class="masthead-lead" id="hero-lead">
             How has ordinary life in cities changed since the earliest surviving motion pictures? This archive of “historical streetviews” holds <a class="lead-link" href="#archive" data-goto="archive" data-archive-mode="grid"><span data-archive-total>574</span> films</a> made between <span id="hero-start-year">1888</span> and <span id="hero-end-year">2024</span>. Of those, <span id="hero-films-count">424</span> contain usable street footage from <a class="lead-link" href="#archive/map" data-goto="archive" data-archive-mode="map"><span id="hero-cities-count">158</span> cities</a>. The findings below trace changes such as <a class="lead-link" href="#hats" data-scroll="hats">hat-wearing</a>, <a class="lead-link" href="#casualization" data-scroll="casualization">formal vs casual clothing</a>, <a class="lead-link" href="#wardrobe" data-goto="wardrobe">clothing styles</a>, and <a class="lead-link" href="#vehicles" data-scroll="vehicles">the transition from horses to automobiles</a>.
@@ -112,8 +106,9 @@
           <div class="band-head">
             <span class="micro-label" id="strip-hint">Hover to play</span>
             <div class="band-actions">
+              <button type="button" class="text-action" id="random-street-btn" aria-keyshortcuts="R" title="Open a random street (R)">Random street</button>
               <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle</button>
-              <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
+              <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="true">Pause all</button>
             </div>
           </div>
           <div class="filmstrip" id="hero-filmstrip"></div>
@@ -1283,6 +1278,20 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=46"></script>
+  <script type="module" src="app.js?v=47"></script>
+  <script>
+    /* Looks panel for trying other typography. Open the page with ?looks to turn it on. */
+    (function () {
+      var on = /[?&]looks\b/.test(location.search);
+      try {
+        if (on) localStorage.setItem("sa-looks-on", "1");
+        else on = localStorage.getItem("sa-looks-on") === "1";
+      } catch (e) {}
+      if (!on) return;
+      var s = document.createElement("script");
+      s.src = "dev/looks.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

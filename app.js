@@ -213,7 +213,8 @@ const STATE = {
   inspectorZoomed: false,
   overlays: { figures: false, hats: false, social: false, motion: false, signs: false },
   heroClipIds: [],
-  heroAllPlaying: false,
+  /* The hero clips play on load unless the visitor asks for less motion or less data. */
+  heroAllPlaying: !(matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)),
   socialSpecMode: "social",
   socialSpecBoxes: true,
   hatSpecBoxes: true,
@@ -996,10 +997,31 @@ function renderMasthead() {
   }
 
   const btn = document.getElementById("toggle-clips-btn");
-  btn.onclick = () => {
-    STATE.heroAllPlaying = !STATE.heroAllPlaying;
+  const hint = document.getElementById("strip-hint");
+  const noHover = matchMedia("(hover: none)").matches;
+  const syncClipControls = () => {
     btn.setAttribute("aria-pressed", String(STATE.heroAllPlaying));
     btn.textContent = STATE.heroAllPlaying ? "Pause all" : "Play all";
+    if (hint) hint.textContent = noHover ? "Tap to open" : STATE.heroAllPlaying ? "Click to open" : "Hover to play";
+  };
+  syncClipControls();
+
+  /* Stop the clips while the strip is off screen, and start them again when it returns. */
+  const filmstrip = document.getElementById("hero-filmstrip");
+  if (filmstrip && "IntersectionObserver" in window && !filmstrip.dataset.watched) {
+    filmstrip.dataset.watched = "1";
+    new IntersectionObserver((entries) => {
+      const visible = entries[entries.length - 1].isIntersecting;
+      filmstrip.querySelectorAll("video").forEach((v) => {
+        if (visible && STATE.heroAllPlaying) v.play().catch(() => {});
+        else if (!visible) v.pause();
+      });
+    }).observe(filmstrip);
+  }
+
+  btn.onclick = () => {
+    STATE.heroAllPlaying = !STATE.heroAllPlaying;
+    syncClipControls();
     document.querySelectorAll("#hero-filmstrip .clip-tile").forEach((tile) => {
       const v = tile.querySelector("video");
       tile.classList.toggle("is-playing", STATE.heroAllPlaying);
@@ -5639,8 +5661,6 @@ async function init() {
   renderWomenChart();
   renderAslChart();
   initFindingsContents();
-  const stripHint = document.getElementById("strip-hint");
-  if (stripHint && matchMedia("(hover: none)").matches) stripHint.textContent = "Tap to open";
 
   populateEraFilter();
   renderArchive();
