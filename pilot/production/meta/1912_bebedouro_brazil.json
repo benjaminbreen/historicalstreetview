@@ -1,0 +1,21 @@
+{
+ "film_id": "1912_bebedouro_brazil",
+ "source_url": "https://archive.org/details/CidadeDeBebedouro1912",
+ "archive": "ia",
+ "meta": {
+  "title": "Cidade de Bebedouro (Antonio Campos, 1912)",
+  "description": "Panorama geral da cidade de Bebedouro, SP. Vistas do jardim público; da cadeia; do grupo escolar; da casa da Câmara; do hospital; das instalações da Light; da represa dos Antunes; da saída da missa na Igreja velha, com flagrantes do Coronel Passaquatro e do Coronel João Manoel; das fazendas do Coronel Cherubim Franco e do Dr. Álvaro de Assumpção, com flagrantes dos proprietários, colonos, depósitos e plantações de café; da Estação Ferroviária de Atalaia; e do \"Presidente\", figura folclórica da cidade.",
+  "date": "1912",
+  "year": "1912",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "cinema brasileiro, cinema mudo, documentário",
+   "cinema mudo"
+  ],
+  "sound": "sound",
+  "color": "color"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "film_id": "1990_santa_barbara_walk",
+ "source_url": "https://archive.org/details/cusb-v15118-C01",
+ "archive": "ia",
+ "meta": {
+  "title": "[The Yuhasz Family Home Movies: Dillon and family in downtown Santa Barbara]",
+  "description": "These home video excerpts document young Dillon Yuhasz going for a walk with his parents in downtown Santa Barbara and eating at a restaurant in La Arcada Plaza.",
+  "creator": "Yuhasz Family",
+  "date": "1990s",
+  "year": "1990",
+  "collection": [
+   "opensource_movies",
+   "community",
+   "SBCAP",
+   "ucsantabarbara",
+   "americana"
+  ],
+  "subject": "SBCAP; Santa Barbara",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "0:05:18",
+  "contributor": "Yuhasz, Dillon",
+  "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

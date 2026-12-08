@@ -1,0 +1,29 @@
+{
+ "film_id": "1890_london_trafalgar_donisthorpe",
+ "source_url": "https://commons.wikimedia.org/wiki/File:Traf_fr5br1200double.ogv",
+ "archive": "commons",
+ "meta": {
+  "ImageDescription": "Ten frames of Trafalgar Square shot by Wordsworth Donisthorpe in 1890. Looped once to make a total of 20 frames in 4 seconds.",
+  "Artist": "Wordsworth Donisthorpe",
+  "DateTimeOriginal": "1890",
+  "Credit": "Steps: Download File:Trafalgar Square 1890 - ten remaining frames by Wordsworth Donisthorpe.gif as traf.gif mplayer.exe traf.gif -vo yuv4mpeg ffmpeg2theora-0.25.exe stream.yuv --inputfps 5 --framerate 5 --two-pass --videobitrate 1200 --output traf_fr5br1200.ogv oggvideotools\\oggCat.exe traf_double.ogv traf_fr5br1200.ogv traf_fr5br1200.ogv Upload traf_double.ogv as File:Traf fr5br1200double.ogv",
+  "LicenseShortName": "Public domain",
+  "Categories": "London's Trafalgar Square|Images with annotations|Author died more than 100 years ago public domain images|Exterior of the National Gallery, London|Black and white photographs of buildings|Round photographs|Black and white photographs of vehicles|Silent videos|Derivative versions|CC-PD-Mark|Videos of 1890|Videos from London|History of the National Gallery, London|Videos of Trafalgar Square",
+  "categories": [
+   "Category:Author died more than 100 years ago public domain images",
+   "Category:Black and white photographs of buildings",
+   "Category:Black and white photographs of vehicles",
+   "Category:CC-PD-Mark",
+   "Category:Derivative versions",
+   "Category:Exterior of the National Gallery, London",
+   "Category:History of the National Gallery, London",
+   "Category:Images with annotations",
+   "Category:London's Trafalgar Square",
+   "Category:Round photographs",
+   "Category:Silent videos",
+   "Category:Videos from London",
+   "Category:Videos of 1890",
+   "Category:Videos of Trafalgar Square"
+  ]
+ }
+}

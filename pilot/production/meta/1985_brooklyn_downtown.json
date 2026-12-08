@@ -1,0 +1,20 @@
+{
+ "film_id": "1985_brooklyn_downtown",
+ "source_url": "https://archive.org/details/arc.306_box78_downtownbrooklyn",
+ "archive": "ia",
+ "meta": {
+  "title": "Downtown Brooklyn",
+  "description": "Video narrated by Eli Wallach and produced by the Regional Plan Association promoting Downtown Brooklyn as a major business hub rivaling Downtown and Midtown Manhattan. Part of the Everett and Evelyn Ortner papers (ARC.306). A finding aid to this collection is available here: http://dlib.nyu.edu/findingaids/html/bhs/arc_306_ortner/",
+  "creator": "Regional Plan Association",
+  "date": "circa 1985",
+  "year": "1985",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": "Brooklyn; Downtown Brooklyn; Greater New York City; Regional planning; Economic development; Urban renewal",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "28:14"
+ }
+}

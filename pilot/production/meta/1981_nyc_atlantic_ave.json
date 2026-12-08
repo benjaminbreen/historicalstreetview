@@ -1,0 +1,21 @@
+{
+ "film_id": "1981_nyc_atlantic_ave",
+ "source_url": "https://archive.org/details/arc.306_box78_rebirthofatlanticavenue",
+ "archive": "ia",
+ "meta": {
+  "title": "Rebirth of Atlantic Avenue",
+  "description": "Video produced by Bob Bailey Studio Productions for Brooklyn Union Gas about urban renewal along and around Atlantic Avenue in Brooklyn, NY. Part of the Everett and Evelyn Ortner Papers and Photographs collection (ARC.306). A finding aid to this collection is available here: http://dlib.nyu.edu/findingaids/html/bhs/arc_306_ortner/",
+  "creator": "Brooklyn Union Gas Company",
+  "date": "1981",
+  "year": "1981",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": "Brooklyn; Atlantic Avenue; Urban renewal; Brooklyn Union Gas Company",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "15:38",
+  "publisher": "Bob Bailey Studio Productions"
+ }
+}

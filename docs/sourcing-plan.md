@@ -8,6 +8,51 @@ An era value on the site is well supported when it rests on at least **15 films*
 
 The 2010–2024 values miss the targets because collection of recent footage is paused out of respect for living passersby. They are not part of this plan.
 
+## Phase 2 (December 2026): comparing like with like
+
+A check on 4 December 2026 (`pilot/production/analysis/README.md`) tagged every film by how it was made and re-ran the findings with production type as a control. Hats, dress and camera gaze held. The mid-century social finding (walking alone, lingering) lost significance, the children-alone finding was mixed, and the roadway finding could not be tested because every film before 1912 is an early actuality and none after is. The problem is less the number of films than which kinds of film each era has. Phase 2 targets those gaps. It replaces the per-era targets above for the findings it covers; priority 1 below still applies to the hat series.
+
+### Targets
+
+| Group | Films wanted | Now | Feeds |
+|---|---|---|---|
+| A. Home movies of streets, 1923–1932 (downtowns, shopping streets, holidays; not only family gatherings) | about 20 | 9 home movies before 1933 | Walking alone, lingering |
+| B. Professional eye-level street films, 1976–2009 (city promotion, documentary or TV raw footage, government films) | about 20 | 18 professional films after 1975 | Walking alone, lingering, children |
+| C. Everyday streets with children, 1955–1999, not of the filmer's own family: 10 home movies, 10 professional or local films | about 20 | 11 home movies (32 children) and 13 professional films (24 children) | Children without an adult |
+| D. Everyday street films, 1904–1911, preferably from a fixed eye-level camera | about 15 | 3 films, 5 people coded for roadway | Roadway |
+| E. Same places in other decades: Market Street (San Francisco), Lower Broadway and Union Square (New York), Tverskaya Street (Moscow), the Paris boulevards, Ginza (Tokyo) | 2–3 more each, counted inside A–D where they fit | | All |
+
+Do not add more 1933–1975 professional films (85 already) or more actualities from before 1904. Recent footage stays paused.
+
+### Where to look
+
+- A and C (home movies): Northeast Historic Film, Center for Home Movies and Prelinger home movies, Chicago Film Archives, Texas Archive of the Moving Image, the Danish Film Institute's amateur films. Amateur 9.5mm (Pathé-Baby, 1922) and 16mm (Ciné-Kodak, 1923) are the gauges to look for before 1933.
+- B: U.S. Information Agency films at the National Archives (public domain), Open Beelden (Polygoon newsreels to 1987), city archives such as the City of Vancouver Archives, Prelinger industrial films of the 1970s and 1980s.
+- C: leave out road-safety films and other staged scenes, which often show children walking alone on cue.
+- D: see priority 2 below.
+
+### Planned tests, written before the new films are added
+
+The new films are a test of the findings, so the tests are fixed here first. Each uses a film-clustered logistic regression with the published controls (parade, handheld camera, city size, outside the U.S., winter dress where used) plus production group (early, professional, home movie, activist or community, online video). Films tagged `unclear` are left out. Production tags for new films follow `pilot/production/codebook.md`.
+
+1. **Walking alone, 1933–1975 against other years.** The finding stands if the odds ratio is below 1 with p < 0.05 with production group controlled, and below 1 within home movies and within professional films separately.
+2. **Lingering, 1933–1975 against other years.** The same rule, with the odds ratio above 1.
+3. **Children without an adult on everyday streets, after 1954 against before.** The same rule, with films of the filmer's own family left out.
+4. **Roadway, 1888–1932.** Year as a continuous term across 1900–1919 with camera position controlled, testing whether the share in the roadway falls across 1904–1911 inside early actualities as well as after 1911.
+
+Report the result of every test, whichever way it goes. If a finding fails, rewrite its text on the site.
+
+### Results after wave 13 (5 December 2026)
+
+Wave 13 added 74 films (one shortlisted film, Moscow 1908, could not be read). Full tables: `pilot/production/analysis/README.md`.
+
+1. Walking alone: fails (with production group OR 0.89, p = 0.59; no effect within professional films or home movies).
+2. Lingering: fails (OR 1.15, p = 0.52). It is no longer significant even without the control (OR 1.37, p = 0.086).
+3. Children without an adult: fails as written (OR 0.35, p = 0.10; 0.40, p = 0.23 without films of the filmer's own family). Holds within professional films (0.13, p = 0.026), absent within home movies.
+4. Roadway: the share falls across 1900–1919 (OR 0.09 per decade, p < 0.001) and as steeply inside early actualities alone (0.03 per decade), but that rests on 17 films and p = 0.051.
+
+The site text for findings 1–3 has not yet been rewritten.
+
 ## Priorities
 
 ### 1. The hat transition, 1946–1975

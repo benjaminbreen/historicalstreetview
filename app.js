@@ -176,7 +176,7 @@ const CHILD_SPECIMENS = [
   { film_id: "2006_sao_paulo_streets_glp", frame_idx: 4, cls: "accent-teal", cap: "At a São Paulo street market, a baby rides in a stroller pushed by an adult." },
 ];
 
-const VIEWS = ["findings", "archive", "wardrobe", "compare", "method", "cameos", "about"];
+const VIEWS = ["findings", "archive", "signs", "wardrobe", "compare", "method", "cameos", "about"];
 
 let DATA = null;
 let archiveAtlas;
@@ -805,7 +805,7 @@ function setView(viewName, pushHash = true) {
   });
 
   if (enteringAbout) {
-    aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA, openAboutFrame);
+    aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: SIGNS_DATA.about_items || SIGNS_DATA.items }, openAboutFrame);
     aboutPage.refresh();
   }
   if (pushHash && !STATE.inspectorFilmId) {
@@ -822,10 +822,9 @@ function setArchiveMode(mode, updateHash = true) {
   document.querySelectorAll("#archive-mode-switch .mode-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.amode === mode);
   });
-  ["grid", "table", "map", "signs"].forEach((m) => {
+  ["grid", "table", "map"].forEach((m) => {
     document.getElementById(`archive-panel-${m}`).hidden = m !== mode;
   });
-  document.getElementById("archive-filters").hidden = mode === "signs";
   if (mode === "map") renderWorldMap();
   if (updateHash && STATE.view === "archive" && !STATE.inspectorFilmId) {
     history.replaceState(null, "", mode === "map" ? "#archive/map" : "#archive");
@@ -931,7 +930,7 @@ function renderHeroFilmstrip() {
         },
       },
       [
-        bkt ? el("span", { class: "clip-era", text: `${String(idx + 1).padStart(2, "0")}A · ${bkt.label}` }) : null,
+        bkt ? el("span", { class: "clip-era", text: bkt.label }) : null,
         el("div", { class: "clip-media" }, [
           el("img", { src: poster, alt: `${film.city} (${film.year})` }),
           vid,
@@ -1031,12 +1030,12 @@ function renderSocialChart(mode = "solo") {
   container.appendChild(svg);
   const crosshair = attachCrosshair(svg, M, W, H, ih);
 
-  // Mid-century social window shading (1933-1975) where solo dips AND lingering peaks
+  // Shade 1933-1975, the window the controlled regressions compare with other years
   if (mode === "solo" || mode === "lingering" || mode === "everyday") {
     const x1 = xScale(1933);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "var(--teal)", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--teal)", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "1933–75" : "Mid-century social window (1933–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--teal)", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "1933–75" : "Window tested in the model (1933–1975)"));
   }
   drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
   drawPercentAxes(svg, f);
@@ -1053,7 +1052,7 @@ function renderSocialChart(mode = "solo") {
       { c: "var(--teal)", t: `Solo pedestrians (${eraArc(bg.solo_everyday.eras)})` },
       { c: "var(--vermilion)", t: `Lingering at +1.0s (${eraArc(bg.lingering_everyday.eras)})`, dash: true },
     ], f, { gap: 24 });
-    footnote.textContent = "Everyday non-parade streets only, computed strictly from pixel-verified boxes (+1.0s pairs) with ambiguous queues excluded. Compared with the decades before, solo walking dips and lingering rises across 1933–1975." + whyteNote + pauseNote;
+    footnote.textContent = "Everyday streets only (frames coded as an ordinary occasion), counted inside verified boxes using +1.0s pairs. Queues, uncertain cases and people riding or in vehicles are left out. Walking alone is lowest in 1955–1999 and lingering highest in 1933–2009, but neither change survives the controls in the statistical model." + whyteNote + pauseNote;
     return;
   }
 
@@ -1099,14 +1098,14 @@ function renderSocialChart(mode = "solo") {
   drawEraCurve(svg, series.eras, xScale, yScale, mainColor, { labelSize: f.labelSize });
 
   drawChartLegend(container, svg, [
-    { c: mainColor, t: "Smoothed era average + 95% confidence band" },
-    { c: "var(--c-dot)", t: compact ? "Individual films (tap a dot to inspect)" : "Individual street films (click any dot to inspect)", dot: true },
+    { c: mainColor, t: "Era average, 95% band" },
+    { c: "var(--c-dot)", t: compact ? "Each dot is a film; tap to open" : "Each dot is a film; click to open", dot: true },
   ], f);
 
   if (isSolo) {
-    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds and queues excluded). Each dot is one film." + whyteNote + pauseNote;
+    footnote.textContent = "Share of pedestrians walking alone rather than in a visible pair or group (dense crowds, queues and people riding or in vehicles excluded). Each dot is one film." + whyteNote + pauseNote;
   } else {
-    footnote.textContent = "Share of pedestrians remaining in place across a 1-second video pair rather than walking through the frame. Each dot is one film." + whyteNote + pauseNote;
+    footnote.textContent = "Share of people on foot remaining in place across a 1-second video pair rather than walking through the frame. Movement is the least reliable label in the archive. Each dot is one film." + whyteNote + pauseNote;
   }
 }
 
@@ -1153,7 +1152,7 @@ function renderSocialSpecimens() {
       t1Btn = el("button", {
         type: "button",
         class: "specimen-t1-btn",
-        title: "Blink +1.0s later frame",
+        title: "Show the frame 1 second later",
         text: "+1.0s",
         onClick: (e) => {
           e.stopPropagation();
@@ -1401,7 +1400,7 @@ function renderChildrenChart(mode = "unaccompanied") {
 
   drawChartLegend(container, svg, [
     { c: color, t: isUnacc ? "Era average, children without an adult (95% band)" : "Era average, children's share of pedestrians (95% band)" },
-    { c: "var(--c-dot)", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true },
+    { c: "var(--c-dot)", t: compact ? "Each dot is a film; tap to open" : "Each dot is a film; click to open", dot: true },
   ], f);
 
   const openNote = " Open circles and dashed lines mark 2010–24 films, which follow the 2010–19 collection pause (shaded).";
@@ -1587,7 +1586,7 @@ function renderHatChart(mode = "all") {
 
   drawChartLegend(container, svg, mode === "region"
     ? [{ c: "var(--teal)", t: "United States" }, { c: "var(--c-red)", t: `International (${intlHatCountries()} countries)`, dash: true }]
-    : [{ c: "var(--teal)", t: "Smoothed era average + 95% confidence band" }, { c: "var(--c-grey)", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films (click any dot to inspect)", dot: true }], f);
+    : [{ c: "var(--teal)", t: "Era average, 95% band" }, { c: "var(--c-grey)", t: compact ? "Each dot is a film; tap to open" : "Each dot is a film; click to open", dot: true }], f);
 
   if (mode === "region") {
     const eraOf = (series, era) => series?.eras?.find((x) => x.era === era);
@@ -1671,7 +1670,7 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     const x1 = xScale(1955);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "var(--vermilion)", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--vermilion)", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9 }, compact ? "20-yr lag" : "20-yr lag (1955–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--vermilion)", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9 }, compact ? "lag" : "Lag (1955–1975)"));
   }
   drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
   drawPercentAxes(svg, f);
@@ -1690,7 +1689,7 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
       { c: "var(--vermilion)", t: "Casual wear (T-shirts, jeans, shorts)" },
       { c: "var(--ink-3)", t: "Men's hats (dashed reference)", dash: true },
     ];
-    footnote.textContent = `Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at ${eraPct(cas.formal_all, "1955–1960")} before plunging to ${eraPct(cas.formal_all, "1976–1999")} in 1976–1999 and under 3% after 2000, as casual wear rose from ${eraPct(cas.casual_all, "1955–1960")} to about two-thirds.`;
+    footnote.textContent = `Hats collapsed in 1955–1960 (dashed grey line), yet formal street attire held at ${eraPct(cas.formal_all, "1955–1960")} before plunging to ${eraPct(cas.formal_all, "1976–1999")} in 1976–1999 and ${eraPct(cas.formal_all, "2010–2024")} in 2010–2024, as casual wear rose from ${eraPct(cas.casual_all, "1955–1960")} to ${eraPct(cas.casual_all, "1976–1999")}. Uniforms are left out of both shares.`;
   } else if (mode === "gender") {
     drawEraCurve(svg, cas.formal_men.eras, xScale, yScale, "var(--teal)", { offsetX: -3, labelDy: -10, labelSize: ls });
     drawEraCurve(svg, cas.formal_women.eras, xScale, yScale, "var(--c-gold)", { offsetX: 3, dash: "5 3", labelDy: 15, labelSize: ls });
@@ -2023,7 +2022,7 @@ function renderWardrobeCatalog() {
 
   const totTags = rows.reduce((s, r) => s + r.count, 0);
   if (meta) {
-    meta.textContent = `${rows.length} clothing & object types · ${totTags.toLocaleString()} garment and accessory tags (1888–2024) — hover any card to flip through examples, click to inspect all`;
+    meta.textContent = `${rows.length} clothing and object types, ${totTags.toLocaleString()} tags. Click a card to see every example.`;
   }
 
   grid.innerHTML = "";
@@ -2149,8 +2148,8 @@ function renderWardrobeDetail() {
 
   document.getElementById("w-detail-wall-count").textContent =
     STATE.wardrobeDedupe === "one_per_film"
-      ? `Showing 1 top specimen per film (${list.length} distinct films, no repeat subjects) — click any image to open that film still`
-      : `Showing all ${list.length} cropped specimens across ${filmsN} films (interleaved 1 per film first) — click any image to open that film still`;
+      ? `${list.length} films, one crop each. Click a crop to open its frame.`
+      : `${list.length} crops from ${filmsN} films. Click a crop to open its frame.`;
 
   const wall = document.getElementById("w-specimen-wall");
   wall.innerHTML = "";
@@ -2225,16 +2224,8 @@ function initWardrobeControls() {
     shareItemBtn.addEventListener("click", () => {
       if (!STATE.wardrobeItemKey) return;
       const hash = `#wardrobe/${encodeURIComponent(STATE.wardrobeItemKey)}`;
-      const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
       history.replaceState(null, "", hash);
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(fullUrl).then(() => {
-          shareItemBtn.textContent = "Copied!";
-          setTimeout(() => { shareItemBtn.textContent = "Copy link to this item"; }, 1600);
-        }).catch(() => window.prompt("Copy link:", fullUrl));
-      } else {
-        window.prompt("Copy link:", fullUrl);
-      }
+      shareLink({ url: `${location.origin}/${hash}`, title: "Sidewalk Archive wardrobe" }, shareItemBtn, "Copy link to this item");
     });
   }
 }
@@ -2297,7 +2288,7 @@ function renderGazeChart(mode = "all") {
 
   drawChartLegend(container, svg, mode === "tier"
     ? [{ c: "var(--c-red)", t: "Regional towns" }, { c: "var(--teal)", t: "Big cities", dash: true }]
-    : [{ c: mode === "ack" ? "var(--c-gold)" : "var(--c-red)", t: "Smoothed era average + 95% confidence band" }, { c: "var(--teal)", t: "Big-city film", dot: true }, { c: "var(--c-red)", t: "Regional town film", dot: true }], f, { spacing: 5.7 });
+    : [{ c: mode === "ack" ? "var(--c-gold)" : "var(--c-red)", t: "Era average, 95% band" }, { c: "var(--teal)", t: "Big-city film", dot: true }, { c: "var(--c-red)", t: "Regional town film", dot: true }], f, { spacing: 5.7 });
 
   if (mode === "stationary") {
     footnote.textContent = "Stationary tripod-level cameras only, excluding moving vehicles and elevated views.";
@@ -2676,7 +2667,7 @@ function renderRoadwayChart(mode = roadwayMode) {
     const orTxt = (x) => `odds ratio ${x.odds_ratio.toFixed(2)}, ${fp(x.p_value)}`;
     const nFilms = (key) => R[key].eras.reduce((n, e) => n + e.n_films, 0);
     const notes = {
-      all: "People in the roadway or at a crossing, as a share of everyone in the roadway or on the sidewalk, on everyday streets. Locations coded by Claude Haiku 5.5 and checked blind against a historian's labels.",
+      all: "People in the roadway or at a crossing, as a share of everyone in the roadway or on the sidewalk, on everyday streets. Locations coded by Claude and checked blind against a historian's labels.",
       compare: "Period averages for each region, without confidence bands. Switch to a single region to see its bands and films.",
       usa: `${nFilms("usa")} American films. 1912–1932 against 1888–1911: ${orTxt(reg.us_only)}.`,
       europe: `${nFilms("europe")} European films, Russia included. 1912–1932 against 1888–1911: ${orTxt(reg.europe_only)}.`,
@@ -2753,7 +2744,7 @@ function renderWomenChart() {
   drawEraCurve(svg, series.eras, xScale, yScale, "var(--c-gold)", { labelDy: -11, labelSize: f.labelSize });
   drawChartLegend(container, svg, [
     { c: "var(--c-gold)", t: "Era average among box-verified adults + 95% confidence band" },
-    { c: "var(--c-gold-soft)", t: compact ? "Individual films (tap a dot to inspect)" : "Individual films, all identifiable adults (click any dot to inspect)", dot: true },
+    { c: "var(--c-gold-soft)", t: compact ? "Each dot is a film; tap to open" : "Each dot is a film; click to open", dot: true },
   ], f);
   if (footnote) {
     footnote.textContent = "Women as a share of adults whose sex could be identified. The line uses individually boxed adults; each dot is one film's full-frame count." + (compact ? PAUSE_NOTE : "");
@@ -3003,6 +2994,7 @@ const SIGN_CAT_NAMES = {
   theater_or_cinema: "Theater / Cinema",
   banner_or_protest: "Banner / Protest",
   civic_or_clock: "Civic / Clock",
+  other: "Other",
 };
 
 function renderSigns() {
@@ -3012,8 +3004,14 @@ function renderSigns() {
   if (!gal) return;
 
   const items = SIGNS_DATA?.items || [];
-  document.getElementById("signs-tab-count").textContent = String(items.length || DATA.signs.length);
-  document.getElementById("sign-table-count").textContent = String(items.length || DATA.signs.length);
+  const nSigns = (items.length || DATA.signs.length).toLocaleString("en-US");
+  document.getElementById("nav-signs-count").textContent = nSigns;
+  document.getElementById("sign-table-count").textContent = nSigns;
+  const signsMeta = document.getElementById("signs-meta");
+  if (signsMeta && SIGNS_DATA) {
+    const nf = (v) => v.toLocaleString("en-US");
+    signsMeta.textContent = `${nf(SIGNS_DATA.n_signs)} legible signs from ${nf(SIGNS_DATA.n_frames)} frames in ${nf(SIGNS_DATA.n_films)} films, read by Claude Opus 5.5 without knowing the film, city or year. Another ${nf(SIGNS_DATA.n_all_signs - SIGNS_DATA.n_signs)} signs were too small or blurred to read; they are boxed in the film stills but not shown here.`;
+  }
 
   if (pillsWrap && SIGNS_DATA && !pillsWrap.dataset.built) {
     pillsWrap.dataset.built = "1";
@@ -3057,7 +3055,7 @@ function renderSigns() {
 
     const nFilms = new Set(filtered.map((s) => s.film)).size;
     if (wallCount) {
-      wallCount.textContent = `Showing ${filtered.length} pixel-grounded street signs across ${nFilms} films — click any crop to open that film still with its gold sign box highlighted`;
+      wallCount.textContent = `${filtered.length} signs from ${nFilms} films. Click a sign to open its frame. “…” marks letters that could not be read.`;
     }
 
     gal.innerHTML = "";
@@ -4109,7 +4107,7 @@ function renderAudit() {
     const reviewedFilms = new Set(frames.map(frame => frame.film_id)).size;
     document.getElementById("method-pair-copy").textContent = `The review covered ${nf(frames.length)} frames from ${nf(reviewedFilms)} films. At least one pedestrian box was accepted in ${t.box_films} films. The archive includes a still taken one second later for ${nf(later)} frames and one second earlier for ${nf(earlier)}. A companion image is missing in ${nf(missing)} cases.`;
     const notes = [`In dense crowds, ${nf(heads)} visible heads were marked separately in ${crowdFrames.length} frames where bodies were obscured.`];
-    if (SIGNS_DATA) notes.push(`The sign index records ${nf(SIGNS_DATA.n_signs)} signs in ${nf(SIGNS_DATA.n_frames)} frames, with an image and transcription for each.`);
+    if (SIGNS_DATA) notes.push(`Claude Opus 5.5 marked ${nf(SIGNS_DATA.n_all_signs)} signs in ${nf(SIGNS_DATA.n_all_frames)} frames, working blind, and could read at least part of ${nf(SIGNS_DATA.n_signs)} of them. The Signs page shows each readable sign with its transcription.`);
     document.getElementById("method-additional-counts").textContent = notes.join(" ");
   }
   if (WARDROBE) {
@@ -4210,7 +4208,7 @@ function renderAudit() {
   }
 
   const citation = document.getElementById("citation-text");
-  citation.textContent = `Sidewalk Archive: Quantitative Visual History from Unscripted Archival Street Cinema (${stats.span}). Open dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
+  citation.textContent = `Sidewalk Archive: Street Life in Film, ${stats.span}. Dataset and frame archive. ${nf(t.films_examined)} films, ${nf(t.frames_sampled)} sampled frames, ${nf(t.box_valid_figures)} verified pedestrian observations.`;
   const copy = document.getElementById("copy-cite-btn");
   copy.onclick = async () => {
     try {
@@ -4233,7 +4231,7 @@ function openPlateLightbox(item) {
   const lb = document.getElementById("plate-lightbox");
   if (!lb) return;
   document.getElementById("plate-lb-meta").textContent = `${item.date_label} · ${item.city}, ${item.country} · ${item.archive_name}`;
-  document.getElementById("plate-lb-title").textContent = `${item.name} — Forensic Comparison Plate`;
+  document.getElementById("plate-lb-title").textContent = `${item.name}: comparison with portraits`;
   const srcLink = document.getElementById("plate-lb-src");
   if (item.source_url) {
     srcLink.href = item.source_url;
@@ -4243,7 +4241,7 @@ function openPlateLightbox(item) {
   }
   const img = document.getElementById("plate-lb-img");
   img.src = item.plate_img;
-  img.alt = `Forensic comparison plate for ${item.name} (${item.date_label})`;
+  img.alt = `${item.name} (${item.date_label}) beside reference portraits`;
   lb.hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -4285,7 +4283,7 @@ function renderCameos() {
       const frameTag = el("span", { class: "cameo-frame-tag", text: `${item.date_label} · ${item.city}` });
       const frameWrap = el("div", {
         class: "cameo-frame-wrap",
-        title: "Click to inspect full forensic comparison plate",
+        title: "Compare with portraits",
         onClick: () => openPlateLightbox(item),
       }, [heroImg, frameTag]);
 
@@ -4293,7 +4291,7 @@ function renderCameos() {
         el("button", {
           type: "button",
           class: "text-action",
-          text: "Inspect forensic plate →",
+          text: "Compare with portraits →",
           onClick: () => openPlateLightbox(item),
         }),
       ];
@@ -4653,6 +4651,8 @@ function renderInspectorOverlays(fr) {
         `${b.sex_age} · ${b.headwear} · ${b.motion}`,
         `Social: ${b.social.replaceAll("_", " ")}${b.paired_with?.length ? ` (with #${b.paired_with.join(", #")})` : ""}`,
       ];
+      if (b.travel && b.travel !== "on_foot") lines.push(`Travel: ${b.travel.replaceAll("_", " ")}`);
+      if (b.activity && b.activity !== "unclear") lines.push(`Activity: ${b.activity.replaceAll("_", " ")}`);
       if (b.formality && b.formality !== "unclear") {
         const wParts = [b.formality.replaceAll("_", " ")];
         if (b.hat_type && b.hat_type !== "none" && b.hat_type !== "other_hat") wParts.push(b.hat_type.replaceAll("_", " "));
@@ -4736,7 +4736,7 @@ function renderInspectorOverlays(fr) {
       g.addEventListener("mouseenter", (evt) => {
         svg.classList.add("has-focus");
         g.classList.add("is-focused");
-        showTooltip(evt, `Sign S${sg.sid}: “${sg.text}”`, [
+        showTooltip(evt, sg.text ? `Sign S${sg.sid}: “${sg.text}”` : `Sign S${sg.sid}: unreadable`, [
           `${SIGN_CAT_NAMES[sg.cat] || sg.cat} · ${sg.y} ${sg.c}`,
         ]);
       });
@@ -4900,6 +4900,7 @@ function renderInspector() {
     const soloN = vboxes.filter((b) => b.social === "solo").length;
     const grpN = vboxes.filter((b) => b.social === "group").length;
     const ambN = vboxes.filter((b) => b.social === "queue_or_ambiguous").length;
+    const nofN = vboxes.filter((b) => b.social === "not_on_foot").length;
     const lingN = vboxes.filter((b) => b.motion === "lingering").length;
     const movN = vboxes.filter((b) => b.motion === "moving").length;
     const uncMot = vboxes.filter((b) => b.motion !== "lingering" && b.motion !== "moving").length;
@@ -4907,7 +4908,9 @@ function renderInspector() {
     body.appendChild(el("p", { class: "rail-section-label", text: `Box-verified (${vboxes.length} figures · press T for +1.0s)` }));
     const bkv = el("dl", { class: "kv-list" });
     addKv(bkv, "Boxed men hatted", menDen ? `${menHat} / ${menDen} (${pct(menHat / menDen)})` : "—");
-    addKv(bkv, "Social (1s pair)", `${soloN} solo · ${grpN} group · ${ambN} ambig.`);
+    addKv(bkv, "Social (1s pair)", `${soloN} solo · ${grpN} group · ${ambN} ambig.` + (nofN ? ` · ${nofN} not on foot` : ""));
+    const bfr = BOX_MAP[fr.frame_id];
+    if (bfr && bfr.occasion) addKv(bkv, "Occasion", bfr.occasion.replaceAll("_", " ") + (bfr.conflict && bfr.conflict !== "none" ? ` · conflict: ${bfr.conflict.replaceAll("_", " ")}` : ""));
     const motParts = [`${lingN} lingering`, `${movN} moving`];
     if (uncMot) motParts.push(`${uncMot} unclear`);
     addKv(bkv, "Motion (1s pair)", motParts.join(" · "));
@@ -4916,7 +4919,7 @@ function renderInspector() {
     const ul = el("ul", { class: "rail-box-list" });
     vboxes.forEach((b) => {
       const hatCls = b.headwear === "hatted" ? "rail-tag-hat" : "";
-      const socTxt = b.social === "queue_or_ambiguous" ? "ambig." : b.social;
+      const socTxt = b.social === "queue_or_ambiguous" ? "ambig." : b.social === "not_on_foot" ? (b.travel || "not on foot").replaceAll("_", " ") : b.social;
       const motTxt = b.motion === "lingering" ? "linger" : b.motion === "moving" ? "move" : "unclear";
       const li = el(
         "li",
@@ -5018,7 +5021,7 @@ function renderInspector() {
 
   const boxedSigns = SIGN_BOX_MAP[fr.frame_id]?.signs || [];
   if (boxedSigns.length) {
-    body.appendChild(el("p", { class: "rail-section-label", text: `Boxed street signs (${boxedSigns.length} · press S)` }));
+    body.appendChild(el("p", { class: "rail-section-label", text: `Street signs (${boxedSigns.length} · press S)` }));
     const ul = el("ul", { class: "rail-signs" });
     boxedSigns.forEach((sg) => {
       const li = el("li", {
@@ -5039,7 +5042,7 @@ function renderInspector() {
         },
       }, [
         el("span", { class: "rail-sign-num", text: `S${sg.sid}` }),
-        sg.text,
+        sg.text || "(unreadable)",
         el("span", { text: SIGN_CAT_NAMES[sg.cat] || sg.cat }),
       ]);
       ul.appendChild(li);
@@ -5119,21 +5122,16 @@ function initInspectorEvents() {
       if (!film) return;
       const fnum = (film.frames[STATE.inspectorFrameIdx]?.frame_num) || (STATE.inspectorFrameIdx + 1);
       const activeOv = ["social", "motion", "hats", "figures", "signs"].find((k) => STATE.overlays[k]) || "";
-      const hash = activeOv
-        ? `#film/${encodeURIComponent(film.film_id)}/${fnum}/${activeOv}`
-        : `#film/${encodeURIComponent(film.film_id)}/${fnum}`;
-      const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
-      history.replaceState(null, "", hash);
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(fullUrl).then(() => {
-          shareBtn.textContent = "Copied!";
-          setTimeout(() => { shareBtn.textContent = "Share"; }, 1600);
-        }).catch(() => {
-          window.prompt("Copy link to this frame:", fullUrl);
-        });
-      } else {
-        window.prompt("Copy link to this frame:", fullUrl);
-      }
+      const fid = encodeURIComponent(film.film_id);
+      history.replaceState(null, "", activeOv ? `#film/${fid}/${fnum}/${activeOv}` : `#film/${fid}/${fnum}`);
+      const params = new URLSearchParams();
+      if (fnum > 1 || activeOv) params.set("f", fnum);
+      if (activeOv) params.set("ov", activeOv);
+      const qs = params.toString();
+      shareLink({
+        url: `${location.origin}/film/${fid}${qs ? `?${qs}` : ""}`,
+        title: `${film.title} (${film.city}, ${film.year})`,
+      }, shareBtn, "Share");
     });
   }
 
@@ -5351,7 +5349,6 @@ function bindGlobalControls() {
     if (e.key === "/") {
       e.preventDefault();
       setView("archive");
-      if (STATE.archiveMode === "signs") setArchiveMode("grid");
       document.getElementById("filter-query").focus();
       return;
     }
@@ -5426,17 +5423,35 @@ function goToFinding(id, smooth) {
   setTimeout(() => target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }), 0);
 }
 
-async function copyFindingLink(id, btn) {
-  const url = `${location.origin}${location.pathname}#findings/${id}`;
+function copyFindingLink(id, btn) {
   history.replaceState(null, "", `#findings/${id}`);
+  const title = document.getElementById(id)?.querySelector("h2")?.textContent || "Sidewalk Archive";
+  shareLink({ url: `${location.origin}/findings/${encodeURIComponent(id)}`, title }, btn, "Copy link", "Link copied");
+}
+
+// Share links point at the static preview pages (/film/<id>, /findings/<id>)
+// so link previews show that film's or finding's own card. On phones this
+// opens the system share sheet; elsewhere it copies the link.
+async function shareLink({ url, title }, btn, resetText, okText = "Copied!") {
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (touch && navigator.share) {
+    try {
+      await navigator.share({ title, url });
+      return;
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    }
+  }
   try {
     await navigator.clipboard.writeText(url);
-    btn.textContent = "Link copied";
+    if (btn) btn.textContent = okText;
   } catch {
-    btn.textContent = "Link is in the address bar";
+    window.prompt("Copy link:", url);
+    return;
   }
+  if (!btn) return;
   clearTimeout(btn._resetTimer);
-  btn._resetTimer = setTimeout(() => { btn.textContent = "Copy link"; }, 2000);
+  btn._resetTimer = setTimeout(() => { btn.textContent = resetText; }, 2000);
 }
 
 /* ==================== REUSABLE MARGINALIA & FOOTNOTE SYSTEM ==================== */
@@ -5539,11 +5554,11 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=29"),
-    fetch("data/boxes_corpus.json?v=29").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=29").catch(() => null),
-    fetch("data/signs_boxes.json?v=29").catch(() => null),
-    fetch("data/cameos.json?v=29").catch(() => null),
+    fetch("data/dataset.json?v=32"),
+    fetch("data/boxes_corpus.json?v=31").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=31").catch(() => null),
+    fetch("data/signs_boxes.json?v=32").catch(() => null),
+    fetch("data/cameos.json?v=31").catch(() => null),
   ]);
   DATA = await resp.json();
   if (boxResp && boxResp.ok) {
@@ -5625,7 +5640,7 @@ async function init() {
   renderAslChart();
   initFindingsContents();
   const stripHint = document.getElementById("strip-hint");
-  if (stripHint && matchMedia("(hover: none)").matches) stripHint.textContent = "Eight eras · tap a reel to open it";
+  if (stripHint && matchMedia("(hover: none)").matches) stripHint.textContent = "Tap to open";
 
   populateEraFilter();
   renderArchive();

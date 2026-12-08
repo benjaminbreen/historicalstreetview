@@ -1,0 +1,20 @@
+{
+ "film_id": "1921_nyc_manhatta",
+ "source_url": "https://archive.org/details/Manhatta_1921",
+ "archive": "ia",
+ "meta": {
+  "title": "Manhatta",
+  "description": "A portrait of New York by painter Charles Sheeler and photographer Paul Strand. The title cards show quotes from Walt Whitman's \"Leaves of Grass\". Listed as Public Domain by Wikipedia. \"The film spans an imaginary day in the life of New York City, beginning with footage of Staten Island ferry commuters and culminating with the sun setting over the Hudson River. It has been described as the first avant-garde film made in America. Its many brief shots and dramatic camera angles emphasize New York's photographic nature.\" (http://www.metmuseum.org/explore/artists_view/manhatta_main.html)",
+  "creator": "Charles Sheeler & Paul Strand",
+  "date": "1921",
+  "year": "1921",
+  "collection": [
+   "short_films",
+   "moviesandfilms"
+  ],
+  "subject": "New York;Charles Sheeler;Paul Strand",
+  "sound": "silent",
+  "color": "b/w",
+  "runtime": "09:40"
+ }
+}

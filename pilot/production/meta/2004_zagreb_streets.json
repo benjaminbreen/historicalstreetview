@@ -1,0 +1,22 @@
+{
+ "film_id": "2004_zagreb_streets",
+ "source_url": "https://archive.org/details/streetsofzagreb",
+ "archive": "ia",
+ "meta": {
+  "title": "The Streets of Zagreb",
+  "description": "This video was filmed in Zagreb, Croatia, in June of 2004.",
+  "creator": "jennif",
+  "date": "2004",
+  "year": "2004",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": "zagreb; croatia; europe; travel; metro; zet; urban",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "3:47",
+  "publisher": "jennif",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

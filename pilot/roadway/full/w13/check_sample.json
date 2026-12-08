@@ -1,0 +1,550 @@
+[
+ {
+  "test_id": "1927_martinez_ca_f4",
+  "frame_id": "1927_martinez_ca_f4",
+  "film_id": "1927_martinez_ca",
+  "year": 1927,
+  "city": "Martinez, CA",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/full/sheets/1927_martinez_ca_f4.jpg"
+ },
+ {
+  "test_id": "1901_manchester_street_f2",
+  "frame_id": "1901_manchester_street_f2",
+  "film_id": "1901_manchester_street",
+  "year": 1901,
+  "city": "Manchester",
+  "country": "UK",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "sheet": "pilot/roadway/full/sheets/1901_manchester_street_f2.jpg"
+ },
+ {
+  "test_id": "1940_havana_ny_home_movie_f5",
+  "frame_id": "1940_havana_ny_home_movie_f5",
+  "film_id": "1940_havana_ny_home_movie",
+  "year": 1940,
+  "city": "Havana",
+  "country": "Cuba",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1940_havana_ny_home_movie_f5.jpg"
+ },
+ {
+  "test_id": "1927_amritsar_golden_temple_kahn_f3",
+  "frame_id": "1927_amritsar_golden_temple_kahn_f3",
+  "film_id": "1927_amritsar_golden_temple_kahn",
+  "year": 1927,
+  "city": "Amritsar",
+  "country": "India",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/full/sheets/1927_amritsar_golden_temple_kahn_f3.jpg"
+ },
+ {
+  "test_id": "1941_nola_krewe_rex_koda_f5",
+  "frame_id": "1941_nola_krewe_rex_koda_f5",
+  "film_id": "1941_nola_krewe_rex_koda",
+  "year": 1941,
+  "city": "New Orleans",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1941_nola_krewe_rex_koda_f5.jpg"
+ },
+ {
+  "test_id": "1938_netherlands_bloemencorso_f3",
+  "frame_id": "1938_netherlands_bloemencorso_f3",
+  "film_id": "1938_netherlands_bloemencorso",
+  "year": 1938,
+  "city": "Haarlem",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1938_netherlands_bloemencorso_f3.jpg"
+ },
+ {
+  "test_id": "1939_nyc_the_city_p2_f4",
+  "frame_id": "1939_nyc_the_city_p2_f4",
+  "film_id": "1939_nyc_the_city_p2",
+  "year": 1939,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "elevated_high",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/full/sheets/1939_nyc_the_city_p2_f4.jpg"
+ },
+ {
+  "test_id": "1941_new_orleans_f4",
+  "frame_id": "1941_new_orleans_f4",
+  "film_id": "1941_new_orleans",
+  "year": 1941,
+  "city": "New Orleans",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "elevated",
+  "scene": "parade_or_event",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1941_new_orleans_f4.jpg"
+ },
+ {
+  "test_id": "1945_delft_liberation_street_f3",
+  "frame_id": "1945_delft_liberation_street_f3",
+  "film_id": "1945_delft_liberation_street",
+  "year": 1945,
+  "city": "Delft",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/sheets/1945_delft_liberation_street_f3.jpg"
+ },
+ {
+  "test_id": "1922_delft_eye_f5",
+  "frame_id": "1922_delft_eye_f5",
+  "film_id": "1922_delft_eye",
+  "year": 1922,
+  "city": "Delft",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": "elevated_high",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/sheets/1922_delft_eye_f5.jpg"
+ },
+ {
+  "test_id": "1905_blackburn_scholars_parade_f2",
+  "frame_id": "1905_blackburn_scholars_parade_f2",
+  "film_id": "1905_blackburn_scholars_parade",
+  "year": 1905,
+  "city": "Blackburn",
+  "country": "United Kingdom",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sheet": "pilot/roadway/full/sheets/1905_blackburn_scholars_parade_f2.jpg"
+ },
+ {
+  "test_id": "1948_amsterdam_verkeersles_f3",
+  "frame_id": "1948_amsterdam_verkeersles_f3",
+  "film_id": "1948_amsterdam_verkeersles",
+  "year": 1948,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": "elevated_high",
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1948_amsterdam_verkeersles_f3.jpg"
+ },
+ {
+  "test_id": "1896_moscow_tverskaya_lumiere_f2",
+  "frame_id": "1896_moscow_tverskaya_lumiere_f2",
+  "film_id": "1896_moscow_tverskaya_lumiere",
+  "year": 1896,
+  "city": "Moscow",
+  "country": "Russia",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/sheets/1896_moscow_tverskaya_lumiere_f2.jpg"
+ },
+ {
+  "test_id": "1917_stpaul_ford_2428_f3",
+  "frame_id": "1917_stpaul_ford_2428_f3",
+  "film_id": "1917_stpaul_ford_2428",
+  "year": 1917,
+  "city": "St. Paul",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "elevated_high",
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1917_stpaul_ford_2428_f3.jpg"
+ },
+ {
+  "test_id": "1914_sf_kearny_street_f1",
+  "frame_id": "1914_sf_kearny_street_f1",
+  "film_id": "1914_sf_kearny_street",
+  "year": 1914,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/sheets/1914_sf_kearny_street_f1.jpg"
+ },
+ {
+  "test_id": "1896_london_westminster_f5",
+  "frame_id": "1896_london_westminster_f5",
+  "film_id": "1896_london_westminster",
+  "year": 1896,
+  "city": "London",
+  "country": "UK",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1896_london_westminster_f5.jpg"
+ },
+ {
+  "test_id": "1930_nice_france_f2",
+  "frame_id": "1930_nice_france_f2",
+  "film_id": "1930_nice_france",
+  "year": 1930,
+  "city": "Nice",
+  "country": "France",
+  "region_group": "International",
+  "camera": "elevated",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/sheets/1930_nice_france_f2.jpg"
+ },
+ {
+  "test_id": "1903_nyc_fish_market_f1",
+  "frame_id": "1903_nyc_fish_market_f1",
+  "film_id": "1903_nyc_fish_market",
+  "year": 1903,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "elevated",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/sheets/1903_nyc_fish_market_f1.jpg"
+ },
+ {
+  "test_id": "1948_us_pedestrian_f3",
+  "frame_id": "1948_us_pedestrian_f3",
+  "film_id": "1948_us_pedestrian",
+  "year": 1948,
+  "city": "US Cities",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/sheets/1948_us_pedestrian_f3.jpg"
+ },
+ {
+  "test_id": "1923_berkeley_fire_streets_f4",
+  "frame_id": "1923_berkeley_fire_streets_f4",
+  "film_id": "1923_berkeley_fire_streets",
+  "year": 1923,
+  "city": "Berkeley",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/sheets/1923_berkeley_fire_streets_f4.jpg"
+ },
+ {
+  "test_id": "1950_sf_union_square_f3",
+  "frame_id": "1950_sf_union_square_f3",
+  "film_id": "1950_sf_union_square",
+  "year": 1950,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/sheets/1950_sf_union_square_f3.jpg"
+ },
+ {
+  "test_id": "1900_paris_opera_f4",
+  "frame_id": "1900_paris_opera_f4",
+  "film_id": "1900_paris_opera",
+  "year": 1900,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1900_paris_opera_f4.jpg"
+ },
+ {
+  "test_id": "1912_sf_chinese_republic_parade_f4",
+  "frame_id": "1912_sf_chinese_republic_parade_f4",
+  "film_id": "1912_sf_chinese_republic_parade",
+  "year": 1912,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/sheets/1912_sf_chinese_republic_parade_f4.jpg"
+ },
+ {
+  "test_id": "1940_japan_city_streets_f2",
+  "frame_id": "1940_japan_city_streets_f2",
+  "film_id": "1940_japan_city_streets",
+  "year": 1940,
+  "city": "Tokyo",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/full/sheets/1940_japan_city_streets_f2.jpg"
+ },
+ {
+  "test_id": "1934_marseilles_crowds_f3",
+  "frame_id": "1934_marseilles_crowds_f3",
+  "film_id": "1934_marseilles_crowds",
+  "year": 1934,
+  "city": "Marseille",
+  "country": "France",
+  "region_group": "International",
+  "camera": "handheld_walking",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/sheets/1934_marseilles_crowds_f3.jpg"
+ },
+ {
+  "test_id": "1945_ve_day_europe_streets_f1",
+  "frame_id": "1945_ve_day_europe_streets_f1",
+  "film_id": "1945_ve_day_europe_streets",
+  "year": 1945,
+  "city": "London",
+  "country": "United Kingdom",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/sheets/1945_ve_day_europe_streets_f1.jpg"
+ },
+ {
+  "test_id": "1940_nyc_around_world_f3",
+  "frame_id": "1940_nyc_around_world_f3",
+  "film_id": "1940_nyc_around_world",
+  "year": 1940,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/sheets/1940_nyc_around_world_f3.jpg"
+ },
+ {
+  "test_id": "1912_rio_barao_funeral_f3",
+  "frame_id": "1912_rio_barao_funeral_f3",
+  "film_id": "1912_rio_barao_funeral",
+  "year": 1912,
+  "city": "Rio de Janeiro",
+  "country": "Brazil",
+  "region_group": "International",
+  "camera": "stationary_eye",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/sheets/1912_rio_barao_funeral_f3.jpg"
+ },
+ {
+  "test_id": "1913_amsterdam_suffrage_f3",
+  "frame_id": "1913_amsterdam_suffrage_f3",
+  "film_id": "1913_amsterdam_suffrage",
+  "year": 1913,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": "elevated",
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/sheets/1913_amsterdam_suffrage_f3.jpg"
+ },
+ {
+  "test_id": "1903_nyc_move_on_f3",
+  "frame_id": "1903_nyc_move_on_f3",
+  "film_id": "1903_nyc_move_on",
+  "year": 1903,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": "stationary_eye",
+  "scene": "market_or_waterfront",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/sheets/1903_nyc_move_on_f3.jpg"
+ }
+]

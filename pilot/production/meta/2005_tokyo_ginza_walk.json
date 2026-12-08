@@ -1,0 +1,20 @@
+{
+ "film_id": "2005_tokyo_ginza_walk",
+ "source_url": "https://archive.org/details/Walking_in_Ginza_2005",
+ "archive": "ia",
+ "meta": {
+  "title": "Walking in Ginza 2005",
+  "description": "Walking around in the Ginza District of Tokyo. Taken during an October 2005 trip to Japan.",
+  "creator": "Jon Timko",
+  "date": "2006",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": "Japan; Ginza; Travel; Tokyo",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "10 min",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/2.5/"
+ }
+}

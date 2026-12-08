@@ -1,0 +1,23 @@
+{
+ "film_id": "1941_new_orleans",
+ "source_url": "https://archive.org/details/NewOrlea1941",
+ "archive": "ia",
+ "meta": {
+  "title": "[Amateur film: New Orleans Carnival Week, February 22, 1941]",
+  "description": "Mardi Gras: Parade of Nor.",
+  "creator": "Unknown",
+  "date": "1941",
+  "year": "1941",
+  "collection": [
+   "prelingerhomemovies",
+   "prelinger",
+   "home_movies",
+   "moviesandfilms"
+  ],
+  "subject": "New Orleans;Mardi Gras;Celebrations",
+  "sound": "silent",
+  "color": "color",
+  "runtime": "9:25",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

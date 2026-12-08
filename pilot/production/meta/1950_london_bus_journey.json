@@ -1,0 +1,19 @@
+{
+ "film_id": "1950_london_bus_journey",
+ "source_url": "https://archive.org/details/journey_by_a_london_bus_TNA",
+ "archive": "ia",
+ "meta": {
+  "title": "Journey by a London Bus",
+  "description": "An interesting take on London Buses intended for overseas distribution. London bus travel. Double-Decker bus.",
+  "date": "1950",
+  "collection": [
+   "british_gov_public_films",
+   "ephemera"
+  ],
+  "subject": "London Buses",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "8:05",
+  "publisher": "Colonial Film Unit"
+ }
+}

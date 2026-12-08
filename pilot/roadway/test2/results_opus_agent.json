@@ -1,0 +1,748 @@
+{
+ "N01": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "beside/on bicycle, park ride"
+   },
+   {
+    "id": 2,
+    "location": "on_vehicle",
+    "confidence": "medium",
+    "reason": "with bicycle on park ride"
+   },
+   {
+    "id": 3,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding bicycle"
+   },
+   {
+    "id": 4,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding bicycle"
+   },
+   {
+    "id": 5,
+    "location": "on_vehicle",
+    "confidence": "high",
+    "reason": "riding bicycle"
+   }
+  ]
+ },
+ "N02": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "landing stage/quay from boat"
+   }
+  ]
+ },
+ "N03": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "left edge by buildings"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "left edge by buildings"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "left edge by buildings"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "crowd in street near horse"
+   },
+   {
+    "id": 5,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "crowd in street near horse"
+   },
+   {
+    "id": 6,
+    "location": "roadway",
+    "confidence": "low",
+    "reason": "crowd in street near horse"
+   }
+  ]
+ },
+ "N04": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   },
+   {
+    "id": 8,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "ferry pier deck"
+   }
+  ]
+ },
+ "N05": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "paved footway by building"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "raised paved area above curb"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "on cobbles below curb line"
+   }
+  ]
+ },
+ "N06": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowd at open-air museum buildings"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowd at open-air museum buildings"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "crowd at open-air museum buildings"
+   }
+  ]
+ },
+ "N07": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "footway in front of building"
+   }
+  ]
+ },
+ "N08": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 8,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   },
+   {
+    "id": 9,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "walking past theatre front"
+   }
+  ]
+ },
+ "N09": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "dense crowd in market square"
+   }
+  ]
+ },
+ "N10": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "seated in open square"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "seated in open square"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "seated in open square"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open paved square"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "seated in open square"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open paved square"
+   }
+  ]
+ },
+ "N11": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "church path/doorway"
+   }
+  ]
+ },
+ "N12": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "crowd on wide unpaved road"
+   },
+   {
+    "id": 2,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "crowd on wide unpaved road"
+   },
+   {
+    "id": 3,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "crowd on wide unpaved road"
+   },
+   {
+    "id": 4,
+    "location": "roadway",
+    "confidence": "medium",
+    "reason": "crowd on wide unpaved road"
+   }
+  ]
+ },
+ "N13": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 7,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   },
+   {
+    "id": 8,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on rooftop"
+   }
+  ]
+ },
+ "N14": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on wooden footbridge"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on wooden footbridge"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on wooden footbridge"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on wooden footbridge"
+   },
+   {
+    "id": 6,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "on wooden footbridge"
+   }
+  ]
+ },
+ "N15": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walkway by fence, beyond parked car"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walkway beside parked car"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walkway by fence"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walkway by fence"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "walkway by fence"
+   }
+  ]
+ },
+ "N16": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "shop entrance above curb"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "shop entrance above curb"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "shop entrance above curb"
+   }
+  ]
+ },
+ "N17": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "far platform/footway edge"
+   },
+   {
+    "id": 2,
+    "location": "sidewalk",
+    "confidence": "low",
+    "reason": "far platform/footway edge"
+   },
+   {
+    "id": 3,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "tram platform with tree pit"
+   },
+   {
+    "id": 4,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "tram platform"
+   },
+   {
+    "id": 5,
+    "location": "sidewalk",
+    "confidence": "high",
+    "reason": "tram platform"
+   },
+   {
+    "id": 6,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "tram platform at door"
+   },
+   {
+    "id": 7,
+    "location": "sidewalk",
+    "confidence": "medium",
+    "reason": "boarding from platform"
+   },
+   {
+    "id": 8,
+    "location": "on_vehicle",
+    "confidence": "low",
+    "reason": "entering tram door"
+   }
+  ]
+ },
+ "N18": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "medium",
+    "reason": "plaza by caf\u00e9 terrace"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "plaza by caf\u00e9 terrace"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "plaza by caf\u00e9 terrace"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "plaza by caf\u00e9 terrace"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "seated at caf\u00e9 terrace"
+   }
+  ]
+ },
+ "N19": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "tiled plaza by fountain"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "tiled plaza by fountain"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "high",
+    "reason": "tiled plaza by fountain"
+   }
+  ]
+ },
+ "N20": {
+  "boxes": [
+   {
+    "id": 1,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open-air market among stalls"
+   },
+   {
+    "id": 2,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open-air market among stalls"
+   },
+   {
+    "id": 3,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open-air market among stalls"
+   },
+   {
+    "id": 4,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open-air market among stalls"
+   },
+   {
+    "id": 5,
+    "location": "pedestrian_area",
+    "confidence": "low",
+    "reason": "open-air market among stalls"
+   }
+  ]
+ }
+}

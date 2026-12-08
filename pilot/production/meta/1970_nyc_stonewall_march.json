@@ -1,0 +1,26 @@
+{
+ "film_id": "1970_nyc_stonewall_march",
+ "source_url": "https://archive.org/details/gay-and-proud",
+ "archive": "ia",
+ "meta": {
+  "title": "Gay and Proud - The 1st Anniversary of the Stonewall Riots",
+  "description": "A documentary short film featuring one of the earliest gay pride marches, the first Christopher Street Liberation Day March which was held in New York City, New York on June 28, 1970. The march was to commemorate the first anniversary of the Stonewall Riots. It covered about fifty blocks and drawing a few thousand participants. This was filmed from Sheridan Square to Sheep Meadow in Central Park. Marches like it were held the same year in Chicago, San Francisco, and Los Angeles. It eventually led to hundreds of Pride parades throughout the world. Click here for more info .",
+  "date": "1970-06-28",
+  "year": "1970",
+  "collection": "opensource_movies",
+  "subject": [
+   "LGBTQ",
+   "gay rights",
+   "gay pride",
+   "Stonewall Riots",
+   "march",
+   "gay march",
+   "Christopher Street Liberation Day March",
+   "Liberation Day March",
+   "nonfiction",
+   "documentary"
+  ],
+  "runtime": "12:01",
+  "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/"
+ }
+}

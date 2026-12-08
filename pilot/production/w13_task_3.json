@@ -1,0 +1,958 @@
+[
+ {
+  "film_id": "1929_venice_dewenter_hm",
+  "corpus_entry": {
+   "title": "Dewenter Home Movies: Lucerne and Venice (1929)",
+   "year": 1929,
+   "city": "Venice",
+   "country": "Italy",
+   "duration_s": 706.2,
+   "source_url": "https://archive.org/details/CHMHUB05Europe19293",
+   "film_note": "Travel footage from 1929: a foggy mountain path, a beach cabin, a pedal boat on water, a rooftop view of Venice and a mosaic facade. No street scenes.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Dewenter Home Movies: Europe 1929 3",
+   "description": "Henry John Dewenter was born in Peckelsheim, Germany in 1884. Elizabeth Auer was born in Austria in 1889. Both immigrated to the US in 1907. They were married in 1914 in Los Angeles. They purchased land in Southern California, and oil was discovered on the property. They built up an orange ranch north of La Verne, California, now on the National Register of Historic Places (listed as the DeWenter Ranch/DeWenter Mansion). The elder Henry Dewenter passed away in LA in 1954 and Elizabeth passed away in 1962. They had two sons, Henry Adolf Dewenter (1915-1992), and Paul Dewenter (b. 1917). Title card: A visit to Pilatus The Alps, Switzerland Pilatus cogwheel railway Sign: Station Pilatus Kulm People climbing stairs Views from summit Women doing embroidery on sidewalk outside tea room Street scenes Title card: Hotel Excelsior and the beach at the Lido, Italy Swimming and beach Cycle boats Title card: Venice. St. Mark’s Square with its thousands of pigeons Aerial views and street scenes Title card: A gondola trip through the canals of Venice",
+   "creator": "Henry & Elizabeth Dewenter",
+   "date": "1929",
+   "year": "1929",
+   "collection": [
+    "centerforhomemovies",
+    "moviesandfilms",
+    "home_movies"
+   ],
+   "subject": "home movies",
+   "sound": "silent",
+   "color": "b&w"
+  }
+ },
+ {
+  "film_id": "1932_la_wild_ride_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Wild Ride Through Downtown Los Angeles (1932)",
+   "year": 1932,
+   "city": "Los Angeles",
+   "country": "USA",
+   "duration_s": 123.3,
+   "source_url": "https://archive.org/details/LAWildrideCa1932H264",
+   "film_note": "Amateur street footage, largely shot from a moving vehicle: a storefront with one passer-by, traffic and utility poles, a blurred streetscape, a passing streetcar, and a downtown street lined with parked cars. Several frames are too blurred or empty of pedestrians to code.",
+   "usable_frames": [
+    {
+     "camera": "moving_vehicle",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A single man in dark clothes walks past a row of ground-floor shopfronts beneath bay windows, seen across an empty street."
+    },
+    {
+     "camera": "moving_vehicle",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A downtown street lined with tall buildings and parked sedans, with faint figures on the sidewalk at the right edge and in the street."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Wild ride through downtown Los Angeles, ca. 1932",
+   "description": "This 16mm home movie clip shows a wild ride through the streets of downtown Los Angeles. Movie marquees help date the clip to around 1932. This film is from Prelinger Archives. Personal and community reuse is encouraged. For access to higher-resolution elements for commercial or production use, please contact rick@archive.org",
+   "creator": "Unknown",
+   "date": "1932",
+   "collection": [
+    "prelingerhomemovies",
+    "prelinger"
+   ],
+   "subject": [
+    "home movies",
+    "Los Angeles",
+    "1930s",
+    "automobiles",
+    "motion picture marquees",
+    "theaters",
+    "Los Angeles City Hall"
+   ]
+  }
+ },
+ {
+  "film_id": "1932_paris_times_square_china_hm",
+  "corpus_entry": {
+   "title": "Home Movies: Paris, Times Square and China (1932)",
+   "year": 1932,
+   "city": "Paris",
+   "country": "France",
+   "duration_s": 1141.5,
+   "source_url": "https://archive.org/details/6195_HM_Paris_Times_Square_China_etc_01_00_43_17",
+   "film_note": "A 1930s travel compilation: a fortress island seen from the water, a man in a beret at a lookout, a circus poster, a storefront at night and a boat loaded with plants. Only the night storefront shows a street with people.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "At night, two figures stand at a lit stall under a 'J. Bishop' sign, with a parked car at left."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[Home Movies: Paris, Times Square, China, etc.]",
+   "description": "Begins with fragment of \"Ports of the World\" by Nomad Pictures. Direction: Sir Oswald Winfield. Photography: Robert Bloch. Continues to amateur footage. France and Paris. \"Odeon\" cinema marquee showing \"Direct Au Coeur,\" directed by Marcel Pagnol. Many street scenes more in Kodacolor woman reading Life magazine on shipboard RKO Mayfair marquee featuring \"The Conquerors\" with Richard Dix, Ann Harding et al. (Kodacolor) Sign painted on wall advertising Palace Theater, B'way at 47th St., with Eddie Cantor in \"The Kid From Spain\" (Kodacolor) VS Times Square in Kodacolor marquee for Maedchen in Uniform Chinese city and people in Kodacolor",
+   "date": "1932 circa",
+   "year": "1932",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1930_algiers_tode_honeymoon_hm",
+  "corpus_entry": {
+   "title": "Tode Travel Film: Honeymoon, Part 1, Gibraltar to Cairo (1930)",
+   "year": 1930,
+   "city": "Algiers",
+   "country": "Algeria",
+   "duration_s": 4390.7,
+   "source_url": "https://archive.org/details/upenn-f16-0746_1930_Kahop_Honeymoon_1",
+   "film_note": "Honeymoon travel film with shipboard views, tourists at a fountain, an intertitle about Memphis, a carved relief and a group on a hotel terrace. No street footage in the sample.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "1930 Arthur and Kate Tode (Kahop) Honeymoon #1",
+   "description": "Edited travelogue with narrative titles Circumnavigating the Earth New York to Europe to Asia to the Pacific to Hawaii, back home All rights are reserved by the University of Pennsylvania Museum of Archaeology and Anthropology (Penn Museum). Any use of the footage in productions is forbidden unless rights have been secured by contacting the Penn Museum Archives at 215-898-8304, or email photos@pennmuseum.org. This film and all of the films in the Penn Museum collection are copyrighted by the Penn Museum, and are not in the public domain.",
+   "creator": "Arthur and Kate Tode (Kahop)",
+   "date": "1930",
+   "year": "1930",
+   "collection": [
+    "UPMAA_films",
+    "culturalandacademicfilms"
+   ],
+   "subject": "Gibraltar; Algiers; Naples; Egypt; Alexandria; Cairo",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1930_srinagar_tode_khyber_hm",
+  "corpus_entry": {
+   "title": "Tode Travel Film: Kashmir and the Khyber Pass (1930)",
+   "year": 1930,
+   "city": "Srinagar",
+   "country": "India",
+   "duration_s": 2885.0,
+   "source_url": "https://archive.org/details/upenn-f16-0740_various_india_1930_khyber",
+   "film_note": "Travelogue with intertitles: men boarding a railway carriage, a camel caravan in the Khyber Pass, and a dim indoor scene.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "transit_stop",
+     "note": "Men on a station platform beside a railway carriage, one carrying a bundle on his head."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "1930 India, Khyber Pass",
+   "description": "All rights are reserved by the University of Pennsylvania Museum of Archaeology and Anthropology (Penn Museum). Any use of the footage in productions is forbidden unless rights have been secured by contacting the Penn Museum Archives at 215-898-8304, or email photos@pennmuseum.org.",
+   "creator": "Arthur and Kate Tode (Kahop)",
+   "date": "1930",
+   "year": "1930",
+   "collection": [
+    "UPMAA_films",
+    "culturalandacademicfilms"
+   ],
+   "subject": "Kashmir; Shalimar gardens; Khyber pass; Sufi; Dervish; India; Touring; Tourism; Jammu; Pakistan; Dal Lake; Caravans; Srinagar; Pakistan; Mughal architecture; Mosques",
+   "sound": "silent",
+   "color": "b&w"
+  }
+ },
+ {
+  "film_id": "1928_cincinnati_family_trips_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Cincinnati Family and Southern Trips (1928)",
+   "year": 1928,
+   "city": "Cincinnati",
+   "country": "USA",
+   "duration_s": 1347.2,
+   "source_url": "https://archive.org/details/HMCincinnatiOHFami11845",
+   "film_note": "A 1928 family home movie: storm debris in a field, a picnic group on grass, a country road, a dark shot of a donkey and a baby being fed indoors. No street scenes.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Home Movie: 11845: Cincinnati, OH Family, Suwannee FL, Chattanooga & Harriman TN, Butler KY Trips",
+   "description": "To come.",
+   "date": "1928",
+   "collection": [
+    "prelingerhomemovies",
+    "prelinger",
+    "home_movies",
+    "moviesandfilms"
+   ],
+   "subject": [
+    "prelinger",
+    "home movies"
+   ],
+   "sound": "No",
+   "color": "B&W",
+   "contributor": "Prelinger Archives"
+  }
+ },
+ {
+  "film_id": "1931_philadelphia_hoffmann_parade_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Fishing, Our Garden and New Year's Parade (Hoffmann, 1931)",
+   "year": 1931,
+   "city": "Philadelphia",
+   "country": "USA",
+   "duration_s": 1110.3,
+   "source_url": "https://archive.org/details/1931KKFishingOurGardenNewYearsParade",
+   "film_note": "A home movie: a girl in a sun hat in a family garden, two men by the water, a dark park, and a blurred New Year's parade on a city street lined with spectators.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "parade_or_event",
+     "note": "Blurred costumed marchers cross a wide city street while a crowd lines the far side in front of theatre fronts."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Ellwood F. Hoffmann - 1931 KK Fishing Our Garden New Years Parade",
+   "description": "1931 home movie footage of fishing, gardening and New Years Parade. Kodak lenticular film. Ellwood F. Hoffmann (1885-1966) Home Movie Collection Ellwood Hoffmann dropped out of school in 6th grade and went to work sweeping the floors at a hosiery mill for 25 cents/week. Eventually, he started his own silk stocking factory in Philadelphia – Lucille Hosiery. He retired at age 50 and pursued his hobbies – tennis, gardening and filmmaking. He visited all 50 states and Mexico and Canada filming with a camera mounted to the dashboard of his car. Many groups, including the horticultural society, invited him to share his films which he narrated with humorous stories. Unfortunately, he was killed in a car accident when he was 80 years old, but his films live on.",
+   "creator": "Ellwood F. Hoffmann",
+   "date": "1931",
+   "year": "1931",
+   "collection": [
+    "home_movies",
+    "moviesandfilms",
+    "centerforhomemovies"
+   ],
+   "subject": "home movies",
+   "sound": "silent",
+   "color": "b&w"
+  }
+ },
+ {
+  "film_id": "1976_vancouver_pacific_celebration",
+  "corpus_entry": {
+   "title": "Vancouver: Pacific Celebration (1976)",
+   "year": 1976,
+   "city": "Vancouver",
+   "country": "Canada",
+   "duration_s": 1314.4,
+   "source_url": "https://archive.org/details/CVAN_MI-264",
+   "film_note": "Color promotional film of Vancouver: a dockside under a crane, a horse race, a fair, water and a swing ride. Only the fair scene with people at a booth counts as usable.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "parade_or_event",
+     "note": "A person in a gorilla costume greets a girl and seated visitors at an outdoor fair booth."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Vancouver - Pacific Celebration",
+   "description": "1976. Film is a promotional film for the city of Vancouver. The film won several awards at film festivals including: Chris Plaque - Best Travel Film, at Columbus International Film Festival; a Special Jury Award at the San Francisco International Film Festival; the Canuck Award - 2nd Place Best Canadian Travel Film, Canadian Travel Association; a Bronze Award at the Film and Television Festival of New York; and a Certificate of Merit - Recreation at the Chicago International Film Festival. Producer and director of photography: Robert S. Rodvik; Director and supervising editor: Michael J. Collier; Original music composed and arranged by Ralph Dyck; Narrator: Art Hives; Narration script: Keith Cutler; Laboratory: Alpha Cine Service Ltd.; Electronic Instruments Courtesy of Roland Corp.; Sponsored by Greater Vancouver Convention and Visitors Bureau; New Horizon Film Productions MCMLXXVI. The 16mm release print that the digital child was made from, was struck from the internegative/original negatives, and the optical sound track; it is closest thing to an original in the donation for this production. It is the only record of this movie on film with a soundtrack. Reference code: AM1553-2-S6-: MI-264",
+   "creator": "New Horizon Films Ltd.",
+   "date": "1976",
+   "collection": [
+    "yaletown",
+    "cityofvancouverarchivesfilm"
+   ],
+   "subject": [
+    "Airports",
+    "Skiing",
+    "Downtown (Vancouver, B.C.)",
+    "Construction industry",
+    "Shipping",
+    "Fishing",
+    "Views",
+    "Sailboats",
+    "Golfing",
+    "Coast ranges",
+    "Horse racing",
+    "Sports facilities",
+    "Cycling",
+    "Football",
+    "Hockey, ice",
+    "Tennis",
+    "Parks",
+    "Fountains",
+    "Soccer",
+    "Chinatown (Vancouver, B.C.)",
+    "Gastown (Vancouver, B.C.)",
+    "Parades",
+    "First Nations of North America--British Columbia",
+    "Festivals",
+    "Rodeos",
+    "Logging",
+    "West End (Vancouver, B.C.)",
+    "Kayaks",
+    "Dinners and dining"
+   ],
+   "contributor": "City of Vancouver Archives",
+   "licenseurl": "http://creativecommons.org/licenses/by/3.0/"
+  }
+ },
+ {
+  "film_id": "2004_olympia_pedestrian_safety",
+  "corpus_entry": {
+   "title": "Pedestrian Safety: Olympia, Washington (2004)",
+   "year": 2004,
+   "city": "Olympia",
+   "country": "USA",
+   "duration_s": 551.8,
+   "source_url": "https://archive.org/details/gov.wa.lni.v1143",
+   "film_note": "Pedestrian safety video from Olympia: a post office, a demonstration couple crossing and walking along a road, street signs, and a man at a crosswalk.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A single person walks past mailboxes in front of a post office with parked cars."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man in a cap and dark clothes steps off the curb at a crosswalk."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Pedestrian Safety",
+   "description": "Produced by City of Olympia and the Washington Traffic Safety Commission. Distributed by Washington State Dept. of Labor and Industries Video V1143 Pedestrian Safety Specific to safety for people on foot, but also alerts drivers to driving laws in Washington State. Filmed in Olympia. Permission is granted to duplicate this tape in its entirety only for non-commercial purposes.",
+   "creator": "City of Olympia and the Washington Traffic Safety Commission",
+   "date": "2004",
+   "year": "2004",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "lin.wa.gov;public.resource.org",
+   "sound": "sound",
+   "color": "color",
+   "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ {
+  "film_id": "2004_madrid_dtp_streets",
+  "corpus_entry": {
+   "title": "Digital Tipping Point: The Streets of Madrid (2004)",
+   "year": 2004,
+   "city": "Madrid",
+   "country": "Spain",
+   "duration_s": 450.3,
+   "source_url": "https://archive.org/details/e-dv078_madrid_37_streets_04-04_002.ogg",
+   "film_note": "Video of central Madrid near the Teatro Real and Plaza de Oriente: street accordion players and passers-by at the theatre entrance, then pedestrians and people sitting in the plaza before the Royal Palace.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Young men with a backpack and folders walk past the theatre entrance where a seated musician plays, with a blurred passer-by in front."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Two accordion players, one standing and one seated, busk at the theatre door with an open case on the pavement."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "Pedestrians walk across the plaza toward the Royal Palace, with a woman in a red coat close in the foreground."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "A woman walks across the plaza in front of the Royal Palace while two people sit by the hedges."
+    },
+    {
+     "camera": "panning",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "Panning view of the plaza and palace with one man walking and two people seated, blurred by camera movement."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Digital Tipping Point: b-roll Madrid, the streets of Madrid 02",
+   "description": "This is one of many short video segments which will be added to the Digital Tipping Point (DTP) archive. Paul Donahue does a simple marvelous job of capturing the majesty of the architecture of Madrid in this short segment. Of course, Madrid is huge, and there is no way that any one segment of footage of only a few minutes could begin to capture the incredible grandeur of Madrid, a city of 5 million people. But Paul gives us some really nice b-roll that begins to suggest the facades and the busy streets of Madrid, as well as a few shots of the busy sidewalks of Madrid. The discreet purpose of this footage is to document the neighborhood around the Ministry of Education for Madrid. The DTP will be many, many films created by the global open source video community about how open source is changing their lives. We, the DTP crew, are submitting this footage for anyone to rip, mix, and burn under the Creative Commons Attribute - ShareAlike license. We welcome edits, transcriptions, graphics, music, and animation contributions to the film. Please send a link for any contributions to Christian Einfeldt at einfeldt at gmail.com. Or, if you would like to contribute by directly transcribing this particular video segment, you can do so by going here: http://digitaltippingpoint.com/wiki/index.php/Tape_078 and typing the audio as you hear it into the wiki. Please be sure to add the transcription for this segment under: Segment 002, Streets of Madrid You can find other ways to contribute by going to our wiki front page here: http://digitaltippingpoint.com/wiki/index.php/Main_Page Thanks for viewing our video!",
+   "creator": "Christian Einfeldt",
+   "date": "2004",
+   "year": "2004",
+   "collection": [
+    "digitaltippingpoint",
+    "computersandtechvideos"
+   ],
+   "subject": "b-roll Madrid; Madrid; Spain",
+   "sound": "sound",
+   "color": "color",
+   "publisher": "DTP Crew",
+   "licenseurl": "http://creativecommons.org/licenses/by-sa/2.5/"
+  }
+ },
+ {
+  "film_id": "1980_baltimore_wmar_may",
+  "corpus_entry": {
+   "title": "WMAR-TV News Footage: Fells Point and Markets, May 2-5 (1980)",
+   "year": 1980,
+   "city": "Baltimore",
+   "country": "USA",
+   "duration_s": 3736.5,
+   "source_url": "https://archive.org/details/WMAR_RAW_022_005_DIG",
+   "film_note": "Baltimore TV news footage from 1980: a man pumping gas, a police car at night, men talking on a corner by a market building, a reporter interview outdoors and a downtown street.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man in a baseball cap fills a car at a gas station by a road, with other cars behind."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Three men stand talking on the corner under a traffic signal beside a brick market building, one in a white cap."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A parked police car in the foreground of a downtown street with traffic and a few people on both sidewalks."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "News Storage: May 2-5, 1980",
+   "description": "Raw news footage originally shot by staff of the Baltimore, Maryland station WMAR-TV (Channel 2). [1980-05-02] 1. Abandoned Baby 0:15 2. Shooting 1:48 3. Walk-A-Thon 2:33 4. Goucher Strikers 2:59 5. Pennies Shortage (A. Barth pkg.) 3:54 6. Shooting 5:24 7. Recession (A. Norman pkg.) 5:46 8. Gasoline (R. Olsen pkg.) 7:04 9. Petition (from 5-1-1980 11pm) 8:32 10. Orem’s School 10:00 11. Port Welcome 10:27 12. Tuck 10:54 13. Lacrosse (St. Raul or St. Paul) 13:08 14. Goldstein (11pm) 14:45 15. MTA 15:12 16. Economy 16:14 17. Bethlehem Steel 17:06 18. Baseball 19:11 19. Stick-up 19:47 [1980-05-03] 20. Fire (11pm) 20:21 21. Carter Headquarters 21:42 22. Orioles 22:55 23. Fells Point 24:26 24. Markets 26:56 25. Hampden Festival 27:34 26. Stabbing 28:06 27. Towson Town 28:47 [1980-05-04] 28. Buckley 28:43 29. Rally 29:42 30. Rosary March 30:20 31. Market 30:57 32. Mondale/Art Exhibit 33:02 33. Mondale – Politics 34:27 34. Bike-A-Thon 34:55 35. Walk-A-Thon – Jewish Fundraiser 35:34 36. Lakers (basketball) 36:52 37. Orioles 38:01 38. Golf and Tennis 39:42 39. Prison 40:48 40. MTA Tour 43:21 [1980-05-05] 41. Liberty and Tulsa Accident 44:00 42. Liberty and Northern Parkway Accident 44:30 43. Yard Sale 44:47 44. Cheerleader 46:18 45. Downtown Accident 47:02 46. Cherry Hill 47:53 47. Sports (Crowley pkg.) 49:46 48. Elevator 50:35 49. Luncheon (sports) 51:08 50. Kentucky Derby (sports) 51:39 51. Cop Cars (city) 52:24 52. McGowan 52:52 53. Asbestos 53:48 54. Demo 54:15 55. Gun Control 54:53 56. Naval Academy (aerials) 56:15 57. Cabs/Schools (Tobie pkg.) 56:36 58. Pope’s Position on Politics Reactions 57:25 59. Port – Aerial of Dundalk 57:47 60. “Fighting The Fill-up” (part 1) (Bowden series) 58:14 61. Orioles versus Minnesota 1:01:10",
+   "creator": "WMAR-TV (Television Station: Baltimore, Md.)",
+   "date": "1980-05-02 - 1980-05-05",
+   "year": "1980",
+   "collection": [
+    "ublangsdale",
+    "stream_only",
+    "newsandpublicaffairs"
+   ],
+   "subject": [
+    "WMAR-TV (Television Station: Baltimore)",
+    "Broadcasting",
+    "Television"
+   ],
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "2006_shanghai_nanjing_road",
+  "corpus_entry": {
+   "title": "Street Life: Nanjing Road (Zhao Dayong, 2006)",
+   "year": 2006,
+   "city": "Shanghai",
+   "country": "China",
+   "duration_s": 5857.3,
+   "source_url": "https://archive.org/details/zhao-dayong-street-life-2006",
+   "film_note": "Subtitled documentary about homeless and poor people on the streets of Shanghai, filmed close on pavements, alleys, a food stall and a neon-lit shopping street.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "A man sits on a pavement at night beside a bundle of cardboard while people walk along the lit street behind him."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "Two young men sit on the pavement against an old building, one shirtless holding a water bottle."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "A boy stands in a narrow street at dusk while adults stand and walk among goods piled along the wall."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "market_or_plaza",
+     "note": "Customers stand at a kebab stall with a green price board, and a vendor in a white cap serves."
+    },
+    {
+     "camera": "handheld_walking",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man walks along a shopping street at night under large neon signs."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "纪录片《南京路》 赵大勇导演 Street Life (Director: ZHAO Dayong) 2006",
+   "description": "纪录片《南京路》 赵大勇导演 2006 Street Life (Director: ZHAO Dayong) 2006",
+   "date": "2006",
+   "collection": "opensource_movies",
+   "subject": [
+    "documentary",
+    "China"
+   ]
+  }
+ },
+ {
+  "film_id": "2007_stockholm_gamla_stan_alleys",
+  "corpus_entry": {
+   "title": "Stockholm Vistas: Alleys in Old Town (2007)",
+   "year": 2007,
+   "city": "Stockholm",
+   "country": "Sweden",
+   "duration_s": 7.9,
+   "source_url": "https://archive.org/details/StockholmVistas-AlleysInOldTown",
+   "film_note": "A static video shot of a narrow cobbled alley in Stockholm's old town. No one can be made out in any sampled frame.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Stockholm Vistas - Alleys in Old Town",
+   "description": "Exercises in filming townscapes in May 2007. These 10 clips depict alleys and streets in Gamla stan (Old Town) - the medieval city centre with the Royal Castle, and now the main tourist attraction. A list of some of the locations: 1. Bollhusgränd 2. Kindstugatan and Tyska kyrkans torn (German congregation church) 4. Österlånggatan (East street) from Köpmanbrinken in southwest 7. Österlånggatan (East street) from south 8. Österlånggatan and Köpmanbrinken from north 9. Västerlånggatan (West street) - a street of commerce",
+   "creator": "Eva Vikström",
+   "date": "2007",
+   "year": "2007",
+   "collection": [
+    "stock_footage",
+    "moviesandfilms"
+   ],
+   "subject": "stock footage;Stockholm Vistas;Sweden;Gamla stan;Old Town;medieval cities",
+   "sound": "sound",
+   "color": "color",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+  }
+ },
+ {
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "corpus_entry": {
+   "title": "School Trip Departure on Avenida de Pino Montano, Seville (1981)",
+   "year": 1981,
+   "city": "Seville",
+   "country": "Spain",
+   "duration_s": 104.9,
+   "source_url": "https://archive.org/details/salida-excursion-escolar-colegio-hermanos-machado-avenida-de-pino-montano-sevilla",
+   "film_note": "A crowd of schoolchildren, parents and teachers gathers on an avenue beside coaches before a school trip departs, filmed at close and medium range.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "A crowd of adults and children, mostly seen from behind, stands next to a coach on an avenue lined with apartment blocks."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "A boy in a checked shirt faces the camera while another shades his eyes, with parents and a truck and car behind."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "parade_or_event",
+     "note": "Close crowd of adults beside a coach, including a smiling man in sunglasses and a young man touching his face."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "Children and adults gather at a street corner with traffic lights and a newspaper kiosk behind."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "parade_or_event",
+     "note": "A close crowd waves toward something off to the left, with trees and apartment blocks behind."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Salida de una excursión escolar del  Colegio de infantil y primaria Hermanos Machado. 1981. Sevilla (España).",
+   "description": "Grupo de estudiantes, profesorado y familias del Colegio de infantil y primaria Hermanos Machado esperandoen la Avenida de Pino Montano a los autocares para realizar una excursión. En las imágenes se aprecian algunos comercios del barrio de Los Carteros ya desaparecidos. También aparece fugazmente en un muro un conjunto de carteles del Partido Comunista anunciando el Primero de Mayo.",
+   "creator": "Eugenio Sánchez Chaparro",
+   "date": "1981",
+   "year": "1981",
+   "collection": [
+    "san-diego-memorias-de-la-periferia-urbana-sevilla-espana",
+    "la-digitalizadora-de-la-memoria-colectiva",
+    "culturalandacademicfilms"
+   ],
+   "subject": [
+    "Avenida de Pino Montano (Sevilla, España); Barrio de San Diego (Sevilla, España, ca.1972-); Barrio de Los Carteros (Sevilla, España, ca.1959-); Sevilla (España); Colegio de Educación Infantil y Primaria Hermanos Machado (Sevilla, España, 1973-)",
+    "Partido Comunista de España (1921-)",
+    "Super 8",
+    "Proyecto San Diego Memorias de la Periferia Urbana"
+   ],
+   "sound": "sound",
+   "color": "color",
+   "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/"
+  }
+ },
+ {
+  "film_id": "1979_cleveland_happenings_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Happenings Around Town, Roll 5 (1979)",
+   "year": 1979,
+   "city": "Cleveland",
+   "country": "USA",
+   "duration_s": 798.1,
+   "source_url": "https://archive.org/details/97259_hm_workprint",
+   "film_note": "Downtown Cleveland sidewalks and plazas in the 1970s: a couple walking, people sitting on plaza steps, a police officer at a corner, and men waiting under a building.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A couple walks away down a wide downtown sidewalk past parked cars, with people sitting on a ledge to the right."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "People sit and stand on low steps of a dim plaza, with a man in a white shirt standing and two on a bench."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A police officer talks with two women on a traffic island beside a bus and a parked car."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "An older man in glasses and a striped jacket leans against a stone pillar, with other men standing behind him."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Home Movie: 97259: Happenings Around Town: Roll 5: Workprint",
+   "description": "To come.",
+   "date": "ca. 1979",
+   "collection": [
+    "prelingerhomemovies",
+    "prelinger",
+    "home_movies",
+    "moviesandfilms"
+   ],
+   "subject": [
+    "prelinger",
+    "Cleveland Ohio"
+   ],
+   "contributor": "Prelinger Archives"
+  }
+ },
+ {
+  "film_id": "1969_nyc_right_to_health",
+  "corpus_entry": {
+   "title": "Right to Health: Neighborhood Health Centers in Profile (1969)",
+   "year": 1969,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 2039.1,
+   "source_url": "https://archive.org/details/0726_Right_to_Health_Neighborhood_Health_Centers_in_Profile_A_08_26_25_00",
+   "film_note": "A documentary about neighborhood health centers made up in these frames of interviews and indoor scenes: a man at a desk, close shots of speakers, and two women at a typewriter.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Right to Health: Neighborhood Health Centers in Profile, A",
+   "description": "New York City subway passes through city. VS slum children, slum neighborhoods, urban inner-city street scenes. VS Bronx, New York City, vicinity of Montefiore Hospital. VS junk in Bronx; rural slums; San Francisco, California street scenes. Construction workers eating. VS of health-care workers, mostly African American VS showing corrida being sung by Mexican Americans.",
+   "creator": "Professional Arts, Inc. (San Mateo, Calif.)",
+   "date": "1969",
+   "year": "1969",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1979_nyc_barrio_expressions",
+  "corpus_entry": {
+   "title": "Barrio Expressions: South Bronx Youth (1979)",
+   "year": 1979,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 660.6,
+   "source_url": "https://archive.org/details/casjhsj_000447",
+   "film_note": "Video about young people in the South Bronx, with walking feet on a pavement, a street corner by a demolition site, an interview, a drawing and a subway car.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "Close view of legs in dark trousers and white sneakers walking across a pavement, with another walker at the top left."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "People stand on a street corner under traffic lights while dust rises from a demolished building behind."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Barrio Expressions: Untitled #1",
+   "description": "Uncredited documentary profile of a Bronx youth, who talks about growing up in the neighborhood, gangs, graffiti art, aspirations for college. Scenes of basketball courts, playgrounds, subway car graffiti, family, ghetto buildings, parks. He shows his notebook of graffiti art to the camera, including images of Howard the Duck - his artist name may have been \"Radar.\" It is unclear if this was part of the Barrio Expressions television show, and may fall under a different copyright. Barrio Expressions was a community access television show documenting Chicanx and Latinx life in the East San Francisco Bay Area. It ran on Hayward cable television from 1976-1985. While the shows were filmed primarily in the Hayward area, they include stories from around the East Bay and San Jose. The show aired weekly, with 26 episodes per year. For additional information see California Revealed .",
+   "creator": "Espinoza, Juan",
+   "date": "1979/1985",
+   "collection": [
+    "historysanjose",
+    "californiarevealed",
+    "stream_only",
+    "americana"
+   ],
+   "subject": "californiarevealed; Hispanic Americans; Graffiti artists; Inner city--Social conditions--Personal narratives",
+   "sound": "Sound",
+   "color": "Color",
+   "source": "U-matic: 1 Tape of 1"
+  }
+ },
+ {
+  "film_id": "1957_sf_long_street",
+  "corpus_entry": {
+   "title": "The Long Street: Salvation Army in California Cities (1957)",
+   "year": 1957,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 770.0,
+   "source_url": "https://archive.org/details/LongStre1957",
+   "film_note": "A 1957 documentary on California cities: boys walking down an alley, a furniture factory, workers raising a wall frame, a meeting and a named man outdoors. Only the alley shot shows a street.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Four boys walk together along the pavement of a narrow alley past a parked old truck; the scene may be arranged for the camera."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Long Street, The",
+   "description": "How the Salvation Army responds to human needs. Includes many images of depressed neighborhoods and skid rows in San Francisco and other California cities, as well as the construction of Daly City.",
+   "creator": "Unknown",
+   "date": "ca. 1957",
+   "collection": "prelinger",
+   "subject": "Social services;Salvation Army;San Francisco Bay Area",
+   "sound": "Sd",
+   "color": "B&W",
+   "runtime": "12:49",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+  }
+ },
+ {
+  "film_id": "1937_sf_market_ferryboats",
+  "corpus_entry": {
+   "title": "San Francisco: Market Street and Ferryboats (1937)",
+   "year": 1937,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 486.8,
+   "source_url": "https://archive.org/details/0205_San_Francisco_Market_Street_and_Ferryboats_00_11_06_00",
+   "film_note": "Mostly ferry footage: people on a deck, churning water, a paddle wheel and pier pilings. One high view shows streetcars and pedestrians at the foot of Market Street.",
+   "usable_frames": [
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "transit_stop",
+     "note": "High view of streetcars turning at a busy intersection, with small groups of people on the corners and one man crossing."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[San Francisco: Market Street and Ferryboats]",
+   "description": "MARKET STREET, SAN FRANCISCO, CALIFORNIA: Scenes of Ferry Building / CU of clock in ferry tower / scenes of ferryboat leaving / ferries on the bay / ferry smoke stacks and whistles / working machinery / several scenes of traffic on Market St. with autos, streetcars etc.",
+   "creator": "Unknown",
+   "date": "1937",
+   "year": "1937",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1962_nyc_kemp_times_square_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Barbara's Little House of Flowers Collection, New York City and the World's Fair (1962)",
+   "year": 1962,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 952.5,
+   "source_url": "https://archive.org/details/ALCF_Kemp_8300",
+   "film_note": "Colour home movie: Times Square at night, a woman by a fence, a Manhattan street corner, a plaza in front of a modern building, and boats in a harbour.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "Bareheaded office workers stand on a corner as a man wrapped in a red cloak walks past with a stick."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "People in summer clothes cross a plaza in front of a modern building while others sit under its canopy."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[Home Movie: Barbara's Little House of Flowers Collection, circa 1962-1964, New York City World's Fair and misc.]",
+   "description": "Synopsis New York City tourism including Queens World's Fair Collection Description This film ( Kemp_8300 ) is part of the Barbara’s Little House of Flowers collection. With an artist’s eye, Barbara Joan Reisner was keen to explore her family history in Europe as well as across the United States. She travelled often throughout the 1950s, 60s and 70s, documenting the rural villages and town squares of her father’s youth that constituted the former territories of the Polish-Lithuanian Commonwealth; she toured pastoral regions of Southern Italy and the great cultural institutions of New York. Her images capture these vistas from the perspective of a young American woman forging a path for herself in the Arts. Ahead of her time, Barbara’s camera pays attentions to the intimate moments of life and the connections forged between people, animals, and nature. Like her mother, and her mother’s mother, Barbara was a magpie when it came to memories. Barbara documented that which she adored, which included: music, animals, religion, plants, art — these were her passions, and she filled dozens of scrap books, photo albums and reels of film with these subjects. As the daughter of a Polish immigrant, Barbara made two major trips to Europe in the 1950s and 60s, both of which are captured on film. After graduating college, Barbara worked for a spell as a fashion illustrator in the advertising department for The Broadway, a now historic (and defunct) department store in Los Angeles. Erstwhile her passion as a concert violinist began to flourish into opportunity. These activities are documented as part of this collection. Perhaps most illustrious of this memorabilia is the presence of famed Prima Ballerina Madame Alexandra Danilova, whom Barbara had befriended as a teenager when she founded and ran the Alexandra Danilova “Choura” Fan Club. An extensive exchange of written correspondence between Barbara and Danilova accompanies this archive, with portraits of Danilova taken by Barbara in casual, candid mode. Everything was shot by Barbara herself, in the amateur style of filmmaking. All filmic content was shot by Barbara over several decades. From Alexandra Danilova to cloistered nuns; coteries of stray cats to generations of opossums named Russel; from Northeast Los Angeles to Burbank to Hollywood; from London to Poland to Ohio, Barbara’s singular eye reigns over all she experienced, recorded, and preserved for us today. This collection was conserved and digitally captured t",
+   "creator": "Barbara Joan Reisner",
+   "date": "1962",
+   "year": [
+    "1963",
+    "1964"
+   ],
+   "collection": [
+    "al-larvick-fund",
+    "home_movies",
+    "moviesandfilms"
+   ],
+   "subject": [
+    "New York City; Plymouth",
+    "Massachusetts; Al Larvick Fund; home movies; amateur films; 8mm films; World's Fair; sheep; ducks; Catholic Church; Unisphere; Times Square; St. Patrick's Cathedral; Radio City Music Hall; Rockefeller Center; The Bronx Zoo; water shows; tigers; 1960s"
+   ],
+   "licenseurl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ {
+  "film_id": "1957_moscow_this_is_russia_r1",
+  "corpus_entry": {
+   "title": "This Is Russia, Reel 1: Moscow and Leningrad (1957)",
+   "year": 1957,
+   "city": "Moscow",
+   "country": "USSR",
+   "duration_s": 1987.5,
+   "source_url": "https://archive.org/details/gov.archives.arc.648028.r1",
+   "film_note": "Color amateur film of the Soviet Union: the GUM arcade, city buildings, the exhibition grounds and two women in headscarves walking past a patterned wall. Two frames are usable.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "A woman and a man walk across a paved plaza at the exhibition grounds, with a spired pavilion and small groups of visitors behind."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "Two women in white headscarves walk past a wall with a brick diamond pattern and piles of earth."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "This is Russia (Reel 1 of 2)",
+   "description": "National Archives - This is Russia - National Security Council. Central Intelligence Agency. (09/18/1947 - 12/04/1981). - This film takes the viewer through the tourist spots of Moscow and Leningrad, and then goes on to explore Uzbekistan, Tashkent, Kiev, Georgia, the Black Sea, and Kazakstan. - DVD Copied by IASL Scanner Thomas Gideon. - ARC 648028 / LI 263.614",
+   "creator": "National Archives",
+   "date": "1957",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "archives.gov;public.resource.org",
+   "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ {
+  "film_id": "1931_tokyo_ford_japan",
+  "corpus_entry": {
+   "title": "Ford Japan: Tokyo Business District (1931)",
+   "year": 1931,
+   "city": "Tokyo",
+   "country": "Japan",
+   "duration_s": 487.5,
+   "source_url": "https://archive.org/details/fc-fc-1509",
+   "film_note": "Film about an aircraft in Tokyo: a building with an Empire Taxi sign, the plane in flight, people in a car, a factory visit and a close shot of a man in a fedora. No usable street frames.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "FORD JAPAN",
+   "description": "FORD JAPAN Produced: 1931 Description The original catalog description provided by the Ford Motor Company reads as follows: Views of Tokyo business district, streetcar, bicycle, automobile, pedestrian, truck traffic - intersection, policeman, bus, jinrikisha traffic - street scenes - garage, parked cars, men leaving - large building - display of new Lincoln, row of new cars, billboard on sidewalk in front of them, picture of an actress on billboard, two men examining car - Ford garage, traffic - man entering store, clerk bringing merchandise to counter - street scenes, traffic, loaded truck being driven into building - Ford Tri-Motor plane, ‘Stout Airlines’ on side, taxiing - aerial views of city, plane in flight - Lincoln driven along street beside high wall, park-like area - Lincoln parked in front of Nijubashi Gate, Japanese Imperial Palace in background - tractor beside building - worker driving tractor hauling train of trailers loaded with large crates - new model Fords, all with right-hand drive: roadster with top down, man and woman in rumble seat; touring car with top down; roadster with top up, passengers in rumble seat; coupe; roadster; two-door sedan; three four-door sedans; two trucks with no beds - building interior, group of men and women entering, shaking hands with men in lobby - group touring plant, watching assembly line, body placed on chassis from overhead crane, workers - group leaving plant, walking to another building - man talking to group - workers, crane, automobiles partly assembled - close-ups of members of group - group watching safety glass demonstration - group leaving building, entering large automobiles. “Ford.” [1931] https://catalog.archives.gov/id/91836",
+   "creator": "National Archives",
+   "date": "1931",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "National Archives"
+  }
+ },
+ {
+  "film_id": "1906_berkeley_trip",
+  "corpus_entry": {
+   "title": "A Trip to Berkeley, Cal. (1906)",
+   "year": 1906,
+   "city": "Berkeley",
+   "country": "USA",
+   "duration_s": 183.9,
+   "source_url": "https://archive.org/details/loc-film-00694420-a-trip-to-berkeley-cal",
+   "film_note": "Views from a moving streetcar along a tree-lined road with tracks in the Berkeley hills. A few pedestrians appear by the roadside, and one frame shows a streetcar and another a horse-drawn buggy.",
+   "usable_frames": [
+    {
+     "camera": "moving_vehicle",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A streetcar stands on the left track while a man stands beside the tracks further down the road."
+    },
+    {
+     "camera": "moving_vehicle",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man in a dark suit and hat walks up the road past a buggy, while a man and a woman in a large hat walk at the right."
+    },
+    {
+     "camera": "moving_vehicle",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A single man stands at the right edge of an otherwise empty road beside a flowering hedge."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "A trip to Berkeley, Cal",
+   "description": "A trip to Berkeley, Cal - early American film from the Library of Congress San Francisco earthquake films collection. SOURCE Item page: http://www.loc.gov/item/00694420/ Digitized film served by the Library of Congress (00045931.mp4). RIGHTS Public domain. American film first published before 1926; copyright has expired. Library of Congress catalog notes no known restrictions on this material. This mirror is an unmodified preservation copy of the mp4 rendition served by the Library of Congress. Mirrored to archive.org by the Hessel Digital Library for preservation access.",
+   "creator": "United States. Library of Congress",
+   "date": "1906",
+   "collection": "hessel-digital-library",
+   "subject": [
+    "San Francisco earthquake and fire, 1906",
+    "early film",
+    "documentary short",
+    "actualities"
+   ],
+   "contributor": "Hessel Digital Library",
+   "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "film_id": "1911_grevena_panorama",
+  "corpus_entry": {
+   "title": "Panorama of Grevena (1911)",
+   "year": 1911,
+   "city": "Grevena",
+   "country": "Greece",
+   "duration_s": 26.3,
+   "source_url": "https://archive.org/details/silent-panorama-na-grevena",
+   "film_note": "A title card followed by distant panoramas of the town of Grevena on its hillside. No street life can be made out in the sampled frames.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Panorama Na Grevena",
+   "creator": [
+    "Janaki Manaki",
+    "Milton Manaki"
+   ],
+   "date": "1911",
+   "collection": [
+    "silent_films",
+    "feature_films",
+    "moviesandfilms"
+   ]
+  }
+ }
+]

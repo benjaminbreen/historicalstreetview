@@ -1,0 +1,19 @@
+{
+ "film_id": "1922_delft_eye",
+ "source_url": "https://archive.org/details/101960_1411111278_s01_Delft",
+ "archive": "ia",
+ "meta": {
+  "title": "Delft",
+  "description": "Documentary about Delft. Documentary about the city of Delft. After a panoramic shot of Delft, we the citys most important buildings, canals, and streets. The filmmaker pays special attention to the Prinsenhof and the clock-winder of the Nieuwe Kerk. The second part of the film is dedicated to the Braat wrought-iron factory, with footage of a number of products, and employees at work. The film ends with a phantom ride: downtown Delft is filmed from a moving tram.",
+  "creator": "Willy Mullens",
+  "date": "1922",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": "cityscapes",
+  "contributor": "EYE filmmuseum",
+  "publisher": "Haghe Film",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/4.0"
+ }
+}

@@ -112,21 +112,24 @@ RD = "README.md"
 
 CLAIMS = [
     # --- page-wide totals ---
-    (IDX, r"across (\d+) unscripted street films, (\d+) cities, and ([\d,]+) box-verified", [len(D["films"]), T["cities"], T["box_valid_figures"]]),
-    (IDX, r"(\d+) archival street films, (\d+) cities across (\d+) countries, and ([\d,]+) box-verified", [len(D["films"]), T["cities"], T["countries"], T["box_valid_figures"]]),
     (IDX, r"in ([\d,]+) usable street frames \((\d+) films; ([\d,]+) verified figures\)", [T["box_frames"], T["box_films"], T["box_valid_figures"]]),
 
     # --- social life ---
-    (IDX, r"stopped to linger about half again as often as in early cinema",
-     lambda: 1.3 <= (sum(era_range("box_grounded.lingering_all", 1933, 1975)) / 2) / (sum(era_range("box_grounded.lingering_all", 1888, 1932)) / 2) <= 1.7),
+    (IDX, r"about half of the people whose company could be judged were walking alone before 1933",
+     lambda: 45 <= pooled("box_grounded.solo_everyday", 1888, 1932) <= 55),
+    (IDX, r"The share was (\d+)% in 1933–1954 and about (\d+)% in 1955–1999, then rose to (\d+)%–(\d+)% after 2000",
+     [era("box_grounded.solo_everyday", "1933–1954"), pooled("box_grounded.solo_everyday", 1955, 1999), *era_range("box_grounded.solo_everyday", 2000, 2024)]),
+    (IDX, r"the dip is too small to rule out chance",
+     lambda: coef(BG["regressions"]["solo_1933_1975_trough"], "midcentury_peak")["p_value"] > 0.05),
+    (IDX, r"from (\d+)%–(\d+)% of people before 1933 to (\d+)%–(\d+)% in 1933–1999, then fell to (\d+)% in the 2010s",
+     [*era_range("box_grounded.lingering_everyday", 1888, 1932), *era_range("box_grounded.lingering_everyday", 1933, 1999), era("box_grounded.lingering_everyday", "2010–2024")]),
 
     # --- children ---
     (IDX, r"made before 1933, about seven in ten children seen had no adult",
      lambda: 0.65 <= (lambda n, d: n / d)(*child_unacc_everyday(1888, 1932)) <= 0.75),
     (IDX, r"The share fell to (\d+)% in 1933–1954 and to about (\d+)% in 1955–1999",
      [100 * (lambda n, d: n / d)(*child_unacc_everyday(1933, 1954)), 100 * (lambda n, d: n / d)(*child_unacc_everyday(1955, 1999))]),
-    (IDX, r"None of the (\d+) children seen in films made after 2000", [child_unacc_everyday(2000, 2024)[1]]),
-    (IDX, r"made after 2000 was alone", lambda: child_unacc_everyday(2000, 2024)[0] == 0),
+    (IDX, r"Of the (\d+) children seen in films made after 2000, (\d+) were alone", list(child_unacc_everyday(2000, 2024))[::-1]),
     (IDX, r"They made up (\d+)% of individually boxed pedestrians in 1888–1911, (\d+)%–(\d+)% from 1912 to 1975 and about (\d+)% after 2000",
      [era("box_grounded.children_share", "1888–1911"), *era_range("box_grounded.children_share", 1912, 1975), pooled("box_grounded.children_share", 2000, 2024)]),
     (IDX, r"their share fell from (\d+\.\d)% before 1976 to (\d+\.\d)% afterwards",
@@ -141,22 +144,22 @@ CLAIMS = [
     (IDX, r"The model put somewhat more people in the roadway than he did in both periods, by a similar margin",
      lambda: all(0 < v["model_share"] - v["human_share"] < 0.25 for v in S["roadway"]["audit"]["eras"].values())
      and abs((lambda a: a["1888–1911"]["model_share"] - a["1888–1911"]["human_share"] - a["1912–1932"]["model_share"] + a["1912–1932"]["human_share"])(S["roadway"]["audit"]["eras"])) < 0.08),
-    (IDX, r"The films show the change most sharply in American cities. European films move the same way, less steeply, while in films from Asia, the Middle East and Latin America the change comes after 1932",
-     lambda: (lambda g: g["us_only"]["odds_ratio"] < g["europe_only"]["odds_ratio"] < 1 and g["elsewhere_after_1932"]["p_value"] < 0.05
-              and g["elsewhere_after_1932"]["odds_ratio"] < g["elsewhere_only"]["odds_ratio"])(S["roadway"]["regression_1888_1932"])),
+    (IDX, r"The films show the change most sharply in American cities. European films move the same way, less steeply. Films from Asia, the Middle East and Latin America are few before 1933; they point the same way, and the drop is clearest after 1932",
+     lambda: (lambda g: g["us_only"]["odds_ratio"] < g["europe_only"]["odds_ratio"] < 1 and g["elsewhere_only"]["odds_ratio"] < 1
+              and g["elsewhere_after_1932"]["p_value"] < 0.05 < g["elsewhere_only"]["p_value"])(S["roadway"]["regression_1888_1932"])),
 
     # --- hats ---
-    (IDX, r"more than 90% of men wore hats through 1932", lambda: era_range("hat_all", 1888, 1932)[0] > 90),
-    (IDX, r"by 1955–1960 about three in five men on city streets were already bareheaded", lambda: 55 <= 100 - era("hat_all", "1955–1960") <= 65),
+    (IDX, r"about nine in ten men wore hats through 1932", lambda: era_range("hat_all", 1888, 1932)[0] > 85),
+    (IDX, r"by 1955–1960 about three in five were bareheaded", lambda: 55 <= 100 - era("hat_all", "1955–1960") <= 65),
     (IDX, r"in 1955–1960, (\d+)% in 2000–2009 and (\d+)% in 2010–2024", [era("hat_all", "2000–2009"), era("hat_all", "2010–2024")]),
     (IDX, r"strictly inside ([\d,]+) individually boxed adult men yields the same curve \((\d+\.\d)% in 1955–1960", [BG["totals"]["men_hat_resolved"], era("box_grounded.hat_all", "1955–1960")]),
 
     # --- clothing ---
-    (IDX, r"Coding all ([\d,]+) verified pedestrians for dress formality", [T["box_valid_figures"]]),
-    (IDX, r"just over half of pedestrians still wore suits", lambda: 50 <= era("casualization.formal_all", "1955–1960") <= 60),
-    (IDX, r"casual wear \(T-shirts, jeans, shorts, hoodies\) remained under 10%", lambda: era("casualization.casual_all", "1955–1960") < 10),
-    (IDX, r"did formal attire collapse to about (\d+)%", [era("casualization.formal_all", "1976–1999")]),
-    (IDX, r"casual clothing rose to about two-thirds", lambda: all(60 <= e["rate"] * 100 <= 70 for e in eras_between("casualization.casual_all", 1976, 2024))),
+    (IDX, r"about two in five pedestrians still wore suits", lambda: 35 <= era("casualization.formal_all", "1955–1960") <= 45),
+    (IDX, r"and about a quarter wore casual clothes", lambda: 20 <= era("casualization.casual_all", "1955–1960") <= 30),
+    (IDX, r"did formal dress fall to (\d+)% \(1961–1975\) and then about (\d+)%", [era("casualization.formal_all", "1961–1975"), era("casualization.formal_all", "1976–1999")]),
+    (IDX, r"casual clothing rose to about three-quarters", lambda: all(70 <= e["rate"] * 100 <= 85 for e in eras_between("casualization.casual_all", 1976, 2024))),
+    (IDX, r"a second blind coding of (\d+) frames agreed on headwear for (\d+)% of people", [116, 89]),
     (IDX, r"across ([\d,]+) frames \(([\d,]+) figures; ([\d,]+) with resolved clothing formality, ([\d,]+) distant or occluded",
      [T["box_frames"], T["box_valid_figures"], W["n_resolved_formality"], T["box_valid_figures"] - W["n_resolved_formality"]]),
     (IDX, r"producing ([\d,]+) visual tags across (\d+) cataloged item types", [W["total_item_tags"], len(W["items"])]),
@@ -176,26 +179,26 @@ CLAIMS = [
 
     # --- women ---
     (IDX, r"Before 1933, women made up about one in five", lambda: all(17 <= e["rate"] * 100 <= 23 for e in eras_between("box_grounded.female_share", 1888, 1932))),
-    (IDX, r"to between a quarter and 30%", lambda: all(24 <= e["rate"] * 100 <= 31 for e in eras_between("box_grounded.female_share", 1933, 1999))),
+    (IDX, r"middle of the century, to about a quarter, then", lambda: all(22 <= e["rate"] * 100 <= 30 for e in eras_between("box_grounded.female_share", 1933, 1999))),
 
     # ================= README =================
     (RD, r"back to 1888 across ([\d,]+) box-verified pedestrians", [T["box_valid_figures"]]),
-    (RD, r"Solo walking dipped to (\d+\.\d)%–(\d+\.\d)% in 1933–1975, compared with (\d+\.\d)%–(\d+\.\d)% in 1888–1932, (\d+\.\d)% in 1976–1999, (\d+\.\d)% in 2000–2009, and (\d+\.\d)% in 2010–2024",
-     [*era_range("box_grounded.solo_all", 1933, 1975), *era_range("box_grounded.solo_all", 1888, 1932),
+    (RD, r"Solo walking was (\d+\.\d)%–(\d+\.\d)% in 1888–1932, (\d+\.\d)%–(\d+\.\d)% in 1933–1975, (\d+\.\d)% in 1976–1999, (\d+\.\d)% in 2000–2009, and (\d+\.\d)% in 2010–2024",
+     [*era_range("box_grounded.solo_all", 1888, 1932), *era_range("box_grounded.solo_all", 1933, 1975),
       era("box_grounded.solo_all", "1976–1999"), era("box_grounded.solo_all", "2000–2009"), era("box_grounded.solo_all", "2010–2024")]),
     (RD, r"1933–1975 OR = (\d\.\d+), p = (0\.\d+); strict 1888–2009 archival-only OR = (\d\.\d+), p = (0\.\d+)",
      [coef(BG["regressions"]["solo_1933_1975_trough"], "midcentury_peak")["odds_ratio"], coef(BG["regressions"]["solo_1933_1975_trough"], "midcentury_peak")["p_value"],
       coef(S["robustness"]["archival_pre2010"]["box_solo_trough"], "midcentury_peak")["odds_ratio"], coef(S["robustness"]["archival_pre2010"]["box_solo_trough"], "midcentury_peak")["p_value"]]),
-    (RD, r"Lingering \(\+1\.0s pairs\) rose in the same 1933–1975 window \((\d+\.\d)%–(\d+\.\d)%, compared with (\d+\.\d)%–(\d+\.\d)% in 1888–1932\), remained elevated in 1976–1999 \((\d+\.\d)%\) and 2000–2009 \((\d+\.\d)%, plaza/event-heavy\), and fell steeply in 2010–2024 \((\d+\.\d)%\)",
+    (RD, r"Lingering \(\+1\.0s pairs, people on foot\) was (\d+\.\d)%–(\d+\.\d)% in 1933–1975, compared with (\d+\.\d)%–(\d+\.\d)% in 1888–1932, (\d+\.\d)% in 1976–1999, (\d+\.\d)% in 2000–2009 \(plaza/event-heavy\), and (\d+\.\d)% in 2010–2024",
      [*era_range("box_grounded.lingering_all", 1933, 1975), *era_range("box_grounded.lingering_all", 1888, 1932),
       era("box_grounded.lingering_all", "1976–1999"), era("box_grounded.lingering_all", "2000–2009"), era("box_grounded.lingering_all", "2010–2024")]),
-    (RD, r"The controlled estimate is modest but significant: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
+    (RD, r"The controlled estimate points the same way but is not significant at the 5% level: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
      [coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["odds_ratio"], coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["p_value"],
       coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["odds_ratio"], coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["p_value"]]),
-    (RD, r"\((\d+)% in 1888–1911, (\d+)% in 1912–1932\)\. The share fell to (\d+)% in 1933–1954 and about (\d+)% in 1955–1999, and none of the (\d+) children",
+    (RD, r"\((\d+)% in 1888–1911, (\d+)% in 1912–1932\)\. The share fell to (\d+)% in 1933–1954 and about (\d+)% in 1955–1999, and (\d+) of the (\d+) children",
      [100 * (lambda n, d: n / d)(*child_unacc_everyday(1888, 1911)), 100 * (lambda n, d: n / d)(*child_unacc_everyday(1912, 1932)),
       100 * (lambda n, d: n / d)(*child_unacc_everyday(1933, 1954)), 100 * (lambda n, d: n / d)(*child_unacc_everyday(1955, 1999)),
-      child_unacc_everyday(2000, 2024)[1]]),
+      *child_unacc_everyday(2000, 2024)]),
     (RD, r"frame-level counts of (\d+) children", [child_unacc_everyday(1888, 2024)[1]]),
     (RD, r"(\d+)% of boxed pedestrians in 1888–1911, (\d+)%–(\d+)% in 1912–1975, (\d+)% in 1976–1999 and about (\d+)% after 2000",
      [era("box_grounded.children_share", "1888–1911"), *era_range("box_grounded.children_share", 1912, 1975),
@@ -224,8 +227,8 @@ CLAIMS = [
     (RD, r"Across ([\d,]+) road and rail vehicles, horse-drawn traffic fell from (\d+\.\d)% \(1888–1903\) to (\d+\.\d)% \(1946–1954\)",
      [T["automobiles"] + T["horse_vehicles"] + T["streetcars"], era("transit_horse", "1888–1903"), era("transit_horse", "1946–1954")]),
     (RD, r"crossover ~(\d{4}\.\d) in both full", [S["motor_crossover_year"]]),
-    (RD, r"rose from ~(\d+)%–(\d+)% \(1888–1932\) to ~(\d+)%–(\d+)% \(1933–1999\), (\d+)% \(2000–2009\) and (\d+)% \(2010–2024\)",
-     [*era_range("box_grounded.female_share", 1888, 1932), *era_range("box_grounded.female_share", 1933, 1999),
+    (RD, r"rose from ~(\d+)% \(1888–1932\) to ~(\d+)%–(\d+)% \(1933–1999\), (\d+)% \(2000–2009\) and (\d+)% \(2010–2024\)",
+     [pooled("box_grounded.female_share", 1888, 1932), *era_range("box_grounded.female_share", 1933, 1999),
       era("box_grounded.female_share", "2000–2009"), era("box_grounded.female_share", "2010–2024")]),
     (RD, r"\((\d[\d,]*) frames total\)", [T["frames_sampled"]]),
     (RD, r"\(([\d,]+) usable street frames across (\d+) reels\)", [T["frames_usable"], T["films_with_usable_street"]]),

@@ -1,0 +1,332 @@
+[
+ {
+  "test_id": "1906_berkeley_trip_f4",
+  "year": 1906,
+  "city": "Berkeley",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1906_berkeley_trip_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1906_india_native_street_f3",
+  "year": 1906,
+  "city": "Indian City",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1906_india_native_street_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f1",
+  "year": 1909,
+  "city": "Delhi",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f4",
+  "year": 1909,
+  "city": "Delhi",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1910_paris_pauvres_mangent_f5",
+  "year": 1910,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1910_paris_pauvres_mangent_f5.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1925_sf_gould_chinatown_hm_f1",
+  "year": 1925,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1925_sf_gould_chinatown_hm_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1929_amsterdam_dewenter_hm_f3",
+  "year": 1929,
+  "city": "Amsterdam",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1929_amsterdam_dewenter_hm_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1930_damascus_tode_circumnavigation_hm_f2",
+  "year": 1930,
+  "city": "Damascus",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1930_damascus_tode_circumnavigation_hm_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1930_leningrad_moscow_streets_f2",
+  "year": 1930,
+  "city": "Leningrad",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1930_leningrad_moscow_streets_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1931_philadelphia_hoffmann_parade_hm_f5",
+  "year": 1931,
+  "city": "Philadelphia",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1931_philadelphia_hoffmann_parade_hm_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1937_tokyo_dewenter_hm_f3",
+  "year": 1937,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1937_tokyo_dewenter_hm_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1957_moscow_this_is_russia_r1_f3",
+  "year": 1957,
+  "city": "Moscow",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1957_moscow_this_is_russia_r1_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1959_stlouis_till_it_helps_f2",
+  "year": 1959,
+  "city": "St. Louis",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1959_stlouis_till_it_helps_f2.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1964_mexico_pueblito_hm_f2",
+  "year": 1964,
+  "city": "Mexican Village",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1964_mexico_pueblito_hm_f2.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1965_paris_las_chilenas_hm_f4",
+  "year": 1965,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1965_paris_las_chilenas_hm_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1971_nyc_el_pueblo_se_levanta_f5",
+  "year": 1971,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1971_nyc_el_pueblo_se_levanta_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1977_seville_bachillera_hm_f1",
+  "year": 1977,
+  "city": "Seville",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1977_seville_bachillera_hm_f1.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1979_cleveland_happenings_hm_f4",
+  "year": 1979,
+  "city": "Cleveland",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1979_cleveland_happenings_hm_f4.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1979_nyc_barrio_expressions_f1",
+  "year": 1979,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1979_nyc_barrio_expressions_f1.jpg",
+  "boxes": [
+   1,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1980_baltimore_wmar_may_f3",
+  "year": 1980,
+  "city": "Baltimore",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1980_baltimore_wmar_may_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f2",
+  "year": 1981,
+  "city": "Seville",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f5",
+  "year": 1981,
+  "city": "Seville",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1984_vancouver_allscreen_r5_f5",
+  "year": 1984,
+  "city": "Vancouver",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/1984_vancouver_allscreen_r5_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f1",
+  "year": 2004,
+  "city": "Madrid",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f4",
+  "year": 2004,
+  "city": "Madrid",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f2",
+  "year": 2006,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f2.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f5",
+  "year": 2006,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f5.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "2008_felton_dtp_f5",
+  "year": 2008,
+  "city": "Felton",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w13/sheets/2008_felton_dtp_f5.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ }
+]

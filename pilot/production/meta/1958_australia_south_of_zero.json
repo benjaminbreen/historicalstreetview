@@ -1,0 +1,27 @@
+{
+ "film_id": "1958_australia_south_of_zero",
+ "source_url": "https://archive.org/details/SouthofZero_FH367",
+ "archive": "ia",
+ "meta": {
+  "title": "South of Zero",
+  "description": "Source: 16mm Kodachrome original Call number : FH 367-368 Description: Amateur travelogue of an extensive trip to Australia photographed and produced by \"The Traveling Sebrings,\" Lewis B. Sebring, Jr. and Alice P. Sebring. Lewis B. Sebring, Jr. was a journalist and war correspondent for the New York Herald-Tribune, who reported on combat in the Southwest Pacific Area theater during World War II. The trip documented in this film, which they referred to also as \"An Odyssey to Australia\" covers the entire continent of Australia, from Sydney, Melbourne, Adelaide, Port Augusta and Kalgoorlie, Perth, and Brisbane, and everything in between, usually documented via passenger train. In each city, the film expertly documents landscape, architecture, and people, as well as rural areas and animals. Genre : documentary, travelogue, home movie, amateur Collection : Wisconsin Historical Society Collection",
+  "creator": "Lewis B. Sebring Jr., Alice P. Sebring",
+  "date": "1958",
+  "year": "1958",
+  "collection": [
+   "wcftr",
+   "stream_only"
+  ],
+  "subject": [
+   "travelogue",
+   "home movie",
+   "amateur",
+   "Australia",
+   "wisconsincenterforfilmandtheaterresearch"
+  ],
+  "sound": "silent",
+  "color": "color",
+  "runtime": "01:16:00",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

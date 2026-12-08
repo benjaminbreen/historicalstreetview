@@ -1,0 +1,21 @@
+{
+ "film_id": "1995_nyc_street_camcorder",
+ "source_url": "https://archive.org/details/nycstreet",
+ "archive": "ia",
+ "meta": {
+  "title": "NYC Video - Street Scene, Camel Subway, Marlboro Taxi",
+  "description": "Video of a street scene in New York City showing various forms of cigarette advertising.",
+  "creator": "Alan Blum MD",
+  "date": "1995",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "BTBA",
+   "Essence of New York",
+   "In Transit"
+  ],
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+ }
+}

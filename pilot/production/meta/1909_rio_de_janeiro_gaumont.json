@@ -1,0 +1,19 @@
+{
+ "film_id": "1909_rio_de_janeiro_gaumont",
+ "source_url": "https://archive.org/details/panorama-de-rio-de-janeiro-gaumont-fra-1909",
+ "archive": "ia",
+ "meta": {
+  "title": "Panorama do Rio de Janeiro (Gaumont, FRA, 1909)",
+  "description": "Documentário mudo francês sobre o Rio. São, provavelmente, as mais antigas imagens em movimento da cidade, constituindo um documento histórico extraordinário.",
+  "creator": "Gaumont",
+  "date": "1909",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "cinema mudo",
+   "cinema francês"
+  ]
+ }
+}

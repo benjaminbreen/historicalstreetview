@@ -1,0 +1,29 @@
+{
+ "film_id": "1964_mexico_pueblito_hm",
+ "source_url": "https://archive.org/details/LagunillaTown",
+ "archive": "ia",
+ "meta": {
+  "title": "Películas de la Lagunilla: Pueblito",
+  "description": "These 8 mm films of unknown provenance were purchased at Mexico City's Lagunilla market in 2016.",
+  "creator": "Unknown",
+  "date": "1964",
+  "year": "1964",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "Mexico",
+   "Home Movies",
+   "México",
+   "Mexico",
+   "cine casero",
+   "cine casero Méxicano",
+   "Mexican home movies",
+   "Películas de la Lagunilla"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "film_id": "1958_paris_iicadom_1er",
+ "source_url": "https://archive.org/details/IICADOM_1484",
+ "archive": "ia",
+ "meta": {
+  "title": "1484",
+  "description": "Paris - 1er",
+  "creator": "IICADOM",
+  "date": "1958",
+  "collection": [
+   "iicadom",
+   "moviesandfilms"
+  ],
+  "subject": [
+   "FRANCE",
+   "TRAVEL"
+  ],
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/deed.en_US"
+ }
+}

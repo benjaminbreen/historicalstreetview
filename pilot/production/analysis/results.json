@@ -1,0 +1,639 @@
+{
+ "Walking alone: 1933\u20131975 vs rest (published OR 0.563)": {
+  "composition": {
+   "before": {
+    "activist": 19,
+    "early": 52,
+    "home": 41,
+    "online": 15,
+    "professional": 76,
+    "unclear": 14
+   },
+   "after": {
+    "activist": 6,
+    "home": 44,
+    "professional": 87,
+    "unclear": 11
+   }
+  },
+  "A_published": {
+   "n": 2226,
+   "films": 365,
+   "OR": 0.625,
+   "lo": 0.415,
+   "hi": 0.941,
+   "p": 0.0243
+  },
+  "C_same_films_no_group": {
+   "n": 2073,
+   "films": 340,
+   "OR": 0.645,
+   "lo": 0.417,
+   "hi": 0.996,
+   "p": 0.048
+  },
+  "B_with_group": {
+   "n": 2073,
+   "films": 340,
+   "OR": 0.886,
+   "lo": 0.569,
+   "hi": 1.382,
+   "p": 0.5945
+  },
+  "D_within": {
+   "professional": {
+    "n": 803,
+    "films": 163,
+    "OR": 0.833,
+    "lo": 0.468,
+    "hi": 1.482,
+    "p": 0.5336,
+    "films_before": 76,
+    "films_after": 87
+   },
+   "home": {
+    "n": 526,
+    "films": 85,
+    "OR": 1.396,
+    "lo": 0.614,
+    "hi": 3.175,
+    "p": 0.4266,
+    "films_before": 41,
+    "films_after": 44
+   },
+   "activist": {
+    "n": 151,
+    "films": 25,
+    "OR": 0.191,
+    "lo": 0.044,
+    "hi": 0.841,
+    "p": 0.0285,
+    "films_before": 19,
+    "films_after": 6
+   }
+  }
+ },
+ "Lingering: 1933\u20131975 vs rest (published OR 1.525)": {
+  "composition": {
+   "before": {
+    "activist": 26,
+    "early": 58,
+    "home": 43,
+    "online": 15,
+    "professional": 84,
+    "unclear": 14
+   },
+   "after": {
+    "activist": 9,
+    "home": 49,
+    "professional": 99,
+    "unclear": 13
+   }
+  },
+  "A_published": {
+   "n": 4154,
+   "films": 410,
+   "OR": 1.371,
+   "lo": 0.957,
+   "hi": 1.964,
+   "p": 0.0858
+  },
+  "C_same_films_no_group": {
+   "n": 3828,
+   "films": 383,
+   "OR": 1.444,
+   "lo": 0.987,
+   "hi": 2.114,
+   "p": 0.0586
+  },
+  "B_with_group": {
+   "n": 3828,
+   "films": 383,
+   "OR": 1.15,
+   "lo": 0.751,
+   "hi": 1.763,
+   "p": 0.5198
+  },
+  "D_within": {
+   "professional": {
+    "n": 1471,
+    "films": 183,
+    "OR": 1.415,
+    "lo": 0.811,
+    "hi": 2.47,
+    "p": 0.2214,
+    "films_before": 84,
+    "films_after": 99
+   },
+   "home": {
+    "n": 733,
+    "films": 92,
+    "OR": 0.769,
+    "lo": 0.376,
+    "hi": 1.572,
+    "p": 0.4721,
+    "films_before": 43,
+    "films_after": 49
+   },
+   "activist": {
+    "n": 444,
+    "films": 35,
+    "OR": 1.762,
+    "lo": 0.364,
+    "hi": 8.53,
+    "p": 0.4815,
+    "films_before": 26,
+    "films_after": 9
+   }
+  }
+ },
+ "Men in hats: after 1954 (published OR 0.055)": {
+  "composition": {
+   "before": {
+    "activist": 1,
+    "early": 56,
+    "home": 33,
+    "professional": 106,
+    "unclear": 9
+   },
+   "after": {
+    "activist": 31,
+    "home": 43,
+    "online": 16,
+    "professional": 68,
+    "unclear": 19
+   }
+  },
+  "A_published": {
+   "n": 2558,
+   "films": 382,
+   "OR": 0.058,
+   "lo": 0.04,
+   "hi": 0.084,
+   "p": 0.0
+  },
+  "C_same_films_no_group": {
+   "n": 2329,
+   "films": 354,
+   "OR": 0.064,
+   "lo": 0.043,
+   "hi": 0.094,
+   "p": 0.0
+  },
+  "B_with_group": {
+   "n": 2329,
+   "films": 354,
+   "OR": 0.109,
+   "lo": 0.068,
+   "hi": 0.172,
+   "p": 0.0
+  },
+  "D_within": {
+   "professional": {
+    "n": 1009,
+    "films": 174,
+    "OR": 0.108,
+    "lo": 0.06,
+    "hi": 0.192,
+    "p": 0.0,
+    "films_before": 106,
+    "films_after": 68
+   },
+   "home": {
+    "n": 335,
+    "films": 76,
+    "OR": 0.088,
+    "lo": 0.038,
+    "hi": 0.202,
+    "p": 0.0,
+    "films_before": 33,
+    "films_after": 43
+   }
+  }
+ },
+ "Children as share of people: after 1975 (published OR 0.601)": {
+  "composition": {
+   "before": {
+    "activist": 9,
+    "early": 57,
+    "home": 68,
+    "professional": 159,
+    "unclear": 19
+   },
+   "after": {
+    "activist": 25,
+    "home": 25,
+    "online": 16,
+    "professional": 32,
+    "unclear": 9
+   }
+  },
+  "A_published": {
+   "n": 4253,
+   "films": 419,
+   "OR": 0.654,
+   "lo": 0.361,
+   "hi": 1.186,
+   "p": 0.1622
+  },
+  "C_same_films_no_group": {
+   "n": 3907,
+   "films": 391,
+   "OR": 0.697,
+   "lo": 0.374,
+   "hi": 1.298,
+   "p": 0.2546
+  },
+  "B_with_group": {
+   "n": 3907,
+   "films": 391,
+   "OR": 0.616,
+   "lo": 0.308,
+   "hi": 1.231,
+   "p": 0.1704
+  },
+  "D_within": {
+   "professional": {
+    "n": 1564,
+    "films": 191,
+    "OR": 0.458,
+    "lo": 0.209,
+    "hi": 1.006,
+    "p": 0.0517,
+    "films_before": 159,
+    "films_after": 32
+   },
+   "home": {
+    "n": 739,
+    "films": 93,
+    "OR": 0.905,
+    "lo": 0.464,
+    "hi": 1.765,
+    "p": 0.7699,
+    "films_before": 68,
+    "films_after": 25
+   },
+   "activist": {
+    "n": 408,
+    "films": 34,
+    "OR": 0.0,
+    "lo": 0.0,
+    "hi": 891374.996,
+    "p": 0.2048,
+    "films_before": 9,
+    "films_after": 25
+   }
+  }
+ },
+ "Formal dress: after 1975 (published OR 0.061)": {
+  "composition": {
+   "before": {
+    "activist": 9,
+    "early": 56,
+    "home": 65,
+    "professional": 158,
+    "unclear": 19
+   },
+   "after": {
+    "activist": 26,
+    "home": 25,
+    "online": 16,
+    "professional": 32,
+    "unclear": 9
+   }
+  },
+  "A_published": {
+   "n": 4306,
+   "films": 415,
+   "OR": 0.065,
+   "lo": 0.037,
+   "hi": 0.114,
+   "p": 0.0
+  },
+  "C_same_films_no_group": {
+   "n": 3956,
+   "films": 387,
+   "OR": 0.061,
+   "lo": 0.034,
+   "hi": 0.108,
+   "p": 0.0
+  },
+  "B_with_group": {
+   "n": 3956,
+   "films": 387,
+   "OR": 0.148,
+   "lo": 0.08,
+   "hi": 0.274,
+   "p": 0.0
+  },
+  "D_within": {
+   "professional": {
+    "n": 1536,
+    "films": 190,
+    "OR": 0.159,
+    "lo": 0.073,
+    "hi": 0.345,
+    "p": 0.0,
+    "films_before": 158,
+    "films_after": 32
+   },
+   "home": {
+    "n": 736,
+    "films": 90,
+    "OR": 0.153,
+    "lo": 0.058,
+    "hi": 0.407,
+    "p": 0.0002,
+    "films_before": 65,
+    "films_after": 25
+   },
+   "activist": {
+    "n": 481,
+    "films": 35,
+    "OR": 0.174,
+    "lo": 0.029,
+    "hi": 1.046,
+    "p": 0.056,
+    "films_before": 9,
+    "films_after": 26
+   }
+  }
+ },
+ "Casual dress: after 1975 (published OR 27.1)": {
+  "composition": {
+   "before": {
+    "activist": 9,
+    "early": 56,
+    "home": 65,
+    "professional": 158,
+    "unclear": 19
+   },
+   "after": {
+    "activist": 26,
+    "home": 25,
+    "online": 16,
+    "professional": 32,
+    "unclear": 9
+   }
+  },
+  "A_published": {
+   "n": 4306,
+   "films": 415,
+   "OR": 26.237,
+   "lo": 16.48,
+   "hi": 41.769,
+   "p": 0.0
+  },
+  "C_same_films_no_group": {
+   "n": 3956,
+   "films": 387,
+   "OR": 26.974,
+   "lo": 16.615,
+   "hi": 43.79,
+   "p": 0.0
+  },
+  "B_with_group": {
+   "n": 3956,
+   "films": 387,
+   "OR": 12.165,
+   "lo": 7.059,
+   "hi": 20.967,
+   "p": 0.0
+  },
+  "D_within": {
+   "professional": {
+    "n": 1536,
+    "films": 190,
+    "OR": 24.177,
+    "lo": 11.093,
+    "hi": 52.697,
+    "p": 0.0,
+    "films_before": 158,
+    "films_after": 32
+   },
+   "home": {
+    "n": 736,
+    "films": 90,
+    "OR": 9.967,
+    "lo": 4.633,
+    "hi": 21.44,
+    "p": 0.0,
+    "films_before": 65,
+    "films_after": 25
+   },
+   "activist": {
+    "n": 481,
+    "films": 35,
+    "OR": 3.151,
+    "lo": 0.857,
+    "hi": 11.594,
+    "p": 0.0842,
+    "films_before": 9,
+    "films_after": 26
+   }
+  }
+ },
+ "Looking at the camera: 1933 on vs before (published: Spearman rho -0.37)": {
+  "composition": {
+   "before": {
+    "early": 54,
+    "home": 15,
+    "professional": 48,
+    "unclear": 5
+   },
+   "after": {
+    "activist": 33,
+    "home": 69,
+    "online": 16,
+    "professional": 130,
+    "unclear": 21
+   }
+  },
+  "A_published": {
+   "n": 3523,
+   "films": 391,
+   "OR": 0.469,
+   "lo": 0.307,
+   "hi": 0.716,
+   "p": 0.0005
+  },
+  "C_same_films_no_group": {
+   "n": 3233,
+   "films": 365,
+   "OR": 0.465,
+   "lo": 0.3,
+   "hi": 0.721,
+   "p": 0.0006
+  },
+  "B_with_group": {
+   "n": 3233,
+   "films": 365,
+   "OR": 0.545,
+   "lo": 0.358,
+   "hi": 0.83,
+   "p": 0.0047
+  },
+  "D_within": {
+   "professional": {
+    "n": 1284,
+    "films": 178,
+    "OR": 0.45,
+    "lo": 0.275,
+    "hi": 0.736,
+    "p": 0.0015,
+    "films_before": 48,
+    "films_after": 130
+   },
+   "home": {
+    "n": 633,
+    "films": 84,
+    "OR": 0.993,
+    "lo": 0.461,
+    "hi": 2.141,
+    "p": 0.9859,
+    "films_before": 15,
+    "films_after": 69
+   }
+  }
+ },
+ "Pedestrians in the roadway: 1912\u20131932 vs 1888\u20131911 (published OR 0.243)": {
+  "composition": {
+   "before": {
+    "early": 31
+   },
+   "after": {
+    "home": 10,
+    "professional": 27,
+    "unclear": 3
+   }
+  },
+  "A_published": {
+   "n": 655,
+   "films": 71,
+   "OR": 0.229,
+   "lo": 0.082,
+   "hi": 0.646,
+   "p": 0.0053
+  },
+  "C_same_films_no_group": {
+   "n": 604,
+   "films": 68,
+   "OR": 0.304,
+   "lo": 0.106,
+   "hi": 0.872,
+   "p": 0.0268
+  },
+  "B_with_group": {
+   "n": 604,
+   "films": 68,
+   "OR": 0.483,
+   "lo": 0.0,
+   "hi": Infinity,
+   "p": 1.0
+  },
+  "D_within": {}
+ },
+ "Children without an adult, everyday streets: after 1954 (published: Spearman, p = 0.03)": {
+  "composition": {
+   "before": {
+    "early": 19,
+    "home": 14,
+    "professional": 32,
+    "unclear": 1
+   },
+   "after": {
+    "activist": 3,
+    "home": 14,
+    "online": 3,
+    "professional": 15,
+    "unclear": 1
+   }
+  },
+  "A_published": {
+   "n": 428,
+   "films": 102,
+   "OR": 0.261,
+   "lo": 0.098,
+   "hi": 0.694,
+   "p": 0.0071
+  },
+  "C_same_films_no_group": {
+   "n": 410,
+   "films": 100,
+   "OR": 0.286,
+   "lo": 0.109,
+   "hi": 0.749,
+   "p": 0.0109
+  },
+  "B_with_group": {
+   "n": 410,
+   "films": 100,
+   "OR": 0.354,
+   "lo": 0.103,
+   "hi": 1.216,
+   "p": 0.0991
+  },
+  "D_within": {
+   "professional": {
+    "n": 184,
+    "films": 47,
+    "OR": 0.128,
+    "lo": 0.021,
+    "hi": 0.786,
+    "p": 0.0264,
+    "films_before": 32,
+    "films_after": 15
+   },
+   "home": {
+    "n": 77,
+    "films": 28,
+    "OR": 0.756,
+    "lo": 0.142,
+    "hi": 4.031,
+    "p": 0.7431,
+    "films_before": 14,
+    "films_after": 14
+   }
+  },
+  "E_no_own_group_films": {
+   "n": 391,
+   "films": 93,
+   "OR": 0.397,
+   "lo": 0.088,
+   "hi": 1.79,
+   "p": 0.2292
+  }
+ },
+ "Roadway trend 1900\u20131919 (planned test 4)": {
+  "all_films": {
+   "n": 305,
+   "films": 29,
+   "OR": 0.087,
+   "lo": 0.024,
+   "hi": 0.311,
+   "p": 0.0002
+  },
+  "early_actualities_only": {
+   "n": 201,
+   "films": 17,
+   "OR": 0.025,
+   "lo": 0.001,
+   "hi": 1.018,
+   "p": 0.0511
+  },
+  "early_1900_1911_only": {
+   "n": 201,
+   "films": 17,
+   "OR": 0.025,
+   "lo": 0.001,
+   "hi": 1.018,
+   "p": 0.0511
+  },
+  "films_by_group": {
+   "early": 17,
+   "professional": 10,
+   "unclear": 2
+  },
+  "note": "OR per decade"
+ }
+}

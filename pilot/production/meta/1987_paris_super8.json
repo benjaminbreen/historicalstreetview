@@ -1,0 +1,25 @@
+{
+ "film_id": "1987_paris_super8",
+ "source_url": "https://archive.org/details/ParisSuper8Novembre1987",
+ "archive": "ia",
+ "meta": {
+  "title": "Paris Super 8 Novembre 1987",
+  "description": "Paris Super 8 - Novembre 1987",
+  "creator": "David ESPARZA SASIN",
+  "date": "1987-11-07",
+  "year": "1987",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "Paris",
+   "France",
+   "Novembre",
+   "1987",
+   "super 8"
+  ],
+  "sound": "sound",
+  "color": "color"
+ }
+}

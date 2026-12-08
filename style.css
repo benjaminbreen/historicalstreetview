@@ -3271,8 +3271,22 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
 }
 
 @media (max-width: 760px) {
-  .shell { padding: 0 18px; }
-  .site-header { background: var(--paper); backdrop-filter: none; }
+  /* Fixed rather than sticky, and padded into the safe area, so the header
+     reaches the top of the screen under iOS Safari's floating toolbar
+     instead of sitting below a strip of scrolled page content. */
+  .site-header {
+    position: fixed; left: 0; right: 0; top: 0;
+    padding-top: env(safe-area-inset-top);
+    background: var(--paper); backdrop-filter: none;
+  }
+  body { padding-top: calc(52px + env(safe-area-inset-top)); }
+  body::before { display: none; }
+  .scroll-progress { display: none; }
+  .shell {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .finding-block { scroll-margin-top: calc(64px + env(safe-area-inset-top)); }
   .header-inner { position: relative; height: 52px; }
   #mobile-menu { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; margin-left: auto; }
   .theme-toggle { width: 44px; height: 44px; margin-left: -2px; }

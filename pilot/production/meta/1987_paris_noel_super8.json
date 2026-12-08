@@ -1,0 +1,28 @@
+{
+ "film_id": "1987_paris_noel_super8",
+ "source_url": "https://archive.org/details/Noel1987",
+ "archive": "ia",
+ "meta": {
+  "title": "Paris Super 8 en 1987",
+  "description": "Paris filmé en super 8 en 1987 avec David ESPARZA, Noel et Augustin TORTAJADA.",
+  "creator": "David ESPARZA SASIN",
+  "date": "1987-10",
+  "year": "1987",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "Paris",
+   "France",
+   "Super 8mm",
+   "vidéo",
+   "8mm",
+   "capital",
+   "1987"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

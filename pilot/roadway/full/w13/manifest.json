@@ -1,0 +1,1481 @@
+[
+ {
+  "test_id": "1906_berkeley_trip_f4",
+  "frame_id": "1906_berkeley_trip_f4",
+  "film_id": "1906_berkeley_trip",
+  "year": 1906,
+  "city": "Berkeley",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_berkeley_trip_f4.jpg"
+ },
+ {
+  "test_id": "1906_india_native_street_f1",
+  "frame_id": "1906_india_native_street_f1",
+  "film_id": "1906_india_native_street",
+  "year": 1906,
+  "city": "Indian City",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_india_native_street_f1.jpg"
+ },
+ {
+  "test_id": "1906_india_native_street_f2",
+  "frame_id": "1906_india_native_street_f2",
+  "film_id": "1906_india_native_street",
+  "year": 1906,
+  "city": "Indian City",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_india_native_street_f2.jpg"
+ },
+ {
+  "test_id": "1906_india_native_street_f3",
+  "frame_id": "1906_india_native_street_f3",
+  "film_id": "1906_india_native_street",
+  "year": 1906,
+  "city": "Indian City",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_india_native_street_f3.jpg"
+ },
+ {
+  "test_id": "1906_india_native_street_f4",
+  "frame_id": "1906_india_native_street_f4",
+  "film_id": "1906_india_native_street",
+  "year": 1906,
+  "city": "Indian City",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_india_native_street_f4.jpg"
+ },
+ {
+  "test_id": "1906_india_native_street_f5",
+  "frame_id": "1906_india_native_street_f5",
+  "film_id": "1906_india_native_street",
+  "year": 1906,
+  "city": "Indian City",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1906_india_native_street_f5.jpg"
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f1",
+  "frame_id": "1909_delhi_great_capital_f1",
+  "film_id": "1909_delhi_great_capital",
+  "year": 1909,
+  "city": "Delhi",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f1.jpg"
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f2",
+  "frame_id": "1909_delhi_great_capital_f2",
+  "film_id": "1909_delhi_great_capital",
+  "year": 1909,
+  "city": "Delhi",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f2.jpg"
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f3",
+  "frame_id": "1909_delhi_great_capital_f3",
+  "film_id": "1909_delhi_great_capital",
+  "year": 1909,
+  "city": "Delhi",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f3.jpg"
+ },
+ {
+  "test_id": "1909_delhi_great_capital_f4",
+  "frame_id": "1909_delhi_great_capital_f4",
+  "film_id": "1909_delhi_great_capital",
+  "year": 1909,
+  "city": "Delhi",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1909_delhi_great_capital_f4.jpg"
+ },
+ {
+  "test_id": "1910_paris_pauvres_mangent_f2",
+  "frame_id": "1910_paris_pauvres_mangent_f2",
+  "film_id": "1910_paris_pauvres_mangent",
+  "year": 1910,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1910_paris_pauvres_mangent_f2.jpg"
+ },
+ {
+  "test_id": "1910_paris_pauvres_mangent_f4",
+  "frame_id": "1910_paris_pauvres_mangent_f4",
+  "film_id": "1910_paris_pauvres_mangent",
+  "year": 1910,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1910_paris_pauvres_mangent_f4.jpg"
+ },
+ {
+  "test_id": "1910_paris_pauvres_mangent_f5",
+  "frame_id": "1910_paris_pauvres_mangent_f5",
+  "film_id": "1910_paris_pauvres_mangent",
+  "year": 1910,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1910_paris_pauvres_mangent_f5.jpg"
+ },
+ {
+  "test_id": "1911_barcelona_chomon_f1",
+  "frame_id": "1911_barcelona_chomon_f1",
+  "film_id": "1911_barcelona_chomon",
+  "year": 1911,
+  "city": "Barcelona",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1911_barcelona_chomon_f1.jpg"
+ },
+ {
+  "test_id": "1921_nyc_ford_regional_geography_f4",
+  "frame_id": "1921_nyc_ford_regional_geography_f4",
+  "film_id": "1921_nyc_ford_regional_geography",
+  "year": 1921,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1921_nyc_ford_regional_geography_f4.jpg"
+ },
+ {
+  "test_id": "1925_sf_gould_chinatown_hm_f1",
+  "frame_id": "1925_sf_gould_chinatown_hm_f1",
+  "film_id": "1925_sf_gould_chinatown_hm",
+  "year": 1925,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1925_sf_gould_chinatown_hm_f1.jpg"
+ },
+ {
+  "test_id": "1927_nyc_ransohoff_overland_hm_f1",
+  "frame_id": "1927_nyc_ransohoff_overland_hm_f1",
+  "film_id": "1927_nyc_ransohoff_overland_hm",
+  "year": 1927,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1927_nyc_ransohoff_overland_hm_f1.jpg"
+ },
+ {
+  "test_id": "1929_amsterdam_dewenter_hm_f2",
+  "frame_id": "1929_amsterdam_dewenter_hm_f2",
+  "film_id": "1929_amsterdam_dewenter_hm",
+  "year": 1929,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1929_amsterdam_dewenter_hm_f2.jpg"
+ },
+ {
+  "test_id": "1929_amsterdam_dewenter_hm_f3",
+  "frame_id": "1929_amsterdam_dewenter_hm_f3",
+  "film_id": "1929_amsterdam_dewenter_hm",
+  "year": 1929,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1929_amsterdam_dewenter_hm_f3.jpg"
+ },
+ {
+  "test_id": "1929_amsterdam_dewenter_hm_f5",
+  "frame_id": "1929_amsterdam_dewenter_hm_f5",
+  "film_id": "1929_amsterdam_dewenter_hm",
+  "year": 1929,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1929_amsterdam_dewenter_hm_f5.jpg"
+ },
+ {
+  "test_id": "1929_paris_dewenter_hm_f1",
+  "frame_id": "1929_paris_dewenter_hm_f1",
+  "film_id": "1929_paris_dewenter_hm",
+  "year": 1929,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1929_paris_dewenter_hm_f1.jpg"
+ },
+ {
+  "test_id": "1930_damascus_tode_circumnavigation_hm_f2",
+  "frame_id": "1930_damascus_tode_circumnavigation_hm_f2",
+  "film_id": "1930_damascus_tode_circumnavigation_hm",
+  "year": 1930,
+  "city": "Damascus",
+  "country": "Syria",
+  "region_group": "International",
+  "camera": null,
+  "scene": "transit_stop",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_damascus_tode_circumnavigation_hm_f2.jpg"
+ },
+ {
+  "test_id": "1930_damascus_tode_circumnavigation_hm_f4",
+  "frame_id": "1930_damascus_tode_circumnavigation_hm_f4",
+  "film_id": "1930_damascus_tode_circumnavigation_hm",
+  "year": 1930,
+  "city": "Damascus",
+  "country": "Syria",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_damascus_tode_circumnavigation_hm_f4.jpg"
+ },
+ {
+  "test_id": "1930_darjeeling_tode_hm_f5",
+  "frame_id": "1930_darjeeling_tode_hm_f5",
+  "film_id": "1930_darjeeling_tode_hm",
+  "year": 1930,
+  "city": "Darjeeling",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_darjeeling_tode_hm_f5.jpg"
+ },
+ {
+  "test_id": "1930_leningrad_moscow_streets_f2",
+  "frame_id": "1930_leningrad_moscow_streets_f2",
+  "film_id": "1930_leningrad_moscow_streets",
+  "year": 1930,
+  "city": "Leningrad",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_leningrad_moscow_streets_f2.jpg"
+ },
+ {
+  "test_id": "1930_new_orleans_trips_hm_f3",
+  "frame_id": "1930_new_orleans_trips_hm_f3",
+  "film_id": "1930_new_orleans_trips_hm",
+  "year": 1930,
+  "city": "New Orleans",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_new_orleans_trips_hm_f3.jpg"
+ },
+ {
+  "test_id": "1930_srinagar_tode_khyber_hm_f1",
+  "frame_id": "1930_srinagar_tode_khyber_hm_f1",
+  "film_id": "1930_srinagar_tode_khyber_hm",
+  "year": 1930,
+  "city": "Srinagar",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "transit_stop",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1930_srinagar_tode_khyber_hm_f1.jpg"
+ },
+ {
+  "test_id": "1931_philadelphia_hoffmann_parade_hm_f5",
+  "frame_id": "1931_philadelphia_hoffmann_parade_hm_f5",
+  "film_id": "1931_philadelphia_hoffmann_parade_hm",
+  "year": 1931,
+  "city": "Philadelphia",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1931_philadelphia_hoffmann_parade_hm_f5.jpg"
+ },
+ {
+  "test_id": "1931_willemstad_tode_west_indies_hm_f2",
+  "frame_id": "1931_willemstad_tode_west_indies_hm_f2",
+  "film_id": "1931_willemstad_tode_west_indies_hm",
+  "year": 1931,
+  "city": "Willemstad",
+  "country": "Curacao",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1931_willemstad_tode_west_indies_hm_f2.jpg"
+ },
+ {
+  "test_id": "1931_willemstad_tode_west_indies_hm_f5",
+  "frame_id": "1931_willemstad_tode_west_indies_hm_f5",
+  "film_id": "1931_willemstad_tode_west_indies_hm",
+  "year": 1931,
+  "city": "Willemstad",
+  "country": "Curacao",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1931_willemstad_tode_west_indies_hm_f5.jpg"
+ },
+ {
+  "test_id": "1937_tokyo_dewenter_hm_f3",
+  "frame_id": "1937_tokyo_dewenter_hm_f3",
+  "film_id": "1937_tokyo_dewenter_hm",
+  "year": 1937,
+  "city": "Tokyo",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1937_tokyo_dewenter_hm_f3.jpg"
+ },
+ {
+  "test_id": "1937_tokyo_dewenter_hm_f5",
+  "frame_id": "1937_tokyo_dewenter_hm_f5",
+  "film_id": "1937_tokyo_dewenter_hm",
+  "year": 1937,
+  "city": "Tokyo",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1937_tokyo_dewenter_hm_f5.jpg"
+ },
+ {
+  "test_id": "1957_japan_you_in_japan_f1",
+  "frame_id": "1957_japan_you_in_japan_f1",
+  "film_id": "1957_japan_you_in_japan",
+  "year": 1957,
+  "city": "Japanese City",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1957_japan_you_in_japan_f1.jpg"
+ },
+ {
+  "test_id": "1957_moscow_this_is_russia_r1_f3",
+  "frame_id": "1957_moscow_this_is_russia_r1_f3",
+  "film_id": "1957_moscow_this_is_russia_r1",
+  "year": 1957,
+  "city": "Moscow",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1957_moscow_this_is_russia_r1_f3.jpg"
+ },
+ {
+  "test_id": "1957_moscow_this_is_russia_r1_f4",
+  "frame_id": "1957_moscow_this_is_russia_r1_f4",
+  "film_id": "1957_moscow_this_is_russia_r1",
+  "year": 1957,
+  "city": "Moscow",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1957_moscow_this_is_russia_r1_f4.jpg"
+ },
+ {
+  "test_id": "1957_sf_long_street_f1",
+  "frame_id": "1957_sf_long_street_f1",
+  "film_id": "1957_sf_long_street",
+  "year": 1957,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1957_sf_long_street_f1.jpg"
+ },
+ {
+  "test_id": "1959_stlouis_till_it_helps_f2",
+  "frame_id": "1959_stlouis_till_it_helps_f2",
+  "film_id": "1959_stlouis_till_it_helps",
+  "year": 1959,
+  "city": "St. Louis",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1959_stlouis_till_it_helps_f2.jpg"
+ },
+ {
+  "test_id": "1962_nyc_kemp_times_square_hm_f3",
+  "frame_id": "1962_nyc_kemp_times_square_hm_f3",
+  "film_id": "1962_nyc_kemp_times_square_hm",
+  "year": 1962,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1962_nyc_kemp_times_square_hm_f3.jpg"
+ },
+ {
+  "test_id": "1962_nyc_kemp_times_square_hm_f4",
+  "frame_id": "1962_nyc_kemp_times_square_hm_f4",
+  "film_id": "1962_nyc_kemp_times_square_hm",
+  "year": 1962,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1962_nyc_kemp_times_square_hm_f4.jpg"
+ },
+ {
+  "test_id": "1964_mexico_pueblito_hm_f2",
+  "frame_id": "1964_mexico_pueblito_hm_f2",
+  "film_id": "1964_mexico_pueblito_hm",
+  "year": 1964,
+  "city": "Mexican Village",
+  "country": "Mexico",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1964_mexico_pueblito_hm_f2.jpg"
+ },
+ {
+  "test_id": "1965_paris_las_chilenas_hm_f2",
+  "frame_id": "1965_paris_las_chilenas_hm_f2",
+  "film_id": "1965_paris_las_chilenas_hm",
+  "year": 1965,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1965_paris_las_chilenas_hm_f2.jpg"
+ },
+ {
+  "test_id": "1965_paris_las_chilenas_hm_f3",
+  "frame_id": "1965_paris_las_chilenas_hm_f3",
+  "film_id": "1965_paris_las_chilenas_hm",
+  "year": 1965,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1965_paris_las_chilenas_hm_f3.jpg"
+ },
+ {
+  "test_id": "1965_paris_las_chilenas_hm_f4",
+  "frame_id": "1965_paris_las_chilenas_hm_f4",
+  "film_id": "1965_paris_las_chilenas_hm",
+  "year": 1965,
+  "city": "Paris",
+  "country": "France",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1965_paris_las_chilenas_hm_f4.jpg"
+ },
+ {
+  "test_id": "1969_sf_market_construction_hm_f2",
+  "frame_id": "1969_sf_market_construction_hm_f2",
+  "film_id": "1969_sf_market_construction_hm",
+  "year": 1969,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1969_sf_market_construction_hm_f2.jpg"
+ },
+ {
+  "test_id": "1969_sf_market_construction_hm_f3",
+  "frame_id": "1969_sf_market_construction_hm_f3",
+  "film_id": "1969_sf_market_construction_hm",
+  "year": 1969,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1969_sf_market_construction_hm_f3.jpg"
+ },
+ {
+  "test_id": "1971_nyc_el_pueblo_se_levanta_f5",
+  "frame_id": "1971_nyc_el_pueblo_se_levanta_f5",
+  "film_id": "1971_nyc_el_pueblo_se_levanta",
+  "year": 1971,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1971_nyc_el_pueblo_se_levanta_f5.jpg"
+ },
+ {
+  "test_id": "1972_brussels_grote_markt_hm_f1",
+  "frame_id": "1972_brussels_grote_markt_hm_f1",
+  "film_id": "1972_brussels_grote_markt_hm",
+  "year": 1972,
+  "city": "Brussels",
+  "country": "Belgium",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1972_brussels_grote_markt_hm_f1.jpg"
+ },
+ {
+  "test_id": "1976_vancouver_pacific_celebration_f3",
+  "frame_id": "1976_vancouver_pacific_celebration_f3",
+  "film_id": "1976_vancouver_pacific_celebration",
+  "year": 1976,
+  "city": "Vancouver",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1976_vancouver_pacific_celebration_f3.jpg"
+ },
+ {
+  "test_id": "1977_seville_bachillera_hm_f1",
+  "frame_id": "1977_seville_bachillera_hm_f1",
+  "film_id": "1977_seville_bachillera_hm",
+  "year": 1977,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1977_seville_bachillera_hm_f1.jpg"
+ },
+ {
+  "test_id": "1977_seville_bachillera_hm_f5",
+  "frame_id": "1977_seville_bachillera_hm_f5",
+  "film_id": "1977_seville_bachillera_hm",
+  "year": 1977,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1977_seville_bachillera_hm_f5.jpg"
+ },
+ {
+  "test_id": "1979_cleveland_happenings_hm_f3",
+  "frame_id": "1979_cleveland_happenings_hm_f3",
+  "film_id": "1979_cleveland_happenings_hm",
+  "year": 1979,
+  "city": "Cleveland",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_cleveland_happenings_hm_f3.jpg"
+ },
+ {
+  "test_id": "1979_cleveland_happenings_hm_f4",
+  "frame_id": "1979_cleveland_happenings_hm_f4",
+  "film_id": "1979_cleveland_happenings_hm",
+  "year": 1979,
+  "city": "Cleveland",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_cleveland_happenings_hm_f4.jpg"
+ },
+ {
+  "test_id": "1979_cleveland_happenings_hm_f5",
+  "frame_id": "1979_cleveland_happenings_hm_f5",
+  "film_id": "1979_cleveland_happenings_hm",
+  "year": 1979,
+  "city": "Cleveland",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_cleveland_happenings_hm_f5.jpg"
+ },
+ {
+  "test_id": "1979_nyc_80_blocks_tiffanys_f3",
+  "frame_id": "1979_nyc_80_blocks_tiffanys_f3",
+  "film_id": "1979_nyc_80_blocks_tiffanys",
+  "year": 1979,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_nyc_80_blocks_tiffanys_f3.jpg"
+ },
+ {
+  "test_id": "1979_nyc_barrio_expressions_f1",
+  "frame_id": "1979_nyc_barrio_expressions_f1",
+  "film_id": "1979_nyc_barrio_expressions",
+  "year": 1979,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_nyc_barrio_expressions_f1.jpg"
+ },
+ {
+  "test_id": "1979_nyc_barrio_expressions_f2",
+  "frame_id": "1979_nyc_barrio_expressions_f2",
+  "film_id": "1979_nyc_barrio_expressions",
+  "year": 1979,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1979_nyc_barrio_expressions_f2.jpg"
+ },
+ {
+  "test_id": "1980_baltimore_wmar_may_f1",
+  "frame_id": "1980_baltimore_wmar_may_f1",
+  "film_id": "1980_baltimore_wmar_may",
+  "year": 1980,
+  "city": "Baltimore",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1980_baltimore_wmar_may_f1.jpg"
+ },
+ {
+  "test_id": "1980_baltimore_wmar_may_f3",
+  "frame_id": "1980_baltimore_wmar_may_f3",
+  "film_id": "1980_baltimore_wmar_may",
+  "year": 1980,
+  "city": "Baltimore",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1980_baltimore_wmar_may_f3.jpg"
+ },
+ {
+  "test_id": "1980_baltimore_wmar_may_f5",
+  "frame_id": "1980_baltimore_wmar_may_f5",
+  "film_id": "1980_baltimore_wmar_may",
+  "year": 1980,
+  "city": "Baltimore",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1980_baltimore_wmar_may_f5.jpg"
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f1",
+  "frame_id": "1981_seville_pino_montano_school_trip_f1",
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "year": 1981,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f1.jpg"
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f2",
+  "frame_id": "1981_seville_pino_montano_school_trip_f2",
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "year": 1981,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f2.jpg"
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f3",
+  "frame_id": "1981_seville_pino_montano_school_trip_f3",
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "year": 1981,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f3.jpg"
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f4",
+  "frame_id": "1981_seville_pino_montano_school_trip_f4",
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "year": 1981,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f4.jpg"
+ },
+ {
+  "test_id": "1981_seville_pino_montano_school_trip_f5",
+  "frame_id": "1981_seville_pino_montano_school_trip_f5",
+  "film_id": "1981_seville_pino_montano_school_trip",
+  "year": 1981,
+  "city": "Seville",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1981_seville_pino_montano_school_trip_f5.jpg"
+ },
+ {
+  "test_id": "1984_vancouver_allscreen_r3_f1",
+  "frame_id": "1984_vancouver_allscreen_r3_f1",
+  "film_id": "1984_vancouver_allscreen_r3",
+  "year": 1984,
+  "city": "Vancouver",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1984_vancouver_allscreen_r3_f1.jpg"
+ },
+ {
+  "test_id": "1984_vancouver_allscreen_r3_f4",
+  "frame_id": "1984_vancouver_allscreen_r3_f4",
+  "film_id": "1984_vancouver_allscreen_r3",
+  "year": 1984,
+  "city": "Vancouver",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1984_vancouver_allscreen_r3_f4.jpg"
+ },
+ {
+  "test_id": "1984_vancouver_allscreen_r5_f5",
+  "frame_id": "1984_vancouver_allscreen_r5_f5",
+  "film_id": "1984_vancouver_allscreen_r5",
+  "year": 1984,
+  "city": "Vancouver",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1984_vancouver_allscreen_r5_f5.jpg"
+ },
+ {
+  "test_id": "1992_la_olvera_street_f5",
+  "frame_id": "1992_la_olvera_street_f5",
+  "film_id": "1992_la_olvera_street",
+  "year": 1992,
+  "city": "Los Angeles",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1992_la_olvera_street_f5.jpg"
+ },
+ {
+  "test_id": "1995_portland_right_track_f2",
+  "frame_id": "1995_portland_right_track_f2",
+  "film_id": "1995_portland_right_track",
+  "year": 1995,
+  "city": "Portland",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/1995_portland_right_track_f2.jpg"
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f1",
+  "frame_id": "2004_madrid_dtp_streets_f1",
+  "film_id": "2004_madrid_dtp_streets",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f1.jpg"
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f2",
+  "frame_id": "2004_madrid_dtp_streets_f2",
+  "film_id": "2004_madrid_dtp_streets",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f2.jpg"
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f3",
+  "frame_id": "2004_madrid_dtp_streets_f3",
+  "film_id": "2004_madrid_dtp_streets",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f3.jpg"
+ },
+ {
+  "test_id": "2004_madrid_dtp_streets_f4",
+  "frame_id": "2004_madrid_dtp_streets_f4",
+  "film_id": "2004_madrid_dtp_streets",
+  "year": 2004,
+  "city": "Madrid",
+  "country": "Spain",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2004_madrid_dtp_streets_f4.jpg"
+ },
+ {
+  "test_id": "2004_olympia_pedestrian_safety_f4",
+  "frame_id": "2004_olympia_pedestrian_safety_f4",
+  "film_id": "2004_olympia_pedestrian_safety",
+  "year": 2004,
+  "city": "Olympia",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2004_olympia_pedestrian_safety_f4.jpg"
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f1",
+  "frame_id": "2006_shanghai_nanjing_road_f1",
+  "film_id": "2006_shanghai_nanjing_road",
+  "year": 2006,
+  "city": "Shanghai",
+  "country": "China",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f1.jpg"
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f2",
+  "frame_id": "2006_shanghai_nanjing_road_f2",
+  "film_id": "2006_shanghai_nanjing_road",
+  "year": 2006,
+  "city": "Shanghai",
+  "country": "China",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f2.jpg"
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f3",
+  "frame_id": "2006_shanghai_nanjing_road_f3",
+  "film_id": "2006_shanghai_nanjing_road",
+  "year": 2006,
+  "city": "Shanghai",
+  "country": "China",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f3.jpg"
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f4",
+  "frame_id": "2006_shanghai_nanjing_road_f4",
+  "film_id": "2006_shanghai_nanjing_road",
+  "year": 2006,
+  "city": "Shanghai",
+  "country": "China",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f4.jpg"
+ },
+ {
+  "test_id": "2006_shanghai_nanjing_road_f5",
+  "frame_id": "2006_shanghai_nanjing_road_f5",
+  "film_id": "2006_shanghai_nanjing_road",
+  "year": 2006,
+  "city": "Shanghai",
+  "country": "China",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2006_shanghai_nanjing_road_f5.jpg"
+ },
+ {
+  "test_id": "2008_felton_dtp_f2",
+  "frame_id": "2008_felton_dtp_f2",
+  "film_id": "2008_felton_dtp",
+  "year": 2008,
+  "city": "Felton",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2008_felton_dtp_f2.jpg"
+ },
+ {
+  "test_id": "2008_felton_dtp_f4",
+  "frame_id": "2008_felton_dtp_f4",
+  "film_id": "2008_felton_dtp",
+  "year": 2008,
+  "city": "Felton",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2008_felton_dtp_f4.jpg"
+ },
+ {
+  "test_id": "2008_felton_dtp_f5",
+  "frame_id": "2008_felton_dtp_f5",
+  "film_id": "2008_felton_dtp",
+  "year": 2008,
+  "city": "Felton",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w13/sheets/2008_felton_dtp_f5.jpg"
+ }
+]

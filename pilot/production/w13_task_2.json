@@ -1,0 +1,1007 @@
+[
+ {
+  "film_id": "1929_amsterdam_dewenter_hm",
+  "corpus_entry": {
+   "title": "Dewenter Home Movies: The Hague, Amsterdam and Brussels (1929)",
+   "year": 1929,
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "duration_s": 635.3,
+   "source_url": "https://archive.org/details/CHMHUB06Europe19291",
+   "film_note": "Travel footage: a steamer at sea, a crowded narrow shopping street, tourists in coats walking along a Dutch canal, ornate rooftops, and two boys among ruins.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A narrow shopping street packed with pedestrians, almost all men in hats or caps, with a car in the foreground."
+    },
+    {
+     "camera": "handheld_walking",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "A party of women in cloche hats and fur-trimmed coats walks single file along a canal path between wooden houses."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "Two boys in short trousers stand among ruined stone columns in an open paved space, one looking at the camera."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Dewenter Home Movies: Europe 1929 1",
+   "description": "Henry John Dewenter was born in Peckelsheim, Germany in 1884. Elizabeth Auer was born in Austria in 1889. Both immigrated to the US in 1907. They were married in 1914 in Los Angeles. They purchased land in Southern California, and oil was discovered on the property. They built up an orange ranch north of La Verne, California, now on the National Register of Historic Places (listed as the DeWenter Ranch/DeWenter Mansion). The elder Henry Dewenter passed away in LA in 1954 and Elizabeth passed away in 1962. They had two sons, Henry Adolf Dewenter (1915-1992), and Paul Dewenter (b. 1917). Title card: A trip to Europe in 1929. And a few things we saw. Title card: Our first stop-over. Washington D.C. and surroundings. Mount Vernon Arlington National Cemetery Washington Monument Lincoln Memorial Title card: On board the S.S. Rotterdam Scenes on deck of ship Title card: Unloading automobiles and passengers. Boulogne, France Title card: Holland, the Hague and Amsterdam Street scenes Title card: The island of Markem and Vollendam Traditional Dutch clothing Title card: Belgium, Brussels, Waterloo and Ypres Title card: The most famous monument in Belgium. Mannekin-Pis Cathedrals",
+   "creator": "Henry & Elizabeth Dewenter",
+   "date": "1929",
+   "year": "1929",
+   "collection": [
+    "centerforhomemovies",
+    "moviesandfilms",
+    "home_movies"
+   ],
+   "subject": "Home movies",
+   "sound": "silent",
+   "color": "b&w"
+  }
+ },
+ {
+  "film_id": "1930_damascus_tode_circumnavigation_hm",
+  "corpus_entry": {
+   "title": "Tode Travel Film: Circumnavigation, Part 3, Damascus and the Persian Gulf (1930)",
+   "year": 1930,
+   "city": "Damascus",
+   "country": "Syria",
+   "duration_s": 4027.0,
+   "source_url": "https://archive.org/details/upenn-f16-0748_1930_Circumnavigation_3",
+   "film_note": "Travelogue with intertitles; sampled frames show a title card, travellers boarding a motor vehicle, a weathered rock-cut tomb, sheep being loaded up a ship's gangway on a dock, and a hazy mountain landscape.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "transit_stop",
+     "note": "Travellers in coats and hats board a motor passenger vehicle beside a stone building while a bareheaded young man in a striped sweater stands by looking at the camera."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "waterfront_or_park",
+     "note": "Men in caps and robes drive a flock of sheep up a wooden gangway onto a ship from the dock."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "1930 Circumnavigation #3",
+   "description": "All rights are reserved by the University of Pennsylvania Museum of Archaeology and Anthropology (Penn Museum). Any use of the footage in productions is forbidden unless rights have been secured by contacting the Penn Museum Archives at 215-898-8304, or email photos@pennmuseum.org. This film and all of the films in the Penn Museum collection are copyrighted by the Penn Museum, and are not in the public domain.",
+   "creator": "Arthur and Kate Tode (\"Arthur and Kate Tode (Kahop)\")",
+   "date": "1930",
+   "year": "1930",
+   "collection": [
+    "UPMAA_films",
+    "culturalandacademicfilms"
+   ],
+   "subject": "Circumnavigation; Touring; Tourism; Jordan; Petrea; Ma'an; Arab culture; Bedouin people; Damascus; Syria; Bazaars; Marketplaces; Street life; City life; Umayyad Mosque; Fallujah; Iraq; Al-Kadhimiya Mosque; Ur; Archaeological sites; Basra; Bushehr; Iran; Aerial photography; Karachi; Pakistan;",
+   "sound": "silent",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1925_sf_gould_chinatown_hm",
+  "corpus_entry": {
+   "title": "Home Movie: San Francisco Cable Cars, Chinatown and Ferries (1925)",
+   "year": 1925,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 220.1,
+   "source_url": "https://archive.org/details/0773_Gould_can_5570-1_13_07_42_00",
+   "film_note": "One street scene in San Francisco's Chinatown, then a high view over the city, the bay with a ferry, open water, and a crowd of men in hats inside a ferry terminal.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A bareheaded man walks across a Chinatown street lined with awnings while men in hats stand along the sidewalk and cars wait behind."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[Gould can 5570-1]",
+   "description": "San Francisco, California. Home movies. California Street cable car / Chinatown / Harbor from an elevated view / Golden Gate Park / Steinhart Aquarium / Ferry Building / Ferryboats on Bay / U.S.S. Pennsylvania, long shot, crossing the Bay / Coming into ferry slip at Oakland / Lake Merritt, Oakland.Home Movies: California Street Cable Car / Chinatown / Harbor from elevated view / Golden Gate Park, San Francisco / Steinhart Aquarium (in Golden Gate Park) / Ferry Building, San Francisco / Ferryboats on bay / USS Pennsylvania in LS / crossing the Bay / coming into Oakland Ferry slip / Lake Merritt, Oakland (source unknown) 13:07:46:22 VS California Street Cable Car- China Town Harbour- Goldent Gate Park- Steinhart Aquarium. VS San Francisco around 1920. Chinese-American women walking in Kimono on San Francisco street in China Town. San Francisco trolleys. 13:08:47:03 San Francisco - Oakland - U.S. �Pennsylvania� 18th Street Line - Lake Merrit13:08:53:02 Pan of clock tower. 13:10:16:10 Nice shot from bow of ship pulling into harbor. Plat form lowers into ship for men in 1920s formal attire to disembark onto. Sign �To Electric Trains� visible ahead of the men.",
+   "date": "1925",
+   "year": "1925",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1931_willemstad_tode_west_indies_hm",
+  "corpus_entry": {
+   "title": "Tode Travel Film: A Journey to the West Indies, Part 1 (1931)",
+   "year": 1931,
+   "city": "Willemstad",
+   "country": "Curacao",
+   "duration_s": 1109.3,
+   "source_url": "https://archive.org/details/upenn-f16-0418_1931_West_Indies",
+   "film_note": "A cruise travel film: passengers dining on deck, a group of tourists and local men on a street corner with parked cars, gabled Dutch-style house fronts, a veranda, and children seated by a roadside.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Tourists, including a man in a straw hat with a cane and a heavily veiled woman, stand on a street corner with local men in caps and parked cars behind."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Several children sit on a bench beside a painted sign at the edge of a road, with pigs walking on the roadway."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "A Kahop journey of 1931 to the West Indies, Part 1",
+   "description": "All rights are reserved by the University of Pennsylvania Museum of Archaeology and Anthropology (Penn Museum). Any use of the footage in productions is forbidden unless rights have been secured by contacting the Penn Museum Archives at 215-898-8304, or email photos@pennmuseum.org.",
+   "creator": "Arthur and Kate Tode (Kahop)",
+   "date": "1931",
+   "year": "1931",
+   "collection": [
+    "UPMAA_films",
+    "culturalandacademicfilms"
+   ],
+   "subject": "Curaçao; Caribbean Sea; Willemstad; La Guayra; Caracas; Tourism; Ocean travel",
+   "sound": "silent",
+   "color": "b&w"
+  }
+ },
+ {
+  "film_id": "1929_sf_ransohoff_225_post_hm",
+  "corpus_entry": {
+   "title": "Ransohoff Home Movies: Last Scenes of 225 Post Street, San Francisco (1929)",
+   "year": 1929,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 837.3,
+   "source_url": "https://archive.org/details/6070_HM_Ransohoff_Collection_Last_Scenes_of_225_Post_01_00_58_24",
+   "film_note": "All sampled frames are indoor scenes of young women in a dim room, including a close portrait, women talking and sewing, and a group dancing in short costumes.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "[Home Movies: Ransohoff Collection: \"Last Scenes of '225 Post'\"]",
+   "description": "Front of Ransohoff's store, 225 Post Street, San Francisco front of store and sidewalk with pedestrians shot from nearby building \"Glimpses of the Floors\" -- clerks and customers VS shots retail sales activity \"Mr. Delman sells Mrs. Blanding Smith Crocker\" Sammy combs her locks among the lockers Our office and its busy chief Our Promotion Dept. An important advertising and merchandising conference Our Receiving Room...Miss Bartlett and Miss Haas demonstrating Our Alteration Room under the smiling direction of Mrs. Morton Pepping up for the Party! singing and dancing employees Mr. James — incognito 1930...and sign: \"Future Location of Ransohoff's\" pan up building moving to 259 Post",
+   "date": "1929 ca",
+   "year": "1929",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1930_sf_home_movie_11111_hm",
+  "corpus_entry": {
+   "title": "Home Movie: San Francisco, Reel 11111 (1930)",
+   "year": 1930,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 858.1,
+   "source_url": "https://archive.org/details/HMSanFrancisco11111",
+   "film_note": "The sampled frames are rural and farm scenes, not city streets: a railway line through woods, women at a farmhouse porch, a playground slide, people by a barn and a haystack.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Home Movie: 11111: San Francisco",
+   "description": "To come.",
+   "date": "1930",
+   "collection": [
+    "prelingerhomemovies",
+    "prelinger",
+    "home_movies",
+    "moviesandfilms"
+   ],
+   "subject": [
+    "prelinger",
+    "home movies"
+   ],
+   "color": "B&W",
+   "contributor": "Prelinger Archives"
+  }
+ },
+ {
+  "film_id": "1927_nyc_ransohoff_overland_hm",
+  "corpus_entry": {
+   "title": "Ransohoff Home Movies: Scenes Along the Overland Route, Lindbergh Welcome in New York (1927)",
+   "year": 1927,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 968.6,
+   "source_url": "https://archive.org/details/6069_HM_Ransohoff_Collection_Miscellaneous_Scenes_Along_the_Overland_01_00_51_07",
+   "film_note": "A 1927 compilation: an elevated view of a dense street crowd at a motorcade parade with mounted police, an interior chandelier, and three frames of a college football game in a stadium (marching band, sideline spectators, players).",
+   "usable_frames": [
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "parade_or_event",
+     "note": "From a high vantage, a packed crowd lines a city street as open cars pass, with mounted police and a flag in the foreground and buildings behind."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[Home Movies: Ransohoff Collection: \"Miscellaneous Scenes Along the Overland Route, 1927\"]",
+   "description": "Title: Miscellaneous Scenes Along the Overland Route, 1927 Scenes shot from moving train VS tracks receding into distance, shot from back platform of observation car Title: Lindbergh's Welcome by New York, June 13, 1927 Ticker-tape parade, shot from window (long shot, indistinct) Shot of street corner from above showing litter Title: Some of Joan's and Bobbie's Animal Friends Title: Snaps of the San Francisco and Los Angeles stores, 1927 VS exteriors, interiors and staff Title: The Livingston Family, August 1926 Marching band at football game Card stunts Title: The new home at Kingsley VS large house (Los Angeles?)",
+   "date": "1926 - 1927",
+   "year": "1926",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1984_vancouver_allscreen_r5",
+  "corpus_entry": {
+   "title": "Vancouver: The World in a City, Raw Footage Reel 5 (1984)",
+   "year": 1984,
+   "city": "Vancouver",
+   "country": "Canada",
+   "duration_s": 1802.9,
+   "source_url": "https://archive.org/details/CVAN_MI-257",
+   "film_note": "1980s video of Vancouver: a mountain lift tower, the Expo dome under construction, a close shot of a man, a woman on steps, and students on a sidewalk.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Students with backpacks stand and walk along a sidewalk beside a road, with more people further off."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Allscreen - Vancouver - reel #5",
+   "description": "1984. Film consists of raw footage of Vancouver that was used in video post card \"Vancouver - The World in a City.\" Footage includes scenes of the Lynn Valley suspension bridge, the Grouse Mountain 'Skyride' (gondola), views from Grouse Mountain of the Lower Mainland, the Expo 86 site under construction, B.C. Place Stadium, the Expo Centre (now the Telus World of Science) under construction, and people walking in downtown Vancouver, City Hall, Simon Fraser University campus in Burnaby B.C., and the University of British Columbia campus, Silent film. Reference code: AM1553-8-S13-: MI-257",
+   "creator": "Yaletown Productions Inc.",
+   "date": "1984",
+   "collection": [
+    "yaletown",
+    "cityofvancouverarchivesfilm"
+   ],
+   "subject": [
+    "Bridges",
+    "Tourist trade",
+    "Crowds",
+    "Mountains--British Columbia",
+    "Construction industry",
+    "Harbours",
+    "Buildings",
+    "Cityscapes",
+    "Waterfronts",
+    "Office workers",
+    "City Hall",
+    "Universities and colleges"
+   ],
+   "contributor": "City of Vancouver Archives",
+   "licenseurl": "http://creativecommons.org/licenses/by/3.0/"
+  }
+ },
+ {
+  "film_id": "1995_portland_right_track",
+  "corpus_entry": {
+   "title": "On the Right Track: Downtown Portland Transit (1995)",
+   "year": 1995,
+   "city": "Portland",
+   "country": "USA",
+   "duration_s": 939.5,
+   "source_url": "https://archive.org/details/gov.fhwa.ttp.vh-583",
+   "film_note": "1990s transportation video about Portland: an old black-and-white shot of a crowd by a road, a downtown plaza, and interviews. Two frames are usable.",
+   "usable_frames": [
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "parade_or_event",
+     "note": "Archival black-and-white high view of a large crowd gathered beside a road lined with parked cars, including a group in white caps."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "People sit on benches among flower planters in a downtown plaza, with parked cars on the street behind."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "On the Right Track",
+   "description": "Federal Transit Administration Video VH-583 On the Right Track In the 1970's the New York Times described Portland, Oregon as a city in the act of destroying itself. Freeway construction was dividing communities, inner city neighborhoods were deteriorating, air quality standards were violated one day out of three, and businesses were fleeing downtown. In the last few decades, Portland has made a remarkable turnaround to become one of the most livable cities in the country. This video documents the visionary leadership and strong citizen participation that led to a plan to revitalize downtown. The plan included a cap on downtown parking spaces, replacement of a downtown highway with a waterfront park, replacement of a 3-story parking garage with a public square, construction of a transit mall, implementation of a fareless downtown, and the halting of the proposed Mount Hood freeway project and using the money on a light-rail system. Portland continues to use land use, zoning, transportation, transit, and parking decisions as a tool to shape future growth.",
+   "creator": "Federal Transit Administration",
+   "date": "1995",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "fhwa.dot.gov;public.resource.org",
+   "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ {
+  "film_id": "1992_la_olvera_street",
+  "corpus_entry": {
+   "title": "El Corazon de Los Angeles: Olvera Street (KCET, 1992)",
+   "year": 1992,
+   "city": "Los Angeles",
+   "country": "USA",
+   "duration_s": 1659.9,
+   "source_url": "https://archive.org/details/clloy_00002",
+   "film_note": "A 1990s video about Olvera Street in Los Angeles: a title over the street, an interview in a shop, a mural, a food counter, and a dissolve showing visitors outside an old adobe.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "In a dissolve, two women and a child walk past an old brick house with a balcony while a man passes at far left."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "El Corazon de Los Angeles: Olvera Street",
+   "description": "Description : 'Jose', longtime Olvera Street gardener Ginette Rondeau, born on Olvera Street; Belle Valadez, widow of 1st general manager of the street; Clarita Ruiz, the street’s oldest merchant. 'Olvera Street' offers an informal portrait of probably the most historically important thoroughfare in Los Angeles. Offering a glimpse of the lifestyle of the City of Angels at its inception nearly two hundred years ago, 'Life and Times' follows a day-in-the-life of the 'birthplace of Los Angeles.' Profiled are Jose, the official gardener, as well as many of the street’s business owners, workers and artisans. Additional Title : Show 223 Series Title : KCET's Life and Times Source : 1 Tape of 1: Betacam Collection Guide : KCET-TV Collection of \"Life and Times\" video recordings Call Number : B-12679-3 Rights : Copyrighted. Rights are owned by KCET, Community Television of Southern California. Copyright Holder has given Institution permission to provide access to the digitized work online. Transmission or reproduction of materials protected by copyright beyond that allowed by fair use requires the written permission of the copyright owner. In addition, the reproduction of some materials may be restricted by terms of gift or purchase agreements, donor restrictions, privacy and publicity rights, licensing and trademarks. Works not in the public domain cannot be commercially exploited without permission of the copyright owner. Responsibility for any use rests exclusively with the user. Digitized by the California Audiovisual Preservation Project (CAVPP) .",
+   "creator": "KCET",
+   "date": "1992-10-13",
+   "year": "1992",
+   "collection": [
+    "loyolamarymountuniversity",
+    "stream_only",
+    "californiarevealed",
+    "americana"
+   ],
+   "subject": "californiarevealed",
+   "sound": "Sound",
+   "color": "Color",
+   "runtime": "00:27:40"
+  }
+ },
+ {
+  "film_id": "2008_felton_dtp",
+  "corpus_entry": {
+   "title": "Digital Tipping Point: Entering the Town of Felton, California (2008)",
+   "year": 2008,
+   "city": "Felton",
+   "country": "USA",
+   "duration_s": 212.8,
+   "source_url": "https://archive.org/details/e-dv528_scenes_entering_felton_002.ogg",
+   "film_note": "Video of the roadside entering Felton: a carved bear, a church sign, and people walking along the road past street signs and the town sign. Three frames are usable.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man in a cap and a woman walk a dog along the edge of a two-lane road."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A woman with a shoulder bag walks along the road past the Felton town sign."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Two young men in caps walk along the road toward the camera below the Felton town sign."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Digital Tipping Point: scenes entering the small town of Felton, CA, the site of Lindependence 2008 01",
+   "description": "This is one of many short video segments which will be added to the Digital Tipping Point (DTP) archive. This 3:32 segment features scenes just outside Felton, California. There is no sound in this footage, as it is just silent b-roll. The first 39 seconds shows redwood carvings of grizzly bears done by the Shorts Studio outside Felton, just across the street from the San Lorenzo High School, followed by a shot of the San Lorenzo High School sign. Then there is a shot of another mailbox carved from a redwood to look like a stallion. That is all done by 52 seconds. Then we have some shots of a young couple walking their dogs just outside Felton by Fall Creek Drive. Fall Creek is the name of the creek that defines Felton, which is known for a covered bridge over Fall Creek. Then there are a few shots of businesses with signage on the main drag outside Felton, a town with only one stop light. Then at 1:52, the camera records a young woman walking over the Highway 9 bridge over Fall Creek. She walks past the Felton town sign into the town limits, followed by two young men walking in the opposite direction toward the camera. The camera then sees the Redwood Christian Center framed by the dense foliage that is so typical of this area from the Highway 9 bridge over Fall Creek. The purpose of this video is to support a DTP story about Lindependence 2008. This is an event planned by Larry Cafiero and Ken Starks (aka Helios) to persuade a town of 6,000 people to try out Free Open Source Software for one week, starting July 28, 2008. On July 13 and 15, 2008, there will be town meetings at the First Presbeterian church on Highway 9 in Felton for the purpose of familiarizing people with GNU-Linux, and helping them with any issues that they might have in using Linux. This video is our rough edited \"source code\". It is intended as an index for the DTP crew, and a way for us to communicate. It lacks music, transitions, and special effects. It is raw, rough-edited video. We hope it will also be useful for someone else in some way. If you like this segment, please consider typing up a summary for it and emailing that summary to Christian Einfeldt at einfeld@gmail.com. Your work will be credited and posted on this page. The DTP will be many, many films created by the global open source video community about how open source is changing their lives. We, the DTP crew, are submitting this footage for anyone to rip, mix, and burn under the Creative Commons Attribute - ShareAlike ",
+   "creator": "Christian Einfeldt",
+   "date": "2008",
+   "year": "2008",
+   "collection": [
+    "digitaltippingpoint",
+    "computersandtechvideos"
+   ],
+   "subject": "Felton, California; redwoods; Lindependence 2008; b-roll Felton, California",
+   "sound": "sound",
+   "color": "color",
+   "publisher": "DTP Crew",
+   "licenseurl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
+ },
+ {
+  "film_id": "1981_nyc_nightline_drugs",
+  "corpus_entry": {
+   "title": "ABC Nightline on Drugs: Heroin in New York (1981)",
+   "year": 1981,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 1227.0,
+   "source_url": "https://archive.org/details/gov.archives.arc.37960",
+   "film_note": "1980s TV news report about the New York port: a cargo ship, a container yard and news studio interviews. No street frames.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "ABC NIGHTLINE ON DRUGS",
+   "description": "National Archives and Records Administration - ARC Identifier 37960 / Local Identifier 170.120 - ABC NIGHTLINE ON DRUGS - Department of Justice. Drug Enforcement Administration. (07/01/1973 - ). Heroine in the streets of New York City. How it gets into the city and the problems it causes for the police. DVD copied by IASL Master Scanner Timothy Vollmer.",
+   "creator": "National Archives and Records Administration",
+   "date": "1981-06-05",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "archives.gov;public.resource.org",
+   "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ },
+ {
+  "film_id": "2007_gate_city_main_street",
+  "corpus_entry": {
+   "title": "Small Town Main Street: Gate City, Virginia (2007)",
+   "year": 2007,
+   "city": "Gate City",
+   "country": "USA",
+   "duration_s": 10.0,
+   "source_url": "https://archive.org/details/CEP_00_020_WS",
+   "film_note": "A 2007 fixed camera looking down the main street of Gate City, Virginia, from a hillside; five nearly identical frames with cars but no pedestrians.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Small Town Main Street 1 (Wide Screen)",
+   "description": "A wide shot of the main street of Gate City, located in extreme Southwest Virginia.",
+   "creator": "C. E. Price",
+   "date": "2007",
+   "year": "2007",
+   "collection": [
+    "stock_footage",
+    "moviesandfilms"
+   ],
+   "subject": "stock footage; wide screen; town; main street; traffic; Gate City, VA; Appalachian Mountains",
+   "sound": "silent",
+   "color": "color",
+   "runtime": ":10",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+  }
+ },
+ {
+  "film_id": "1977_seville_bachillera_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Everyday Life in La Bachillera, Seville (1977)",
+   "year": 1977,
+   "city": "Seville",
+   "country": "Spain",
+   "duration_s": 245.3,
+   "source_url": "https://archive.org/details/escenas-vida-cotidiana-barrio-bachillera-ca.1977-sevilla-espana",
+   "film_note": "A home movie of a Seville neighborhood: a narrow whitewashed street with residents, people at a doorway, a blurred close face, waste ground by a road, and a family with small children outside a house.",
+   "usable_frames": [
+    {
+     "camera": "handheld_walking",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A man walks away down a narrow whitewashed street where residents sit and stand by their doors and a dog lies in the road."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A woman sits by a milk churn on the paved front of a brick house with three small children and two men, beside a parked motorbike."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Escenas de la vida cotidiana del barrio de la Bachillera. ca. 1977. La Bachillera (barrio, Sevilla, España, ca.1948-)",
+   "description": "Imágenes del barrio de La Bachillera en la década de 1980 rodadas por el vecino Manuel Cruz. La película comienza mostrando la única entrada al barrio por la calle Camino del Almez, en la imagen se observa a la derecha un gran edificio blanco precedido de unas vallas, que corresponde al antiguo taller de Arteferro, dedicado a la fabricación de artículos de hierro y madera y donde gran parte de los vecinos trabajaron. El vehículo desde donde están grabadas las imágenes entra en la calle principal, conocida como “Calle larga”, donde los vecinos se encuentran en el bar El Taxista. Los vecinos preferían quedarse en el exterior del bar debido a las altas temperaturas que alcanzan las viviendas durante la primavera y el verano sevillano, careciendo la mayor parte de las familias de hogares aclimatados. Allí charlan y se refrescan con bebidas, apareciendo el autor de los vídeos, Manuel Cruz, que está descamisado en la puerta del bar. Quien solía grabar con su cámara cuando Manuel posaba era su primo Roberto Cruz. Posteriormente llega el coche de María José Palma, una de las hijas de la dueña del bar, que estacionan enfrente del bar. Aparecen en el plano Francisco Rodríguez “el Portugués”, otro de los vecinos emblemáticos del barrio, cruzando junto al coche en una moto. La cámara continúa su trayecto por el barrio, grabando otras escenas de la vida cotidiana en este, como a niños jugando con sus bicicletas. A continuación se adentra en la casa de la familia Cruz Hernández, donde se ve a Profeta Hernández alimentando a un cachorro de perro con un biberón de leche. Posteriormente aparecen en la entrada, otros miembros de la familia. Seguidamente se muestra a unos jóvenes que juegan al fútbol junto al río en Antiguo camino a la Algaba. La película finaliza con la grabación del muro exterior del Campo de Fútbol de la Sociedad Deportiva Estrella Bachillera, apareciendo Rafael Gijón, uno de los jugadores reconocidos del Estrella Bachillera.",
+   "creator": "Cruz Hernández, Manuel (1952 - ca.1992)",
+   "date": "1977",
+   "year": "1977",
+   "collection": [
+    "la-digitalizadora-de-la-memoria-colectiva",
+    "culturalandacademicfilms"
+   ],
+   "subject": [
+    "Bar Taxista (La Bachillera, Sevilla, España, 1966-) ; Campo de fútbol de la Sociedad Deportiva Estrella Bachillera (La Bachillera, Sevilla, España, ca.1968-1989) ; La Bachillera (barrio, Sevilla, España, ca. 1948-) ; Sevilla (España) ; 1977",
+    "Talleres de ArteFerro (La Bachillera, Sevilla, España, ca.1970-2006)",
+    "Cruz Hernández, Manuel (1952 - ca.1992)",
+    "Cruz Hernández, Roberto (1962-)",
+    "Barrios periféricos",
+    "Vida cotidiana",
+    "Vida en los barrios periféricos",
+    "Documentos audiovisuales",
+    "Películas ",
+    "Super 8",
+    "Proyecto Memorias de La Bachillera",
+    "Cruz Hernández, familia"
+   ],
+   "sound": "sound",
+   "color": "color",
+   "contributor": "Cruz Hernández, Ignacio (1961-)"
+  }
+ },
+ {
+  "film_id": "1964_lone_pine_downtown_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Downtown Lone Pine, California (1964)",
+   "year": 1964,
+   "city": "Lone Pine",
+   "country": "USA",
+   "duration_s": 194.8,
+   "source_url": "https://archive.org/details/lone-pine-1964",
+   "film_note": "1964 colour home movie shot mostly from a moving car in Lone Pine: shop fronts, an auto parts store, a small house and a low building on a lawn. No people visible.",
+   "usable_frames": []
+  },
+  "catalogue_record": {
+   "title": "Downtown Lone Pine, California - 1964 (8mm film)",
+   "description": "Description: Home movie shot on 8mm film of downtown Lone Pine, Inyo County, California in 1964. Heavy snow visible on the Sierra Nevada Mountains. Primarily shot on US 395 in downtown Lone Pine. Identifiable locations include Joseph's Market grocery / department store; Ellis Motors; The Lone Pine Drug; The Small Fry; Mi Lady's Dress Shop; Lloyd's Shoes; Rogers Market Inc.; Ivey Auto Parts; Owens Valley Electric; Willow Motel; Dow Villa Motel; Sportsworld; George’s Liquor Store; Lone Pine Hotel; Hopkins Hardware; Gateway Ice Cream Parlor; Western Auto; Miller Chevrolet; Bank of America; Texaco Gas Station; Lo-Inyo Elementary School; Lone Pine High School; Southern Inyo Hospital; LDS church; Baptist church; Catholic church. Film and digital file in possession of the Inyo County Free Library Local History Collection. Donated by a patron. Uploaded by the Inyo County Free Library in June 2026.",
+   "creator": "Inyo County Free Library",
+   "date": "1964",
+   "collection": "opensource_movies",
+   "subject": [
+    "Lone Pine (Calif.)",
+    "Inyo County (Calif.)",
+    "Eastern California",
+    "Owens Valley",
+    "Sierra Nevada Mountains",
+    "Inyo Mountains",
+    "motels",
+    "hotels",
+    "gas stations",
+    "churches",
+    "8mm film",
+    "home movies",
+    "Highway 395"
+   ],
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1972_brussels_grote_markt_hm",
+  "corpus_entry": {
+   "title": "Home Movie: Family Leave and the Grand Place, Brussels (1972)",
+   "year": 1972,
+   "city": "Brussels",
+   "country": "Belgium",
+   "duration_s": 210.4,
+   "source_url": "https://archive.org/details/IICADOM_818",
+   "film_note": "Badly faded amateur film with a woman and child walking on a pavement, a dog on grass, three adults posing close up, a dark unreadable shot and an end card.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A woman and a child in a red coat walk along a pavement past a bare tree and a parked van, the image very washed out."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "818",
+   "description": "Astaire Linda en Lizet - 30 juli 1972 Maurise en Godelieve 20 juli 1971 Verlof ma Nellie en kinderen 27 november 1971 De Grote markt van Brussel",
+   "creator": "IICADOM",
+   "date": "1972",
+   "collection": [
+    "iicadom",
+    "moviesandfilms"
+   ],
+   "subject": [
+    "BELGIUM",
+    "1/ FAMILY",
+    "pool",
+    "swimming",
+    "walking",
+    "\"",
+    "\""
+   ],
+   "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/deed.en_US"
+  }
+ },
+ {
+  "film_id": "1959_stlouis_till_it_helps",
+  "corpus_entry": {
+   "title": "'Till It Helps!: St. Louis United Fund Appeal (1959)",
+   "year": 1959,
+   "city": "St. Louis",
+   "country": "USA",
+   "duration_s": 403.5,
+   "source_url": "https://archive.org/details/TillItHe1959",
+   "film_note": "A 1959 documentary set in St. Louis: a high view of a downtown street with buses and crowded sidewalks, a storefront with passers-by, a city panorama, a tornado and a boy in a hospital bed.",
+   "usable_frames": [
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "Looking down on a downtown street with two buses, cars, and people crowding the left sidewalk by a department store."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Two women look in a shop window while a man in a straw hat walks behind a passing car."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "'Till It Helps!",
+   "description": "How the United Fund intervenes to help poor residents of St. Louis. With rare footage of low-income residential areas in the late 1950s.",
+   "creator": "Premier Film & Recording Studio",
+   "date": "1959",
+   "collection": "prelinger",
+   "subject": "Social services;St. Louis, Missouri;Cities: U.S.",
+   "sound": "Sd",
+   "color": "B&W",
+   "runtime": "6:42",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+  }
+ },
+ {
+  "film_id": "1979_nyc_80_blocks_tiffanys",
+  "corpus_entry": {
+   "title": "80 Blocks from Tiffany's: South Bronx (1979)",
+   "year": 1979,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 4003.2,
+   "source_url": "https://archive.org/details/80blocksfromtiffanys",
+   "film_note": "A 1979 documentary on South Bronx gangs: a posed interview, gang jackets from behind, a ride in a car past a storefront, a shopkeeper and a woman named on screen outside her building. Only the car-window view shows people on a street.",
+   "usable_frames": [
+    {
+     "camera": "moving_vehicle",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "From inside a car, a man in sunglasses is in the foreground while a shirtless man stands outside Roman's Fashions across the street."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "80 Blocks From Tiffany's",
+   "description": "Depicts the daily life of gangs within the context of the South Bronx. Deals primarily with two African American and Puerto Rican gangs known as the \"Savage Skulls\" and the \"Savage Nomads\".",
+   "creator": "Gary Weis",
+   "date": "1979",
+   "collection": [
+    "opensource_movies",
+    "community"
+   ],
+   "subject": [
+    "1970s",
+    "gang leader",
+    "gang member",
+    "bronx",
+    "new york city",
+    "street life",
+    "ghetto",
+    "block party prostitution",
+    "prostitute",
+    "police officer",
+    "police",
+    "gang"
+   ]
+  }
+ },
+ {
+  "film_id": "1929_sf_scenes_market_ferry",
+  "corpus_entry": {
+   "title": "San Francisco Scenes: Market Street and the Ferry Building (1929)",
+   "year": 1929,
+   "city": "San Francisco",
+   "country": "USA",
+   "duration_s": 630.0,
+   "source_url": "https://archive.org/details/0804_San_Francisco_Scenes_09_20_39_00",
+   "film_note": "Silent scenes of San Francisco around 1929. Only the first frame shows a street, in Chinatown; the rest show docks, ships, ferries and a blurred passer-by in front of Chinese posters.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A Chinatown street lined with parked cars under awnings, with a few small pedestrians on the right sidewalk."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[San Francisco Scenes]",
+   "description": "San Francisco scenes. Aerials; Pacific Telephone Building; looking down Market Street, shot from around 8th Street; Ferry Building; Goat Island, ferry in background; maps of San Francisco Bay; view through Golden Gate; ferry and shipping on Bay; pan shot of waterfront piers from the air; maps; MS Ferry Building with streetcars in front; streetcars (trolleys) turning; crowds; ferries approaching berth, seen from Ferry Building; ferries passing on the Bay; Oakland and Lake Merritt, Oakland City Hall; aerial view of University of California stadium in Berkeley; Campanile (on UC Berkeley campus) seen through the trees; CU of ferryboat \"Golden Gate\"; aerial shots toward San Francisco and Bay; Market Street from Twin Peaks; CU downtown streets; aerial view of San Francisco Civic Center; Union Square looking south; street scene; cable car turning around at Powell Street turntable; building construction; Chinatown street scene; pagoda and stores in Chinatown; Chinese man on telephone; Chinese switchboard at Chinese telephone exchange; exterior shot of shop and Chinese people on sidewalk; signs in windows; Chinese girls; view of San Francisco homes; park; Golden Gate Park; Golden Gate Park bandstand; people at bandstand; Portals of the Past at Stow Lake; swans on lake; ships loading at piers; various views of loading; cargo on hand truck; copra and hemp being unloaded by longshoremen; various scenes of dockhands and longshoremen working moving cargo; activity in warehouse; loading onto railroad car; silk from China being unloaded; Belt Railroad along waterfront; aerial view and LS of Belt Railroad; CU Tenyo Maru ship loading at pier; several shots; freighter on Bay with piers in foreground; LS of same.",
+   "creator": "Unknown",
+   "date": "1929",
+   "year": "1929",
+   "collection": "prelinger",
+   "sound": "sound",
+   "color": "color"
+  }
+ },
+ {
+  "film_id": "1921_nyc_ford_regional_geography",
+  "corpus_entry": {
+   "title": "New York City, Regional Geography, Volume V (Ford, 1921)",
+   "year": 1921,
+   "city": "New York",
+   "country": "USA",
+   "duration_s": 394.2,
+   "source_url": "https://archive.org/details/fc-fc-942",
+   "film_note": "An educational film about New York: a title card, a flag-hung downtown street with no people in view, and three views with small numbers of pedestrians at a large colonnaded building, a park lake and Grant's Tomb.",
+   "usable_frames": [
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "High view of a long colonnaded building with broad steps and small figures walking on the sidewalk below."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "waterfront_or_park",
+     "note": "Two men in hats and heavy coats, seen from behind, watch rowboats on a park lake through bare trees, with a third person at left."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "market_or_plaza",
+     "note": "Grant's Tomb seen down a paved approach, with a man in a cap and a woman walking toward the camera and small groups near the steps."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "New York City, Regional Geography, Volume V",
+   "description": "“New York is the largest city in America. Its commercial supremacy is due to its fine harbor.” Map showing Manhattan, Brooklyn, New Jersey and the relationship of the bays and rivers to them. “Entering the harbor, the Statue of Liberty extends America’s welcome.” “The New York waterfront with its miles of docks for ocean shipping.” “The largest bridges in the world are in New York.” Brooklyn Bridge, Manhattan Bridge, and bridge under construction. “The tower of the Woolworth Building, America’s tallest skyscraper.” “The financial district of lower Manhattan.” “Wall Street is the financial center of America.” “Hemmed in on all sides, the buildings could not spread outward, so they grew skyward.” “The great skyscrapers along lower Broadway.” Dirigible floats by overhead - streetcar and pedestrian traffic. “The City Hall, a low old-fashioned structure, was built over one hundred years ago.” “The Municipal Building houses 7,500 of the city’s employees.” “The Post Office on Eighth Avenue.” “The Flat-Iron Building is narrow and high.” “Fifth Avenue, a fashionable shopping street. Buses replace the surface cars.” “The Public Library, Fifth Avenue at Forty-Second Street, cost $9,000,000. It is one of the world’s largest libraries.” “Central Park in the heart of New York.” Pedestrians, canoeists, people sitting on grass. “The Obelisk in Central Park, a gift from the Khedive of Egypt.” “Riverside Drive is a beautiful boulevard overlooking the Hudson River.” Automobile traffic. “The Tomb of General Grant, on Riverside Drive, is an imposing memorial.” “Americans of the future in the congested East side.” Crowded tenement district with merchandise on sidewalks and pedestrians filling both sidewalks and street. “The crowded ghetto.” Milling crowds - fruit and vegetable stands. “New York is a true American city.” Parade - group carrying flag that fills the street. “The End.” [1921] Description courtesy of the National Archives. National Archives Identifier: 91465",
+   "creator": "Ford Motor Company",
+   "date": "1921",
+   "collection": "opensource_movies",
+   "subject": "Motion pictures",
+   "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "film_id": "1930_leningrad_moscow_streets",
+  "corpus_entry": {
+   "title": "St. Petersburg and Moscow Footage (1930)",
+   "year": 1930,
+   "city": "Leningrad",
+   "country": "USSR",
+   "duration_s": 150.1,
+   "source_url": "https://archive.org/details/2018.18.260-access",
+   "film_note": "Travel footage of Leningrad and Moscow around 1930: wide views of palace squares and large buildings with small figures, and a busy street with horse carts and pedestrians.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "distant",
+     "scene": "market_or_plaza",
+     "note": "A large open square before a palace and domed buildings; a car passes in the foreground and only a couple of tiny figures can be made out far off."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A long street of apartment blocks with loaded horse carts in the roadway and people walking on both pavements."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "distant",
+     "scene": "market_or_plaza",
+     "note": "A wide unpaved ground in front of a long palace building, with one small figure near the trees."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A line of people, mostly women in white blouses and dark skirts, walks past an arched building; a horse carriage and the end of a streetcar are at left."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "wide",
+     "scene": "everyday_street",
+     "note": "A large multi-storey building fills the frame with a handful of small figures along its base."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "[St. Petersburg and Moscow footage]",
+   "description": "This black and white, silent film consists of shots of city streets and people in St. Petersburg and Moscow, Russia. Notable landmarks include the Atlanteans of the Hermitage Gallery, Gorokhovaya Street with a view of the Admiralty Building, Aleksander's Palace in St. Petersburg, and the Bolshoi Theater in Moscow.",
+   "date": "193?",
+   "collection": [
+    "medicalheritagelibrary",
+    "medicallibrary"
+   ],
+   "subject": [
+    "Moscow (Russia)",
+    "Saint Petersburg (Russia)"
+   ],
+   "sound": "silent",
+   "color": "B&W",
+   "runtime": "02:30",
+   "contributor": "Galter Health Sciences Library & Learning Center",
+   "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/"
+  }
+ },
+ {
+  "film_id": "1965_paris_las_chilenas_hm",
+  "corpus_entry": {
+   "title": "Películas de la Lagunilla: Las Chilenas, Roll 2, Paris (1965)",
+   "year": 1965,
+   "city": "Paris",
+   "country": "France",
+   "duration_s": 115.3,
+   "source_url": "https://archive.org/details/peliculasdelalagunillalaschilenas021965",
+   "film_note": "Colour amateur film of a group of women touring Paris, scanned as a strip. They pose and walk on the Champ de Mars near the Eiffel Tower and descend church steps among other visitors.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "waterfront_or_park",
+     "note": "Four women in dresses stand on a gravel path with the Eiffel Tower behind them."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "waterfront_or_park",
+     "note": "Five women walk toward the camera along the Champ de Mars, one in a red hat."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "The group of women walks down wide church steps among other visitors, with a parked bus at left."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Películas de la Lagunilla: Colección \"Las Chilenas,\" Rollo 2--Paris, 1965",
+   "description": "Rollo 16 mm de 50 pies, sin más información. Mudo. *Nota la presencia de algunas tomas en frente de la embajada de Chile. Comprado en el mercado de la Lagunilla, CDMX, y digitalizado por Walter Forsberg, Septiembre 2019.",
+   "creator": "Unknown",
+   "date": "1965",
+   "year": "1965",
+   "collection": [
+    "opensource_movies",
+    "community"
+   ],
+   "subject": [
+    "France",
+    "Francía",
+    "cine casero",
+    "home movies",
+    "Películas de la Lagunilla",
+    "Colección Las Chilenas",
+    "Mexico",
+    "México",
+    "cine casero Méxicano",
+    "Mexican home movies"
+   ],
+   "sound": "sound",
+   "color": "color",
+   "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "film_id": "1957_japan_you_in_japan",
+  "corpus_entry": {
+   "title": "You in Japan (US Army, 1957)",
+   "year": 1957,
+   "city": "Japanese City",
+   "country": "Japan",
+   "duration_s": 1641.6,
+   "source_url": "https://archive.org/details/gov.archives.111-tv-354",
+   "film_note": "A 1950s film about Japan. One frame shows men talking in a lane by a small shop; the others show a mother carrying a child, a car on a mountain road, a sumo bout and a stage revue.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "Three men in suits talk in a lane while a man and a woman in an apron stand at a wooden shopfront."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "You in Japan",
+   "description": "National Archives and Records Administration You in Japan Department of Defense. Department of the Army. Office of the Deputy Chief of Staff for Operations. U.S. Army Audiovisual Center. (ca. 1974 - 05/15/1984) ARC Identifier 2569623 / Local Identifier 111-TV-354. A pictorial report of Japan in 1957.",
+   "creator": "National Archives and Records Administration",
+   "date": "1957",
+   "collection": [
+    "FedFlix",
+    "usgovfilms",
+    "newsandpublicaffairs"
+   ],
+   "subject": "archives.gov;public.resource.org",
+   "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+  }
+ },
+ {
+  "film_id": "1910_paris_pauvres_mangent",
+  "corpus_entry": {
+   "title": "How the Poor Eat in Paris (1910)",
+   "year": 1910,
+   "city": "Paris",
+   "country": "France",
+   "duration_s": 258.3,
+   "source_url": "https://archive.org/details/silent-comment-les-pauvres-mangent-paris",
+   "film_note": "A 1910 Paris film about how the poor eat: a title card, then men in caps buying from an outdoor food stall and eating in the street, and an old man drinking at a wall fountain.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "market_or_plaza",
+     "note": "Two men in flat caps stand at an open-air food stall while a woman vendor serves behind it."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "everyday_street",
+     "note": "An old man in a cap sits on the pavement against a wall eating from a bowl and looks straight at the camera."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "everyday_street",
+     "note": "A man in a cap reaches toward a wall fountain with a carved face spout; a large two-wheeled cart and another man in a cap stand behind him on the street."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "title": "Comment les pauvres mangent  Paris",
+   "creator": "Unknown",
+   "date": "1910",
+   "collection": [
+    "silent_films",
+    "feature_films",
+    "moviesandfilms"
+   ]
+  }
+ },
+ {
+  "film_id": "1909_delhi_great_capital",
+  "corpus_entry": {
+   "title": "Delhi, Great Capital of India (1909)",
+   "year": 1909,
+   "city": "Delhi",
+   "country": "India",
+   "duration_s": 213.3,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Delhi,_Great_Capital_of_India_(1909).webm",
+   "film_note": "Street processions in Delhi with crowds of men, many in turbans, followed by worshippers in the courtyard of a large mosque.",
+   "usable_frames": [
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "Men with long decorated staffs perform a stick display in a street while a crowd watches."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "A procession carrying striped flags moves down a street past a colonnaded building and scaffolding."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "medium",
+     "scene": "parade_or_event",
+     "note": "The same procession seen closer, with men in turbans and bare heads walking toward the camera."
+    },
+    {
+     "camera": "stationary_eye",
+     "distance": "close",
+     "scene": "market_or_plaza",
+     "note": "Men in turbans and caps crouch at a pool to wash in a mosque courtyard, arcade behind."
+    },
+    {
+     "camera": "elevated_high",
+     "distance": "wide",
+     "scene": "parade_or_event",
+     "note": "Rows of worshippers kneel in prayer along the steps and courtyard of a large mosque."
+    }
+   ]
+  },
+  "catalogue_record": {
+   "ImageDescription": "Delhi, Great Capital of India. Part of India on Film: 1899 – 1947 This collection of newly digitised films is part of the BFI's contribution to the UK-India Year of Culture 2017, in partnership with the British Council. View more films on BFI Player http://player.bfi.org.uk/collections/india-on-film-1899-1947/ (UK only) Images of early 20th century Delhi during a Muslim festival. \"Delhi at the time of a great Muslim religious festival\" is the helpful - to a point - context to this film offered by Pathe's catalogue of the time. Which festival, we're not told. Certainly the streets throng with people and floats, while a number of street performers are on hand to entertain (and presumably profit from) the faithful. From there, the camera moves on to the magnificent Jama Masjid mosque, where worshippers wash themselves in the courtyard's waters before assembling for prayers. This was one of a great number of films made in exotic locations by the Pathe Freres company to showcase its often breathtakingly beautiful stencil-colour processing. Though the images here are mostly well-preserved, time hasn't been altogether kind to the colours of the BFI National Archive's copy, which aren't as radiant as they would once have been. But there's some real charm here nonetheless. The German intertitles in this copy testify to the huge international demand for such films.",
+   "Artist": "Unknown author Unknown author BFI",
+   "DateTimeOriginal": "1909",
+   "Credit": "YouTube : Delhi, Great Capital of India (1909) – View/save archived versions on archive.org",
+   "LicenseShortName": "Public domain",
+   "Categories": "Media from YouTube|PD India|Files uploaded by Yann Forget|PD US expired|Videos from Delhi|Template Unknown (author)|Videos of 1909|Uploaded with video2commons|PD-old missing SDC copyright status|PD-US missing SDC copyright status",
+   "categories": [
+    "Category:Files uploaded by Yann Forget",
+    "Category:Media from YouTube",
+    "Category:PD-US missing SDC copyright status",
+    "Category:PD-old missing SDC copyright status",
+    "Category:PD India",
+    "Category:PD US expired",
+    "Category:Template Unknown (author)",
+    "Category:Uploaded with video2commons",
+    "Category:Videos from Delhi",
+    "Category:Videos of 1909"
+   ]
+  }
+ }
+]

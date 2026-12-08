@@ -1,0 +1,31 @@
+{
+ "film_id": "1965_paris_las_chilenas_hm",
+ "source_url": "https://archive.org/details/peliculasdelalagunillalaschilenas021965",
+ "archive": "ia",
+ "meta": {
+  "title": "Películas de la Lagunilla: Colección \"Las Chilenas,\" Rollo 2--Paris, 1965",
+  "description": "Rollo 16 mm de 50 pies, sin más información. Mudo. *Nota la presencia de algunas tomas en frente de la embajada de Chile. Comprado en el mercado de la Lagunilla, CDMX, y digitalizado por Walter Forsberg, Septiembre 2019.",
+  "creator": "Unknown",
+  "date": "1965",
+  "year": "1965",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "France",
+   "Francía",
+   "cine casero",
+   "home movies",
+   "Películas de la Lagunilla",
+   "Colección Las Chilenas",
+   "Mexico",
+   "México",
+   "cine casero Méxicano",
+   "Mexican home movies"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"
+ }
+}

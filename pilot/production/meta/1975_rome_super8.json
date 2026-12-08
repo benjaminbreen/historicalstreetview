@@ -1,0 +1,28 @@
+{
+ "film_id": "1975_rome_super8",
+ "source_url": "https://archive.org/details/ItalieRome",
+ "archive": "ia",
+ "meta": {
+  "title": "Italie: Rome & Sabaudia",
+  "description": "a travel film on super 8 mm",
+  "creator": "antonwithagen",
+  "date": "1975",
+  "year": "1975",
+  "collection": [
+   "anton_withagen",
+   "patron-library-collection"
+  ],
+  "subject": [
+   "Italy",
+   "city",
+   "village",
+   "beach",
+   "monuments",
+   "travel",
+   "tourism"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

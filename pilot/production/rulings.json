@@ -1,0 +1,111 @@
+{
+ "1888_leeds_bridge_le_prince": {
+  "why": "camera test by an inventor, made before films were shown to audiences",
+  "production_type": "camera_test"
+ },
+ "1889_london_hyde_park_fg": {
+  "why": "camera test by an inventor, made before films were shown to audiences",
+  "production_type": "camera_test"
+ },
+ "1890_london_kings_road_fg": {
+  "why": "camera test by an inventor, made before films were shown to audiences",
+  "production_type": "camera_test"
+ },
+ "1890_london_trafalgar_donisthorpe": {
+  "why": "camera test by an inventor, made before films were shown to audiences",
+  "production_type": "camera_test"
+ },
+ "1969_london_savile_row": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "1975_santiago_chile": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "1981_us_city_spaces": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "1985_buenos_aires_plaza": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "1997_belgrade_women_in_black": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "2010_nyc_cunningham": {
+  "why": "feature-length or television documentary",
+  "production_type": "feature_documentary",
+  "filmer": "professional"
+ },
+ "1912_bebedouro_brazil": {
+  "why": "early actuality ends in 1911; a professional city view from 1912 on counts as travelogue",
+  "production_type": "travelogue"
+ },
+ "1912_rio_barao_funeral": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1912_sf_chinese_republic_parade": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1912_sf_republic_parade": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1912_tartu_estonia_paasuke": {
+  "why": "early actuality ends in 1911; a professional city view from 1912 on counts as travelogue",
+  "production_type": "travelogue"
+ },
+ "1915_sf_fillmore_street_parade": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1916_baltimore_newsreel": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1917_sf_railroad_strike": {
+  "why": "event footage from 1912 on counts as newsreel",
+  "production_type": "newsreel",
+  "filmer": "professional"
+ },
+ "1967_sf_antiwar_march_hm": {
+  "why": "private person filming a political march",
+  "production_type": "activist_community",
+  "filmer": "activist_community"
+ },
+ "1968_atlanta_mlk_march": {
+  "why": "private person filming a political march",
+  "production_type": "activist_community",
+  "filmer": "activist_community"
+ },
+ "1979_seville_4d_crowd": {
+  "why": "private person filming a political march",
+  "production_type": "activist_community",
+  "filmer": "activist_community"
+ },
+ "1980_seville_may_day": {
+  "why": "private person filming a political march",
+  "production_type": "activist_community",
+  "filmer": "activist_community"
+ },
+ "1981_madrid_may_day": {
+  "why": "private person filming a political march",
+  "production_type": "activist_community",
+  "filmer": "activist_community"
+ }
+}

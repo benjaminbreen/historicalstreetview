@@ -1,0 +1,23 @@
+{
+ "film_id": "2008_boston_celtics_parade",
+ "source_url": "https://archive.org/details/scatv-779_CelticsParade_2008",
+ "archive": "ia",
+ "meta": {
+  "title": "Celtics Parade 2008",
+  "description": "A coverage of the Boston Celtics victory parade through Boston, shot by Dacia Kornechuk and Prince Charles.",
+  "date": "2008",
+  "collection": [
+   "somervillecommunityaccesstelevision",
+   "community_media",
+   "newsandpublicaffairs"
+  ],
+  "subject": [
+   "SCATV",
+   "Community Access Television",
+   "Somerville MA",
+   "Prince Charles",
+   "2008"
+  ],
+  "runtime": "00:02:38"
+ }
+}

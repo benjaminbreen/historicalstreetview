@@ -1,0 +1,23 @@
+{
+ "film_id": "1930_leningrad_moscow_streets",
+ "source_url": "https://archive.org/details/2018.18.260-access",
+ "archive": "ia",
+ "meta": {
+  "title": "[St. Petersburg and Moscow footage]",
+  "description": "This black and white, silent film consists of shots of city streets and people in St. Petersburg and Moscow, Russia. Notable landmarks include the Atlanteans of the Hermitage Gallery, Gorokhovaya Street with a view of the Admiralty Building, Aleksander's Palace in St. Petersburg, and the Bolshoi Theater in Moscow.",
+  "date": "193?",
+  "collection": [
+   "medicalheritagelibrary",
+   "medicallibrary"
+  ],
+  "subject": [
+   "Moscow (Russia)",
+   "Saint Petersburg (Russia)"
+  ],
+  "sound": "silent",
+  "color": "B&W",
+  "runtime": "02:30",
+  "contributor": "Galter Health Sciences Library & Learning Center",
+  "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/"
+ }
+}

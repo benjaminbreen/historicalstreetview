@@ -1,0 +1,22 @@
+{
+ "film_id": "1940_sf_amateur",
+ "source_url": "https://archive.org/details/SanFranc1940",
+ "archive": "ia",
+ "meta": {
+  "title": "[Amateur film: San Francisco]",
+  "description": "Pre-World War II San Francisco scenics.",
+  "creator": "Unknown",
+  "date": "ca. 1940",
+  "collection": [
+   "prelingerhomemovies",
+   "prelinger",
+   "home_movies",
+   "moviesandfilms"
+  ],
+  "subject": "San Francisco: Scenics: Historical",
+  "sound": "Si",
+  "color": "C",
+  "runtime": "12:04",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

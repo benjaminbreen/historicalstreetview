@@ -1,0 +1,370 @@
+[
+ {
+  "test_id": "1927_martinez_ca_f4",
+  "year": 1927,
+  "city": "Martinez, CA",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1927_martinez_ca_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1901_manchester_street_f2",
+  "year": 1901,
+  "city": "Manchester",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1901_manchester_street_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "test_id": "1940_havana_ny_home_movie_f5",
+  "year": 1940,
+  "city": "Havana",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1940_havana_ny_home_movie_f5.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1927_amritsar_golden_temple_kahn_f3",
+  "year": 1927,
+  "city": "Amritsar",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1927_amritsar_golden_temple_kahn_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1941_nola_krewe_rex_koda_f5",
+  "year": 1941,
+  "city": "New Orleans",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1941_nola_krewe_rex_koda_f5.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1938_netherlands_bloemencorso_f3",
+  "year": 1938,
+  "city": "Haarlem",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1938_netherlands_bloemencorso_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1939_nyc_the_city_p2_f4",
+  "year": 1939,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1939_nyc_the_city_p2_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1941_new_orleans_f4",
+  "year": 1941,
+  "city": "New Orleans",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1941_new_orleans_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1945_delft_liberation_street_f3",
+  "year": 1945,
+  "city": "Delft",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1945_delft_liberation_street_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1922_delft_eye_f5",
+  "year": 1922,
+  "city": "Delft",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1922_delft_eye_f5.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1905_blackburn_scholars_parade_f2",
+  "year": 1905,
+  "city": "Blackburn",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1905_blackburn_scholars_parade_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1948_amsterdam_verkeersles_f3",
+  "year": 1948,
+  "city": "Amsterdam",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1948_amsterdam_verkeersles_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1896_moscow_tverskaya_lumiere_f2",
+  "year": 1896,
+  "city": "Moscow",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1896_moscow_tverskaya_lumiere_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1917_stpaul_ford_2428_f3",
+  "year": 1917,
+  "city": "St. Paul",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1917_stpaul_ford_2428_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1914_sf_kearny_street_f1",
+  "year": 1914,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1914_sf_kearny_street_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1896_london_westminster_f5",
+  "year": 1896,
+  "city": "London",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1896_london_westminster_f5.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1930_nice_france_f2",
+  "year": 1930,
+  "city": "Nice",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1930_nice_france_f2.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1903_nyc_fish_market_f1",
+  "year": 1903,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1903_nyc_fish_market_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1948_us_pedestrian_f3",
+  "year": 1948,
+  "city": "US Cities",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1948_us_pedestrian_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1923_berkeley_fire_streets_f4",
+  "year": 1923,
+  "city": "Berkeley",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1923_berkeley_fire_streets_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1950_sf_union_square_f3",
+  "year": 1950,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1950_sf_union_square_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1900_paris_opera_f4",
+  "year": 1900,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1900_paris_opera_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1912_sf_chinese_republic_parade_f4",
+  "year": 1912,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1912_sf_chinese_republic_parade_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1940_japan_city_streets_f2",
+  "year": 1940,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1940_japan_city_streets_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1934_marseilles_crowds_f3",
+  "year": 1934,
+  "city": "Marseille",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1934_marseilles_crowds_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1945_ve_day_europe_streets_f1",
+  "year": 1945,
+  "city": "London",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1945_ve_day_europe_streets_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1940_nyc_around_world_f3",
+  "year": 1940,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1940_nyc_around_world_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1912_rio_barao_funeral_f3",
+  "year": 1912,
+  "city": "Rio de Janeiro",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1912_rio_barao_funeral_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1913_amsterdam_suffrage_f3",
+  "year": 1913,
+  "city": "Amsterdam",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1913_amsterdam_suffrage_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1903_nyc_move_on_f3",
+  "year": 1903,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/sheets/1903_nyc_move_on_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ }
+]

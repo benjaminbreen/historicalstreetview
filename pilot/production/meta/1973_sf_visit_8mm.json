@@ -1,0 +1,28 @@
+{
+ "film_id": "1973_sf_visit_8mm",
+ "source_url": "https://archive.org/details/0006492",
+ "archive": "ia",
+ "meta": {
+  "title": "Home Movie: 000649: Visit to San Francisco, September 1-7, 1973",
+  "description": "8mm home movie showing a visit to San Francisco, September 1-7 1973. Includes a ride on the relatively new BART system, views of an Amtrak train and Goodyear blimp, and a few shots in downtown Los Angeles.",
+  "date": "1973-09-07",
+  "collection": [
+   "mirrortube",
+   "social-media-video",
+   "additional_collections_video",
+   "deemphasize"
+  ],
+  "subject": [
+   "home movies",
+   "travel",
+   "tourism",
+   "San Francisco",
+   "California",
+   "Los Angeles",
+   "cable cars",
+   "BART (Bay Area Rapid Transit)",
+   "Goodyear blimp",
+   "Los Angeles"
+  ]
+ }
+}

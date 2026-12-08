@@ -1,0 +1,23 @@
+{
+ "film_id": "1914_sf_barbary_coast",
+ "source_url": "https://archive.org/details/barbary-coast-1914-from-lost-landscapes-no-1",
+ "archive": "ia",
+ "meta": {
+  "title": "Barbary Coast 1914 From Lost Landscapes No 1",
+  "description": "from \"Lost Landscapes #1, 2007\" courtesy Prelinger Archives Russian sailors visit various establishments along Pacific Avenue in the Barbary Coast or International Settlement, c. 1914.",
+  "creator": "Shaping San Francisco",
+  "date": "1914",
+  "collection": [
+   "shaping_sf",
+   "ephemera"
+  ],
+  "subject": [
+   "sailors",
+   "red light district",
+   "Barbary Coast",
+   "Pacific Avenue",
+   "International Settlement"
+  ],
+  "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

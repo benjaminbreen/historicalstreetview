@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
   <script>
@@ -15,23 +15,47 @@
     })();
   </script>
   <title>Sidewalk Archive: Street Life on Film, 1888–2024</title>
-  <meta name="description" content="137 years of everyday city life across 620 unscripted street films, 170 cities, and 4,751 box-verified pedestrians—with every chart linked directly to the underlying frames." />
+  <meta name="description" content="Street films from 1888 to 2024, measured frame by frame: when cars overtook horses, when men stopped wearing hats, when people stopped looking at the camera. Every chart links to the frames behind it." />
+  <link rel="canonical" href="https://www.sidewalkarchive.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sidewalk Archive" />
+  <meta property="og:url" content="https://www.sidewalkarchive.com/" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Sidewalk Archive: Street Life on Film, 1888–2024" />
-  <meta property="og:description" content="How has ordinary life in cities changed since the earliest surviving motion pictures? 620 archival street films, 170 cities across 58 countries, and 4,751 box-verified pedestrians." />
-  <meta property="og:image" content="media/og-card.png" />
+  <meta property="og:description" content="Street films from 1888 to 2024, measured frame by frame: when cars overtook horses, when men stopped wearing hats, when people stopped looking at the camera. Every chart links to the frames behind it." />
+  <meta property="og:image" content="https://www.sidewalkarchive.com/media/share/site.jpg?v=c2225c6e" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Four archival street scenes from 1896 to 2009 with pedestrians outlined in pink boxes, above the counts 694 films, 180 cities and 5,082 pedestrians." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sidewalk Archive: Street Life on Film, 1888–2024" />
-  <meta name="twitter:description" content="137 years of everyday city life across 620 unscripted street films, 170 cities, and 4,751 box-verified pedestrians." />
-  <meta name="twitter:image" content="media/og-card.png" />
+  <meta name="twitter:description" content="What 137 years of street films show about city life: cars replacing horses, hats disappearing, people learning to ignore the camera." />
+  <meta name="twitter:image" content="https://www.sidewalkarchive.com/media/share/site.jpg?v=c2225c6e" />
+  <meta name="twitter:image:alt" content="Four archival street scenes from 1896 to 2009 with pedestrians outlined in pink boxes." />
   <link rel="icon" href="favicon.svg?v=14" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Sidewalk Archive" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Sidewalk Archive: Street Life on Film, 1888–2024",
+    "url": "https://www.sidewalkarchive.com/",
+    "image": "https://www.sidewalkarchive.com/media/share/site.jpg?v=c2225c6e",
+    "description": "Coded frames from 694 unscripted archival street films (1888–2024) in 180 cities across 59 countries, with 5,082 box-verified pedestrians and per-frame labels for vehicles, headwear, gaze, grouping, children and dress.",
+    "creator": { "@type": "Person", "name": "Benjamin Breen" },
+    "temporalCoverage": "1888/2024",
+    "keywords": ["street films", "urban history", "archival footage", "pedestrians", "computer vision", "visual history"],
+    "isAccessibleForFree": true
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=34" />
+  <link rel="stylesheet" href="style.css?v=35" />
   <link rel="stylesheet" href="maps/film-atlas.css" />
   <link rel="stylesheet" href="about/about.css" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -49,6 +73,7 @@
         <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
           <button type="button" class="nav-tab active" data-view="findings">Findings</button>
           <button type="button" class="nav-tab" data-view="archive">Archive <span class="nav-count" id="nav-archive-count" data-archive-total></span></button>
+          <button type="button" class="nav-tab" data-view="signs">Signs <span class="nav-count" id="nav-signs-count"></span></button>
           <button type="button" class="nav-tab" data-view="wardrobe">Wardrobe <span class="nav-count" id="nav-wardrobe-count">42</span></button>
           <button type="button" class="nav-tab" data-view="compare">Compare</button>
           <button type="button" class="nav-tab" data-view="method">Method &amp; Data</button>
@@ -85,7 +110,7 @@
 
         <section class="strip-band" aria-label="Selected archival reels">
           <div class="band-head">
-            <span class="micro-label" id="strip-hint">Eight eras &middot; hover to play</span>
+            <span class="micro-label" id="strip-hint">Hover to play</span>
             <div class="band-actions">
               <button type="button" class="text-action" id="shuffle-clips-btn">Shuffle</button>
               <button type="button" class="text-action" id="toggle-clips-btn" aria-pressed="false">Play all</button>
@@ -103,7 +128,7 @@
             <div class="finding-prose">
               <h2>Cars overtook horses around 1917</h2>
               <p class="finding-copy">
-                In the earliest street films, nearly eight in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1917</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had effectively vanished from urban traffic. Streetcars disappeared from the footage at the same time, in the 1930s.
+                In the earliest street films, nearly eight in ten road vehicles were <a class="cite-link" data-cite="mcshane-tarr-2007" href="https://press.jhu.edu/books/title/10427/horse-city" target="_blank" rel="noopener">horse-drawn carriages and wagons</a>. Automobiles overtook horses around <strong id="motor-cross">1917</strong> (mirroring <a class="cite-link" data-cite="fhwa-mv200" href="https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf" target="_blank" rel="noopener">federal motor-vehicle registrations</a>), and by the late 1940s horses had vanished from urban traffic. Streetcars left the footage earlier, in the 1930s.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -162,7 +187,7 @@
                 In films made before 1912, about four in five people on an ordinary street were walking or standing in the roadway itself, among the carts, carriages and streetcars. In films from 1912 to 1932, about half were, and the share stayed near that level through the middle of the century.
               </p>
               <p class="finding-copy">
-                Peter Norton has argued that Americans <a class="cite-link" data-cite="norton-2008" href="https://mitpress.mit.edu/9780262516129/fighting-traffic/" target="_blank" rel="noopener">lost their claim to the street in the 1920s</a>, when motoring interests recast walking in the road as jaywalking. The films show the change most sharply in American cities. European films move the same way, less steeply, while in films from Asia, the Middle East and Latin America the change comes after 1932.
+                Peter Norton has argued that Americans <a class="cite-link" data-cite="norton-2008" href="https://mitpress.mit.edu/9780262516129/fighting-traffic/" target="_blank" rel="noopener">lost their claim to the street in the 1920s</a>, when motoring interests recast walking in the road as jaywalking. The films show the change most sharply in American cities. European films move the same way, less steeply. Films from Asia, the Middle East and Latin America are few before 1933; they point the same way, and the drop is clearest after 1932.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -210,10 +235,10 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Claude Haiku 5.5 placed each of the <span id="road-coded">4,751</span> boxed pedestrians in the roadway, at a crossing, on the sidewalk, in a pedestrian area, on a vehicle, or as unclear, working from frames with each person numbered. It ran twice, independently; the two passes agreed on <span id="road-pass-agree">88%</span> of people, and anyone they disagreed on is counted as unclear. The instructions were tested against 258 hand-labelled people in 50 frames before the full run, and Claude Haiku 5.5 was chosen over GPT-6 Luna, which placed more people in the roadway wrongly. A second question, also asked twice, gave each person's role. People at fixed work in the street (road crews, police on point duty, men unloading a van, vendors at a stall) and people pulling or pushing a vehicle (rickshaws, handcarts, barrows) are left out when both passes agree: <span id="road-workers">9</span> and <span id="road-vehicle">13</span> people on everyday streets. Uniformed people who are only walking, porters carrying loads and people pushing prams count as on foot.
+                Claude Haiku 5.5 and Claude Opus 5.5 placed each of the <span id="road-coded">5,082</span> boxed pedestrians in the roadway, at a crossing, on the sidewalk, in a pedestrian area, on a vehicle, or as unclear, working from frames with each person numbered. It ran twice, independently; the two passes agreed on <span id="road-pass-agree">88%</span> of people, and anyone they disagreed on is counted as unclear. The instructions were tested against 258 hand-labelled people in 50 frames before the full run, and Claude Haiku 5.5 was chosen over GPT-6 Luna, which placed more people in the roadway wrongly. A second question, also asked twice, gave each person's role. People at fixed work in the street (road crews, police on point duty, men unloading a van, vendors at a stall) and people pulling or pushing a vehicle (rickshaws, handcarts, barrows) are left out when both passes agree: <span id="road-workers">9</span> and <span id="road-vehicle">13</span> people on everyday streets. Uniformed people who are only walking, porters carrying loads and people pushing prams count as on foot.
               </p>
               <p>
-                The chart uses everyday streets only and counts people in the roadway or at a crossing as a share of everyone in the roadway or on the sidewalk: <span id="road-e1">83%</span> in 1888–1911 and <span id="road-e2">51%</span> in 1912–1932. In a film-clustered logistic regression controlling for city size, camera position and whether a film is American, the odds of being in the roadway after 1911 were <span id="road-or">0.24</span> times those before (<span id="road-or-ci">95% CI 0.08–0.68</span>, <span id="road-or-p">p = 0.008</span>). The drop is sharpest in American films (<span id="road-or-us">OR 0.10, p = 0.052</span>) and smaller in European films (<span id="road-or-eu">OR 0.34, p = 0.097</span>); each region alone has too few people for its own test to reach p &lt; 0.05. Films from the rest of the world show little change before 1932 (<span id="road-or-row">OR 0.51, p = 0.597</span>) and a sharp drop afterwards, comparing 1933–1975 with 1888–1932 (<span id="road-or-row-late">OR 0.11, p = 0.004</span>).
+                The chart uses everyday streets only and counts people in the roadway or at a crossing as a share of everyone in the roadway or on the sidewalk: <span id="road-e1">83%</span> in 1888–1911 and <span id="road-e2">51%</span> in 1912–1932. In a film-clustered logistic regression controlling for city size, camera position and whether a film is American, the odds of being in the roadway after 1911 were <span id="road-or">0.24</span> times those before (<span id="road-or-ci">95% CI 0.08–0.68</span>, <span id="road-or-p">p = 0.008</span>). The drop is sharpest in American films (<span id="road-or-us">OR 0.10, p = 0.052</span>) and smaller in European films (<span id="road-or-eu">OR 0.34, p = 0.097</span>); European films alone have too few people for their own test to reach p &lt; 0.05. Films from the rest of the world are few before 1933; they fall before 1932 too (<span id="road-or-row">OR 0.51, p = 0.597</span>) and more clearly afterwards, comparing 1933–1975 with 1888–1932 (<span id="road-or-row-late">OR 0.11, p = 0.004</span>).
               </p>
               <p>
                 In a blind check of <span id="road-audit-frames">20</span> frames from 1888–1932, Benjamin Breen agreed with the model on whether a person was in the roadway for <span id="road-audit-e1">76%</span> of people before 1912 and <span id="road-audit-e2">90%</span> after. The model put somewhat more people in the roadway than he did in both periods, by a similar margin, so the level of both periods is a little high but the change between them stands. Films after 1975 are left out: too few people in recent everyday-street films could be placed.
@@ -263,12 +288,12 @@
         <article class="finding-block" id="finding-social">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Mid-century streets were unusually social</h2>
+              <h2>Fewer people walked alone from 1955 to 1999</h2>
               <p class="finding-copy">
                 In 2025, <a class="cite-link" data-cite="mit-pnas-2025" href="https://doi.org/10.1073/pnas.2424662122" target="_blank" rel="noopener">MIT researchers</a> compared <a class="cite-link" data-cite="whyte-1980" href="https://archive.org/details/sociallifeofsmal0000whyt" target="_blank" rel="noopener">William H. Whyte's classic 1980 New York street films</a> to footage shot in 2010. They found that people today stop to linger half as often and meet in groups less frequently, while solo walking held steady around two-thirds of pedestrians.
               </p>
               <p class="finding-copy">
-                Stretching those same measures back to 1888 reveals that 1980 sat on the trailing edge of a mid-century peak. Between 1933 and 1975, pedestrians walked alone far less often and stopped to linger about half again as often as in early cinema, with lingering staying elevated on 1980s and 1990s sidewalks before falling sharply in the 2010s.
+                Stretching the same measures back to 1888 gives a weaker version of that pattern. On everyday streets, about half of the people whose company could be judged were walking alone before 1933. The share was 45% in 1933–1954 and about 39% in 1955–1999, then rose to 55%–60% after 2000. Once parades, city size, camera and winter dress are taken into account, the dip is too small to rule out chance. Lingering moved the other way, from 36%–41% of people before 1933 to 47%–50% in 1933–1999, then fell to 28% in the 2010s. Movement is the least reliable label in the archive, so treat the lingering figures as a rough guide.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -287,7 +312,7 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">Selected stills &middot; click to inspect or blink +1.0s</span>
+              <span class="micro-label">Click a still to open it</span>
               <div class="band-actions">
                 <button type="button" class="text-action" id="social-spec-mode-btn">Color by: Social</button>
                 <button type="button" class="text-action" id="social-spec-box-btn">Hide boxes</button>
@@ -300,7 +325,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body" id="social-method-body">
               <p>
-                Every foreground pedestrian in 1,081 usable street frames (391 films; 4,751 verified figures) was detected with <code>YOLO11m-pose</code> and verified against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts.
+                Every foreground pedestrian in 1,163 usable street frames (432 films; 5,082 verified figures) was detected with <code>YOLO11m-pose</code> and checked against a companion frame extracted ~1.0 second later. Dense crowds, marches, and queues where companionship cannot be established are excluded as <code>queue_or_ambiguous</code> rather than forced into solo or group counts. People riding or in vehicles are coded <code>not_on_foot</code> and left out of both measures. "Everyday streets" are frames whose occasion was coded ordinary rather than a parade, protest, ceremony, festival or disaster.
               </p>
               <dl class="drawer-stats" id="social-method-stats"></dl>
             </div>
@@ -313,7 +338,7 @@
             <div class="finding-prose">
               <h2>Men took off their hats before 1961</h2>
               <p class="finding-copy">
-                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat, though <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> have long pointed to deeper structural shifts in class signaling and auto commuting. Street footage across four continents confirms the shift was already over: more than 90% of men wore hats through 1932, yet by 1955–1960 about three in five men on city streets were already bareheaded.
+                <span class="cite-anchor" data-cite="steinberg-2004">Popular lore</span> credits John F. Kennedy's bareheaded January 1961 inauguration with ending the era of the men's hat; <a class="cite-link" data-cite="crane-2000" href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3636592.html" target="_blank" rel="noopener">sociologists of dress</a> point instead to changes in class signaling and commuting by car. In the street films the decline came before Kennedy: about nine in ten men wore hats through 1932, and by 1955–1960 about three in five were bareheaded.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -333,7 +358,7 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">Selected stills &middot; men only: pink = hat, dashed = bareheaded</span>
+              <span class="micro-label">Men only. Pink box: hat. Dashed box: bareheaded</span>
               <button type="button" class="text-action" id="hat-spec-box-btn">Hide boxes</button>
             </div>
             <div class="specimen-row" id="hat-compare"></div>
@@ -343,10 +368,10 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Across <span id="hat-men-total">6,635</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.785</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">36.6%</strong> in 1955–1960, 25% in 2000–2009 and 7% in 2010–2024. Re-counting strictly inside 2,436 individually boxed adult men yields the same curve (28.7% in 1955–1960, controlled post-1954 OR = <span id="hat-box-or">0.053</span>, p &lt; 0.0001; 29-frame blind box audit: 98.3% agreement).
+                Across <span id="hat-men-total">6,635</span> coded adult men in the full frame corpus (Spearman &rho; = <span id="hat-rho">-0.785</span>, p &lt; 0.0001), outdoor hat wearing fell to <strong id="hat-prejfk">36.6%</strong> in 1955–1960, 20% in 2000–2009 and 7% in 2010–2024. Re-counting strictly inside 2,500 individually boxed adult men yields the same curve (28.5% in 1955–1960, controlled post-1954 OR = <span id="hat-box-or">0.053</span>, p &lt; 0.0001; a second blind coding of 116 frames agreed on headwear for 89% of people).
               </p>
               <p>
-                Evenly spaced sampling often misses the moments when people walk close to the camera. For 42 films added in December 2026, mostly from 1946–1975, a person detector scanned each film and picked up to five extra moments with large figures in shot (<span id="hat-targeted-n">72</span> usable frames). These extra frames count toward the hat series only. Without them, hat wearing in 1955–1960 is <span id="hat-no-targeted">36.0%</span> instead of <span id="hat-with-targeted">40.6%</span>, and the year when hatted and bareheaded men were equal moves from <span id="hat-cross-with">1957.3</span> to <span id="hat-cross-without">1957.5</span>. In a test on 12 older films coded both ways by the same coder, the extra frames did not push hat rates in either direction.
+                Evenly spaced sampling often misses the moments when people walk close to the camera. For 103 films, a person detector scanned each film and picked up to five extra moments with large figures in shot (<span id="hat-targeted-n">72</span> usable frames). These extra frames count toward the hat series only. Without them, hat wearing in 1955–1960 is <span id="hat-no-targeted">36.0%</span> instead of <span id="hat-with-targeted">40.6%</span>, and the year when hatted and bareheaded men were equal moves from <span id="hat-cross-with">1957.3</span> to <span id="hat-cross-without">1957.5</span>. In a test on 12 older films coded both ways by the same coder, the extra frames did not push hat rates in either direction.
               </p>
             </div>
           </details>
@@ -358,10 +383,10 @@
             <div class="finding-prose">
               <h2>Fewer children went out alone after the 1950s</h2>
               <p class="finding-copy">
-                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films of everyday streets made before 1933, about seven in ten children seen had no adult with them. The share fell to 61% in 1933–1954 and to about 32% in 1955–1999. None of the 10 children seen in films made after 2000 was alone. (Parades are left out of these figures, since organised school processions dominate them.)
+                Transport researchers have documented a steep fall in children's independent travel late in the twentieth century. <span class="cite-anchor" data-cite="hillman-1990">One well-known British study</span> found that far fewer children went to school without an adult in 1990 than in 1971. Street footage suggests the change began earlier. In films of everyday streets made before 1933, about seven in ten children seen had no adult with them. The share fell to 61% in 1933–1954 and to about 36% in 1955–1999. Of the 12 children seen in films made after 2000, 2 were alone. (Parades are left out of these figures, since organised school processions dominate them.)
               </p>
               <p class="finding-copy">
-                Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 8%–11% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 6.6% before 1976 to 2.2% afterwards.
+                Children also became rarer on the street overall. They made up 16% of individually boxed pedestrians in 1888–1911, 6%–13% from 1912 to 1975 and about 2% after 2000. Part of this reflects where films were shot, since children were always scarcer in big cities. Within large cities alone, their share fell from 7.5% before 1976 to 2.5% afterwards.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -380,7 +405,7 @@
 
           <div class="specimen-band">
             <div class="band-head">
-              <span class="micro-label">Selected stills &middot; children boxed in pink</span>
+              <span class="micro-label">Children boxed in pink</span>
               <button type="button" class="text-action" id="children-spec-box-btn">Hide boxes</button>
             </div>
             <div class="specimen-row" id="children-specimens"></div>
@@ -401,9 +426,9 @@
         <article class="finding-block" id="casualization">
           <div class="finding-header">
             <div class="finding-prose">
-              <h2>Suits and dresses lasted twenty years longer than hats</h2>
+              <h2>Suits and dresses outlasted hats by about a decade</h2>
               <p class="finding-copy">
-                Did street clothing become casual all at once? Coding all 4,751 verified pedestrians for dress formality and specific garments shows a sharp two-stage break. Even after men abandoned hats in 1955–1960, just over half of pedestrians still wore suits, jackets, overcoats, or formal dresses, while casual wear (T-shirts, jeans, shorts, hoodies) remained under 10%. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal attire collapse to about 12% as casual clothing rose to about two-thirds of passersby.
+                Street clothing became casual in two stages. In 1955–1960, when most men had already stopped wearing hats, about two in five pedestrians still wore suits, jackets, overcoats or formal dresses, and about a quarter wore casual clothes. Only in the late 1960s and 1970s—echoing what dress historian <a class="cite-link" data-cite="clemente-2014" href="https://uncpress.org/book/9781469614076/dress-casual/" target="_blank" rel="noopener">Deirdre Clemente</a> traced from college campuses to city streets—did formal dress fall to 16% (1961–1975) and then about 8%, as casual clothing rose to about three-quarters of passersby. Uniforms are counted separately and left out of these shares.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -426,7 +451,7 @@
             <summary>Method &amp; statistical notes</summary>
             <div class="drawer-body">
               <p>
-                Every valid pedestrian box across 1,081 frames (4,751 figures; 4,066 with resolved clothing formality, 685 distant or occluded marked <code>unclear</code>) was coded in mixed-era batches for dress formality, headwear typology, specific garments, and carried objects, producing 9,280 visual tags across 42 cataloged item types.
+                Every valid pedestrian box across 1,163 frames (5,082 figures; 3,275 with resolved clothing formality, 1,807 distant or occluded marked <code>unclear</code>) was coded blind, in random batches without the film's title, year or place, for dress formality, headwear typology, specific garments, and carried objects, producing 7,753 visual tags across 41 cataloged item types. Formality has six values: formal, smart casual, casual, traditional or work clothing, uniform, and unclear. A worn or cheap suit counts as formal.
               </p>
               <dl class="drawer-stats" id="casual-method-stats"></dl>
             </div>
@@ -439,9 +464,9 @@
         <div class="shell shell-wide">
           <div class="interlude-head">
             <div>
-              <span class="interlude-kicker">Wardrobe light table &middot; <span id="interlude-cat-count">42</span> garment &amp; object categories</span>
+              <span class="interlude-kicker">Wardrobe &middot; <span id="interlude-cat-count">42</span> categories</span>
               <h2>A century of street dress, cropped from the frame</h2>
-              <p class="interlude-sub">Hover any plate to flip through twelve distinct films; click to open its full timeline and specimen wall.</p>
+              <p class="interlude-sub">Each plate cycles through twelve films. Click one to see every example.</p>
             </div>
             <button type="button" class="text-action interlude-cta" data-goto="wardrobe">Open full Wardrobe Catalog &rarr;</button>
           </div>
@@ -456,7 +481,7 @@
             <div class="finding-prose">
               <h2>Women went from one in five people filmed to nearly half</h2>
               <p class="finding-copy">
-                Early street cinema recorded a mostly male public. Before 1933, women made up about one in five of the adults the camera caught on the street. Their share rose slowly through the middle of the century, to between a quarter and 30%, then climbed to <span id="fem-lead-2000">38%</span> in the 2000s and <span id="fem-lead-2010">46%</span> in recent footage.
+                Early street cinema recorded a mostly male public. Before 1933, women made up about one in five of the adults the camera caught on the street. Their share rose slowly through the middle of the century, to about a quarter, then climbed to <span id="fem-lead-2000">38%</span> in the 2000s and <span id="fem-lead-2010">46%</span> in recent footage.
               </p>
             </div>
             <aside class="margin-notes" aria-label="References"></aside>
@@ -508,7 +533,6 @@
             <button type="button" class="mode-btn active" data-amode="grid">Contact Sheet</button>
             <button type="button" class="mode-btn" data-amode="table">Ledger</button>
             <button type="button" class="mode-btn" data-amode="map">Map</button>
-            <button type="button" class="mode-btn" data-amode="signs">Signage <span class="subtle-num" id="signs-tab-count"></span></button>
           </div>
         </div>
 
@@ -602,12 +626,23 @@
           </figure>
         </div>
 
-        <!-- Sub-view D: Pixel-Grounded Street Signs Wall & Index -->
-        <div id="archive-panel-signs" hidden>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: STREET SIGNS ==================== -->
+    <section class="view" id="view-signs" data-view-panel="signs" hidden>
+      <div class="shell shell-wide">
+        <div class="workbench-head">
+          <div>
+            <h1 class="view-title">Signs</h1>
+            <p class="view-sub" id="signs-meta"></p>
+          </div>
+        </div>
+        <div id="signs-panel">
           <div class="tab-links wardrobe-cats" id="sign-cat-pills" role="tablist" aria-label="Sign categories"></div>
           <div class="filter-toolbar" style="margin-bottom:18px;">
             <div class="search-field">
-              <input type="search" id="sign-search" placeholder="Search 609 cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
+              <input type="search" id="sign-search" placeholder="Search cropped signs (e.g. Milk, Hotel, Cinema, Metro, Stop)..." aria-label="Search street signs" />
             </div>
             <select id="sign-era-filter" aria-label="Filter signs by era">
               <option value="all">All eras (1895–2024)</option>
@@ -618,15 +653,15 @@
               <option value="2000-2024">21st century (2000–2024)</option>
             </select>
             <select id="sign-sort" aria-label="Sort signs">
-              <option value="best">Best legibility first</option>
-              <option value="earliest">Chronological (earliest)</option>
-              <option value="latest">Reverse chronological</option>
+              <option value="best">Most legible first</option>
+              <option value="earliest">Earliest first</option>
+              <option value="latest">Latest first</option>
             </select>
           </div>
-          <p class="micro-label" id="sign-wall-count" style="margin-bottom:14px;">Click any cropped sign to jump straight to that film still with its gold sign box highlighted</p>
+          <p class="micro-label" id="sign-wall-count" style="margin-bottom:14px;">Click a sign to open the frame it came from</p>
           <div class="sign-gallery" id="sign-gallery"></div>
           <details class="method-drawer" style="margin-top:28px;">
-            <summary>Complete text index (<span id="sign-table-count">609</span> verified signs)</summary>
+            <summary>Complete text index (<span id="sign-table-count"></span> legible signs)</summary>
             <div class="drawer-body">
               <div class="table-wrap">
                 <table class="ledger-table compact" id="signs-table">
@@ -745,14 +780,14 @@
           </div>
 
           <div class="w-detail-toolbar">
-            <span class="micro-label" id="w-detail-wall-count">Click any crop to open the source film still with that figure highlighted</span>
+            <span class="micro-label" id="w-detail-wall-count">Click a crop to open its frame</span>
             <div class="band-actions">
               <div class="tab-links" id="w-detail-dedupe-controls" role="tablist" aria-label="Deduplication mode">
                 <button type="button" class="tab-link active" data-dedupe="one_per_film">1 per film</button>
                 <button type="button" class="tab-link" data-dedupe="all">All crops</button>
               </div>
               <select id="w-detail-sort" aria-label="Sort specimens">
-                <option value="best">Best specimens first</option>
+                <option value="best">Clearest first</option>
                 <option value="earliest">Chronological (earliest first)</option>
                 <option value="latest">Reverse chronological (latest first)</option>
               </select>
@@ -823,8 +858,8 @@
           </div>
 
           <div class="tm-strip-head">
-            <span class="micro-label" id="tm-strip-label">Chronological contact sheet &middot; click any stop to jump</span>
-            <span class="micro-label">Use &larr; / &rarr; arrow keys to step through decades</span>
+            <span class="micro-label" id="tm-strip-label">Click a frame to jump to it</span>
+            <span class="micro-label">&larr; / &rarr; to step by decade</span>
           </div>
           <div class="tm-filmstrip" id="tm-filmstrip"></div>
         </div>
@@ -918,11 +953,11 @@
                 </div>
                 <figcaption><strong>Glasgow, 1901.</strong> All nine marked people were moving. Only one could be classified as walking alone. For the other eight, the crowd made it hard to tell who was together. <a href="#film/1901_glasgow_jamaica_st/5/figures">Inspect the nine figures</a></figcaption>
               </figure>
-              <p>Across the archive, the share of people alone uses the <span data-method-value="socialResolved"></span> observations classified as alone or with companions. People standing still can count as alone. Queues and uncertain cases stay out of that calculation.</p>
-              <p>The lingering rate uses the <span data-method-value="motionResolved"></span> observations where movement could be judged. Here, “lingering” means staying in place over the brief interval between images. The film rarely tells us how long someone stayed.</p>
+              <p>Across the archive, the share of people alone uses the <span data-method-value="socialResolved"></span> observations classified as alone or with companions. People standing still can count as alone. Queues, uncertain cases and people riding or in vehicles stay out of that calculation.</p>
+              <p>The lingering rate uses the <span data-method-value="motionResolved"></span> observations of people on foot where movement could be judged. Here, “lingering” means staying in place over the brief interval between images. The film rarely tells us how long someone stayed.</p>
               <details>
                 <summary>How the people, hats and signs were marked</summary>
-                <p>YOLO11m-pose located bodies and head positions. Grounding DINO-tiny searched near the heads for hats. An AI verifier reviewed the numbered candidates in mixed-year batches. It rejected <span data-method-value="box_rejected_fp"></span> of <span data-method-value="proposals"></span> candidate boxes, including duplicate figures and objects mistaken for people. That left <span data-method-value="box_valid_figures"></span> pedestrian observations. A person can appear in more than one still.</p>
+                <p>YOLO11m-pose located bodies and head positions. Grounding DINO-tiny searched near the heads for hats. Claude Opus 5.5 reviewed the numbered candidates in random batches, without the film's title, year or place. It rejected <span data-method-value="box_rejected_fp"></span> of <span data-method-value="proposals"></span> candidate boxes, including duplicate figures and objects mistaken for people. That left <span data-method-value="box_valid_figures"></span> pedestrian observations. A person can appear in more than one still.</p>
                 <p id="method-pair-copy"></p>
                 <p id="method-additional-counts"></p>
                 <p id="method-dress-copy" hidden></p>
@@ -931,11 +966,15 @@
 
             <section id="method-checks">
               <h2>Checking the labels</h2>
-              <p>A second review labeled the same images without seeing the first answers. In <span data-method-value="auditFrames"></span> frames, the two reviews agreed on whether a box contained a person in <span data-method-value="personAgreement"></span> of <span data-method-value="auditBoxes"></span> cases. They agreed less often on who was together. Both reviews could still overlook the same pedestrian.</p>
+              <p>Street signs were read in a separate blind pass. Claude Opus 5.5 looked at all 1,525 usable frames, zooming into any lettering, and recorded each sign's text, script, category and position. A second pass over 152 frames found about four in five of the same signs, and 60 of the first pass's 80 readings matched.</p>
+              <p>Every boxed person was labeled by Claude Opus 5.5 working blind: the coding sheets carried no film title, year or place. A tenth of the frames (116) were coded a second time by separate runs. The two passes agreed on whether a box held a person in 560 of 568 cases, and among people both called valid, on sex and age for 92%, headwear for 89%, movement for 86%, companionship for 83% and dress formality for 83%.</p>
+              <p>Agreement between two runs of the same model does not show that either is right. In a check of 20 people chosen at random, the site's author labeled each one without seeing the model's labels. Of the 19 judged to be real people, the model matched the author on companionship for 17, on dress formality for 12 and on movement for 8. Movement is often called where a person cannot judge it, so it is the weakest label in the archive. Clothing is marked <code>unclear</code> for about a third of people.</p>
+              <p>The figures below check an earlier set of labels. In <span data-method-value="auditFrames"></span> frames, two reviews agreed on whether a box contained a person in <span data-method-value="personAgreement"></span> of <span data-method-value="auditBoxes"></span> cases. They agreed less often on who was together. Both reviews could still overlook the same pedestrian.</p>
               <div id="audit-kpis"></div>
               <details>
-                <summary>How the four models compared</summary>
-                <p>Before the main review, four methods were tested against reference labels for <span data-method-value="benchBoxes"></span> numbered boxes in <span data-method-value="benchFrames"></span> frames. Flash had the highest agreement on hats, movement and companionship and was chosen for the larger review. The table gives the percentage of comparable labels that matched in this test.</p>
+                <summary>How the models compared</summary>
+                <p>Four methods were tested against reference labels for <span data-method-value="benchBoxes"></span> numbered boxes in <span data-method-value="benchFrames"></span> frames. The table gives the percentage of comparable labels that matched.</p>
+                <p>The coding sheets in these tests printed each film's title, year and place, which steered the models (a film called a march made a frame look like a parade), so the person and clothing labels used on the site were made blind. Frame-level counts (faces, hats in the whole frame, vehicles) and the roadway labels come from separate passes.</p>
                 <div id="bench-table-wrap"></div>
               </details>
               <details>
@@ -1052,30 +1091,30 @@
       <div class="shell shell-wide">
         <div class="cameos-header">
           <div>
-            <p class="cameos-kicker">Curator's cabinet &middot; Non-statistical addendum</p>
+            <p class="cameos-kicker">Not counted in the statistics</p>
             <h1 class="view-title">Notable Cameos</h1>
             <p class="view-sub cameos-intro">
-              Rare archival moving-image discoveries of writers, thinkers, and public figures—kept strictly <strong>outside</strong> the 574-film quantitative street dataset so celebrity visits never skew everyday sidewalk baselines, yet paired directly against our corpus statistics for the exact year each frame was shot.
+              Writers, thinkers and public figures caught on film. They are kept out of the street dataset so that famous visitors do not skew the counts, and each is shown beside the street figures for the year it was filmed.
             </p>
           </div>
           <div class="cameos-fairuse-note">
             <span class="micro-label">Provenance &amp; Fair Use</span>
-            <p>Low-resolution still grabs and forensic plates from third-party archives (INA, RGAKFD/Net-Film) are shown solely for non-commercial historical scholarship with full reel and timestamp citations, and are excluded from downloadable CSV/JSON datasets.</p>
+            <p>Low-resolution stills and comparison plates from other archives (INA, RGAKFD/Net-Film) are shown for non-commercial scholarship, with reel and timestamp citations. They are not in the downloadable data.</p>
           </div>
         </div>
 
         <div class="cameos-section">
           <div class="cameos-section-head">
-            <h2>Newly surfaced archival film discoveries (1922–1955)</h2>
-            <span class="micro-label">Click any forensic plate to inspect side-by-side reference portraits at full width</span>
+            <h2>Newly identified in archive films (1922–1955)</h2>
+            <span class="micro-label">Click a plate to compare it with reference portraits</span>
           </div>
           <div class="cameos-list" id="cameos-discoveries"></div>
         </div>
 
         <div class="cameos-section">
           <div class="cameos-section-head">
-            <h2>Named figures already inside our public-domain street corpus</h2>
-            <span class="micro-label">Click any card to open the source reel inside the Film Inspector</span>
+            <h2>Named figures in the street films</h2>
+            <span class="micro-label">Click a card to open the film</span>
           </div>
           <div class="cameos-corpus-grid" id="cameos-corpus"></div>
         </div>
@@ -1126,12 +1165,13 @@
             <svg class="foot-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#26241f" stroke="#5c574d" stroke-width="1.5"/><g class="logo-reel"><circle cx="32" cy="32" r="26.6" stroke="#9a9284" stroke-width="3.2" stroke-dasharray="1.7 2.3" opacity="0.75"/><circle cx="32" cy="32" r="22" fill="#2f2c27" stroke="#4d483f" stroke-width="1.2"/><g fill="#f9f8f4"><circle cx="32" cy="19.5" r="5.3"/><circle cx="43.89" cy="28.14" r="5.3"/><circle cx="39.35" cy="42.11" r="5.3"/><circle cx="24.65" cy="42.11" r="5.3"/><circle cx="20.11" cy="28.14" r="5.3"/></g><circle cx="32" cy="32" r="3.6" fill="#e84892"/><circle cx="32" cy="32" r="1.3" fill="#26241f"/></g></svg>
             <span>Sidewalk Archive</span>
           </a>
-          <p class="foot-tagline">An open visual history of everyday public life, stitched from unscripted city films.</p>
+          <p class="foot-tagline">Everyday street life in films from 1888 to 2024.</p>
         </div>
 
         <ul class="foot-links">
           <li><a href="#findings" data-goto="findings">Findings</a></li>
           <li><a href="#archive" data-goto="archive">Archive</a></li>
+          <li><a href="#signs" data-goto="signs">Signs</a></li>
           <li><a href="#wardrobe" data-goto="wardrobe">Wardrobe Catalog</a></li>
           <li><a href="#compare" data-goto="compare">Compare</a></li>
           <li><a href="#method" data-goto="method">Method &amp; Data</a></li>
@@ -1186,7 +1226,7 @@
           <div class="stage-nav">
             <button type="button" class="stage-btn" id="insp-prev-film" title="Previous film ([)">&larr; Prev film</button>
             <button type="button" class="stage-btn" id="insp-next-film" title="Next film (])">Next film &rarr;</button>
-            <button type="button" class="stage-btn" id="insp-random-film" title="Jump to a random archival street (R)">Random</button>
+            <button type="button" class="stage-btn" id="insp-random-film" title="Random street (R)">Random</button>
           </div>
           <div class="overlay-bar" id="insp-overlay-bar" hidden aria-label="Detection box overlays">
             <button type="button" class="ov-btn ov-purple" data-ov="figures" title="Toggle figure boxes (B)"><span class="ov-dot"></span>Figures</button>
@@ -1195,10 +1235,10 @@
             <button type="button" class="ov-btn ov-motion" data-ov="motion" title="Toggle lingering vs. moving (1s pair)"><span class="ov-dot"></span>Motion</button>
             <button type="button" class="ov-btn ov-signs" data-ov="signs" title="Toggle verified street sign boxes (S)"><span class="ov-dot"></span>Signs</button>
             <span class="ov-sep" aria-hidden="true"></span>
-            <button type="button" class="ov-btn ov-t1" id="insp-t1-toggle" title="Blink frame +1.0s later to verify motion (T)" hidden>+1.0s</button>
+            <button type="button" class="ov-btn ov-t1" id="insp-t1-toggle" title="Show the frame 1 second later (T)" hidden>+1.0s</button>
           </div>
           <div class="stage-actions">
-            <button type="button" class="stage-btn" id="insp-copy-link" title="Copy direct link to this frame">Share</button>
+            <button type="button" class="stage-btn" id="insp-copy-link" title="Copy a link to this frame">Share</button>
             <button type="button" class="stage-btn" id="insp-clip-toggle" hidden>Play clip</button>
             <button type="button" class="stage-btn" id="insp-zoom-toggle" title="Toggle 2x zoom (Z)">Zoom</button>
             <button type="button" class="stage-btn stage-close" id="insp-close" aria-label="Close inspector (Esc)">Esc &times;</button>
@@ -1210,7 +1250,7 @@
             <img id="insp-img" src="" alt="" />
             <svg class="box-overlay-svg" id="insp-box-svg" style="display:none"></svg>
           </div>
-          <span class="t1-badge" id="insp-t1-badge" hidden>t + 1.0s &middot; ghost boxes mark t position</span>
+          <span class="t1-badge" id="insp-t1-badge" hidden>Frame 1 second later. Faint boxes show the earlier positions</span>
           <video id="insp-video" muted loop playsinline controls hidden></video>
           <div class="overlay-legend" id="insp-overlay-legend" hidden></div>
           <span class="zoom-hint" id="insp-zoom-hint">Click image to inspect at 2&times;</span>
@@ -1243,6 +1283,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=45"></script>
+  <script type="module" src="app.js?v=46"></script>
 </body>
 </html>

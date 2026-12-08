@@ -1,0 +1,28 @@
+{
+ "film_id": "1988_germany_super8",
+ "source_url": "https://archive.org/details/AllemagneMai1988FilmSuper8",
+ "archive": "ia",
+ "meta": {
+  "title": "Allemagne Mai 1988 Film Super 8",
+  "description": "Allemagne Mai 1988 Film Super 8. Viaje Liceo Español de Paris Mayo de 1988.",
+  "creator": "David ESPARZA SASIN",
+  "date": "1988-05",
+  "year": "1988",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "Allemagne",
+   "Alemania",
+   "Mai",
+   "1988",
+   "Film Super 8",
+   "Viaje",
+   "Liceo Español de Paris"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+ }
+}

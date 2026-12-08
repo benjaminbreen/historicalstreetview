@@ -1,0 +1,23 @@
+{
+ "film_id": "1997_sf_taxi_tour",
+ "source_url": "https://archive.org/details/mattcollehantourofsanfrancisco",
+ "archive": "ia",
+ "meta": {
+  "title": "Mat Callahan Tour of San Francisco",
+  "description": "Taxi driver Mat Callahan gives us a tour of San Francisco and his takes on labor, politics, culture, and community.",
+  "creator": "Shaping San Francisco",
+  "date": "1997-04-27",
+  "year": "1997",
+  "collection": [
+   "shaping_sf",
+   "ephemera"
+  ],
+  "subject": [
+   "Tour",
+   "San Francisco"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/3.0/"
+ }
+}

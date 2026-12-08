@@ -1,0 +1,21 @@
+{
+ "film_id": "1906_sf_edison_aftermath",
+ "source_url": "https://archive.org/details/EdisonNe1906",
+ "archive": "ia",
+ "meta": {
+  "title": "[Edison Newsreels: San Francisco Earthquake aftermath]",
+  "description": "Cleaning up downtown San Francisco after the conflagration.",
+  "creator": "Edison (Thomas A.)",
+  "date": "1906",
+  "year": "1906",
+  "collection": [
+   "prelinger",
+   "sanfranciscobayareahistoricalimages"
+  ],
+  "subject": "Earthquakes: San Francisco, 1906;San Francisco: Disasters",
+  "sound": "Si",
+  "color": "B&W",
+  "runtime": "4:55",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

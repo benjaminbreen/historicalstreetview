@@ -1,0 +1,2367 @@
+{
+ "1888_leeds_bridge_le_prince": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1889_london_hyde_park_fg": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1890_london_kings_road_fg": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1890_london_trafalgar_donisthorpe": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1895_lyon_congres_photo": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1895_lyon_place_cordeliers": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1895_lyon_usine_lumiere": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_cologne_bridge": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_london_blackfriars_paul": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_london_hyde_park_paul": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_london_westminster": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_lyon_snowball_lumiere": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_moscow_tverskaya_lumiere": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_saigon_lumiere": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1896_tlemcen_algeria_lumiere": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1897_bohemia_church_crowd": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1897_chicago_madison": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1897_copenhagen_fire_elfelt": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1897_jerusalem_jaffa_gate": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1897_kyoto_bridge": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1897_seattle_first_ave": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1898_la_spring_st": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1898_paris_late1890s_tour": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1899_calcutta_panorama": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1899_varanasi_ghats_india": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1900_india_nara_scenes": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1900_paris_champs_elysees": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1900_paris_opera": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1900_sf_chinatown": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1900_tokyo_cairo_armat": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1901_glasgow_jamaica_st": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1901_manchester_street": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1901_uk_workers_mitchell_kenyon": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1902_glasgow_trams_mk": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1902_nyc_lower_broadway": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1902_west_bromwich": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1902_wigan_living": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1903_nyc_fish_market": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1903_nyc_move_on": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1903_nyc_union_square": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1903_sf_market_parade": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1904_ny_vanderbilt_cup": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1904_nyc_williamsburg": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1905_blackburn_scholars_parade": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1905_nyc_14th_st_bargain_day": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1905_nyc_bryant_park_hippodrome": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1906_leominster_labor_day": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1906_nyc_ellis_island": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1906_sf_aftermath_p3": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1906_sf_edison_aftermath": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1906_sf_market_street": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1906_sf_quake_aftermath": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1908_moscow_clad_in_snow": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1908_moscow_winter": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1909_ljubljana_spina": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1909_rio_de_janeiro": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1909_rio_de_janeiro_gaumont": {
+  "production_type": {
+   "value": "early_actuality",
+   "rule": "early commercial producer, before 1913"
+  },
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1910_melbourne": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1910_sf_gould_5199": {
+  "format": {
+   "value": "35mm",
+   "rule": "made before 1912"
+  }
+ },
+ "1912_bebedouro_brazil": {},
+ "1912_girona_spain_streets": {},
+ "1912_rio_barao_funeral": {},
+ "1912_sf_chinatown": {},
+ "1912_sf_chinese_republic_parade": {},
+ "1912_sf_republic_parade": {},
+ "1912_tartu_estonia_paasuke": {},
+ "1913_amsterdam_suffrage": {},
+ "1914_sf_barbary_coast": {},
+ "1914_sf_kearny_street": {},
+ "1914_sf_opium": {},
+ "1915_sf_fillmore_street_parade": {},
+ "1916_baltimore_newsreel": {
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1916_santa_fe_joplin_ford": {},
+ "1917_china_streets_p2": {},
+ "1917_new_orleans_streets_ford": {},
+ "1917_nola_ford_fc19": {},
+ "1917_seattle_streets_ford": {},
+ "1917_sf_bakery_trucks": {},
+ "1917_sf_railroad_strike": {},
+ "1917_stpaul_ford_2428": {},
+ "1918_moscow_sukharevskaya": {},
+ "1918_oakland_opening": {},
+ "1918_portland_minneapolis_ford": {},
+ "1918_utrecht_netherlands_eye": {},
+ "1919_arnhem_netherlands_eye": {},
+ "1919_havana_spokane_ford": {},
+ "1919_hoorn_eye": {},
+ "1919_nyc_77th_division_parade": {},
+ "1919_panama_city_ford": {},
+ "1919_paris_bd_italiens_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1919_sf_regiment_returns": {},
+ "1919_zaltbommel_netherlands_eye": {},
+ "1920_cornwall_ny": {},
+ "1920_kahn_scenes_de_rue_tram": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1920_london_seeing": {},
+ "1920_paris_boulevards": {},
+ "1920_paris_rue_lobeau_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1920_sanjose_traffic": {},
+ "1920_vienna_albert_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1921_nyc_manhatta": {},
+ "1921_paris_quai_aux_fleurs_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1922_delft_eye": {},
+ "1922_sf_bay_newsreel": {},
+ "1923_berkeley_fire_streets": {},
+ "1924_athens_pazzetti": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1924_baghdad_albert_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1924_kinograms": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1924_venice_pazzetti": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1925_detroit_parade_ford": {},
+ "1925_marysville_lion": {},
+ "1926_lasvegas_nm_parade": {},
+ "1926_newark_sightseeing": {},
+ "1927_amritsar_golden_temple_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1927_amsterdam_rijbewijs": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1927_global_gm_world": {},
+ "1927_martinez_ca": {},
+ "1927_moscow_red_gate_newsreel": {},
+ "1927_nyc_fdny_ride": {},
+ "1927_nyc_lindbergh_crowd": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1927_paris_madeleine_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1927_tehran_old_city_kahn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1928_china_upham": {},
+ "1928_tokyo_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1929_amsterdam_regen_ivens": {},
+ "1929_odesa_movie_camera": {},
+ "1930_amsterdam_mooi_eye": {},
+ "1930_canton_upenn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1930_heidelberg_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1930_japan_upenn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1930_nice_france": {},
+ "1930_nyc_wallace_kelly": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1931_chicago_loop": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1931_kingston_havana_levy": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1931_oslo_stockholm_levy": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1932_sf_golden_gate": {},
+ "1933_bethlehem_levy": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1933_chicago_worlds_fair_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1933_dc_inauguration": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1933_la_griffith_park_demo": {},
+ "1933_tijuana_tourists": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1934_marseilles_crowds": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1934_sf_general_strike": {},
+ "1934_sf_general_strike_p2": {},
+ "1935_beverly_hills_street": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1935_brazil_uruguay_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1936_algiers_streets": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1936_chicago_city_prelinger": {},
+ "1936_damascus_jerusalem": {},
+ "1936_sf_golden_gate_open": {},
+ "1936_stockholm_venice_north": {},
+ "1937_budapest_prague_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1938_britton_sd": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1938_britton_sd_besse": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1938_britton_sd_besse_2": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1938_budapest_streets": {},
+ "1938_jakarta_east_indies": {
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1938_netherlands_bloemencorso": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1938_ottawa_streets": {},
+ "1938_singapore_british": {},
+ "1939_mexico_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1939_nyc_the_city_p2": {},
+ "1939_nyc_the_city_part2": {},
+ "1939_nyc_worlds_fair_medicus": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1939_sf_frisco_fair_koda": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1939_sf_ggie_koda": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1940_chengdu_china": {},
+ "1940_havana_ny_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1940_japan_city_streets": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1940_nyc_around_world": {},
+ "1940_nyc_coney_island": {},
+ "1940_pa_valley_town": {},
+ "1940_sf_amateur": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1941_new_orleans": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1941_nola_krewe_rex_koda": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1941_nyc_arteries": {},
+ "1941_sf_summers": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1941_sf_summers_kodachrome": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1942_java_indonesia_polygoon": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1942_chicago_to_market": {},
+ "1942_portauprince_haiti_col": {},
+ "1942_round_town_usa": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1943_london_ww2_plate": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1943_santiago_chile_parade": {},
+ "1944_lima_peru": {},
+ "1944_nyc_village_snow": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1944_paris_liberation_streets": {},
+ "1944_rome_liberation": {},
+ "1944_rome_streets_vatican": {},
+ "1944_sf_la_process_plate": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1945_copenhagen_bpr1415": {},
+ "1945_delft_liberation_street": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1945_la_socal_color": {},
+ "1945_london_proud_city": {},
+ "1945_madison_in_town": {},
+ "1945_manhattan_avenue_drive": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1945_nyc_vj_day": {},
+ "1945_sf_vj_day_streets": {},
+ "1945_ve_day_europe_streets": {},
+ "1945_vienna_streets": {},
+ "1946_amsterdam_klm": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1946_haarlem_700_streets": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1946_jakarta_tanah_abang": {},
+ "1946_korea_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1946_la_downtown_color": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1946_la_process_plates_r1": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1946_pittsburgh_strikes_un": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1946_tokyo_japan_today": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1947_amsterdam_traffic_brigade": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1947_aruba_oranjestad": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1947_germany_postwar": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1947_hollywood_life": {},
+ "1947_japan_street_scenes": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1947_moscow_city": {},
+ "1947_ontario_ca_friends": {
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1947_rotterdam_ecury": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1948_amsterdam_verkeersles": {},
+ "1948_us_pedestrian": {},
+ "1949_amsterdam_amstelveld_market": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1949_belo_horizonte": {},
+ "1949_istanbul_nara": {},
+ "1949_nyc_for_the_living": {},
+ "1950_lima_upenn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1950_livermore_town": {},
+ "1950_london_bus_journey": {},
+ "1950_mexico_city_streets_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1950_nyc_third_ave_el": {},
+ "1950_paris_europe_window": {},
+ "1950_sf_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1950_sf_union_square": {},
+ "1950_stlouis_caroline_mission": {},
+ "1951_amsterdam_disney": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1951_bristol_uk": {},
+ "1951_morocco_upenn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1951_nyc_macarthur": {},
+ "1951_tacoma_travels_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1952_la_sunset_blvd": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1952_london_brief_city": {},
+ "1952_us_cities_grow": {},
+ "1953_aruba_royal_visit": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1953_moscow_stalin_funeral": {},
+ "1953_nyc_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1953_trenton_miracle_delaware": {},
+ "1954_baghdad_iraq": {},
+ "1954_nyc_sf_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1955_aruba_queen_visit": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1955_havana_tourist_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1955_hongkong_taipei_upenn": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "1955_manila_pearl_orient": {},
+ "1955_philadelphia_miracle": {},
+ "1955_sacramento_ouye_103": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1956_budapest_crowds": {},
+ "1956_chicago_railfan": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1956_chicago_transit_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1956_philadelphia_transit": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1956_sf_east_bay_raw": {},
+ "1956_sf_salvation_army": {},
+ "1956_us_dynamic_city": {},
+ "1957_amsterdam_tram": {},
+ "1957_china_moyer": {
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1957_cleveland_power": {},
+ "1957_gainesville_ga": {},
+ "1957_hongkong_bangkok_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1957_nyc_city_of_magic": {},
+ "1957_rotterdam_centrum": {},
+ "1957_rotterdam_downtown": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1957_tokyo_votek": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1957_us_shopping": {},
+ "1958_australia_south_of_zero": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1958_moscow_may_day_crowds": {},
+ "1958_paris_iicadom_1er": {},
+ "1958_zaandam_nl": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1959_amsterdam_family": {},
+ "1959_detroit_street_scenes_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1959_la_sf_vacation_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1959_marquette_mi": {},
+ "1959_sf_grant_ave_fair": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1959_sf_home_movie": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1960_berkeley_raw": {},
+ "1960_brussels_demo": {},
+ "1960_brussels_royal": {},
+ "1960_heidelberg_film": {
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1960_johannesburg_sa": {},
+ "1960_kinshasa_congo": {},
+ "1960_nyc_greenwich_village": {},
+ "1960_seoul_winckler": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1960_sf_mood_of_sf": {},
+ "1960_vienna_kilker": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1961_berlin_doc": {},
+ "1961_berlin_east_west_life": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1961_berlin_wall_aug": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1961_el_paso_la_sf": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1961_paris_ketcham_europe": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1962_kaiserslautern_winckler": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1962_nyc_staten_ferry": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1963_dc_march_washington": {},
+ "1964_long_island": {},
+ "1964_tokyo_streets": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1965_detroit_city": {},
+ "1965_us_urban_ugliness": {},
+ "1966_acapulco_cruise_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1966_amsterdam_relletjes": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1966_montreal_barstow": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1966_us_vacation_raw": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1967_london_summer_streets": {},
+ "1967_nyc_peace_march": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1967_rome_peace_march": {
+  "production_type": {
+   "value": "stock_or_plate",
+   "rule": "process plate / stock collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1967_rotterdam_coolsingel": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1967_sf_antiwar_march_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1967_sf_bart_market_st": {},
+ "1968_atlanta_mlk_march": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1968_berkeley_peoples_park": {},
+ "1968_chicago_streets_nara": {},
+ "1968_moscow_leisure": {},
+ "1968_nyc_lincoln_center": {},
+ "1968_nyc_my_city": {},
+ "1969_chicago_apollo11_parade": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "16mm",
+   "rule": "gauge named as 16mm"
+  }
+ },
+ "1969_london_savile_row": {},
+ "1969_sf_state_strike": {},
+ "1970_amsterdam_gonzalez": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1970_east_la_moratorium": {},
+ "1970_kolkata_doomed_city": {},
+ "1970_montreal_super8_streets": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1970_nyc_stonewall_march": {},
+ "1971_tehran_iran": {},
+ "1972_china_streets": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1972_la_broadway_downtown": {},
+ "1972_oakland_as_parade": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1973_mumbai_burning_sun": {},
+ "1973_santa_ana_street_rally": {},
+ "1973_sf_gay_pride_streets": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1973_sf_visit_8mm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1974_beirut_downtown": {},
+ "1974_colombia_barstow": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1974_england_scotland_hm": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1974_huntington_beach": {},
+ "1974_oakland_police": {},
+ "1975_amsterdam_700th_streets": {},
+ "1975_huntington_main_street": {},
+ "1975_mexico_city_crowds": {},
+ "1975_rome_super8": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1975_santiago_chile": {},
+ "1976_amsterdam_bijlmer_metro": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1976_nyc_super8_trip": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1977_madrid_barrios_1977": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1977_madrid_vallecas": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1977_seville_bachillera_daily": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1978_chicago_maxwell_st": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1978_sf_castro_street_fair": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1978_stockholm_city": {},
+ "1979_amsterdam_witkar": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1979_seville_4d_crowd": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1980_netherlands_fietsvierdaagse": {
+  "production_type": {
+   "value": "newsreel",
+   "rule": "newsreel producer or collection"
+  },
+  "filmer": {
+   "value": "professional",
+   "rule": "follows from production type"
+  }
+ },
+ "1980_seville_may_day": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1981_madrid_may_day": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1981_nyc_atlantic_ave": {},
+ "1981_us_city_spaces": {
+  "production_type": {
+   "value": "research_survey",
+   "rule": "street survey"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1982_nyc_june12_march": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1982_sf_street_vending": {},
+ "1983_seville_bachillera": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1984_berlin_hubbard": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1984_nyc_un_march_hubbard": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1984_vancouver_streets_1": {},
+ "1984_vancouver_streets_2": {},
+ "1985_brooklyn_downtown": {
+  "production_type": {
+   "value": "research_survey",
+   "rule": "street survey"
+  }
+ },
+ "1985_buenos_aires_graspointner": {},
+ "1985_buenos_aires_plaza": {},
+ "1985_moscow_visit_1985": {},
+ "1985_nyc_pride_hubbard": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1985_sf_pride_bavc": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1986_lima_peru_graspointner": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1987_paris_noel_super8": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1987_paris_super8": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1988_germany_half_city": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1988_germany_super8": {
+  "format": {
+   "value": "8mm",
+   "rule": "gauge named as 8mm or Super 8"
+  }
+ },
+ "1988_nyc_wall_street_hubbard": {
+  "production_type": {
+   "value": null,
+   "rule": "conflict: activist_community, home_movie"
+  }
+ },
+ "1988_us_street_sampling": {},
+ "1989_beijing_tiananmen": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1989_east_berlin_oct7": {},
+ "1989_germany_border_opening": {},
+ "1989_sf_folsom_street": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1990_santa_barbara_walk": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1991_bangkok_hi8": {},
+ "1991_mumbai_gateway": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1992_sf_castro_street_fair": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1992_sf_folsom_street": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1992_somerville_flea_market": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1992_tokyo_everyday_hd": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1993_nyc_hd_dvhs_1080p": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1993_sf_folsom_street_fair": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1993_sf_lombard_street": {},
+ "1994_zaragoza_spain_march": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1995_delhi_streets_kabootar": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1995_kalach_na_donu_russia": {},
+ "1995_la_venice_beach_hv": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1995_nafta_street_broll": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1995_nyc_street_camcorder": {},
+ "1996_madrid_plaza_agustin_lara": {},
+ "1996_sf_farmers_market": {},
+ "1997_belgrade_women_in_black": {},
+ "1997_nyc_fifth_ave_ratha_yatra": {},
+ "1997_nyc_macys_parade_home": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  }
+ },
+ "1997_petaluma_parade_streets": {},
+ "1997_sf_taxi_tour": {},
+ "1998_amsterdam_visit": {
+  "production_type": {
+   "value": "home_movie",
+   "rule": "home-movie collection"
+  },
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "1998_kalamazoo_christmas_parade": {},
+ "1998_nyc_reclaim_the_streets": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1999_fairbury_illinois_parade": {},
+ "1999_madrid_reclaim_streets": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  }
+ },
+ "1999_seattle_downtown_streets": {},
+ "1999_seattle_wto_streets": {},
+ "1999_tokyo_streets_1999": {
+  "format": {
+   "value": "analog_video",
+   "rule": "named as VHS / Hi8 / camcorder"
+  }
+ },
+ "2000_grand_rapids_protest": {},
+ "2002_bangkok_streets": {},
+ "2004_madrid_streets_1": {},
+ "2004_madrid_streets_4": {},
+ "2004_merida_mexico_plaza": {},
+ "2004_merida_spain_plaza": {},
+ "2004_tokyo_shibuya": {},
+ "2004_zagreb_streets": {},
+ "2005_nyc_street_noise": {},
+ "2005_nyc_times_square": {},
+ "2005_tokyo_ginza_walk": {},
+ "2006_sao_paulo_streets_glp": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "2007_brockville_walk": {},
+ "2007_moscow_semyonovskaya_sq": {},
+ "2007_sf_pillow_fight_plaza": {},
+ "2007_tel_aviv_downtown": {},
+ "2008_boston_celtics_parade": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2008_cebu_downtown_streets": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2008_moscow_tverskaya_street": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2009_hampi_india_streets_glp": {
+  "production_type": {
+   "value": "documentation_project",
+   "rule": "Kahn / museum / Global Lives"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  },
+  "filmer": {
+   "value": "researcher",
+   "rule": "follows from production type"
+  }
+ },
+ "2009_london_january_march": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2009_tokyo_shibuya_streets": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2009_toronto_womens_day_march": {
+  "production_type": {
+   "value": "activist_community",
+   "rule": "activist / community collection"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2010_nyc_cunningham": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2015_addis_ababa_streets": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2019_tokyo_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2022_cairo_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2022_paris_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2022_seoul_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2022_tokyo_shibuya_rush": {
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2023_amsterdam_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2023_london_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2023_mumbai_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2023_nyc_brooklyn_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2023_rome_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ },
+ "2024_philadelphia_streets": {
+  "production_type": {
+   "value": "online_video",
+   "rule": "online walking-tour video"
+  },
+  "format": {
+   "value": "digital_video",
+   "rule": "made 2008 or later"
+  }
+ }
+}

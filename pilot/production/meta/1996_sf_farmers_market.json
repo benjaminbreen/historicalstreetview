@@ -1,0 +1,21 @@
+{
+ "film_id": "1996_sf_farmers_market",
+ "source_url": "https://archive.org/details/ssfFARMMKT",
+ "archive": "ia",
+ "meta": {
+  "title": "Farmers' Market",
+  "description": "Heart of the City Farmers' Market in UN Plaza, San Francisco",
+  "creator": "Chris Carlsson",
+  "date": "1996",
+  "collection": [
+   "shaping_sf",
+   "ephemera"
+  ],
+  "subject": "Farmers' Market;UN Plaza;Civic Center",
+  "sound": "sound",
+  "color": "color",
+  "runtime": "20\"",
+  "publisher": "Shaping San Francisco",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/1.0/"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "film_id": "2005_nyc_street_noise",
+ "source_url": "https://archive.org/details/HakimTalbiNewYorkStreetnoise",
+ "archive": "ia",
+ "meta": {
+  "title": [
+   "New York Streets noise",
+   "New York Street noise"
+  ],
+  "description": "It's all about street noise of New York city. When street noise becomes part f life.",
+  "creator": "Hakim Talbi",
+  "date": "2005",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "Pedicab, Partybike",
+   "Partycab",
+   "Manhattan",
+   "New York",
+   "street noise"
+  ],
+  "sound": "sound",
+  "color": "color",
+  "runtime": "few seconds",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

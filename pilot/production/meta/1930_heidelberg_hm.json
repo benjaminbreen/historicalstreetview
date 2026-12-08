@@ -1,0 +1,23 @@
+{
+ "film_id": "1930_heidelberg_hm",
+ "source_url": "https://archive.org/details/double-8-unknown-001",
+ "archive": "ia",
+ "meta": {
+  "title": "Holiday in Heidelberg, Germany and Schaffhausen, Switzerland",
+  "description": "We got this movie anonymous and sent in a box by mail. It is a homemovie, probably recorded in de 30's from the last century. Thanks to everyone who solved this.",
+  "creator": "unknown",
+  "date": "1930",
+  "year": "1930",
+  "collection": [
+   "collectie_filmcollectief",
+   "feature_films",
+   "moviesandfilms",
+   "foreignlanguagevideos"
+  ],
+  "sound": "np sound",
+  "color": "black & white",
+  "runtime": "16:15",
+  "publisher": "Filmcollectief",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

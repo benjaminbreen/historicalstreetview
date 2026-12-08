@@ -1,0 +1,28 @@
+{
+ "film_id": "1989_beijing_tiananmen",
+ "source_url": "https://archive.org/details/stokes_tiananmen_1989",
+ "archive": "ia",
+ "meta": {
+  "title": "Tiananmen Square 1989",
+  "description": "The clips here from May 30th to June 9th 1989 are part of an experiment in finding, cataloging and surfacing materials from the Marion Stokes collection. This was a test case for the Archive's capability to make use of the contents of video cassettes in betamax and VHS formats.",
+  "date": "1989-06",
+  "year": "1989",
+  "collection": [
+   "vhsnews_1980s",
+   "whisper_test",
+   "vhsnews",
+   "vhsvault"
+  ],
+  "subject": [
+   "1989",
+   "China",
+   "Tiananmen Square",
+   "Democracy",
+   "Marion Stokes",
+   "VHS",
+   "Beta"
+  ],
+  "sound": "sound",
+  "color": "color"
+ }
+}

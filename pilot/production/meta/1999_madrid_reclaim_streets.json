@@ -1,0 +1,21 @@
+{
+ "film_id": "1999_madrid_reclaim_streets",
+ "source_url": "https://archive.org/details/reclama_calles_7_dias_lucha_jun99",
+ "archive": "ia",
+ "meta": {
+  "title": "reclama_calles_7_dias_lucha_jun99",
+  "description": "Acción \"reclama las calles\" en plaza Callao (Madrid) en el marco de ls Jornadas 7 dias de Lucha Social en su edición de junio de 1999.",
+  "creator": "hacerlaboratorio",
+  "date": "1999-06-19",
+  "collection": [
+   "opensource_movies",
+   "community"
+  ],
+  "subject": [
+   "CSOA El Laboratorio",
+   "Acción directa",
+   "Movimientos Sociales",
+   "okupación"
+  ]
+ }
+}

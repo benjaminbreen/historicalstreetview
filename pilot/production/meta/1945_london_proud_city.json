@@ -1,0 +1,16 @@
+{
+ "film_id": "1945_london_proud_city",
+ "source_url": "https://archive.org/details/ProudCity",
+ "archive": "ia",
+ "meta": {
+  "title": "The Proud City",
+  "description": "Film outlining plans for post WWII reconstruction of London, featuring Patrick Abercrombie and JH Forshaw.",
+  "date": "1945",
+  "year": "1945",
+  "collection": [
+   "short_films",
+   "moviesandfilms"
+  ],
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/"
+ }
+}

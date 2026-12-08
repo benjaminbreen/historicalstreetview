@@ -1,0 +1,20 @@
+{
+ "film_id": "1982_sf_street_vending",
+ "source_url": "https://archive.org/details/ssfPWSTRT",
+ "archive": "ia",
+ "meta": {
+  "title": "Processed World street vending",
+  "description": "Lucius Cabins, Helen Highwater and Linda Thomas hawking Processed World magazine at Market and Montgomery in the summer of 1982.",
+  "date": "1982",
+  "collection": [
+   "shaping_sf",
+   "ephemera"
+  ],
+  "subject": "Processed World;financial district;dissent",
+  "sound": "silent",
+  "color": "color",
+  "runtime": "10\"",
+  "publisher": "Shaping San Francisco",
+  "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/1.0/"
+ }
+}
