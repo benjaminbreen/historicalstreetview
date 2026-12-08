@@ -1,4 +1,5 @@
 import { createAboutPage } from "./about/about.js";
+import { createWorkPage, drawPortraitTimeline } from "./work/work.js";
 import { createFilmAtlas } from "./maps/film-atlas.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -176,11 +177,13 @@ const CHILD_SPECIMENS = [
   { film_id: "2006_sao_paulo_streets_glp", frame_idx: 4, cls: "accent-teal", cap: "At a São Paulo street market, a baby rides in a stroller pushed by an adult." },
 ];
 
-const VIEWS = ["findings", "archive", "signs", "wardrobe", "compare", "method", "cameos", "about"];
+const VIEWS = ["findings", "archive", "signs", "work", "wardrobe", "compare", "method", "cameos", "about"];
 
 let DATA = null;
 let archiveAtlas;
 let aboutPage;
+let workPage;
+let OCC = null;
 let aboutSourceLink;
 let WARDROBE = null;
 let WARDROBE_MAP = {};
@@ -805,6 +808,7 @@ function setView(viewName, pushHash = true) {
     sec.classList.toggle("active", active);
   });
 
+  if (viewName === "work" && OCC) workPage ||= createWorkPage(document.getElementById("view-work"), OCC, WORK_API);
   if (enteringAbout) {
     aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: SIGNS_DATA.about_items || SIGNS_DATA.items }, openAboutFrame);
     aboutPage.refresh();
@@ -4444,6 +4448,37 @@ function openAboutFrame(link, film, index, overlay, id) {
   document.getElementById("insp-close").focus({ preventScroll: true });
 }
 
+/* Street Work: open a worker's frame with their box highlighted */
+const WORK_API = {
+  showTooltip: (...a) => showTooltip(...a),
+  hideTooltip: () => hideTooltip(),
+  openFrame(w) {
+    const film = FILM_MAP[w.film];
+    if (!film) return;
+    const idx = film.frames.findIndex((fr) => fr.frame_id === w.fid);
+    STATE.highlightSignId = null;
+    STATE.highlightBoxId = w.bid;
+    STATE.overlays = { figures: true, hats: false, social: false, motion: false, signs: false };
+    openInspector(film.film_id, idx >= 0 ? idx : null, true);
+  },
+};
+
+function renderStreetWorkFinding() {
+  const block = document.getElementById("street-work");
+  if (!block || !OCC) { block?.remove(); return; }
+  const per = (r) => (r >= 10 ? r.toFixed(0) : r.toFixed(1));
+  const vals = { people: OCC.people.toLocaleString(), working: OCC.working.toLocaleString(),
+    "carry-before": per(OCC.tests.carrying.before), "carry-after": per(OCC.tests.carrying.after) };
+  block.querySelectorAll("[data-wh]").forEach((n) => { n.textContent = vals[n.dataset.wh] ?? n.textContent; });
+  const stage = document.getElementById("home-work-timeline");
+  const draw = () => drawPortraitTimeline(stage, OCC, WORK_API);
+  if (!("IntersectionObserver" in window)) { draw(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); draw(); }
+  }, { rootMargin: "600px" });
+  io.observe(stage);
+}
+
 function closeInspector(restoreHash = true) {
   STATE.inspectorFilmId = null;
   STATE.inspectorClipMode = false;
@@ -5649,12 +5684,13 @@ function initCitations() {
 
 /* ==================== BOOT ==================== */
 async function init() {
-  const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
+  const [resp, boxResp, wardResp, signsResp, cameosResp, occResp] = await Promise.all([
     fetch("data/dataset.json?v=33"),
     fetch("data/boxes_corpus.json?v=32").catch(() => null),
     fetch("data/wardrobe_catalog.json?v=32").catch(() => null),
     fetch("data/signs_boxes.json?v=33").catch(() => null),
     fetch("data/cameos.json?v=31").catch(() => null),
+    fetch("data/occupations.json?v=1").catch(() => null),
   ]);
   DATA = await resp.json();
   // Dense frames (wave 14 dense pass) join the film's frames for viewing; frame-level measures skip them
@@ -5679,6 +5715,7 @@ async function init() {
   if (cameosResp && cameosResp.ok) {
     CAMEOS = await cameosResp.json();
   }
+  if (occResp && occResp.ok) OCC = await occResp.json();
   DATA.films.forEach((f) => { FILM_MAP[f.film_id] = f; });
   computeAxisDomain();
 
@@ -5734,6 +5771,7 @@ async function init() {
   renderDistanceControl();
   initMotorChart();
   initRoadwayChart();
+  renderStreetWorkFinding();
   renderWomenChart();
   renderAslChart();
   initFindingsContents();

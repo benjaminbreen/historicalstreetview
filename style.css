@@ -3250,6 +3250,7 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
   .sign-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inspector-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 46%); height: calc(100vh - 24px); }
   .inspector-stage { min-height: 0; overflow-y: auto; }
+  .inspector-stage .stage-viewport { flex: 0 0 auto; min-height: min(52vh, 460px); }
   .inspector-rail { min-height: 0; overflow-y: auto; border-left: none; border-top: 1px solid var(--hairline); }
 }
 
