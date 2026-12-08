@@ -1,0 +1,206 @@
+[
+ {
+  "test_id": "1915_sf_garibaldi_picnic_gould_f3",
+  "year": 1915,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1915_sf_garibaldi_picnic_gould_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1920_eindhoven_city_film_f1",
+  "year": 1920,
+  "city": "Eindhoven",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1920_eindhoven_city_film_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1925_japan_doepke_hm_f4",
+  "year": 1925,
+  "city": "Nara",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1925_japan_doepke_hm_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1927_bombay_india_cruise_hm_f1",
+  "year": 1927,
+  "city": "Bombay",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1927_bombay_india_cruise_hm_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1932_asia_panama_tour_hm_f3",
+  "year": 1932,
+  "city": "Singapore",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1932_asia_panama_tour_hm_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1932_egypt_italy_france_hm_f4",
+  "year": 1932,
+  "city": "Cairo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1932_egypt_italy_france_hm_f4.jpg",
+  "boxes": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "test_id": "1938_nyc_lower_east_side_peltz_hm_f1",
+  "year": 1938,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1938_nyc_lower_east_side_peltz_hm_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1940_sf_chinatown_anderson_hm_f1",
+  "year": 1940,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1940_sf_chinatown_anderson_hm_f1.jpg",
+  "boxes": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "test_id": "1943_vancouver_chinatown_hm_f4",
+  "year": 1943,
+  "city": "Vancouver",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1943_vancouver_chinatown_hm_f4.jpg",
+  "boxes": [
+   1,
+   3
+  ]
+ },
+ {
+  "test_id": "1947_bermuda_hm_f1",
+  "year": 1947,
+  "city": "Hamilton",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1947_bermuda_hm_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1964_nyc_road_trip_hm_f1",
+  "year": 1964,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1964_nyc_road_trip_hm_f1.jpg",
+  "boxes": [
+   2
+  ]
+ },
+ {
+  "test_id": "1965_nyc_times_square_ohio_hm_f3",
+  "year": 1965,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1965_nyc_times_square_ohio_hm_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1971_lagos_hm_f3",
+  "year": 1971,
+  "city": "Lagos",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1971_lagos_hm_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1972_saigon_usaf_f5",
+  "year": 1972,
+  "city": "Saigon",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1972_saigon_usaf_f5.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1975_moscow_berlin_hm_f3",
+  "year": 1975,
+  "city": "Moscow",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1975_moscow_berlin_hm_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11
+  ]
+ },
+ {
+  "test_id": "1976_osaka_taipei_hm_f2",
+  "year": 1976,
+  "city": "Osaka",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/1976_osaka_taipei_hm_f2.jpg",
+  "boxes": [
+   2,
+   4
+  ]
+ },
+ {
+  "test_id": "2005_sf_haight_street_f2",
+  "year": 2005,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14/sheets/2005_sf_haight_street_f2.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ }
+]

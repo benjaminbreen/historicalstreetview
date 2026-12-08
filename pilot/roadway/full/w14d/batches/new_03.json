@@ -1,0 +1,344 @@
+[
+ {
+  "test_id": "1915_sf_garibaldi_picnic_gould_d03",
+  "year": 1915,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1915_sf_garibaldi_picnic_gould_d03.jpg",
+  "boxes": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1920_rijswijk_city_film_d02",
+  "year": 1920,
+  "city": "Rijswijk",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1920_rijswijk_city_film_d02.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1925_japan_doepke_hm_d09",
+  "year": 1925,
+  "city": "Nara",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1925_japan_doepke_hm_d09.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1926_asia_cruise_trawick_hm_d06",
+  "year": 1926,
+  "city": "Hong Kong",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1926_asia_cruise_trawick_hm_d06.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1926_istanbul_budapest_hm_d09",
+  "year": 1926,
+  "city": "Budapest",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1926_istanbul_budapest_hm_d09.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1927_bombay_india_cruise_hm_d03",
+  "year": 1927,
+  "city": "Bombay",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1927_bombay_india_cruise_hm_d03.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1927_bombay_india_cruise_hm_d14",
+  "year": 1927,
+  "city": "Bombay",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1927_bombay_india_cruise_hm_d14.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1929_havana_cruise_hm_d11",
+  "year": 1929,
+  "city": "Havana",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1929_havana_cruise_hm_d11.jpg",
+  "boxes": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1932_asia_panama_tour_hm_d16",
+  "year": 1932,
+  "city": "Singapore",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1932_asia_panama_tour_hm_d16.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1933_india_philippines_hm_d01",
+  "year": 1933,
+  "city": "Manila",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1933_india_philippines_hm_d01.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1938_nyc_lower_east_side_peltz_hm_d02",
+  "year": 1938,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1938_nyc_lower_east_side_peltz_hm_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ]
+ },
+ {
+  "test_id": "1938_sf_lets_get_associated_d20",
+  "year": 1938,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1938_sf_lets_get_associated_d20.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1941_richmond_cape_may_hm_d05",
+  "year": 1941,
+  "city": "Richmond",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1941_richmond_cape_may_hm_d05.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1943_vancouver_chinatown_hm_d03",
+  "year": 1943,
+  "city": "Vancouver",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1943_vancouver_chinatown_hm_d03.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1945_nyc_park_avenue_d07",
+  "year": 1945,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1945_nyc_park_avenue_d07.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1947_yokosuka_shanghai_hm_d05",
+  "year": 1947,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1947_yokosuka_shanghai_hm_d05.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1962_south_america_eckelman_hm_d07",
+  "year": 1962,
+  "city": "Buenos Aires",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1962_south_america_eckelman_hm_d07.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1964_manila_quiapo_hm_d06",
+  "year": 1964,
+  "city": "Manila",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1964_manila_quiapo_hm_d06.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1964_nyc_road_trip_hm_d22",
+  "year": 1964,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1964_nyc_road_trip_hm_d22.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1965_nyc_times_square_ohio_hm_d05",
+  "year": 1965,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1965_nyc_times_square_ohio_hm_d05.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1966_vietnam_jupp_hm_d01",
+  "year": 1966,
+  "city": "Saigon",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1966_vietnam_jupp_hm_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8
+  ]
+ },
+ {
+  "test_id": "1972_detroit_eastern_market_hm_d04",
+  "year": 1972,
+  "city": "Detroit",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1972_detroit_eastern_market_hm_d04.jpg",
+  "boxes": [
+   2,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1975_hong_kong_henrich_hm_d05",
+  "year": 1975,
+  "city": "Hong Kong",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1975_hong_kong_henrich_hm_d05.jpg",
+  "boxes": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1976_sf_market_st_new_orleans_hm_d01",
+  "year": 1976,
+  "city": "San Francisco",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/1976_sf_market_st_new_orleans_hm_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11
+  ]
+ },
+ {
+  "test_id": "2000_philadelphia_broad_street_d26",
+  "year": 2000,
+  "city": "Philadelphia",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w14d/sheets/2000_philadelphia_broad_street_d26.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ }
+]

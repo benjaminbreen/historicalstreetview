@@ -1,0 +1,884 @@
+[
+ {
+  "test_id": "1915_sf_garibaldi_picnic_gould_f1",
+  "frame_id": "1915_sf_garibaldi_picnic_gould_f1",
+  "film_id": "1915_sf_garibaldi_picnic_gould",
+  "year": 1915,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1915_sf_garibaldi_picnic_gould_f1.jpg"
+ },
+ {
+  "test_id": "1915_sf_garibaldi_picnic_gould_f3",
+  "frame_id": "1915_sf_garibaldi_picnic_gould_f3",
+  "film_id": "1915_sf_garibaldi_picnic_gould",
+  "year": 1915,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1915_sf_garibaldi_picnic_gould_f3.jpg"
+ },
+ {
+  "test_id": "1915_sf_garibaldi_picnic_gould_f5",
+  "frame_id": "1915_sf_garibaldi_picnic_gould_f5",
+  "film_id": "1915_sf_garibaldi_picnic_gould",
+  "year": 1915,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1915_sf_garibaldi_picnic_gould_f5.jpg"
+ },
+ {
+  "test_id": "1920_amsterdam_squares_streets_f5",
+  "frame_id": "1920_amsterdam_squares_streets_f5",
+  "film_id": "1920_amsterdam_squares_streets",
+  "year": 1920,
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1920_amsterdam_squares_streets_f5.jpg"
+ },
+ {
+  "test_id": "1920_eindhoven_city_film_f1",
+  "frame_id": "1920_eindhoven_city_film_f1",
+  "film_id": "1920_eindhoven_city_film",
+  "year": 1920,
+  "city": "Eindhoven",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "transit_stop",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1920_eindhoven_city_film_f1.jpg"
+ },
+ {
+  "test_id": "1920_rijswijk_city_film_f1",
+  "frame_id": "1920_rijswijk_city_film_f1",
+  "film_id": "1920_rijswijk_city_film",
+  "year": 1920,
+  "city": "Rijswijk",
+  "country": "Netherlands",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1920_rijswijk_city_film_f1.jpg"
+ },
+ {
+  "test_id": "1925_japan_doepke_hm_f1",
+  "frame_id": "1925_japan_doepke_hm_f1",
+  "film_id": "1925_japan_doepke_hm",
+  "year": 1925,
+  "city": "Nara",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1925_japan_doepke_hm_f1.jpg"
+ },
+ {
+  "test_id": "1925_japan_doepke_hm_f4",
+  "frame_id": "1925_japan_doepke_hm_f4",
+  "film_id": "1925_japan_doepke_hm",
+  "year": 1925,
+  "city": "Nara",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1925_japan_doepke_hm_f4.jpg"
+ },
+ {
+  "test_id": "1925_kowloon_doepke_hm_f5",
+  "frame_id": "1925_kowloon_doepke_hm_f5",
+  "film_id": "1925_kowloon_doepke_hm",
+  "year": 1925,
+  "city": "Hong Kong",
+  "country": "Hong Kong",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1925_kowloon_doepke_hm_f5.jpg"
+ },
+ {
+  "test_id": "1926_istanbul_budapest_hm_f5",
+  "frame_id": "1926_istanbul_budapest_hm_f5",
+  "film_id": "1926_istanbul_budapest_hm",
+  "year": 1926,
+  "city": "Budapest",
+  "country": "Hungary",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1926_istanbul_budapest_hm_f5.jpg"
+ },
+ {
+  "test_id": "1927_bombay_india_cruise_hm_f1",
+  "frame_id": "1927_bombay_india_cruise_hm_f1",
+  "film_id": "1927_bombay_india_cruise_hm",
+  "year": 1927,
+  "city": "Bombay",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1927_bombay_india_cruise_hm_f1.jpg"
+ },
+ {
+  "test_id": "1927_bombay_india_cruise_hm_f4",
+  "frame_id": "1927_bombay_india_cruise_hm_f4",
+  "film_id": "1927_bombay_india_cruise_hm",
+  "year": 1927,
+  "city": "Bombay",
+  "country": "India",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1927_bombay_india_cruise_hm_f4.jpg"
+ },
+ {
+  "test_id": "1932_asia_panama_tour_hm_f2",
+  "frame_id": "1932_asia_panama_tour_hm_f2",
+  "film_id": "1932_asia_panama_tour_hm",
+  "year": 1932,
+  "city": "Singapore",
+  "country": "Singapore",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_asia_panama_tour_hm_f2.jpg"
+ },
+ {
+  "test_id": "1932_asia_panama_tour_hm_f3",
+  "frame_id": "1932_asia_panama_tour_hm_f3",
+  "film_id": "1932_asia_panama_tour_hm",
+  "year": 1932,
+  "city": "Singapore",
+  "country": "Singapore",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_asia_panama_tour_hm_f3.jpg"
+ },
+ {
+  "test_id": "1932_asia_panama_tour_hm_f5",
+  "frame_id": "1932_asia_panama_tour_hm_f5",
+  "film_id": "1932_asia_panama_tour_hm",
+  "year": 1932,
+  "city": "Singapore",
+  "country": "Singapore",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_asia_panama_tour_hm_f5.jpg"
+ },
+ {
+  "test_id": "1932_egypt_italy_france_hm_f2",
+  "frame_id": "1932_egypt_italy_france_hm_f2",
+  "film_id": "1932_egypt_italy_france_hm",
+  "year": 1932,
+  "city": "Cairo",
+  "country": "Egypt",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_egypt_italy_france_hm_f2.jpg"
+ },
+ {
+  "test_id": "1932_egypt_italy_france_hm_f4",
+  "frame_id": "1932_egypt_italy_france_hm_f4",
+  "film_id": "1932_egypt_italy_france_hm",
+  "year": 1932,
+  "city": "Cairo",
+  "country": "Egypt",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_egypt_italy_france_hm_f4.jpg"
+ },
+ {
+  "test_id": "1932_egypt_italy_france_hm_f5",
+  "frame_id": "1932_egypt_italy_france_hm_f5",
+  "film_id": "1932_egypt_italy_france_hm",
+  "year": 1932,
+  "city": "Cairo",
+  "country": "Egypt",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1932_egypt_italy_france_hm_f5.jpg"
+ },
+ {
+  "test_id": "1933_india_philippines_hm_f5",
+  "frame_id": "1933_india_philippines_hm_f5",
+  "film_id": "1933_india_philippines_hm",
+  "year": 1933,
+  "city": "Manila",
+  "country": "Philippines",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1933_india_philippines_hm_f5.jpg"
+ },
+ {
+  "test_id": "1938_nyc_lower_east_side_peltz_hm_f1",
+  "frame_id": "1938_nyc_lower_east_side_peltz_hm_f1",
+  "film_id": "1938_nyc_lower_east_side_peltz_hm",
+  "year": 1938,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1938_nyc_lower_east_side_peltz_hm_f1.jpg"
+ },
+ {
+  "test_id": "1938_nyc_lower_east_side_peltz_hm_f2",
+  "frame_id": "1938_nyc_lower_east_side_peltz_hm_f2",
+  "film_id": "1938_nyc_lower_east_side_peltz_hm",
+  "year": 1938,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1938_nyc_lower_east_side_peltz_hm_f2.jpg"
+ },
+ {
+  "test_id": "1939_sf_golden_gate_city_f4",
+  "frame_id": "1939_sf_golden_gate_city_f4",
+  "film_id": "1939_sf_golden_gate_city",
+  "year": 1939,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1939_sf_golden_gate_city_f4.jpg"
+ },
+ {
+  "test_id": "1940_sf_chinatown_anderson_hm_f1",
+  "frame_id": "1940_sf_chinatown_anderson_hm_f1",
+  "film_id": "1940_sf_chinatown_anderson_hm",
+  "year": 1940,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1940_sf_chinatown_anderson_hm_f1.jpg"
+ },
+ {
+  "test_id": "1942_sacramento_ottoy_hm_f5",
+  "frame_id": "1942_sacramento_ottoy_hm_f5",
+  "film_id": "1942_sacramento_ottoy_hm",
+  "year": 1942,
+  "city": "Sacramento",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1942_sacramento_ottoy_hm_f5.jpg"
+ },
+ {
+  "test_id": "1943_toronto_hm_f1",
+  "frame_id": "1943_toronto_hm_f1",
+  "film_id": "1943_toronto_hm",
+  "year": 1943,
+  "city": "Toronto",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1943_toronto_hm_f1.jpg"
+ },
+ {
+  "test_id": "1943_vancouver_chinatown_hm_f4",
+  "frame_id": "1943_vancouver_chinatown_hm_f4",
+  "film_id": "1943_vancouver_chinatown_hm",
+  "year": 1943,
+  "city": "Vancouver",
+  "country": "Canada",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1943_vancouver_chinatown_hm_f4.jpg"
+ },
+ {
+  "test_id": "1945_nyc_park_avenue_f3",
+  "frame_id": "1945_nyc_park_avenue_f3",
+  "film_id": "1945_nyc_park_avenue",
+  "year": 1945,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1945_nyc_park_avenue_f3.jpg"
+ },
+ {
+  "test_id": "1945_nyc_park_avenue_f5",
+  "frame_id": "1945_nyc_park_avenue_f5",
+  "film_id": "1945_nyc_park_avenue",
+  "year": 1945,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1945_nyc_park_avenue_f5.jpg"
+ },
+ {
+  "test_id": "1947_bermuda_hm_f1",
+  "frame_id": "1947_bermuda_hm_f1",
+  "film_id": "1947_bermuda_hm",
+  "year": 1947,
+  "city": "Hamilton",
+  "country": "Bermuda",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1947_bermuda_hm_f1.jpg"
+ },
+ {
+  "test_id": "1948_mexico_old_mexico_hm_f3",
+  "frame_id": "1948_mexico_old_mexico_hm_f3",
+  "film_id": "1948_mexico_old_mexico_hm",
+  "year": 1948,
+  "city": "Mexico City",
+  "country": "Mexico",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1948_mexico_old_mexico_hm_f3.jpg"
+ },
+ {
+  "test_id": "1964_la_hollywood_blvd_hm_f3",
+  "frame_id": "1964_la_hollywood_blvd_hm_f3",
+  "film_id": "1964_la_hollywood_blvd_hm",
+  "year": 1964,
+  "city": "Los Angeles",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   2,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1964_la_hollywood_blvd_hm_f3.jpg"
+ },
+ {
+  "test_id": "1964_nyc_road_trip_hm_f1",
+  "frame_id": "1964_nyc_road_trip_hm_f1",
+  "film_id": "1964_nyc_road_trip_hm",
+  "year": 1964,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1964_nyc_road_trip_hm_f1.jpg"
+ },
+ {
+  "test_id": "1964_sf_chinatown_smith_hm_f2",
+  "frame_id": "1964_sf_chinatown_smith_hm_f2",
+  "film_id": "1964_sf_chinatown_smith_hm",
+  "year": 1964,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1964_sf_chinatown_smith_hm_f2.jpg"
+ },
+ {
+  "test_id": "1965_nyc_times_square_ohio_hm_f2",
+  "frame_id": "1965_nyc_times_square_ohio_hm_f2",
+  "film_id": "1965_nyc_times_square_ohio_hm",
+  "year": 1965,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "parade_or_event",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1965_nyc_times_square_ohio_hm_f2.jpg"
+ },
+ {
+  "test_id": "1965_nyc_times_square_ohio_hm_f3",
+  "frame_id": "1965_nyc_times_square_ohio_hm_f3",
+  "film_id": "1965_nyc_times_square_ohio_hm",
+  "year": 1965,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1965_nyc_times_square_ohio_hm_f3.jpg"
+ },
+ {
+  "test_id": "1966_newport_news_hm_f1",
+  "frame_id": "1966_newport_news_hm_f1",
+  "film_id": "1966_newport_news_hm",
+  "year": 1966,
+  "city": "Newport News",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1966_newport_news_hm_f1.jpg"
+ },
+ {
+  "test_id": "1966_vietnam_jupp_hm_f1",
+  "frame_id": "1966_vietnam_jupp_hm_f1",
+  "film_id": "1966_vietnam_jupp_hm",
+  "year": 1966,
+  "city": "Saigon",
+  "country": "South Vietnam",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1966_vietnam_jupp_hm_f1.jpg"
+ },
+ {
+  "test_id": "1971_lagos_hm_f3",
+  "frame_id": "1971_lagos_hm_f3",
+  "film_id": "1971_lagos_hm",
+  "year": 1971,
+  "city": "Lagos",
+  "country": "Nigeria",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1971_lagos_hm_f3.jpg"
+ },
+ {
+  "test_id": "1971_lagos_hm_f4",
+  "frame_id": "1971_lagos_hm_f4",
+  "film_id": "1971_lagos_hm",
+  "year": 1971,
+  "city": "Lagos",
+  "country": "Nigeria",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1971_lagos_hm_f4.jpg"
+ },
+ {
+  "test_id": "1972_detroit_eastern_market_hm_f1",
+  "frame_id": "1972_detroit_eastern_market_hm_f1",
+  "film_id": "1972_detroit_eastern_market_hm",
+  "year": 1972,
+  "city": "Detroit",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   2,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1972_detroit_eastern_market_hm_f1.jpg"
+ },
+ {
+  "test_id": "1972_saigon_usaf_f5",
+  "frame_id": "1972_saigon_usaf_f5",
+  "film_id": "1972_saigon_usaf",
+  "year": 1972,
+  "city": "Saigon",
+  "country": "South Vietnam",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1972_saigon_usaf_f5.jpg"
+ },
+ {
+  "test_id": "1975_hong_kong_henrich_hm_f3",
+  "frame_id": "1975_hong_kong_henrich_hm_f3",
+  "film_id": "1975_hong_kong_henrich_hm",
+  "year": 1975,
+  "city": "Hong Kong",
+  "country": "Hong Kong",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1,
+   3
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1975_hong_kong_henrich_hm_f3.jpg"
+ },
+ {
+  "test_id": "1975_moscow_berlin_hm_f2",
+  "frame_id": "1975_moscow_berlin_hm_f2",
+  "film_id": "1975_moscow_berlin_hm",
+  "year": 1975,
+  "city": "Moscow",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "market_or_plaza",
+  "boxes": [
+   1
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1975_moscow_berlin_hm_f2.jpg"
+ },
+ {
+  "test_id": "1975_moscow_berlin_hm_f3",
+  "frame_id": "1975_moscow_berlin_hm_f3",
+  "film_id": "1975_moscow_berlin_hm",
+  "year": 1975,
+  "city": "Moscow",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1975_moscow_berlin_hm_f3.jpg"
+ },
+ {
+  "test_id": "1975_moscow_berlin_hm_f5",
+  "frame_id": "1975_moscow_berlin_hm_f5",
+  "film_id": "1975_moscow_berlin_hm",
+  "year": 1975,
+  "city": "Moscow",
+  "country": "USSR",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1975_moscow_berlin_hm_f5.jpg"
+ },
+ {
+  "test_id": "1975_nyc_central_park_ues_hm_f2",
+  "frame_id": "1975_nyc_central_park_ues_hm_f2",
+  "film_id": "1975_nyc_central_park_ues_hm",
+  "year": 1975,
+  "city": "New York",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1975_nyc_central_park_ues_hm_f2.jpg"
+ },
+ {
+  "test_id": "1976_osaka_taipei_hm_f2",
+  "frame_id": "1976_osaka_taipei_hm_f2",
+  "film_id": "1976_osaka_taipei_hm",
+  "year": 1976,
+  "city": "Osaka",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   2,
+   4
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1976_osaka_taipei_hm_f2.jpg"
+ },
+ {
+  "test_id": "1976_osaka_taipei_hm_f4",
+  "frame_id": "1976_osaka_taipei_hm_f4",
+  "film_id": "1976_osaka_taipei_hm",
+  "year": 1976,
+  "city": "Osaka",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1976_osaka_taipei_hm_f4.jpg"
+ },
+ {
+  "test_id": "1976_osaka_taipei_hm_f5",
+  "frame_id": "1976_osaka_taipei_hm_f5",
+  "film_id": "1976_osaka_taipei_hm",
+  "year": 1976,
+  "city": "Osaka",
+  "country": "Japan",
+  "region_group": "International",
+  "camera": null,
+  "scene": "waterfront_or_park",
+  "boxes": [
+   1,
+   3,
+   5,
+   7
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/1976_osaka_taipei_hm_f5.jpg"
+ },
+ {
+  "test_id": "2005_sf_haight_street_f2",
+  "frame_id": "2005_sf_haight_street_f2",
+  "film_id": "2005_sf_haight_street",
+  "year": 2005,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/2005_sf_haight_street_f2.jpg"
+ },
+ {
+  "test_id": "2005_sf_haight_street_f4",
+  "frame_id": "2005_sf_haight_street_f4",
+  "film_id": "2005_sf_haight_street",
+  "year": 2005,
+  "city": "San Francisco",
+  "country": "USA",
+  "region_group": "USA",
+  "camera": null,
+  "scene": "everyday_street",
+  "boxes": [
+   1,
+   2
+  ],
+  "sheet": "pilot/roadway/full/w14/sheets/2005_sf_haight_street_f4.jpg"
+ }
+]

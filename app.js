@@ -347,7 +347,7 @@ function computeAxisDomain() {
 // withHatFrames adds the film's targeted hat-only frames (Wave 12 on); only hat measures use them.
 function getFilmSubsetMetric(film, pred, numFn, denFn, minDen = 5, withHatFrames = false) {
   const base = withHatFrames ? film.frames.concat(film.hat_frames || []) : film.frames;
-  const frs = base.filter((fr) => fr.usable_outdoor_street && pred(fr, film));
+  const frs = base.filter((fr) => fr.usable_outdoor_street && fr.sampling !== "dense" && pred(fr, film));
   const num = frs.reduce((s, fr) => s + numFn(fr), 0);
   const den = frs.reduce((s, fr) => s + denFn(fr), 0);
   return { num, den, rate: den >= minDen ? num / den : null };
@@ -567,7 +567,7 @@ function intlHatCountries() {
   const set = new Set();
   DATA.films.forEach((film) => {
     if (film.region_group === "USA") return;
-    if (film.frames.concat(film.hat_frames || []).some((fr) => fr.usable_outdoor_street && (fr.men_hatted || 0) + (fr.men_bareheaded || 0) > 0)) set.add(film.country);
+    if (film.frames.concat(film.hat_frames || []).some((fr) => fr.usable_outdoor_street && fr.sampling !== "dense" && (fr.men_hatted || 0) + (fr.men_bareheaded || 0) > 0)) set.add(film.country);
   });
   return set.size;
 }
@@ -864,7 +864,8 @@ function syncFromHash() {
     const ov = parts[2] || "";
     if (FILM_MAP[fid]) {
       const film = FILM_MAP[fid];
-      const fIdx = Math.max(0, Math.min(film.frames.length - 1, (Number.isFinite(fnum) ? fnum : 1) - 1));
+      const byNum = film.frames.findIndex((fr) => fr.frame_num === fnum);
+      const fIdx = byNum >= 0 ? byNum : Math.max(0, Math.min(film.frames.length - 1, (Number.isFinite(fnum) ? fnum : 1) - 1));
       if (["figures", "hats", "social", "motion", "signs"].includes(ov)) {
         STATE.overlays = { figures: ov === "figures", hats: ov === "hats", social: ov === "social", motion: ov === "motion", signs: ov === "signs" };
       }
@@ -1515,7 +1516,7 @@ function renderChildrenControls() {
     items.push({
       name: "Children among pedestrians after 1975",
       val: `OR = ${post.odds_ratio.toFixed(2)} (p = ${post.p_value.toFixed(2)})`,
-      sub: `${reg.total_obs.toLocaleString()} boxed pedestrians in ${reg.n_films} films, controlling for parades, handheld cameras, city size and region. Once city size is controlled for, the post-1975 drop is not statistically significant. City size itself matters a great deal: children were much rarer in large cities (OR = ${metro.odds_ratio.toFixed(2)}, ${fmtP(metro.p_value)}).`,
+      sub: `${reg.total_obs.toLocaleString()} boxed pedestrians in ${reg.n_films} films, controlling for parades, handheld cameras, city size and region. Once city size is controlled for, the post-1975 drop is at the edge of statistical significance. City size itself matters a great deal: children were much rarer in large cities (OR = ${metro.odds_ratio.toFixed(2)}, ${fmtP(metro.p_value)}).`,
     });
   }
   items.forEach((c) => {
@@ -2490,7 +2491,7 @@ function renderMotorChart(mode = "three") {
   const pred = mode === "everyday" ? (fr) => fr.scene_type !== "parade_or_event" : () => true;
   const yearSeen = {};
   DATA.films.forEach((film) => {
-    const frs = film.frames.filter((fr) => fr.usable_outdoor_street && pred(fr));
+    const frs = film.frames.filter((fr) => fr.usable_outdoor_street && fr.sampling !== "dense" && pred(fr));
     const av = frs.reduce((s, fr) => s + fr.automobiles, 0);
     const hv = frs.reduce((s, fr) => s + fr.horse_vehicles, 0);
     if (av + hv < 1) return;
@@ -4857,31 +4858,36 @@ function renderInspector() {
   // 5-frame thumbnail strip
   const strip = document.getElementById("insp-strip");
   strip.innerHTML = "";
+  const thumb = (fItem, i) => el(
+    "button",
+    {
+      type: "button",
+      class: `strip-thumb${i === STATE.inspectorFrameIdx && !STATE.inspectorClipMode ? " active" : ""}`,
+      onClick: () => {
+        STATE.inspectorClipMode = false;
+        STATE.inspectorShowT1 = false;
+        STATE.inspectorZoomed = false;
+        STATE.inspectorFrameIdx = i;
+        renderInspector();
+      },
+    },
+    [
+      el("img", { src: fItem.rel_path, alt: fItem.sampling === "dense" ? `Extra frame ${fItem.frame_num - 100}` : `Frame ${fItem.frame_num}` }),
+      el("div", { class: "strip-thumb-lbl" }, [
+        el("span", { text: fItem.sampling === "dense" ? `+${fItem.frame_num - 100} · ${Math.round(fItem.timestamp_s)}s` : `F${fItem.frame_num} · ${fItem.timestamp_s}s` }),
+        el("span", { text: fItem.sampling === "dense" ? "" : fItem.usable_outdoor_street ? "Street" : "Excl." }),
+      ]),
+    ]
+  );
+  const dense = [];
   film.frames.forEach((fItem, i) => {
-    strip.appendChild(
-      el(
-        "button",
-        {
-          type: "button",
-          class: `strip-thumb${i === STATE.inspectorFrameIdx && !STATE.inspectorClipMode ? " active" : ""}`,
-          onClick: () => {
-            STATE.inspectorClipMode = false;
-            STATE.inspectorShowT1 = false;
-            STATE.inspectorZoomed = false;
-            STATE.inspectorFrameIdx = i;
-            renderInspector();
-          },
-        },
-        [
-          el("img", { src: fItem.rel_path, alt: `Frame ${fItem.frame_num}` }),
-          el("div", { class: "strip-thumb-lbl" }, [
-            el("span", { text: `F${fItem.frame_num} · ${fItem.timestamp_s}s` }),
-            el("span", { text: fItem.usable_outdoor_street ? "Street" : "Excl." }),
-          ]),
-        ]
-      )
-    );
+    if (fItem.sampling === "dense") dense.push([fItem, i]);
+    else strip.appendChild(thumb(fItem, i));
   });
+  if (dense.length) {
+    strip.appendChild(el("div", { class: "strip-dense-lbl", text: `${dense.length} extra frame${dense.length === 1 ? "" : "s"} with people, chosen by scanning the whole film (people coded; not used in the frame counts)` }));
+    strip.appendChild(el("div", { class: "strip-dense" }, dense.map(([fItem, i]) => thumb(fItem, i))));
+  }
 
   // Right-hand structured coding rail
   const body = document.getElementById("insp-frame-details");
@@ -5080,7 +5086,10 @@ function renderInspector() {
     body.appendChild(ul);
   }
 
-  document.getElementById("insp-counter").textContent = `Frame ${fr.frame_num} of ${film.frames.length}`;
+  const nEven = film.frames.filter((x) => x.sampling !== "dense").length;
+  document.getElementById("insp-counter").textContent = fr.sampling === "dense"
+    ? `Extra frame ${fr.frame_num - 100} of ${film.frames.length - nEven} · ${Math.round(fr.timestamp_s)}s`
+    : `Frame ${fr.frame_num} of ${nEven}`;
 }
 
 function initInspectorEvents() {
@@ -5641,13 +5650,15 @@ function initCitations() {
 /* ==================== BOOT ==================== */
 async function init() {
   const [resp, boxResp, wardResp, signsResp, cameosResp] = await Promise.all([
-    fetch("data/dataset.json?v=32"),
-    fetch("data/boxes_corpus.json?v=31").catch(() => null),
-    fetch("data/wardrobe_catalog.json?v=31").catch(() => null),
-    fetch("data/signs_boxes.json?v=32").catch(() => null),
+    fetch("data/dataset.json?v=33"),
+    fetch("data/boxes_corpus.json?v=32").catch(() => null),
+    fetch("data/wardrobe_catalog.json?v=32").catch(() => null),
+    fetch("data/signs_boxes.json?v=33").catch(() => null),
     fetch("data/cameos.json?v=31").catch(() => null),
   ]);
   DATA = await resp.json();
+  // Dense frames (wave 14 dense pass) join the film's frames for viewing; frame-level measures skip them
+  DATA.films.forEach((f) => { if (f.dense_frames) f.frames = f.frames.concat(f.dense_frames); });
   if (boxResp && boxResp.ok) {
     const bdata = await boxResp.json();
     (bdata.frames || []).forEach((fr) => { BOX_MAP[fr.frame_id] = fr; });

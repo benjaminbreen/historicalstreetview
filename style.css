@@ -2010,6 +2010,24 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
   display: block;
 }
 
+.strip-dense-lbl {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: 0.702rem;
+  color: #b7b0a4;
+  padding-top: 4px;
+}
+
+.strip-dense {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.strip-dense .strip-thumb { flex: 0 0 calc((100% - 32px) / 6); }
+
 .strip-thumb-lbl {
   display: flex;
   justify-content: space-between;
@@ -3231,7 +3249,7 @@ html[data-theme="dark"] .theme-icon-sun { opacity: 1; transform: none; }
   .w-detail-head { grid-template-columns: minmax(0, 1fr); }
   .sign-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inspector-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 46%); height: calc(100vh - 24px); }
-  .inspector-stage { min-height: 0; }
+  .inspector-stage { min-height: 0; overflow-y: auto; }
   .inspector-rail { min-height: 0; overflow-y: auto; border-left: none; border-top: 1px solid var(--hairline); }
 }
 

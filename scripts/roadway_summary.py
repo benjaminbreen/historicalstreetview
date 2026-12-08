@@ -20,7 +20,7 @@ D = json.loads((ROOT / "data/dataset.json").read_text())
 rows = json.loads((ROOT / "data/roadway_labels.json").read_text())
 audit = json.loads((ROOT / "data/roadway_audit.json").read_text())
 films = {f["film_id"]: f for f in D["films"]}
-frames = {fr["frame_id"]: fr for f in D["films"] for fr in f["frames"]}
+frames = {fr["frame_id"]: fr for f in D["films"] for fr in f["frames"] + (f.get("dense_frames") or [])}
 ROAD = {"roadway", "crossing"}
 ERAS = [(1888, 1911), (1912, 1932), (1933, 1954), (1955, 1975)]
 
