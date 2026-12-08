@@ -1,7 +1,7 @@
 .film-atlas { margin: 0 0 2rem; --atlas-ink: #24372f; --atlas-paper: #fbf3de; }
 .atlas-bar, .atlas-tools, .atlas-legend, .atlas-legend span { display: flex; align-items: center; }
 .atlas-bar { justify-content: space-between; gap: .7rem 1rem; flex-wrap: wrap; margin: 0 0 .65rem; }
-#map-summary-label { margin: 0; color: var(--ink-2); font: .82rem/1.4 var(--mono); }
+#map-summary-label { margin: 0; color: var(--ink-2); font: 0.886rem/1.4 var(--mono); }
 .atlas-tools { border: 1px solid var(--hairline-strong); border-radius: 3px; overflow: hidden; background: var(--paper); }
 .atlas-tools :is(select,button) { margin: 0; border: 0; border-radius: 0; padding: 0 .65rem; height: 36px; background: transparent; color: var(--ink); font: .84rem/1 var(--sans); cursor: pointer; }
 .atlas-tools select { width: 9.4rem; }

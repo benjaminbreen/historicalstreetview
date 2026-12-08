@@ -428,7 +428,7 @@ function drawPrivacyPauseBand(svg, xScale, M, ih, compact = false, showLabel = t
     y: M.top + 11,
     "text-anchor": "end",
     fill: "var(--c-band-text)",
-    "font-family": "IBM Plex Mono, monospace",
+    "font-family": "Overpass Mono, monospace",
     "font-size": compact ? 7.6 : 8.2,
     "pointer-events": "none",
   }, compact ? "2010–19 pause" : "2010–19 · privacy pause"));
@@ -544,7 +544,7 @@ function drawEraCurve(svg, eras, xScale, yScale, color, opts = {}) {
             stroke: "var(--paper)",
             "stroke-width": 3.8,
             "paint-order": "stroke",
-            "font-family": "IBM Plex Mono, monospace",
+            "font-family": "Overpass Mono, monospace",
             "font-size": labelSize,
             "font-weight": 500,
             "pointer-events": "none",
@@ -619,7 +619,7 @@ function chartFrame(container, { W: fullW, H: fullH, M: fullM, compactH = 300, y
     compact, W, H, M, iw, ih,
     xScale: (yr) => M.left + ((yr - X_MIN) / (X_MAX - X_MIN)) * iw,
     yScale: (r) => M.top + (1 - Math.min(1, Math.max(0, r / yMax))) * ih,
-    axisText: { fill: compact ? "var(--ink-2)" : "var(--ink-3)", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? 11.5 : 10 },
+    axisText: { fill: compact ? "var(--ink-2)" : "var(--ink-3)", "font-family": "Overpass Mono, monospace", "font-size": compact ? 11.5 : 10 },
     yearTicks: compact ? YEAR_TICKS.filter((_, i) => i % 3 === 0 || i === YEAR_TICKS.length - 1) : YEAR_TICKS,
     labelSize: compact ? 11 : 10.2,
     annotSize: compact ? 11 : 9.2,
@@ -658,7 +658,7 @@ function drawChartLegend(container, svg, items, f, { spacing = 5.6, gap = 26 } =
   const legY = f.H - 8;
   items.reduce((lx, it) => {
     svg.appendChild(svgEl("circle", { cx: lx + 3.5, cy: legY - 3, r: 3.2, fill: it.c }));
-    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "var(--c-label)", "font-family": "Inter, sans-serif", "font-size": 10.5 }, it.t));
+    svg.appendChild(svgEl("text", { x: lx + 11, y: legY, fill: "var(--c-label)", "font-family": "Overpass, sans-serif", "font-size": 10.5 }, it.t));
     return lx + it.t.length * spacing + gap;
   }, f.M.left);
 }
@@ -1057,7 +1057,7 @@ function renderSocialChart(mode = "solo") {
     const x1 = xScale(1933);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "var(--teal)", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--teal)", opacity: "0.8", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "1933–75" : "Window tested in the model (1933–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--teal)", opacity: "0.8", "font-family": "Overpass Mono, monospace", "font-size": f.annotSize }, compact ? "1933–75" : "Window tested in the model (1933–1975)"));
   }
   drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
   drawPercentAxes(svg, f);
@@ -1065,7 +1065,7 @@ function renderSocialChart(mode = "solo") {
   // Whyte / MIT PNAS 1980 baseline vertical dashed line
   const wX = xScale(1980);
   svg.appendChild(svgEl("line", { x1: wX, x2: wX, y1: M.top, y2: M.top + ih, stroke: "var(--vermilion)", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-  svg.appendChild(svgEl("text", { x: wX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "var(--vermilion)", "font-family": "IBM Plex Mono, monospace", "font-size": f.annotSize }, compact ? "Whyte 1980" : "Whyte (1980)"));
+  svg.appendChild(svgEl("text", { x: wX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "var(--vermilion)", "font-family": "Overpass Mono, monospace", "font-size": f.annotSize }, compact ? "Whyte 1980" : "Whyte (1980)"));
 
   if (mode === "everyday") {
     drawEraCurve(svg, bg.solo_everyday.eras, xScale, yScale, "var(--teal)", { offsetX: -3, labelDy: -10, labelSize: f.labelSize });
@@ -1551,7 +1551,7 @@ function renderHatChart(mode = "all") {
   // JFK reference line
   const jfkX = xScale(1961);
   svg.appendChild(svgEl("line", { x1: jfkX, x2: jfkX, y1: M.top, y2: M.top + ih, stroke: "var(--vermilion)", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-  svg.appendChild(svgEl("text", { x: jfkX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "var(--vermilion)", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9.5 }, compact ? "JFK, 1961" : "JFK (Jan 1961)"));
+  svg.appendChild(svgEl("text", { x: jfkX + 5, y: compact ? M.top - 8 : M.top + 11, fill: "var(--vermilion)", "font-family": "Overpass Mono, monospace", "font-size": compact ? f.annotSize : 9.5 }, compact ? "JFK, 1961" : "JFK (Jan 1961)"));
 
   const isBoxed = mode === "boxed";
   const pred = mode === "everyday"
@@ -1692,7 +1692,7 @@ function renderCasualizationChart(mode = "formal-vs-casual") {
     const x1 = xScale(1955);
     const x2 = xScale(1975);
     svg.appendChild(svgEl("rect", { x: x1, y: M.top, width: x2 - x1, height: ih, fill: "var(--vermilion)", opacity: "0.055" }));
-    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--vermilion)", opacity: "0.85", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? f.annotSize : 9 }, compact ? "lag" : "Lag (1955–1975)"));
+    svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: compact ? M.top - 8 : M.top + 12, "text-anchor": "middle", fill: "var(--vermilion)", opacity: "0.85", "font-family": "Overpass Mono, monospace", "font-size": compact ? f.annotSize : 9 }, compact ? "lag" : "Lag (1955–1975)"));
   }
   drawPrivacyPauseBand(svg, xScale, M, ih, compact, !compact);
   drawPercentAxes(svg, f);
@@ -1825,7 +1825,7 @@ function buildDetailTimelineSvg(insts) {
   const bw = (W - padL - padR - gap * (counts.length - 1)) / counts.length;
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "width:100%;display:block;" });
-  svg.appendChild(svgEl("text", { x: padL, y: 11, fill: "var(--ink-3)", "font-family": "IBM Plex Mono, monospace", "font-size": 9 }, "INSTANCES BY ERA (1888–2024)"));
+  svg.appendChild(svgEl("text", { x: padL, y: 11, fill: "var(--ink-3)", "font-family": "Overpass Mono, monospace", "font-size": 9 }, "INSTANCES BY ERA (1888–2024)"));
   counts.forEach((c, i) => {
     const x = padL + i * (bw + gap);
     const bh = c.n > 0 ? Math.max(3, (c.n / maxN) * plotH) : 1.5;
@@ -1837,13 +1837,13 @@ function buildDetailTimelineSvg(insts) {
     if (c.n > 0) {
       svg.appendChild(svgEl("text", {
         x: (x + bw / 2).toFixed(1), y: Math.max(padT + 8, y - 3).toFixed(1),
-        "text-anchor": "middle", fill: "var(--ink)", "font-family": "IBM Plex Mono, monospace", "font-size": 8.5,
+        "text-anchor": "middle", fill: "var(--ink)", "font-family": "Overpass Mono, monospace", "font-size": 8.5,
       }, String(c.n)));
     }
     if (i % 2 === 0 || i === counts.length - 1) {
       svg.appendChild(svgEl("text", {
         x: (x + bw / 2).toFixed(1), y: H - 6, "text-anchor": "middle",
-        fill: "var(--ink-3)", "font-family": "IBM Plex Mono, monospace", "font-size": 8.2,
+        fill: "var(--ink-3)", "font-family": "Overpass Mono, monospace", "font-size": 8.2,
       }, c.lbl));
     }
   });
@@ -2353,7 +2353,7 @@ function drawMotorLegend(container, svg, series, left, height, compact) {
     let x = left;
     for (const item of series) {
       svg.appendChild(svgEl("circle", { cx: x + 3.5, cy: height - 11, r: 3.5, fill: item.color }));
-      svg.appendChild(svgEl("text", { x: x + 11, y: height - 8, fill: "var(--c-label)", "font-family": "Inter, sans-serif", "font-size": 10.5 }, item.label));
+      svg.appendChild(svgEl("text", { x: x + 11, y: height - 8, fill: "var(--c-label)", "font-family": "Overpass, sans-serif", "font-size": 10.5 }, item.label));
       x += item.label.length * 6.3 + 28;
     }
     return;
@@ -2438,7 +2438,7 @@ function renderMotorChart(mode = "three") {
   const crosshair = attachCrosshair(svg, M, W, H, ih);
   drawPrivacyPauseBand(svg, xScale, M, ih, false, !compact);
   const sparseNote = compact ? PAUSE_NOTE : "";
-  const axisText = { fill: compact ? "var(--ink-2)" : "var(--ink-3)", "font-family": "IBM Plex Mono, monospace", "font-size": compact ? 12 : 10 };
+  const axisText = { fill: compact ? "var(--ink-2)" : "var(--ink-3)", "font-family": "Overpass Mono, monospace", "font-size": compact ? 12 : 10 };
   const yearTicks = compact ? YEAR_TICKS.filter((_, i) => i % 3 === 0 || i === YEAR_TICKS.length - 1) : YEAR_TICKS;
   container.append(svg);
 
@@ -2459,7 +2459,7 @@ function renderMotorChart(mode = "three") {
     const cx = xScale(crossoverYear);
     svg.appendChild(svgEl("line", { x1: cx, x2: cx, y1: compact ? 23 : M.top, y2: mode === "three" ? yScale(.5) : M.top + ih,
       stroke: "var(--teal)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: ".7" }));
-    svg.appendChild(svgEl("text", { x: cx + 5, y: compact ? 19 : M.top + 12, fill: "var(--teal)", "font-family": "Inter, sans-serif", "font-size": compact ? 12 : 10 },
+    svg.appendChild(svgEl("text", { x: cx + 5, y: compact ? 19 : M.top + 12, fill: "var(--teal)", "font-family": "Overpass, sans-serif", "font-size": compact ? 12 : 10 },
       compact ? `c. ${Math.round(crossoverYear)} · Autos overtake horses` : `50% (~${crossoverYear})`));
   }
 
@@ -2791,7 +2791,7 @@ function renderAslChart() {
   const breakTop = M.top + 10;
   const y = (sec) => M.top + (1 - Math.min(1, sec / axisMax)) * (ih - 10) + 10;
   const fs = compact ? 11 : 10;
-  const mono = { "font-family": "IBM Plex Mono, monospace" };
+  const mono = { "font-family": "Overpass Mono, monospace" };
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Median shot length by era" });
   container.appendChild(svg);
@@ -3859,7 +3859,7 @@ function renderGarmentStudio() {
     svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: i === 0 ? "var(--c-grid-mid)" : "var(--c-grid)", "stroke-width": 1 }));
     svg.appendChild(svgEl("text", {
       x: M.left - 8, y: y + 3.5, "text-anchor": "end", fill: "var(--c-label)",
-      "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
+      "font-family": "Overpass Mono, monospace", "font-size": 10.5,
     }, `${Math.round(val * 100)}%`));
   }
 
@@ -3869,7 +3869,7 @@ function renderGarmentStudio() {
     svg.appendChild(svgEl("line", { x1: x, x2: x, y1: M.top + ih, y2: M.top + ih + 4, stroke: "var(--c-tick)" }));
     svg.appendChild(svgEl("text", {
       x, y: M.top + ih + 17, "text-anchor": "middle", fill: "var(--c-label)",
-      "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
+      "font-family": "Overpass Mono, monospace", "font-size": 10.5,
     }, String(yr)));
   });
 
@@ -3900,7 +3900,7 @@ function renderGarmentStudio() {
   // Subtle y-axis unit caption
   svg.appendChild(svgEl("text", {
     x: M.left + 4, y: M.top - 9, fill: "var(--c-label)",
-    "font-family": "IBM Plex Mono, monospace", "font-size": 9.8,
+    "font-family": "Overpass Mono, monospace", "font-size": 9.8,
   }, "% OF VERIFIED PEDESTRIANS IN EACH ERA"));
 
   chartWrap.appendChild(svg);
@@ -3986,13 +3986,13 @@ function renderCoverageChart() {
       const px1 = M.left + pStartIdx * step - 2;
       const px2 = M.left + (pEndIdx + 1) * step + 2;
       svg.appendChild(svgEl("rect", { x: px1, y: M.top - 4, width: px2 - px1, height: ih + 4, fill: "var(--c-band)", opacity: "0.28", rx: 2 }));
-      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "var(--c-band-text)", "font-family": "IBM Plex Mono, monospace", "font-size": 10.5 }, "2010–19"));
+      svg.appendChild(svgEl("text", { x: (px1 + px2) / 2, y: M.top + 8, "text-anchor": "middle", fill: "var(--c-band-text)", "font-family": "Overpass Mono, monospace", "font-size": 10.5 }, "2010–19"));
     }
 
     [0, 10, 20].forEach((v) => {
       const y = yScale(v);
       svg.appendChild(svgEl("line", { x1: M.left, x2: W - M.right, y1: y, y2: y, stroke: v === 0 ? "var(--c-grid-mid)" : "var(--c-grid)" }));
-      svg.appendChild(svgEl("text", { x: M.left - 6, y: y + 3, "text-anchor": "end", fill: "var(--ink-2)", "font-family": "IBM Plex Mono, monospace", "font-size": 11 }, String(v)));
+      svg.appendChild(svgEl("text", { x: M.left - 6, y: y + 3, "text-anchor": "end", fill: "var(--ink-2)", "font-family": "Overpass Mono, monospace", "font-size": 11 }, String(v)));
     });
 
     bins.forEach((b, i) => {
@@ -4022,14 +4022,14 @@ function renderCoverageChart() {
         svg.appendChild(svgEl("text", {
           x: x + bw / 2, y: Math.max(M.top + 8, y - 3),
           "text-anchor": "middle", fill: "var(--c-label)",
-          "font-family": "IBM Plex Mono, monospace", "font-size": 10.5,
+          "font-family": "Overpass Mono, monospace", "font-size": 10.5,
         }, String(b.usable_films)));
       }
       if (i === 0 || b.start % 15 === 0 || b.start === 1995 || b.start === 2020) {
         svg.appendChild(svgEl("text", {
           x: x + bw / 2, y: M.top + ih + 15,
           "text-anchor": "middle", fill: "var(--ink-2)",
-          "font-family": "IBM Plex Mono, monospace", "font-size": 11,
+          "font-family": "Overpass Mono, monospace", "font-size": 11,
         }, String(b.start)));
       }
     });
@@ -4638,7 +4638,7 @@ function renderInspectorOverlays(fr) {
       const tw = lbl.length > 1 ? 22 : 16;
       const ty = Math.max(0, by1 - 15);
       g.appendChild(svgEl("rect", { x: bx1, y: ty, width: tw, height: 15, fill: stroke, rx: 1.5 }));
-      g.appendChild(svgEl("text", { x: bx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 10, "font-weight": 600 }, lbl));
+      g.appendChild(svgEl("text", { x: bx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "Overpass Mono, monospace", "font-size": 10, "font-weight": 600 }, lbl));
     }
 
     // Pink Hat / Dashed Bareheaded boxes (FIX: never draw dashed "bareheaded" box on unclear headwear!)
@@ -4661,7 +4661,7 @@ function renderInspectorOverlays(fr) {
           const tw = lbl.length > 1 ? 20 : 15;
           const ty = Math.max(0, hy1 - 14);
           g.appendChild(svgEl("rect", { x: hx1, y: ty, width: tw, height: 14, fill: hStroke, rx: 1.5 }));
-          g.appendChild(svgEl("text", { x: hx1 + tw / 2, y: ty + 10.5, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
+          g.appendChild(svgEl("text", { x: hx1 + tw / 2, y: ty + 10.5, "text-anchor": "middle", fill: "#11100e", "font-family": "Overpass Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
         }
       }
     }
@@ -4753,7 +4753,7 @@ function renderInspectorOverlays(fr) {
       const tw = lbl.length > 2 ? 26 : 20;
       const ty = Math.max(0, sy1 - 15);
       g.appendChild(svgEl("rect", { x: sx1, y: ty, width: tw, height: 15, fill: "#f59e0b", rx: 1.5 }));
-      g.appendChild(svgEl("text", { x: sx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "IBM Plex Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
+      g.appendChild(svgEl("text", { x: sx1 + tw / 2, y: ty + 11, "text-anchor": "middle", fill: "#11100e", "font-family": "Overpass Mono, monospace", "font-size": 9.5, "font-weight": 600 }, lbl));
 
       g.addEventListener("mouseenter", (evt) => {
         svg.classList.add("has-focus");

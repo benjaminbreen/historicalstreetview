@@ -35,7 +35,7 @@
 .about-playback.is-paused .play-icon { display: inline; }
 .about-caption, .about-frame-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; }
 .about-caption { margin-top: .45rem; padding-top: .5rem; border-top: 1px solid var(--hairline-strong); }
-.about-place { font: .76rem/1.5 var(--mono); color: var(--ink-2); }
+.about-place { font: 0.821rem/1.5 var(--mono); color: var(--ink-2); }
 .about-action, .about-frame-links { font: .81rem/1.5 var(--sans); }
 .about-action { text-decoration: underline; text-underline-offset: .17em; }
 .about-frame-links { margin-top: .55rem; }
