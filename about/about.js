@@ -1,4 +1,4 @@
-import { letters } from "./specimens.js";
+import { letters } from "./specimens.js?v=57";
 import { createWalkingFigure } from "./walking-figure.js";
 
 const svgNS = "http://www.w3.org/2000/svg";
@@ -86,7 +86,7 @@ export function createAboutPage(panel, films, signs, openFrame) {
       lastLetters.set(ch, cut);
       const [x, y, w, h] = cut.crop;
       const image = svg("svg", { viewBox: [x,y,w,h].join(" "), "aria-hidden": true, focusable: false });
-      image.append(svg("image", { href: cut.sign.img, width: cut.size[0], height: cut.size[1] }));
+      image.append(svg("image", { href: cut.img || "media/signs_v2/" + cut.frame + "_s" + cut.sign.sid + ".webp", width: cut.size[0], height: cut.size[1] }));
       const button = document.createElement("button");
       button.type = "button";
       button.style.setProperty("--letter-ratio", w / h);

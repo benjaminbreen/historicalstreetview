@@ -1,4 +1,4 @@
-import { createAboutPage } from "./about/about.js";
+import { createAboutPage } from "./about/about.js?v=57";
 import { createWorkPage, drawPortraitTimeline } from "./work/work.js";
 import { createColorPage, drawPalette } from "./color/color.js";
 import { createFilmAtlas } from "./maps/film-atlas.js";
@@ -821,7 +821,7 @@ function setView(viewName, pushHash = true) {
   if (viewName === "work" && OCC) workPage ||= createWorkPage(document.getElementById("view-work"), OCC, WORK_API);
   if (viewName === "color" && COLORS) colorPage ||= createColorPage(document.getElementById("view-color"), COLORS, WORK_API);
   if (enteringAbout) {
-    aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: SIGNS_DATA.about_items || SIGNS_DATA.items }, openAboutFrame);
+    aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: [...(SIGNS_DATA.about_items || []), ...SIGNS_DATA.items] }, openAboutFrame);
     aboutPage.refresh();
   }
   if (pushHash && !STATE.inspectorFilmId) {
