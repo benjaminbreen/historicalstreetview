@@ -1,0 +1,464 @@
+[
+ {
+  "test_id": "1945_berlin_prepares_winter_f3",
+  "year": 1945,
+  "city": "Berlin",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1945_berlin_prepares_winter_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1946_atlantic_city_easter_parade_f2",
+  "year": 1946,
+  "city": "Atlantic City",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1946_atlantic_city_easter_parade_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1946_easter_crowds_b_f2",
+  "year": 1946,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1946_easter_crowds_b_f2.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1946_japan_elections_a_f2",
+  "year": 1946,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1946_japan_elections_a_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1946_san_antonio_newsreel_f5",
+  "year": 1946,
+  "city": "San Antonio",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1946_san_antonio_newsreel_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1946_steel_strike_pickets_f2",
+  "year": 1946,
+  "city": "Pittsburgh",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1946_steel_strike_pickets_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1947_bombay_unrest_f4",
+  "year": 1947,
+  "city": "Bombay",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_bombay_unrest_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1947_hollywood_movie_strike_f2",
+  "year": 1947,
+  "city": "Hollywood",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_hollywood_movie_strike_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1947_milwaukee_blizzard_f2",
+  "year": 1947,
+  "city": "Milwaukee",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_milwaukee_blizzard_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1947_modern_jerusalem_f1",
+  "year": 1947,
+  "city": "Jerusalem",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_modern_jerusalem_f1.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1947_shanghai_market_f4",
+  "year": 1947,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_shanghai_market_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   4
+  ]
+ },
+ {
+  "test_id": "1947_tokyo_floods_f3",
+  "year": 1947,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_tokyo_floods_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1947_trieste_student_strike_f3",
+  "year": 1947,
+  "city": "Trieste",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1947_trieste_student_strike_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1948_american_legion_parade_f4",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_american_legion_parade_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1948_berlin_merci_train_f3",
+  "year": 1948,
+  "city": "Berlin",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_berlin_merci_train_f3.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1948_berlin_today_sector_f3",
+  "year": 1948,
+  "city": "Berlin",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_berlin_today_sector_f3.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1948_denver_truman_f1",
+  "year": 1948,
+  "city": "Denver",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_denver_truman_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1948_independence_truman_snow_f2",
+  "year": 1948,
+  "city": "Independence",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_independence_truman_snow_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "test_id": "1948_japan_black_market_f5",
+  "year": 1948,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_japan_black_market_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "test_id": "1948_jerusalem_celebrates_f4",
+  "year": 1948,
+  "city": "Jerusalem",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_jerusalem_celebrates_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1948_nyc_communist_parade_f2",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_nyc_communist_parade_f2.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1948_nyc_communist_parade_f5",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_nyc_communist_parade_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1948_nyc_copenhagen_may_day_f4",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_nyc_copenhagen_may_day_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1948_nyc_snow_buries_a_f4",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_nyc_snow_buries_a_f4.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1948_nyc_wall_street_strike_f2",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_nyc_wall_street_strike_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1948_rome_wallace_f4",
+  "year": 1948,
+  "city": "Rome",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_rome_wallace_f4.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1948_shanghai_anti_us_demo_f2",
+  "year": 1948,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_shanghai_anti_us_demo_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "test_id": "1948_sweden_communist_demo_a_f1",
+  "year": 1948,
+  "city": "Stockholm",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_sweden_communist_demo_a_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "test_id": "1948_sweden_communist_demo_a_f4",
+  "year": 1948,
+  "city": "Stockholm",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_sweden_communist_demo_a_f4.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1948_tokyo_palace_new_year_f1",
+  "year": 1948,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1948_tokyo_palace_new_year_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1949_blizzard_scenes_f1",
+  "year": 1949,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1949_blizzard_scenes_f1.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1949_french_strike_scranton_f3",
+  "year": 1949,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1949_french_strike_scranton_f3.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1950_midinettes_strike_f2",
+  "year": 1950,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1950_midinettes_strike_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1950_nyc_union_square_peace_rally_f2",
+  "year": 1950,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1950_nyc_union_square_peace_rally_f2.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1951_canada_ukrainian_festival_f2",
+  "year": 1951,
+  "city": "Winnipeg",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1951_canada_ukrainian_festival_f2.jpg",
+  "boxes": [
+   1
+  ]
+ },
+ {
+  "test_id": "1953_newsreel_1953_r440_f5",
+  "year": 1953,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1953_newsreel_1953_r440_f5.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1965_selma_newsreel_f1",
+  "year": 1965,
+  "city": "Selma",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1965_selma_newsreel_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1967_newsreel_1967_r32_f1",
+  "year": 1967,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15/sheets/1967_newsreel_1967_r32_f1.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ]
+ }
+]

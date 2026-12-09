@@ -363,6 +363,7 @@ function sourceLabel(src) {
   if (src === "ia") return "Internet Archive";
   if (src === "loc") return "Library of Congress";
   if (src === "commons") return "Wikimedia Commons";
+  if (src === "nara") return "National Archives";
   return src || "Source archive";
 }
 

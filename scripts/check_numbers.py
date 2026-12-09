@@ -179,7 +179,9 @@ CLAIMS = [
 
     # --- women ---
     (IDX, r"Before 1933, women made up about one in five", lambda: all(17 <= e["rate"] * 100 <= 23 for e in eras_between("box_grounded.female_share", 1888, 1932))),
-    (IDX, r"middle of the century, to between a quarter and a third, then", lambda: all(22 <= e["rate"] * 100 <= 34 for e in eras_between("box_grounded.female_share", 1933, 1999))),
+    (IDX, r"Their share stayed near that level until the mid-1950s, then rose to between a quarter and a third",
+     lambda: all(17 <= e["rate"] * 100 <= 23 for e in eras_between("box_grounded.female_share", 1933, 1954))
+     and all(22 <= e["rate"] * 100 <= 34 for e in eras_between("box_grounded.female_share", 1955, 1999))),
 
     # ================= README =================
     (RD, r"back to 1888 across ([\d,]+) box-verified pedestrians", [T["box_valid_figures"]]),
@@ -192,7 +194,7 @@ CLAIMS = [
     (RD, r"Lingering \(\+1\.0s pairs, people on foot\) was (\d+\.\d)%–(\d+\.\d)% in 1933–1975, compared with (\d+\.\d)%–(\d+\.\d)% in 1888–1932, (\d+\.\d)% in 1976–1999, (\d+\.\d)% in 2000–2009 \(plaza/event-heavy\), and (\d+\.\d)% in 2010–2024",
      [*era_range("box_grounded.lingering_all", 1933, 1975), *era_range("box_grounded.lingering_all", 1888, 1932),
       era("box_grounded.lingering_all", "1976–1999"), era("box_grounded.lingering_all", "2000–2009"), era("box_grounded.lingering_all", "2010–2024")]),
-    (RD, r"The controlled estimate points the same way and sits at the 5% line: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
+    (RD, r"The controlled estimate points the same way and falls below the 5% line: OR = (\d\.\d+), p = (0\.\d+) \(archival-only OR = (\d\.\d+), p = (0\.\d+)\)",
      [coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["odds_ratio"], coef(BG["regressions"]["lingering_1933_1975_peak"], "midcentury_peak")["p_value"],
       coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["odds_ratio"], coef(S["robustness"]["archival_pre2010"]["box_lingering_peak"], "midcentury_peak")["p_value"]]),
     (RD, r"\((\d+)% in 1888–1911, (\d+)% in 1912–1932\)\. The share fell to (\d+)% in 1933–1954 and about (\d+)% in 1955–1999, and (\d+) of the (\d+) children",
@@ -228,7 +230,7 @@ CLAIMS = [
     (RD, r"Across ([\d,]+) road and rail vehicles, horse-drawn traffic fell from (\d+\.\d)% \(1888–1903\) to (\d+\.\d)% \(1946–1954\)",
      [T["automobiles"] + T["horse_vehicles"] + T["streetcars"], era("transit_horse", "1888–1903"), era("transit_horse", "1946–1954")]),
     (RD, r"crossover ~(\d{4}\.\d) in both full", [S["motor_crossover_year"]]),
-    (RD, r"rose from ~(\d+)% \(1888–1932\) to ~(\d+)%–(\d+)% \(1933–1999\), (\d+)% \(2000–2009\) and (\d+)% \(2010–2024\)",
+    (RD, r"went from ~(\d+)% \(1888–1932\) to ~(\d+)%–(\d+)% \(1933–1999\), (\d+)% \(2000–2009\) and (\d+)% \(2010–2024\)",
      [pooled("box_grounded.female_share", 1888, 1932), *era_range("box_grounded.female_share", 1933, 1999),
       era("box_grounded.female_share", "2000–2009"), era("box_grounded.female_share", "2010–2024")]),
     (RD, r"\((\d[\d,]*) frames total\)", [T["frames_sampled"]]),

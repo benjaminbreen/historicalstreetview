@@ -26,7 +26,7 @@ OUT_MEDIA = SITE / "media/work"
 rng = np.random.default_rng(1960)
 
 KEY = {}
-for f in ("key.json", "key_w14.json", "key_w14d.json"):
+for f in ("key.json", "key_w14.json", "key_w14d.json", "key_w15.json", "key_w15d.json"):
     KEY.update(json.loads((RC / "private" / f).read_text()))
 films = {f["film_id"]: f for f in json.loads((SITE / "data/dataset.json").read_text())["films"]}
 frame_num = {fr["frame_id"]: fr["frame_num"] for f in films.values() for fr in f.get("frames", [])}

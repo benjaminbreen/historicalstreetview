@@ -1,0 +1,360 @@
+[
+ {
+  "test_id": "1946_atlantic_city_easter_parade_d03",
+  "year": 1946,
+  "city": "Atlantic City",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1946_atlantic_city_easter_parade_d03.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1946_easter_crowds_a_d03",
+  "year": 1946,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1946_easter_crowds_a_d03.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1946_japan_elections_b_d01",
+  "year": 1946,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1946_japan_elections_b_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1946_steel_strike_pickets_d01",
+  "year": 1946,
+  "city": "Pittsburgh",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1946_steel_strike_pickets_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1947_bombay_unrest_d02",
+  "year": 1947,
+  "city": "Bombay",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1947_bombay_unrest_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "test_id": "1947_rome_evita_peron_d02",
+  "year": 1947,
+  "city": "Rome",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1947_rome_evita_peron_d02.jpg",
+  "boxes": [
+   1,
+   2
+  ]
+ },
+ {
+  "test_id": "1947_trieste_student_strike_d04",
+  "year": 1947,
+  "city": "Trieste",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1947_trieste_student_strike_d04.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1948_american_legion_parade_d09",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_american_legion_parade_d09.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ]
+ },
+ {
+  "test_id": "1948_denver_truman_d02",
+  "year": 1948,
+  "city": "Denver",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_denver_truman_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1948_italy_pre_elections_d01",
+  "year": 1948,
+  "city": "Rome",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_italy_pre_elections_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1948_japan_black_market_d04",
+  "year": 1948,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_japan_black_market_d04.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1948_japan_black_market_d13",
+  "year": 1948,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_japan_black_market_d13.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1948_nyc_copenhagen_may_day_d03",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_nyc_copenhagen_may_day_d03.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "test_id": "1948_nyc_snow_buries_a_d04",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_nyc_snow_buries_a_d04.jpg",
+  "boxes": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "test_id": "1948_nyc_wall_street_strike_d01",
+  "year": 1948,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_nyc_wall_street_strike_d01.jpg",
+  "boxes": [
+   2
+  ]
+ },
+ {
+  "test_id": "1948_shanghai_anti_us_demo_d01",
+  "year": 1948,
+  "city": "Shanghai",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_shanghai_anti_us_demo_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "test_id": "1948_tokyo_palace_new_year_d02",
+  "year": 1948,
+  "city": "Tokyo",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1948_tokyo_palace_new_year_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1949_french_strike_scranton_d04",
+  "year": 1949,
+  "city": "Paris",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1949_french_strike_scranton_d04.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "test_id": "1956_newsreel_1956_r11_d02",
+  "year": 1956,
+  "city": "London",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1956_newsreel_1956_r11_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ {
+  "test_id": "1963_newsreel_1963_r27_d05",
+  "year": 1963,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1963_newsreel_1963_r27_d05.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1965_selma_newsreel_d01",
+  "year": 1965,
+  "city": "Selma",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1965_selma_newsreel_d01.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "test_id": "1967_newsreel_1967_r32_d02",
+  "year": 1967,
+  "city": "New York",
+  "sheet": "/Users/benbreen/Code/street-and-lens/pilot/roadway/full/w15d/sheets/1967_newsreel_1967_r32_d02.jpg",
+  "boxes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ }
+]
