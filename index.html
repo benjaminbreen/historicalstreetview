@@ -60,6 +60,7 @@
   <link rel="stylesheet" href="about/about.css?v=2" />
   <link rel="stylesheet" href="work/work.css?v=2" />
   <link rel="stylesheet" href="color/color.css?v=2" />
+  <link rel="stylesheet" href="experiments/experiments.css?v=1" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -1361,6 +1362,87 @@
     </section>
 
     <!-- ==================== VIEW 5: NOTABLE CAMEOS (CURATOR'S CABINET, FOOTER-LINKED) ==================== -->
+    <section class="view" id="view-experiments" data-view-panel="experiments" aria-labelledby="exp-title" hidden>
+      <div class="shell shell-wide work-page">
+        <header class="work-hero">
+          <p class="work-kicker">Experiment &middot; December 2026</p>
+          <h1 class="work-title" id="exp-title">Shot-by-shot coding of 30 Prelinger films</h1>
+          <p class="work-lead">
+            Every shot in the archive's 30 films from the Prelinger Archives (7.8 hours, 3,869 shots) was coded by Claude Opus from contact sheets: where the shot was taken, what event it shows, how it was framed and moved, and any clue to its date. The aim was to test whether this can be done reliably enough to map films street by street and to check catalog dates.
+          </p>
+        </header>
+
+        <section class="work-section" id="exp-dates">
+          <h2>Dates in the frame</h2>
+          <p class="work-narrow">
+            Marquees, newspapers, posters and signs date several films more closely than their catalog records, and in some cases differently. All eight of these readings were checked against full-resolution frames.
+          </p>
+          <div class="exp-frames">
+            <figure><img src="media/experiments/nyt.webp" alt="New York Times front page dated Wednesday, June 12, 1957" loading="lazy" width="640" height="480" /><figcaption><strong><em>City of Magic</em></strong> (catalog 1957). A <em>New York Times</em> of June 12, 1957.</figcaption></figure>
+            <figure><img src="media/experiments/roxy.webp" alt="Roxy marquee for Lady and the Tramp" loading="lazy" width="640" height="480" /><figcaption><strong>Same film.</strong> <em>Lady and the Tramp</em> at the Roxy, summer 1955. Other marquees show late 1958, so the film was shot over several years.</figcaption></figure>
+            <figure><img src="media/experiments/onthebeach.webp" alt="Posters at the Oak Park station including On the Beach" loading="lazy" width="640" height="480" /><figcaption><strong>Lake Street El</strong> (catalog 1964). Posters for <em>On the Beach</em> and a stock show of Nov. 27&ndash;Dec. 5 point to late 1959.</figcaption></figure>
+            <figure><img src="media/experiments/sheraton.webp" alt="Sheraton Palace rooftop sign" loading="lazy" width="640" height="480" /><figcaption><strong>Powell Street home movie</strong> (archive date 1950). The Palace Hotel became the Sheraton Palace in 1954.</figcaption></figure>
+            <figure><img src="media/experiments/march1952.webp" alt="Sign reading Off to Mexico, March 1952" loading="lazy" width="640" height="480" /><figcaption><strong>Mexico home movie</strong> (archive date 1950). The opening card reads &ldquo;Off to Mexico, March 1952.&rdquo;</figcaption></figure>
+            <figure><img src="media/experiments/khyber.webp" alt="Fox theatre marquee for King of the Khyber Rifles" loading="lazy" width="640" height="480" /><figcaption><strong><em>Miracle on the Delaware</em></strong> (archive date 1955). <em>King of the Khyber Rifles</em> at the Fox, late 1953 or 1954.</figcaption></figure>
+            <figure><img src="media/experiments/anatomy.webp" alt="United Artists marquee for Anatomy of a Murder" loading="lazy" width="640" height="480" /><figcaption><strong>Detroit home movie</strong> (1959). The marquee for the <em>Anatomy of a Murder</em> premiere, 1959.</figcaption></figure>
+            <figure><img src="media/experiments/plaque.webp" alt="Plaque dated Newark Day, November 3, 1924" loading="lazy" width="640" height="480" /><figcaption><strong>Sightseeing in Newark</strong> (1926). A plaque dated November 3, 1924, at the old school house on Elizabeth and Chancellor Avenues.</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="work-section" id="exp-places">
+          <h2>Places and events</h2>
+          <div class="work-columns">
+            <p>
+              <strong>Places.</strong> 451 shots are placed at street level or closer: an address, an intersection, a block or a named street. Nearly all of these come from street signs, shop signs and landmarks read in the frame, such as Fulton Street and Broadway in <em>City of Magic</em> or Powell and California in a 1959 vacation film. Another 1,197 shots are placed only to a city or region, and 1,424 could not be placed. Each placement records whether it came from the image, the catalog or both.
+            </p>
+            <p>
+              <strong>Events.</strong> Events are named as specifically as the frame allows: the 1933 rally after the Griffith Park fire, from its banners; the 1959 <em>Anatomy of a Murder</em> premiere parade and the International Freedom Festival in Detroit; the Mummers Parade in Philadelphia; the 1934 San Francisco strike, from a Path&eacute; title card. Where nothing in the frame names an event, it is described only in general terms, such as &ldquo;parade&rdquo;.
+            </p>
+          </div>
+        </section>
+
+        <section class="work-section" id="exp-length">
+          <h2>Shot length</h2>
+          <p class="work-narrow">
+            Edited films cut every <span data-x="ed-median">4.9</span> seconds at the median, home movies every <span data-x="hm-median">7.0</span>. The camera moves in <span data-x="ed-moving">13%</span> of shots in edited films and <span data-x="hm-moving">46%</span> in home movies. Part II of <em>The City</em> (1939) is cut fastest; the 1958 <em>This Is the City</em> holds its shots longest.
+          </p>
+          <figure class="work-figure">
+            <div class="exp-length" id="exp-length-chart"></div>
+            <figcaption class="figure-note">Median shot length per film, leaving out black gaps and leader. Click a film to see its shot list below.</figcaption>
+          </figure>
+        </section>
+
+        <section class="work-section" id="exp-shots">
+          <h2>Shot list</h2>
+          <div class="figure-bar exp-shot-bar">
+            <label class="exp-select-label" for="exp-film">Film</label>
+            <select id="exp-film" class="exp-select"></select>
+            <label class="exp-check"><input type="checkbox" id="exp-only-tagged" /> Only shots with a place, event or date</label>
+            <a class="exp-src" id="exp-film-src" href="#" target="_blank" rel="noopener">Watch on archive.org &nearr;</a>
+          </div>
+          <div class="exp-table-wrap"><table class="exp-table" id="exp-table"></table></div>
+        </section>
+
+        <section class="work-section work-method" id="exp-method">
+          <h2>Method</h2>
+          <ol class="work-steps">
+            <li><span class="work-step-n">1</span><span class="work-step-t"><strong>Cuts.</strong> PySceneDetect found hard cuts. Each film became contact sheets at one frame per second, with the cuts marked.</span></li>
+            <li><span class="work-step-n">2</span><span class="work-step-t"><strong>Coding.</strong> Claude Opus coded each film in parts of up to 15 minutes, with the archive.org catalog record. It could pull full-resolution frames to read signs.</span></li>
+            <li><span class="work-step-n">3</span><span class="work-step-t"><strong>Measures.</strong> Optical flow measured camera movement. A frame-difference test corrected cuts labelled as dissolves (88 relabelled, 64 left unclear).</span></li>
+          </ol>
+          <div class="work-columns">
+            <p>
+              <strong>Checks.</strong> On <em>Mood of San Francisco</em>, checked by hand, the detector and the model agreed on all 37 hard cuts, the model found 6 to 8 of 8 dissolves depending on the run, and shot scale matched exactly on 36 of 47 shots and within one step on all 47. Eight dating readings and a random sample of 12 shots were checked against the frames.
+            </p>
+            <p>
+              <strong>Limits.</strong> At one frame per second the model often cannot tell a dissolve from a cut. Flicker in old prints makes false cuts, which the model was told to merge. Some dating clues draw on outside knowledge, such as when a film opened; check those before relying on them. Two runs on the same film give slightly different results.
+            </p>
+          </div>
+          <p class="exp-downloads">Data: <a href="data/cinemetrics_shots.csv" download>all shots (CSV)</a> &middot; <a href="data/cinemetrics.json" download>page data (JSON)</a></p>
+        </section>
+      </div>
+    </section>
+
     <section class="view" id="view-cameos" data-view-panel="cameos" hidden>
       <div class="shell shell-wide">
         <div class="cameos-header">
@@ -1453,6 +1535,7 @@
           <li><a href="#method" data-goto="method">Method &amp; Data</a></li>
           <li><a href="#about" data-goto="about">About</a></li>
           <li><a href="#cameos" data-goto="cameos" class="foot-cameo-link">Notable Cameos <span class="foot-dot" aria-hidden="true"></span></a></li>
+          <li><a href="#experiments" data-goto="experiments">Experiments</a></li>
           <li><a href="data/dataset.json" download="sidewalk_archive.json">Open Data</a></li>
           <li><a href="https://github.com/benjaminbreen/historicalstreetview" target="_blank" rel="noopener">GitHub &nearr;</a></li>
           <li><a href="https://historyproblems.com/" target="_blank" rel="noopener">Open Problems in History &nearr;</a></li>
@@ -1559,6 +1642,6 @@
   <!-- Quiet Chart Tooltip -->
   <div class="chart-tooltip" id="chart-tooltip" hidden></div>
 
-  <script type="module" src="app.js?v=57"></script>
+  <script type="module" src="app.js?v=58"></script>
 </body>
 </html>

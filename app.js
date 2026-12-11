@@ -1,6 +1,7 @@
 import { createAboutPage } from "./about/about.js?v=57";
 import { createWorkPage, drawPortraitTimeline } from "./work/work.js";
 import { createColorPage, drawPalette } from "./color/color.js";
+import { createExperimentsPage } from "./experiments/experiments.js?v=1";
 import { createFilmAtlas } from "./maps/film-atlas.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -178,7 +179,7 @@ const CHILD_SPECIMENS = [
   { film_id: "2006_sao_paulo_streets_glp", frame_idx: 4, cls: "accent-teal", cap: "At a São Paulo street market, a baby rides in a stroller pushed by an adult." },
 ];
 
-const VIEWS = ["findings", "archive", "signs", "work", "color", "wardrobe", "compare", "method", "cameos", "about"];
+const VIEWS = ["findings", "archive", "signs", "work", "color", "wardrobe", "compare", "method", "cameos", "about", "experiments"];
 
 let DATA = null;
 let archiveAtlas;
@@ -186,6 +187,7 @@ let aboutPage;
 let workPage;
 let OCC = null;
 let colorPage;
+let experimentsPage;
 let COLORS = null;
 let aboutSourceLink;
 let WARDROBE = null;
@@ -820,6 +822,12 @@ function setView(viewName, pushHash = true) {
 
   if (viewName === "work" && OCC) workPage ||= createWorkPage(document.getElementById("view-work"), OCC, WORK_API);
   if (viewName === "color" && COLORS) colorPage ||= createColorPage(document.getElementById("view-color"), COLORS, WORK_API);
+  if (viewName === "experiments" && !experimentsPage) {
+    experimentsPage = fetch("data/cinemetrics.json?v=1")
+      .then((r) => r.json())
+      .then((d) => createExperimentsPage(document.getElementById("view-experiments"), d))
+      .catch((err) => { experimentsPage = null; console.error(err); });
+  }
   if (enteringAbout) {
     aboutPage ||= createAboutPage(document.getElementById("view-about"), FILM_MAP, SIGNS_DATA && { items: [...(SIGNS_DATA.about_items || []), ...SIGNS_DATA.items] }, openAboutFrame);
     aboutPage.refresh();
